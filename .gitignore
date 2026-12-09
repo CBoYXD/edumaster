@@ -1,0 +1,20 @@
+# secrets and local config
+config/.env
+.env
+.env.*
+!.env.example
+
+# frontend
+frontend/node_modules/
+frontend/dist/
+frontend/dev-dist/
+
+# api
+api/.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+.DS_Store
+*.log

@@ -1,0 +1,88 @@
+# Development: Postgres + migrations + API (uvicorn --reload) + frontend (Vite with hot reload).
+#
+#   cp config/.env.example config/.env
+#   just up            # docker compose --env-file config/.env up -d --build
+#
+# Open http://localhost:3000. The frontend proxies /api and /ws to the API inside the Compose network.
+name: edumaster
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: '10m'
+    max-file: '3'
+
+x-app-env: &app-env
+  ENVIRONMENT: local
+  DATABASE_URL: postgresql+psycopg://edumaster:${POSTGRES_PASSWORD:-edumaster}@db:5432/edumaster
+
+services:
+  db:
+    logging: *default-logging
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: edumaster
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-edumaster}
+      POSTGRES_DB: edumaster
+    ports:
+      - '127.0.0.1:${DB_PORT:-5433}:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U edumaster -d edumaster']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # One-off run before the API: applies Alembic migrations from api/src/database/alembic/versions.
+  migrate:
+    logging: *default-logging
+    build:
+      context: ./api
+      target: dev
+    command: ['alembic', 'upgrade', 'head']
+    environment: *app-env
+    volumes:
+      - ./api:/app
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: 'no'
+
+  api:
+    logging: *default-logging
+    build:
+      context: ./api
+      target: dev
+    restart: unless-stopped
+    environment:
+      <<: *app-env
+      API_PORT: '4100'
+    ports:
+      - '127.0.0.1:${API_HOST_PORT:-4100}:4100'
+    volumes:
+      - ./api:/app
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  frontend:
+    logging: *default-logging
+    build:
+      context: ./frontend
+      target: dev
+    restart: unless-stopped
+    environment:
+      API_URL: http://api:4100
+    ports:
+      - '127.0.0.1:${FRONTEND_PORT:-3000}:3000'
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
+  frontend_node_modules:

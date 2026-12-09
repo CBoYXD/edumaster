@@ -1,0 +1,753 @@
+[
+  {
+    "id": "m-tri-1",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Периметр і півпериметр трикутника",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "P = a + b + c, \\quad p = \\frac{a + b + c}{2}",
+    "lhs": "P",
+    "rhsTokens": ["a", "+", "b", "+", "c"],
+    "wrongLatex": "P = a \\cdot b \\cdot c",
+    "errorHint": "Периметр — це сума довжин усіх сторін многокутника, а не їх добуток.",
+    "detectiveClue": "Довжина межі трикутної ділянки зі сторонами a, b, c.",
+    "alchemistIngredients": ["a", "b", "c"],
+    "variables": [
+      { "symbol": "P", "name": "Периметр", "unit": "м" },
+      { "symbol": "p", "name": "Півпериметр", "unit": "м" },
+      { "symbol": "a, b, c", "name": "Сторони трикутника", "unit": "м" }
+    ],
+    "intuition": "Периметр — довжина огорожі навколо фігури, а півпериметр p потрібен для формули Герона та S = pr."
+  },
+  {
+    "id": "m-tri-2",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Теорема Піфагора",
+    "grade": 8,
+    "difficulty": 1.0,
+    "latex": "c^2 = a^2 + b^2",
+    "lhs": "c^2",
+    "rhsTokens": ["a^2", "+", "b^2"],
+    "wrongLatex": "c = a + b",
+    "errorHint": "Додаються саме квадрати катетів, а не самі їхні довжини.",
+    "detectiveClue": "Зв’язок гіпотенузи та катетів прямокутного трикутника.",
+    "alchemistIngredients": ["a^2", "+", "b^2"],
+    "variables": [
+      { "symbol": "c", "name": "Гіпотенуза", "unit": "м" },
+      { "symbol": "a, b", "name": "Катети", "unit": "м" }
+    ],
+    "intuition": "Площа квадрата на гіпотенузі дорівнює сумі площ квадратів на обох катетах."
+  },
+  {
+    "id": "m-tri-3",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Площа трикутника через основу й висоту",
+    "grade": 8,
+    "difficulty": 1.0,
+    "latex": "S = \\frac{1}{2} a h_a",
+    "lhs": "S",
+    "rhsTokens": ["\\frac{1}{2}", "a", "h_a"],
+    "wrongLatex": "S = a h_a",
+    "errorHint": "a · h — це площа паралелограма; трикутник становить рівно половину.",
+    "detectiveClue": "Площа трикутника за стороною a та проведеною до неї висотою h_a.",
+    "alchemistIngredients": ["\\frac{1}{2}", "a", "h_a"],
+    "proportionality": {
+      "variableLatex": "h_a",
+      "changeLabel": "збільшити в 3 рази (при незмінному a)",
+      "correctOutcome": "збільшиться в 3 рази",
+      "distractors": ["збільшиться в 9 разів", "зменшиться в 3 рази", "не зміниться"],
+      "explanation": "Площа прямо пропорційна першому степеню висоти h_a."
+    },
+    "variables": [
+      { "symbol": "a", "name": "Основа трикутника", "unit": "м" },
+      { "symbol": "h_a", "name": "Висота до сторони a", "unit": "м" }
+    ],
+    "intuition": "Будь-який трикутник — половина паралелограма з тією ж основою та висотою."
+  },
+  {
+    "id": "m-tri-4",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Площа прямокутного трикутника",
+    "grade": 8,
+    "difficulty": 1.0,
+    "latex": "S = \\frac{1}{2} a b",
+    "lhs": "S",
+    "rhsTokens": ["\\frac{1}{2}", "a", "b"],
+    "wrongLatex": "S = a b",
+    "errorHint": "Прямокутний трикутник — це половина прямокутника зі сторонами a та b.",
+    "detectiveClue": "Площа трикутника з прямим кутом за двома відомими катетами.",
+    "alchemistIngredients": ["\\frac{1}{2}", "a", "b"],
+    "variables": [
+      { "symbol": "a, b", "name": "Катети прямокутного трикутника", "unit": "м" }
+    ],
+    "intuition": "Один катет є основою, а другий — перпендикулярною до нього висотою."
+  },
+  {
+    "id": "m-tri-5",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Площа трикутника через дві сторони та кут між ними",
+    "grade": 9,
+    "difficulty": 1.2,
+    "latex": "S = \\frac{1}{2} a b \\sin\\gamma",
+    "lhs": "S",
+    "rhsTokens": ["\\frac{1}{2}", "a", "b", "\\sin\\gamma"],
+    "wrongLatex": "S = \\frac{1}{2} a b \\cos\\gamma",
+    "errorHint": "Висота виражається через синус кута γ (h = b sin γ), а не косинус.",
+    "detectiveClue": "Відомі дві сторони трикутника та кут строго між ними.",
+    "alchemistIngredients": ["\\frac{1}{2}", "a", "b", "\\sin\\gamma"],
+    "variables": [
+      { "symbol": "a, b", "name": "Дві сторони", "unit": "м" },
+      { "symbol": "\\gamma", "name": "Кут між сторонами a і b", "unit": "° / рад" }
+    ],
+    "intuition": "Підставте висоту h = b · sin γ у базову формулу S = ½ · a · h."
+  },
+  {
+    "id": "m-tri-6",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Формула Герона",
+    "grade": 8,
+    "difficulty": 1.5,
+    "latex": "S = \\sqrt{p(p - a)(p - b)(p - c)}",
+    "lhs": "S",
+    "rhsTokens": ["\\sqrt{p(p-a)(p-b)(p-c)}"],
+    "wrongLatex": "S = \\sqrt{P(P - a)(P - b)(P - c)}",
+    "errorHint": "У формулі Герона береться півпериметр p = (a + b + c)/2, а не повний периметр P.",
+    "detectiveClue": "Площа трикутника, коли відомі лише довжини всіх трьох його сторін.",
+    "alchemistIngredients": ["p", "(p-a)", "(p-b)", "(p-c)"],
+    "variables": [
+      { "symbol": "p", "name": "Півпериметр (a+b+c)/2", "unit": "м" },
+      { "symbol": "a, b, c", "name": "Сторони трикутника", "unit": "м" }
+    ],
+    "intuition": "Чотири множники довжини під квадратним коренем дають розмірність площі м²."
+  },
+  {
+    "id": "m-tri-7",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Площа трикутника через радіус вписаного кола",
+    "grade": 8,
+    "difficulty": 1.3,
+    "latex": "S = p \\cdot r",
+    "lhs": "S",
+    "rhsTokens": ["p", "\\cdot", "r"],
+    "wrongLatex": "S = P \\cdot r",
+    "errorHint": "Потрібен півпериметр p = (a + b + c)/2, а не повний периметр P.",
+    "detectiveClue": "Пошук радіуса вписаного кола r = S / p для трикутника або описаного многокутника.",
+    "alchemistIngredients": ["p", "r"],
+    "variables": [
+      { "symbol": "p", "name": "Півпериметр", "unit": "м" },
+      { "symbol": "r", "name": "Радіус вписаного кола", "unit": "м" }
+    ],
+    "intuition": "З’єднайте центр кола з вершинами: отримаєте 3 трикутники зі спільною висотою r."
+  },
+  {
+    "id": "m-tri-8",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Площа трикутника через радіус описаного кола",
+    "grade": 9,
+    "difficulty": 1.6,
+    "latex": "S = \\frac{abc}{4R}",
+    "lhs": "S",
+    "rhsTokens": ["\\frac{abc}{4R}"],
+    "wrongLatex": "S = \\frac{abc}{2R}",
+    "errorHint": "У знаменнику стоїть 4R: ½ · ab · (c / 2R) = abc / (4R).",
+    "detectiveClue": "Обчислення радіуса описаного кола R = abc / (4S).",
+    "alchemistIngredients": ["abc", "4R"],
+    "variables": [
+      { "symbol": "a, b, c", "name": "Сторони трикутника", "unit": "м" },
+      { "symbol": "R", "name": "Радіус описаного кола", "unit": "м" }
+    ],
+    "intuition": "Підставте sin γ = c / (2R) з теореми синусів у формулу S = ½ ab sin γ."
+  },
+  {
+    "id": "m-tri-9",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Площа й висота рівностороннього трикутника",
+    "grade": 8,
+    "difficulty": 1.3,
+    "latex": "S = \\frac{a^2\\sqrt{3}}{4}, \\quad h = \\frac{a\\sqrt{3}}{2}",
+    "lhs": "S",
+    "rhsTokens": ["\\frac{a^2\\sqrt{3}}{4}"],
+    "wrongLatex": "S = \\frac{a^2\\sqrt{3}}{2}",
+    "errorHint": "У формулі площі знаменник 4, а у висоті — 2.",
+    "detectiveClue": "Швидкі формули для правильного трикутника зі стороною a.",
+    "alchemistIngredients": ["a^2", "\\sqrt{3}", "4"],
+    "variables": [{ "symbol": "a", "name": "Сторона правильного трикутника", "unit": "м" }],
+    "intuition": "Висота h = a sin 60° = a√3/2, площа S = ½ · a · h = a²√3/4."
+  },
+  {
+    "id": "m-tri-10",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Радіуси описаного й вписаного кіл правильного трикутника",
+    "grade": 9,
+    "difficulty": 1.5,
+    "latex": "R = \\frac{a\\sqrt{3}}{3}, \\quad r = \\frac{a\\sqrt{3}}{6}",
+    "lhs": "R",
+    "rhsTokens": ["\\frac{a\\sqrt{3}}{3}"],
+    "wrongLatex": "R = \\frac{a\\sqrt{3}}{2}",
+    "errorHint": "a√3/2 — це повна висота h; R = 2/3 h = a√3/3, а r = 1/3 h = a√3/6 (R = 2r).",
+    "detectiveClue": "Знаходження R і r правильного трикутника за його стороною a.",
+    "alchemistIngredients": ["a\\sqrt{3}", "3", "6"],
+    "variables": [
+      { "symbol": "R", "name": "Радіус описаного кола", "unit": "м" },
+      { "symbol": "r", "name": "Радіус вписаного кола", "unit": "м" }
+    ],
+    "intuition": "У правильному трикутнику R завжди рівно вдвічі більший за r."
+  },
+  {
+    "id": "m-tri-11",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Радіуси описаного й вписаного кіл прямокутного трикутника",
+    "grade": 8,
+    "difficulty": 1.4,
+    "latex": "R = \\frac{c}{2}, \\quad r = \\frac{a + b - c}{2}",
+    "lhs": "r",
+    "rhsTokens": ["\\frac{a + b - c}{2}"],
+    "wrongLatex": "r = \\frac{a + b + c}{2}",
+    "errorHint": "(a + b + c)/2 — це півпериметр; щоб знайти r прямокутного трикутника, гіпотенузу c ВІДНІМАЮТЬ.",
+    "detectiveClue": "Центр описаного кола лежить на середині гіпотенузи, а вписаний радіус шукається за катетами й гіпотенузою.",
+    "alchemistIngredients": ["a + b - c", "2"],
+    "variables": [
+      { "symbol": "a, b", "name": "Катети", "unit": "м" },
+      { "symbol": "c", "name": "Гіпотенуза", "unit": "м" }
+    ],
+    "intuition": "Із рівності відрізків дотичних із вершин: (a − r) + (b − r) = c ⇒ r = (a + b − c)/2."
+  },
+  {
+    "id": "m-tri-12",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Теорема косинусів",
+    "grade": 9,
+    "difficulty": 1.4,
+    "latex": "c^2 = a^2 + b^2 - 2ab\\cos\\gamma",
+    "lhs": "c^2",
+    "rhsTokens": ["a^2 + b^2", "-", "2ab\\cos\\gamma"],
+    "wrongLatex": "c^2 = a^2 + b^2 + 2ab\\cos\\gamma",
+    "errorHint": "Перед 2ab cos γ стоїть мінус (для гострого кута третя сторона коротша за гіпотенузу).",
+    "detectiveClue": "Узагальнення теореми Піфагора для довільного трикутника.",
+    "alchemistIngredients": ["a^2 + b^2", "-2ab", "\\cos\\gamma"],
+    "variables": [
+      { "symbol": "c", "name": "Сторона навпроти кута γ", "unit": "м" },
+      { "symbol": "\\gamma", "name": "Кут між сторонами a і b", "unit": "° / рад" }
+    ],
+    "intuition": "При γ = 90° косинус дорівнює нулю і залишається теорема Піфагора."
+  },
+  {
+    "id": "m-tri-13",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Розширена теорема синусів",
+    "grade": 9,
+    "difficulty": 1.4,
+    "latex": "\\frac{a}{\\sin\\alpha} = \\frac{b}{\\sin\\beta} = \\frac{c}{\\sin\\gamma} = 2R",
+    "lhs": "\\frac{a}{\\sin\\alpha}",
+    "rhsTokens": ["2R"],
+    "wrongLatex": "\\frac{a}{\\sin\\alpha} = R",
+    "errorHint": "Відношення сторони до синуса протилежного кута дорівнює діаметру 2R, а не радіусу R.",
+    "detectiveClue": "Зв’язок сторони трикутника, протилежного кута та описаного кола.",
+    "alchemistIngredients": ["2", "R"],
+    "variables": [
+      { "symbol": "a", "name": "Сторона трикутника", "unit": "м" },
+      { "symbol": "\\alpha", "name": "Протилежний кут", "unit": "° / рад" },
+      { "symbol": "R", "name": "Радіус описаного кола", "unit": "м" }
+    ],
+    "intuition": "Для кожної пари «сторона — протилежний кут» відношення однакове й дорівнює 2R."
+  },
+  {
+    "id": "m-tri-14",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Метричні співвідношення в прямокутному трикутнику",
+    "grade": 8,
+    "difficulty": 1.5,
+    "latex": "h_c = \\sqrt{a_c \\cdot b_c}, \\quad a = \\sqrt{c \\cdot a_c}",
+    "lhs": "h_c",
+    "rhsTokens": ["\\sqrt{a_c \\cdot b_c}"],
+    "wrongLatex": "h_c = \\frac{a_c + b_c}{2}",
+    "errorHint": "Висота до гіпотенузи — середнє ГЕОМЕТРИЧНЕ проєкцій катетів a_c і b_c.",
+    "detectiveClue": "Висота з прямого кута ділить гіпотенузу на відрізки a_c і b_c.",
+    "alchemistIngredients": ["\\sqrt{}", "a_c", "b_c"],
+    "variables": [
+      { "symbol": "h_c", "name": "Висота до гіпотенузи", "unit": "м" },
+      { "symbol": "a_c, b_c", "name": "Проєкції катетів на гіпотенузу", "unit": "м" }
+    ],
+    "intuition": "Випливає з подібності двох менших прямокутних трикутників, утворених висотою."
+  },
+  {
+    "id": "m-tri-15",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Властивість бісектриси трикутника",
+    "grade": 8,
+    "difficulty": 1.4,
+    "latex": "\\frac{a}{b} = \\frac{a_1}{b_1}",
+    "lhs": "\\frac{a}{b}",
+    "rhsTokens": ["\\frac{a_1}{b_1}"],
+    "wrongLatex": "\\frac{a}{b} = \\frac{b_1}{a_1}",
+    "errorHint": "Відрізки відносяться так само, як прилеглі до них сторони: a до a₁, b до b₁.",
+    "detectiveClue": "Бісектриса ділить протилежну сторону на відрізки, пропорційні прилеглим сторонам.",
+    "alchemistIngredients": ["a_1", "b_1"],
+    "variables": [
+      { "symbol": "a, b", "name": "Бічні сторони кута", "unit": "м" },
+      { "symbol": "a_1, b_1", "name": "Прилеглі відрізки третьої сторони", "unit": "м" }
+    ],
+    "intuition": "Чим довша прилегла сторона, тим більший шматок основи відтинає бісектриса."
+  },
+  {
+    "id": "m-tri-16",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Довжина медіани трикутника",
+    "grade": 9,
+    "difficulty": 1.9,
+    "latex": "m_c = \\frac{1}{2}\\sqrt{2a^2 + 2b^2 - c^2}",
+    "lhs": "m_c",
+    "rhsTokens": ["\\frac{1}{2}", "\\sqrt{2a^2 + 2b^2 - c^2}"],
+    "wrongLatex": "m_c = \\frac{1}{2}\\sqrt{a^2 + b^2 - c^2}",
+    "errorHint": "Перед a² і b² стоять двійки (з тотожності діагоналей паралелограма).",
+    "detectiveClue": "Обчислення довжини медіани, проведеної до сторони c, за трьома сторонами.",
+    "alchemistIngredients": ["\\frac{1}{2}", "2a^2 + 2b^2", "-c^2"],
+    "variables": [
+      { "symbol": "m_c", "name": "Медіана до сторони c", "unit": "м" }
+    ],
+    "intuition": "Подвойте медіану до паралелограма: (2m_c)² + c² = 2a² + 2b²."
+  },
+  {
+    "id": "m-tri-17",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Відношення периметрів і площ подібних фігур",
+    "grade": 8,
+    "difficulty": 1.2,
+    "latex": "\\frac{P_1}{P_2} = k, \\quad \\frac{S_1}{S_2} = k^2",
+    "lhs": "\\frac{S_1}{S_2}",
+    "rhsTokens": ["k^2"],
+    "wrongLatex": "\\frac{S_1}{S_2} = k",
+    "errorHint": "Площі подібних фігур відносяться як КВАДРАТ коефіцієнта подібності k²!",
+    "detectiveClue": "Як зміниться площа трикутника, якщо всі його сторони збільшити у k разів?",
+    "alchemistIngredients": ["k^2"],
+    "proportionality": {
+      "variableLatex": "k",
+      "changeLabel": "збільшити всі сторони в 3 рази",
+      "correctOutcome": "площа збільшиться в 9 разів",
+      "distractors": ["площа збільшиться в 3 рази", "площа збільшиться в 6 разів", "площа збільшиться в 27 разів"],
+      "explanation": "Площа масштабується як k²: 3² = 9."
+    },
+    "variables": [
+      { "symbol": "k", "name": "Коефіцієнт подібності", "unit": "безрозм." }
+    ],
+    "intuition": "Лінійні розміри (периметр, висота, медіана) ростуть у k разів, площі — у k² разів."
+  },
+  {
+    "id": "m-quad-g1",
+    "subject": "math",
+    "topicId": "geo-quad",
+    "title": "Периметр і площа прямокутника",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "P = 2(a + b), \\quad S = a \\cdot b",
+    "lhs": "P",
+    "rhsTokens": ["2", "(a + b)"],
+    "wrongLatex": "P = a + b",
+    "errorHint": "У прямокутника по дві рівні сторони a та b, тому периметр P = 2(a + b).",
+    "detectiveClue": "Базові виміри прямокутної кімнати зі сторонами a та b.",
+    "alchemistIngredients": ["2", "(a + b)"],
+    "variables": [
+      { "symbol": "a, b", "name": "Суміжні сторони прямокутника", "unit": "м" }
+    ],
+    "intuition": "Периметр — подвоєна сума сусідніх сторін, площа — їх добуток."
+  },
+  {
+    "id": "m-quad-g2",
+    "subject": "math",
+    "topicId": "geo-quad",
+    "title": "Периметр, діагональ і площа квадрата",
+    "grade": 8,
+    "difficulty": 1.0,
+    "latex": "P = 4a, \\quad d = a\\sqrt{2}, \\quad S = a^2 = \\frac{d^2}{2}",
+    "lhs": "S",
+    "rhsTokens": ["\\frac{d^2}{2}"],
+    "wrongLatex": "S = d^2",
+    "errorHint": "Через діагональ площа квадрата дорівнює половині її квадрата: d²/2.",
+    "detectiveClue": "Площа квадрата, якщо відома лише його діагональ d.",
+    "alchemistIngredients": ["d^2", "2"],
+    "variables": [
+      { "symbol": "a", "name": "Сторона квадрата", "unit": "м" },
+      { "symbol": "d", "name": "Діагональ квадрата", "unit": "м" }
+    ],
+    "intuition": "Оскільки d = a√2, то d² = 2a², отже a² = d²/2."
+  },
+  {
+    "id": "m-quad-g3",
+    "subject": "math",
+    "topicId": "geo-quad",
+    "title": "Площа паралелограма (через висоту та через кут)",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "S = a h_a = a b \\sin\\alpha",
+    "lhs": "S",
+    "rhsTokens": ["a", "b", "\\sin\\alpha"],
+    "wrongLatex": "S = \\frac{1}{2} a b \\sin\\alpha",
+    "errorHint": "½ потрібна для трикутника, а паралелограм складається з двох рівних трикутників.",
+    "detectiveClue": "Площа паралелограма за двома суміжними сторонами та кутом між ними.",
+    "alchemistIngredients": ["a", "b", "\\sin\\alpha"],
+    "variables": [
+      { "symbol": "a, b", "name": "Суміжні сторони", "unit": "м" },
+      { "symbol": "\\alpha", "name": "Кут між сторонами", "unit": "° / рад" }
+    ],
+    "intuition": "Висота до сторони a дорівнює b sin α."
+  },
+  {
+    "id": "m-quad-g4",
+    "subject": "math",
+    "topicId": "geo-quad",
+    "title": "Зв’язок діагоналей і сторін паралелограма",
+    "grade": 9,
+    "difficulty": 1.5,
+    "latex": "d_1^2 + d_2^2 = 2(a^2 + b^2)",
+    "lhs": "d_1^2 + d_2^2",
+    "rhsTokens": ["2", "(a^2 + b^2)"],
+    "wrongLatex": "d_1^2 + d_2^2 = a^2 + b^2",
+    "errorHint": "У паралелограма 4 сторони: сума квадратів діагоналей дорівнює 2a² + 2b².",
+    "detectiveClue": "Тотожність паралелограма, що пов’язує діагоналі та всі його сторони.",
+    "alchemistIngredients": ["2", "a^2 + b^2"],
+    "variables": [
+      { "symbol": "d_1, d_2", "name": "Діагоналі паралелограма", "unit": "м" },
+      { "symbol": "a, b", "name": "Суміжні сторони", "unit": "м" }
+    ],
+    "intuition": "Сума квадратів діагоналей дорівнює сумі квадратів усіх чотирьох сторін."
+  },
+  {
+    "id": "m-quad-g5",
+    "subject": "math",
+    "topicId": "geo-quad",
+    "title": "Периметр і площа ромба",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "P = 4a, \\quad S = \\frac{1}{2} d_1 d_2 = a^2 \\sin\\alpha",
+    "lhs": "S",
+    "rhsTokens": ["\\frac{1}{2}", "d_1", "d_2"],
+    "wrongLatex": "S = d_1 d_2",
+    "errorHint": "Не забудьте ½: ромб займає рівно половину прямокутника, описаного навколо діагоналей.",
+    "detectiveClue": "Площа ромба за відомими перпендикулярними діагоналями d₁ і d₂.",
+    "alchemistIngredients": ["\\frac{1}{2}", "d_1", "d_2"],
+    "variables": [
+      { "symbol": "d_1, d_2", "name": "Діагоналі ромба", "unit": "м" },
+      { "symbol": "a", "name": "Сторона ромба", "unit": "м" }
+    ],
+    "intuition": "Частинний випадок S = ½ d₁ d₂ sin φ при куті φ = 90°."
+  },
+  {
+    "id": "m-quad-g6",
+    "subject": "math",
+    "topicId": "geo-quad",
+    "title": "Середня лінія та площа трапеції",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "m = \\frac{a + b}{2}, \\quad S = \\frac{a + b}{2} \\cdot h = m \\cdot h",
+    "lhs": "S",
+    "rhsTokens": ["\\frac{a + b}{2}", "\\cdot", "h"],
+    "wrongLatex": "S = (a + b) \\cdot h",
+    "errorHint": "Множиться саме ПІВСУМА основ (середня лінія), а не їх повна сума.",
+    "detectiveClue": "Площа трапеції за паралельними основами a, b та висотою h.",
+    "alchemistIngredients": ["a + b", "2", "h"],
+    "variables": [
+      { "symbol": "a, b", "name": "Основи трапеції", "unit": "м" },
+      { "symbol": "m", "name": "Середня лінія", "unit": "м" },
+      { "symbol": "h", "name": "Висота трапеції", "unit": "м" }
+    ],
+    "intuition": "Середня лінія трапеції помножена на її висоту."
+  },
+  {
+    "id": "m-quad-g7",
+    "subject": "math",
+    "topicId": "geo-quad",
+    "title": "Площа довільного опуклого чотирикутника",
+    "grade": 9,
+    "difficulty": 1.4,
+    "latex": "S = \\frac{1}{2} d_1 d_2 \\sin\\varphi",
+    "lhs": "S",
+    "rhsTokens": ["\\frac{1}{2}", "d_1", "d_2", "\\sin\\varphi"],
+    "wrongLatex": "S = d_1 d_2 \\sin\\varphi",
+    "errorHint": "Обов’язковий множник ½ перед добутком діагоналей.",
+    "detectiveClue": "Універсальна формула площі будь-якого чотирикутника через діагонали й кут між ними.",
+    "alchemistIngredients": ["\\frac{1}{2}", "d_1", "d_2", "\\sin\\varphi"],
+    "variables": [
+      { "symbol": "d_1, d_2", "name": "Діагонали чотирикутника", "unit": "м" },
+      { "symbol": "\\varphi", "name": "Кут між діагоналями", "unit": "° / рад" }
+    ],
+    "intuition": "Працює для всіх опуклих чотирикутників: прямокутника, ромба, трапеції, дельтоїда."
+  },
+  {
+    "id": "m-quad-g8",
+    "subject": "math",
+    "topicId": "geo-quad",
+    "title": "Властивості вписаного й описаного чотирикутників",
+    "grade": 8,
+    "difficulty": 1.3,
+    "latex": "\\angle A + \\angle C = 180^\\circ, \\quad a + c = b + d",
+    "lhs": "a + c",
+    "rhsTokens": ["b", "+", "d"],
+    "wrongLatex": "a \\cdot c = b \\cdot d",
+    "errorHint": "У чотирикутник можна вписати коло тоді й лише тоді, коли рівні СУМИ протилежних сторін: a + c = b + d.",
+    "detectiveClue": "Критерій існування вписаного й описаного кіл для чотирикутника.",
+    "alchemistIngredients": ["a + c", "b + d"],
+    "variables": [
+      { "symbol": "a, c; b, d", "name": "Пари протилежних сторін", "unit": "м" }
+    ],
+    "intuition": "Вписаний у коло → суми протилежних кутів 180°; описаний навколо кола → суми протилежних сторін рівні."
+  },
+  {
+    "id": "m-quad-g9",
+    "subject": "math",
+    "topicId": "geo-quad",
+    "title": "Сума внутрішніх кутів і число діагоналей n-кутника",
+    "grade": 8,
+    "difficulty": 1.2,
+    "latex": "\\Sigma = 180^\\circ(n - 2), \\quad N_d = \\frac{n(n - 3)}{2}",
+    "lhs": "\\Sigma",
+    "rhsTokens": ["180^\\circ", "(n - 2)"],
+    "wrongLatex": "\\Sigma = 180^\\circ(n - 1)",
+    "errorHint": "n-кутник ділиться діагоналями з однієї вершини на (n − 2) трикутники.",
+    "detectiveClue": "Сума всіх кутів і кількість діагоналей опуклого многокутника з n сторонами.",
+    "alchemistIngredients": ["180^\\circ", "(n - 2)"],
+    "variables": [{ "symbol": "n", "name": "Кількість сторін многокутника", "unit": "шт." }],
+    "intuition": "Для n = 3: 180° і 0 діагоналей; для n = 4: 360° і 2 діагоналі."
+  },
+  {
+    "id": "m-quad-g10",
+    "subject": "math",
+    "topicId": "geo-quad",
+    "title": "Внутрішній кут і сторона правильного n-кутника",
+    "grade": 9,
+    "difficulty": 1.6,
+    "latex": "\\alpha_n = \\frac{180^\\circ(n - 2)}{n}, \\quad a_n = 2R\\sin\\frac{180^\\circ}{n}",
+    "lhs": "a_n",
+    "rhsTokens": ["2R", "\\sin\\frac{180^\\circ}{n}"],
+    "wrongLatex": "a_n = 2R\\cos\\frac{180^\\circ}{n}",
+    "errorHint": "Половина сторони a_n/2 лежить навпроти половини центрального кута 180°/n, тому використовується синус.",
+    "detectiveClue": "Зв’язок сторони правильного многокутника з радіусом описаного кола R.",
+    "alchemistIngredients": ["2R", "\\sin(180^\\circ/n)"],
+    "variables": [
+      { "symbol": "a_n", "name": "Сторона правильного n-кутника", "unit": "м" },
+      { "symbol": "R", "name": "Радіус описаного кола", "unit": "м" }
+    ],
+    "intuition": "Перевірте при n = 6: sin 30° = ½ ⇒ a₆ = R."
+  },
+  {
+    "id": "m-quad-g11",
+    "subject": "math",
+    "topicId": "geo-quad",
+    "title": "Площа й радіуси правильного шестикутника",
+    "grade": 9,
+    "difficulty": 1.4,
+    "latex": "S = \\frac{3\\sqrt{3}}{2} a^2, \\quad R = a, \\quad r = \\frac{a\\sqrt{3}}{2}",
+    "lhs": "S",
+    "rhsTokens": ["\\frac{3\\sqrt{3}}{2}", "a^2"],
+    "wrongLatex": "S = \\frac{3\\sqrt{3}}{4} a^2",
+    "errorHint": "Шестикутник містить 6 правильних трикутників: 6 · (a²√3/4) = (3√3/2) · a².",
+    "detectiveClue": "Площа правильної шестикутної фігури зі стороною a.",
+    "alchemistIngredients": ["3\\sqrt{3}", "2", "a^2"],
+    "variables": [{ "symbol": "a", "name": "Сторона шестикутника", "unit": "м" }],
+    "intuition": "Шість однакових рівносторонніх трикутників, тому R = a."
+  },
+  {
+    "id": "m-circ-1",
+    "subject": "math",
+    "topicId": "geo-circ",
+    "title": "Довжина кола",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "C = 2\\pi R = \\pi d",
+    "lhs": "C",
+    "rhsTokens": ["2", "\\pi", "R"],
+    "wrongLatex": "C = \\pi R^2",
+    "errorHint": "πR² — це площа круга; довжина кола лінійна за радіусом: 2πR.",
+    "detectiveClue": "Периметр (довжина замкненого контуру) кола радіуса R.",
+    "alchemistIngredients": ["2", "\\pi", "R"],
+    "variables": [
+      { "symbol": "C", "name": "Довжина кола", "unit": "м" },
+      { "symbol": "R", "name": "Радіус", "unit": "м" },
+      { "symbol": "d", "name": "Діаметр (2R)", "unit": "м" }
+    ],
+    "intuition": "Число π — це відношення довжини будь-якого кола до його діаметра."
+  },
+  {
+    "id": "m-circ-2",
+    "subject": "math",
+    "topicId": "geo-circ",
+    "title": "Площа круга",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "S = \\pi R^2 = \\frac{\\pi d^2}{4}",
+    "lhs": "S",
+    "rhsTokens": ["\\pi", "R^2"],
+    "wrongLatex": "S = 2\\pi R",
+    "errorHint": "Площа пропорційна КВАДРАТУ радіуса R².",
+    "detectiveClue": "Площа круглої поверхні радіуса R.",
+    "alchemistIngredients": ["\\pi", "R^2"],
+    "proportionality": {
+      "variableLatex": "R",
+      "changeLabel": "збільшити в 2 рази",
+      "correctOutcome": "збільшиться в 4 рази",
+      "distractors": ["збільшиться в 2 рази", "збільшиться в 8 разів", "зменшиться в 4 рази"],
+      "explanation": "Радіус входить у квадраті: 2² = 4."
+    },
+    "variables": [
+      { "symbol": "S", "name": "Площа круга", "unit": "м²" },
+      { "symbol": "R", "name": "Радіус круга", "unit": "м" }
+    ],
+    "intuition": "Подвоїли радіус — площа зросла в 4 рази."
+  },
+  {
+    "id": "m-circ-3",
+    "subject": "math",
+    "topicId": "geo-circ",
+    "title": "Площа кругового кільця",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "S = \\pi(R^2 - r^2)",
+    "lhs": "S",
+    "rhsTokens": ["\\pi", "(R^2 - r^2)"],
+    "wrongLatex": "S = \\pi(R - r)^2",
+    "errorHint": "Віднімаються площі кругів πR² − πr², тобто різниця квадратів (R² − r²), а не квадрат різниці.",
+    "detectiveClue": "Площа між двома концентричними колами з радіусами R та r.",
+    "alchemistIngredients": ["\\pi", "R^2 - r^2"],
+    "variables": [
+      { "symbol": "R, r", "name": "Зовнішній і внутрішній радіуси", "unit": "м" }
+    ],
+    "intuition": "Площа великого круга мінус площа вирізаного малого круга."
+  },
+  {
+    "id": "m-circ-4",
+    "subject": "math",
+    "topicId": "geo-circ",
+    "title": "Довжина дуги кола (у градусах і радіанах)",
+    "grade": 9,
+    "difficulty": 1.3,
+    "latex": "l = \\frac{\\pi R \\alpha^\\circ}{180^\\circ} = R \\cdot \\alpha_{\\text{рад}}",
+    "lhs": "l",
+    "rhsTokens": ["\\frac{\\pi R \\alpha^\\circ}{180^\\circ}"],
+    "wrongLatex": "l = \\frac{\\pi R \\alpha^\\circ}{360^\\circ}",
+    "errorHint": "2πR · α°/360° скорочується на 2, тому в знаменнику 180°, а не 360°.",
+    "detectiveClue": "Довжина дуги, що відповідає центральному куту α.",
+    "alchemistIngredients": ["\\pi R", "\\alpha^\\circ", "180^\\circ"],
+    "variables": [
+      { "symbol": "l", "name": "Довжина дуги", "unit": "м" },
+      { "symbol": "\\alpha", "name": "Центральний кут", "unit": "° / рад" }
+    ],
+    "intuition": "У радіанах формула максимально проста: l = R · α."
+  },
+  {
+    "id": "m-circ-5",
+    "subject": "math",
+    "topicId": "geo-circ",
+    "title": "Площа кругового сектора",
+    "grade": 9,
+    "difficulty": 1.3,
+    "latex": "S_{\\text{сект}} = \\frac{\\pi R^2 \\alpha^\\circ}{360^\\circ} = \\frac{1}{2} R^2 \\alpha_{\\text{рад}}",
+    "lhs": "S_{\\text{сект}}",
+    "rhsTokens": ["\\frac{\\pi R^2 \\alpha^\\circ}{360^\\circ}"],
+    "wrongLatex": "S_{\\text{сект}} = \\frac{\\pi R^2 \\alpha^\\circ}{180^\\circ}",
+    "errorHint": "Частка від повного круга 360°, тому в знаменнику саме 360° (у радіанах — ½ R²α).",
+    "detectiveClue": "Площа «шматочка піци» з радіусом R і центральним кутом α.",
+    "alchemistIngredients": ["\\pi R^2", "\\alpha^\\circ", "360^\\circ"],
+    "variables": [
+      { "symbol": "R", "name": "Радіус круга", "unit": "м" },
+      { "symbol": "\\alpha", "name": "Центральний кут", "unit": "° / рад" }
+    ],
+    "intuition": "Також зручно рахувати як ½ · l · R (аналогія з трикутником)."
+  },
+  {
+    "id": "m-circ-6",
+    "subject": "math",
+    "topicId": "geo-circ",
+    "title": "Площа кругового сегмента",
+    "grade": 9,
+    "difficulty": 1.7,
+    "latex": "S_{\\text{сегм}} = \\frac{1}{2} R^2 (\\alpha_{\\text{рад}} - \\sin\\alpha)",
+    "lhs": "S_{\\text{сегм}}",
+    "rhsTokens": ["\\frac{1}{2} R^2", "(\\alpha_{\\text{рад}} - \\sin\\alpha)"],
+    "wrongLatex": "S_{\\text{сегм}} = \\frac{1}{2} R^2 (\\alpha_{\\text{рад}} + \\sin\\alpha)",
+    "errorHint": "Від площі сектора (½ R²α) ВІДНІМАЄТЬСЯ площа трикутника (½ R² sin α).",
+    "detectiveClue": "Площа частини круга, відтятої хордою при центральному куті α ≤ π.",
+    "alchemistIngredients": ["\\frac{1}{2} R^2", "\\alpha - \\sin\\alpha"],
+    "variables": [
+      { "symbol": "R", "name": "Радіус", "unit": "м" },
+      { "symbol": "\\alpha", "name": "Центральний кут у радіанах", "unit": "рад" }
+    ],
+    "intuition": "Сегмент = Сектор мінус рівнобедрений трикутник із бічними сторонами R."
+  },
+  {
+    "id": "m-circ-7",
+    "subject": "math",
+    "topicId": "geo-circ",
+    "title": "Вписаний кут і кут між дотичною та хордою",
+    "grade": 8,
+    "difficulty": 1.2,
+    "latex": "\\beta = \\frac{1}{2} \\smile AB",
+    "lhs": "\\beta",
+    "rhsTokens": ["\\frac{1}{2}", "\\smile AB"],
+    "wrongLatex": "\\beta = 2 \\smile AB",
+    "errorHint": "І вписаний кут, і кут між дотичною та хордою дорівнюють ПОЛОВИНІ дуги, на яку спираються.",
+    "detectiveClue": "Зв’язок градусної міри дуги з вписаним кутом або кутом дотичної й хорди.",
+    "alchemistIngredients": ["\\frac{1}{2}", "\\smile AB"],
+    "variables": [
+      { "symbol": "\\beta", "name": "Вписаний кут / кут дотичної й хорди", "unit": "°" },
+      { "symbol": "\\smile AB", "name": "Градусна міра дуги", "unit": "°" }
+    ],
+    "intuition": "Вершина лежить на колі, тому кут рівно вдвічі менший за центральний."
+  },
+  {
+    "id": "m-circ-8",
+    "subject": "math",
+    "topicId": "geo-circ",
+    "title": "Теорема про перетинні хорди",
+    "grade": 8,
+    "difficulty": 1.4,
+    "latex": "AE \\cdot EB = CE \\cdot ED",
+    "lhs": "AE \\cdot EB",
+    "rhsTokens": ["CE", "\\cdot", "ED"],
+    "wrongLatex": "AE + EB = CE + ED",
+    "errorHint": "Рівні саме ДОБУТКИ відрізків хорд, а не їхні суми.",
+    "detectiveClue": "Дві хорди AB і CD перетнулися в точці E всередині кола.",
+    "alchemistIngredients": ["CE", "ED"],
+    "variables": [
+      { "symbol": "AE, EB", "name": "Відрізки першої хорди", "unit": "м" },
+      { "symbol": "CE, ED", "name": "Відрізки другої хорди", "unit": "м" }
+    ],
+    "intuition": "Випливає з подібності трикутників AEC і DEB."
+  },
+  {
+    "id": "m-circ-9",
+    "subject": "math",
+    "topicId": "geo-circ",
+    "title": "Теорема про дотичну і січну",
+    "grade": 8,
+    "difficulty": 1.6,
+    "latex": "AK^2 = AB \\cdot AC",
+    "lhs": "AK^2",
+    "rhsTokens": ["AB", "\\cdot", "AC"],
+    "wrongLatex": "AK^2 = AB \\cdot BC",
+    "errorHint": "Множиться зовнішня частина AB на ВСЮ січну AC (а не на внутрішню хорду BC).",
+    "detectiveClue": "Із зовнішньої точки A проведено дотичну AK і січну, що перетинає коло в точках B і C.",
+    "alchemistIngredients": ["AB", "AC"],
+    "variables": [
+      { "symbol": "AK", "name": "Відрізок дотичної", "unit": "м" },
+      { "symbol": "AB", "name": "Зовнішня частина січної", "unit": "м" },
+      { "symbol": "AC", "name": "Уся січна цілком", "unit": "м" }
+    ],
+    "intuition": "Квадрат дотичної дорівнює добутку всієї січної на її зовнішню частину."
+  }
+]

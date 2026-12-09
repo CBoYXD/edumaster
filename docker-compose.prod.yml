@@ -1,0 +1,92 @@
+# Production: Postgres + migrations + API + frontend (nginx) + Caddy with automatic HTTPS.
+#
+#   cp config/.env.example config/.env    # set SITE_ADDRESS, POSTGRES_PASSWORD, ALLOWED_ORIGINS
+#   just deploy                           # build, migrate, restart
+#   docker compose --env-file config/.env -f docker-compose.prod.yml up -d --build   # the same by hand
+name: edumaster-prod
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: '10m'
+    max-file: '5'
+
+x-app-env: &app-env
+  ENVIRONMENT: production
+  DATABASE_URL: postgresql+psycopg://edumaster:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in config/.env}@db:5432/edumaster
+
+services:
+  db:
+    logging: *default-logging
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: edumaster
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in config/.env}
+      POSTGRES_DB: edumaster
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U edumaster -d edumaster']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    logging: *default-logging
+    build:
+      context: ./api
+      target: api
+    image: edumaster-api:latest
+    command: ['alembic', 'upgrade', 'head']
+    environment: *app-env
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: 'no'
+
+  api:
+    logging: *default-logging
+    build:
+      context: ./api
+      target: api
+    image: edumaster-api:latest
+    restart: unless-stopped
+    environment:
+      <<: *app-env
+      API_PORT: '4100'
+      COOKIE_SECURE: 'true'
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  frontend:
+    logging: *default-logging
+    build:
+      context: ./frontend
+      target: runtime
+    image: edumaster-frontend:latest
+    restart: unless-stopped
+
+  caddy:
+    logging: *default-logging
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-localhost}
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+      - frontend
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:

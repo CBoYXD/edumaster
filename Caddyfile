@@ -1,0 +1,17 @@
+# Edge proxy for production: HTTPS, security headers, routing.
+{$SITE_ADDRESS:localhost} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+		-Server
+	}
+
+	# API and the team-game WebSocket go to the Python service, everything else to the static frontend.
+	@backend path /api/* /ws/*
+	reverse_proxy @backend api:4100
+	reverse_proxy frontend:80
+}

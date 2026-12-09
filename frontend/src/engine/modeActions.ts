@@ -1,0 +1,665 @@
+import { createRng } from './prng';
+
+// ==================== 1. SAPPER: REAL BOMB DEFUSAL LOGIC ====================
+
+export type WireColor = 'red' | 'blue' | 'yellow' | 'emerald' | 'white';
+
+export interface WireSpec {
+  id: number;
+  color: WireColor;
+  labelUk: string;
+  hex: string;
+  cut: boolean;
+}
+
+export interface BombHardwareState {
+  serialNumber: string; // e.g. "UA-482B"
+  lastDigit: number;
+  lastDigitEven: boolean;
+  batteries: number; // 1..3
+  indicator: 'FRK' | 'CAR' | 'SIG';
+  strikes: number;
+  maxStrikes: number;
+  modulesDefused: number;
+  totalModules: number;
+  bombTimerSec: number;
+}
+
+export interface SapperWireChallenge {
+  kind: 'wires';
+  wires: WireSpec[];
+  ruleText: string;
+  correctWireIndex: number;
+}
+
+export interface SapperSwitchChallenge {
+  kind: 'switches';
+  targetBits: [boolean, boolean, boolean, boolean];
+  labels: [string, string, string, string];
+  hintText: string;
+}
+
+export type SapperModuleChallenge = SapperWireChallenge | SapperSwitchChallenge;
+
+const WIRE_PALETTE: Record<WireColor, { labelUk: string; hex: string }> = {
+  red: { labelUk: 'Червоний', hex: '#EF4444' },
+  blue: { labelUk: 'Синій', hex: '#3B82F6' },
+  yellow: { labelUk: 'Жовтий', hex: '#FACC15' },
+  emerald: { labelUk: 'Зелений', hex: '#10B981' },
+  white: { labelUk: 'Білий', hex: '#E4E4E7' },
+};
+
+export function createBombHardware(seed: number, totalModules = 5): BombHardwareState {
+  const rng = createRng(seed ^ 0x5a99e7);
+  const d1 = rng.int(1, 9);
+  const d2 = rng.int(0, 9);
+  const d3 = rng.int(0, 9);
+  const letter = rng.pick(['A', 'B', 'K', 'M', 'X', 'Z']);
+  const indicators: Array<'FRK' | 'CAR' | 'SIG'> = ['FRK', 'CAR', 'SIG'];
+  return {
+    serialNumber: `UA-${d1}${d2}${d3}${letter}`,
+    lastDigit: d3,
+    lastDigitEven: d3 % 2 === 0,
+    batteries: rng.int(1, 3),
+    indicator: rng.pick(indicators),
+    strikes: 0,
+    maxStrikes: 3,
+    modulesDefused: 0,
+    totalModules,
+    bombTimerSec: 120,
+  };
+}
+
+/**
+ * Authentic deterministic bomb-defusal wire rule (inspired by Keep Talking and Nobody Explodes).
+ */
+export function resolveCorrectWireIndex(
+  wires: WireSpec[],
+  bomb: BombHardwareState,
+): {
+  index: number;
+  ruleText: string;
+} {
+  const redIndices = wires.map((w, i) => (w.color === 'red' ? i : -1)).filter((i) => i >= 0);
+  const blueIndices = wires.map((w, i) => (w.color === 'blue' ? i : -1)).filter((i) => i >= 0);
+  const yellowIndices = wires.map((w, i) => (w.color === 'yellow' ? i : -1)).filter((i) => i >= 0);
+
+  if (redIndices.length >= 2 && !bomb.lastDigitEven) {
+    return {
+      index: redIndices[redIndices.length - 1],
+      ruleText:
+        'Інструкція сапера: якщо є 2+ червоні дроти і остання цифра серійника непарна — переріж ОСТАННІЙ червоний дріт.',
+    };
+  }
+  if (blueIndices.length === 1) {
+    return {
+      index: blueIndices[0],
+      ruleText:
+        'Інструкція сапера: якщо на панелі рівно ОДИН синій дріт — негайно переріж саме його.',
+    };
+  }
+  if (yellowIndices.length >= 1 && bomb.lastDigitEven) {
+    return {
+      index: yellowIndices[0],
+      ruleText:
+        'Інструкція сапера: остання цифра серійника парна і є жовтий дріт — переріж ПЕРШИЙ жовтий дріт.',
+    };
+  }
+  if (redIndices.length === 0) {
+    return {
+      index: 1,
+      ruleText:
+        'Інструкція сапера: якщо червоних дротів немає взагалі — переріж ДРУГИЙ дріт зверху.',
+    };
+  }
+  return {
+    index: wires.length - 1,
+    ruleText:
+      'Інструкція сапера: в усіх інших випадках безпечно перерізати ОСТАННІЙ (нижній) дріт.',
+  };
+}
+
+export function generateSapperChallenge(
+  bomb: BombHardwareState,
+  roundIndex: number,
+  seed: number,
+): SapperModuleChallenge {
+  const rng = createRng(seed + roundIndex * 7919);
+  if (roundIndex % 2 === 1) {
+    const bits: [boolean, boolean, boolean, boolean] = [
+      rng.next() > 0.45,
+      rng.next() > 0.45,
+      rng.next() > 0.45,
+      rng.next() > 0.45,
+    ];
+    // Guarantee at least one ON switch so player must interact
+    if (!bits.some(Boolean)) bits[rng.int(0, 3)] = true;
+    const codeStr = bits.map((b) => (b ? '1' : '0')).join(' ');
+    return {
+      kind: 'switches',
+      targetBits: bits,
+      labels: ['S1 · РЕЛЕ', 'S2 · ЗАПАЛ', 'S3 · ШИНА', 'S4 · КОНТУР'],
+      hintText: `Встановіть тумблери у двійковий код [ ${codeStr} ] та натисніть «Знешкодити».`,
+    };
+  }
+
+  const colors: WireColor[] = ['red', 'blue', 'yellow', 'emerald', 'white'];
+  const count = rng.int(4, 5);
+  const wires: WireSpec[] = Array.from({ length: count }, (_, idx) => {
+    const c = rng.pick(colors);
+    return {
+      id: idx,
+      color: c,
+      labelUk: WIRE_PALETTE[c].labelUk,
+      hex: WIRE_PALETTE[c].hex,
+      cut: false,
+    };
+  });
+
+  const { index, ruleText } = resolveCorrectWireIndex(wires, bomb);
+  return {
+    kind: 'wires',
+    wires,
+    ruleText,
+    correctWireIndex: index,
+  };
+}
+
+export function evaluateSapperWireCut(
+  challenge: SapperWireChallenge,
+  wireIndex: number,
+): {
+  success: boolean;
+  bonusPoints: number;
+  timeDeltaSec: number;
+  strikeAdded: boolean;
+  message: string;
+} {
+  if (wireIndex === challenge.correctWireIndex) {
+    return {
+      success: true,
+      bonusPoints: 160,
+      timeDeltaSec: +8,
+      strikeAdded: false,
+      message: 'Дріт перерізано чисто! Модуль знешкоджено (+160 очок, +8 с до таймера).',
+    };
+  }
+  return {
+    success: false,
+    bonusPoints: 0,
+    timeDeltaSec: -10,
+    strikeAdded: true,
+    message: 'ІСКРА! Не той дріт — зафіксовано помилку (−10 с на таймері бомби)!',
+  };
+}
+
+export function evaluateSapperSwitches(
+  challenge: SapperSwitchChallenge,
+  playerBits: [boolean, boolean, boolean, boolean],
+): {
+  success: boolean;
+  bonusPoints: number;
+  timeDeltaSec: number;
+  strikeAdded: boolean;
+  message: string;
+} {
+  const matched = challenge.targetBits.every((b, idx) => b === playerBits[idx]);
+  if (matched) {
+    return {
+      success: true,
+      bonusPoints: 175,
+      timeDeltaSec: +10,
+      strikeAdded: false,
+      message: 'Контур розімкнуто! Банк тумблерів знешкоджено (+175 очок, +10 с).',
+    };
+  }
+  return {
+    success: false,
+    bonusPoints: 0,
+    timeDeltaSec: -8,
+    strikeAdded: true,
+    message: 'Хибна комбінація тумблерів! Перевірте код 1/0 (−8 с).',
+  };
+}
+
+// ==================== 2. CYBER TERMINAL: REAL HACKING ACTIONS ====================
+
+export interface TerminalNetworkState {
+  layers: Array<{ id: string; name: string; breached: boolean }>;
+  firewallIntegrity: number; // 100 -> 0
+  extractedPackets: number;
+  logs: string[];
+}
+
+export interface TerminalCommandChallenge {
+  kind: 'command';
+  targetLayer: string;
+  requiredCommand: string;
+  quickTokens: string[];
+  description: string;
+}
+
+export interface TerminalHexChallenge {
+  kind: 'hex_grid';
+  targetLayer: string;
+  targetHex: string;
+  cells: string[]; // 9 hex values (3x3)
+  targetIndex: number;
+  description: string;
+}
+
+export type TerminalActionChallenge = TerminalCommandChallenge | TerminalHexChallenge;
+
+const TERMINAL_LAYERS = ['PROXY-01', 'FIREWALL-X', 'KERNEL-RING0', 'DATA-VAULT'];
+
+const EXPLOIT_COMMANDS = [
+  {
+    cmd: 'bypass --port 443',
+    tokens: ['bypass', '--port', '443', '--drop'],
+    desc: 'Обійдіть захищений HTTPS-шлюз вузла',
+  },
+  {
+    cmd: 'decrypt --aes 256',
+    tokens: ['decrypt', '--aes', '256', '--null'],
+    desc: 'Розшифруйте пакет доступу AES-256',
+  },
+  {
+    cmd: 'inject --root ok',
+    tokens: ['inject', '--root', 'ok', '--deny'],
+    desc: 'Виконайте ін’єкцію root-токена у ядро',
+  },
+  {
+    cmd: 'patch --crc sync',
+    tokens: ['patch', '--crc', 'sync', '--halt'],
+    desc: 'Синхронізуйте контрольну суму сервера',
+  },
+  {
+    cmd: 'extract --vault all',
+    tokens: ['extract', '--vault', 'all', '--lock'],
+    desc: 'Вивантажте зашифрований архів даних',
+  },
+];
+
+export function createTerminalNetwork(): TerminalNetworkState {
+  return {
+    layers: TERMINAL_LAYERS.map((name, i) => ({ id: `layer-${i}`, name, breached: false })),
+    firewallIntegrity: 100,
+    extractedPackets: 0,
+    logs: [
+      '[BOOT] Ініціалізація термінала злому v4.2...',
+      '[NET] Знайдено 4 захищені рівні фаєрволу. Розв’яжіть формулу для отримання root-ключа.',
+    ],
+  };
+}
+
+export function generateTerminalChallenge(
+  roundIndex: number,
+  seed: number,
+): TerminalActionChallenge {
+  const rng = createRng(seed + roundIndex * 3571);
+  const targetLayer = TERMINAL_LAYERS[roundIndex % TERMINAL_LAYERS.length];
+
+  if (roundIndex % 2 === 0) {
+    const preset = EXPLOIT_COMMANDS[(roundIndex + rng.int(0, 4)) % EXPLOIT_COMMANDS.length];
+    return {
+      kind: 'command',
+      targetLayer,
+      requiredCommand: preset.cmd,
+      quickTokens: rng.shuffle([...preset.tokens]),
+      description: `${preset.desc}. Введіть у консоль або зберіть команду: ${preset.cmd}`,
+    };
+  }
+
+  const hexPool = [
+    '4A',
+    '7F',
+    'C2',
+    '9E',
+    'B1',
+    '3D',
+    'E8',
+    '5C',
+    '1F',
+    'A4',
+    '6B',
+    'D0',
+    '8E',
+    '2A',
+    'F3',
+  ];
+  const picked = rng.shuffle(hexPool).slice(0, 9);
+  const targetIndex = rng.int(0, 8);
+  const targetHex = picked[targetIndex];
+  return {
+    kind: 'hex_grid',
+    targetLayer,
+    targetHex,
+    cells: picked,
+    targetIndex,
+    description: `Вразливий байт у пам’яті ${targetLayer}: знайдіть і активуйте сигнатуру [ 0x${targetHex} ]`,
+  };
+}
+
+export function evaluateTerminalCommand(
+  challenge: TerminalCommandChallenge,
+  rawInput: string,
+): { success: boolean; bonusPoints: number; integrityDrop: number; logLine: string } {
+  const normalized = rawInput.trim().toLowerCase().replace(/\s+/g, ' ');
+  const expected = challenge.requiredCommand.trim().toLowerCase();
+  if (normalized === expected) {
+    return {
+      success: true,
+      bonusPoints: 165,
+      integrityDrop: 25,
+      logLine: `[OK] root@${challenge.targetLayer}:~$ ${challenge.requiredCommand} -> ЗЛАМ УСПІШНИЙ (+165 очок)`,
+    };
+  }
+  return {
+    success: false,
+    bonusPoints: 0,
+    integrityDrop: 0,
+    logLine: `[ERR] Синтаксична помилка «${rawInput.trim() || 'порожньо'}». Очікувалось: ${challenge.requiredCommand}`,
+  };
+}
+
+// ==================== 3. TREASURE TROVE (СКАРБНИЧКА — KAHOOT) ====================
+
+export type TreasureKind = 'coin' | 'emerald' | 'chest' | 'crown' | 'bomb' | 'boot';
+
+export interface TreasureDrop {
+  id: string;
+  kind: TreasureKind;
+  lane: number; // 0..4
+  yPct: number; // 0..100
+  speedPctPerSec: number;
+  spawnAtMs: number;
+  basePoints: number;
+  isTrap: boolean;
+  labelUk: string;
+  caught: boolean;
+  missed: boolean;
+}
+
+export const TREASURE_META: Record<
+  TreasureKind,
+  { labelUk: string; basePoints: number; isTrap: boolean; colorHex: string }
+> = {
+  coin: { labelUk: 'Золота монета', basePoints: 40, isTrap: false, colorHex: '#FACC15' },
+  emerald: { labelUk: 'Смарагд', basePoints: 80, isTrap: false, colorHex: '#10B981' },
+  chest: { labelUk: 'Скриня скарбів', basePoints: 140, isTrap: false, colorHex: '#F59E0B' },
+  crown: { labelUk: 'Золота корона', basePoints: 200, isTrap: false, colorHex: '#FBBF24' },
+  bomb: { labelUk: 'Пастка-бомба', basePoints: -90, isTrap: true, colorHex: '#EF4444' },
+  boot: { labelUk: 'Старий черевик', basePoints: -35, isTrap: true, colorHex: '#78716C' },
+};
+
+export function createTreasureWave(seed: number, roundIndex: number, count = 11): TreasureDrop[] {
+  const rng = createRng(seed + roundIndex * 4999);
+  const safeTreasures: TreasureKind[] = ['coin', 'emerald', 'chest', 'crown'];
+  const lootTable: TreasureKind[] = [
+    'coin',
+    'coin',
+    'coin',
+    'emerald',
+    'emerald',
+    'chest',
+    'crown',
+    'bomb',
+    'boot',
+  ];
+
+  const openingLanes = rng.shuffle([0, 1, 2, 3, 4]);
+  const drops: TreasureDrop[] = [];
+  for (let i = 0; i < count; i++) {
+    const kind =
+      i < 3
+        ? safeTreasures[i % safeTreasures.length]
+        : i === count - 2
+          ? 'chest'
+          : rng.pick(lootTable);
+    const meta = TREASURE_META[kind];
+    drops.push({
+      id: `tr-${roundIndex}-${i}`,
+      kind,
+      lane: i < 3 ? openingLanes[i] : rng.int(0, 4),
+      yPct: i === 0 ? 18 : i === 1 ? 8 : i === 2 ? -2 : -12,
+      speedPctPerSec: 26 + rng.next() * 18,
+      spawnAtMs: i < 3 ? 0 : (i - 2) * 380,
+      basePoints: meta.basePoints,
+      isTrap: meta.isTrap,
+      labelUk: meta.labelUk,
+      caught: false,
+      missed: false,
+    });
+  }
+  return drops;
+}
+
+export function scoreTreasureCatch(
+  item: Pick<TreasureDrop, 'basePoints' | 'isTrap' | 'labelUk'>,
+  currentCombo: number,
+): { deltaPoints: number; nextCombo: number; isTrap: boolean; text: string } {
+  if (item.isTrap) {
+    return {
+      deltaPoints: item.basePoints,
+      nextCombo: 0,
+      isTrap: true,
+      text: `${item.labelUk}! ${item.basePoints}`,
+    };
+  }
+  const nextCombo = currentCombo + 1;
+  const mult = nextCombo >= 5 ? 1.5 : nextCombo >= 3 ? 1.25 : 1.0;
+  const deltaPoints = Math.round(item.basePoints * mult);
+  return {
+    deltaPoints,
+    nextCombo,
+    isTrap: false,
+    text: `+${deltaPoints} (${item.labelUk})`,
+  };
+}
+
+// ==================== 4. TALLEST TOWER (ВЕЖА — KAHOOT) ====================
+
+export interface TowerFloor {
+  floor: number;
+  x: number; // left percentage 0..100
+  width: number; // percentage 8..54
+  perfect: boolean;
+  hue: string;
+}
+
+export interface TowerDropOutcome {
+  landed: boolean;
+  perfect: boolean;
+  newFloor: TowerFloor | null;
+  pointsAwarded: number;
+  overlapRatio: number;
+  message: string;
+}
+
+const TOWER_HUES = ['#6366F1', '#8B5CF6', '#EC4899', '#F59E0B', '#10B981', '#0EA5E9'];
+
+export function createInitialTower(): TowerFloor[] {
+  return [
+    {
+      floor: 0,
+      x: 25,
+      width: 50,
+      perfect: true,
+      hue: '#475569',
+    },
+  ];
+}
+
+/**
+ * Computes exact block stacking overlap on top of the previous floor.
+ * Perfect alignment within 3.5% snaps cleanly and preserves width with max bonus!
+ */
+export function evaluateTowerDrop(
+  prevFloor: TowerFloor,
+  movingX: number,
+  movingWidth: number,
+): TowerDropOutcome {
+  const nextFloorNum = prevFloor.floor + 1;
+  const hue = TOWER_HUES[nextFloorNum % TOWER_HUES.length];
+
+  const offset = Math.abs(movingX - prevFloor.x);
+  if (offset <= 3.5) {
+    return {
+      landed: true,
+      perfect: true,
+      newFloor: {
+        floor: nextFloorNum,
+        x: prevFloor.x,
+        width: Math.min(52, prevFloor.width),
+        perfect: true,
+        hue,
+      },
+      pointsAwarded: 190,
+      overlapRatio: 1,
+      message: `ІДЕАЛЬНЕ СУМІЩЕННЯ! Поверх #${nextFloorNum} (+190 очок)`,
+    };
+  }
+
+  const left = Math.max(prevFloor.x, movingX);
+  const right = Math.min(prevFloor.x + prevFloor.width, movingX + movingWidth);
+  const overlapWidth = right - left;
+
+  if (overlapWidth < 7) {
+    return {
+      landed: false,
+      perfect: false,
+      newFloor: null,
+      pointsAwarded: 0,
+      overlapRatio: 0,
+      message: 'ПРОМАХ! Блок зірвався з вежі — висота не зросла.',
+    };
+  }
+
+  const overlapRatio = Number((overlapWidth / prevFloor.width).toFixed(2));
+  const pointsAwarded = Math.round(70 + overlapRatio * 90);
+  // Keep minimum playable width of 16% so later floors stay fun and fair
+  const safeWidth = Math.max(16, Number(overlapWidth.toFixed(1)));
+  const clampedX = Math.max(4, Math.min(100 - safeWidth - 4, Number(left.toFixed(1))));
+
+  return {
+    landed: true,
+    perfect: false,
+    newFloor: {
+      floor: nextFloorNum,
+      x: clampedX,
+      width: safeWidth,
+      perfect: false,
+      hue,
+    },
+    pointsAwarded,
+    overlapRatio,
+    message: `Поверх #${nextFloorNum} закріплено (${Math.round(overlapRatio * 100)}% опори, +${pointsAwarded} очок)`,
+  };
+}
+
+// ==================== 5. BUREAU: FORENSIC EVIDENCE BOARD ====================
+
+export interface BureauBoardChallenge {
+  evidenceCode: string;
+  clueSummary: string;
+  nodes: Array<{ id: string; label: string; tag: string }>;
+  correctNodeId: string;
+}
+
+const BUREAU_BOARDS: Array<{
+  clueSummary: string;
+  correctTag: string;
+  nodes: Array<{ id: string; label: string; tag: string }>;
+}> = [
+  {
+    clueSummary:
+      'Формула підтверджує час зупинки механізму — прикріпіть доказ до картки з міткою «ЧАС».',
+    correctTag: 'ЧАС',
+    nodes: [
+      { id: 'n1', label: 'Підозрюваний А · Алібі в лабораторії', tag: 'ЧАС' },
+      { id: 'n2', label: 'Свідок Б · Витрати реактивів', tag: 'БЮДЖЕТ' },
+      { id: 'n3', label: 'Схема В · План евакуації', tag: 'МАРШРУТ' },
+    ],
+  },
+  {
+    clueSummary:
+      'Експертиза виявила підміну розрахунків енергії — зв’яжіть ниткою вузол «ЕНЕРГІЯ».',
+    correctTag: 'ЕНЕРГІЯ',
+    nodes: [
+      { id: 'n1', label: 'Журнал охорони · Вхідні перепустки', tag: 'ДОСТУП' },
+      { id: 'n2', label: 'Протокол вимірів · Споживання струму', tag: 'ЕНЕРГІЯ' },
+      { id: 'n3', label: 'Лист експерта · Підпис свідка', tag: 'ПОЧЕРК' },
+    ],
+  },
+  {
+    clueSummary: 'Траєкторія руху доведена формулою — прикріпіть доказ до вузла «ТРАЄКТОРІЯ».',
+    correctTag: 'ТРАЄКТОРІЯ',
+    nodes: [
+      { id: 'n1', label: 'Фото з камер · Вектор руху об’єкта', tag: 'ТРАЄКТОРІЯ' },
+      { id: 'n2', label: 'Архів накладних · Вага вантажу', tag: 'ВАГА' },
+      { id: 'n3', label: 'Ключ від сейфа · Код доступу', tag: 'ШИФР' },
+    ],
+  },
+];
+
+export function generateBureauBoardChallenge(
+  roundIndex: number,
+  seed: number,
+): BureauBoardChallenge {
+  const rng = createRng(seed + roundIndex * 2311);
+  const template = BUREAU_BOARDS[(roundIndex + rng.int(0, 2)) % BUREAU_BOARDS.length];
+  const shuffled = rng.shuffle([...template.nodes]);
+  const correct = shuffled.find((n) => n.tag === template.correctTag) ?? shuffled[0];
+  return {
+    evidenceCode: `ДОКАЗ #${101 + roundIndex}`,
+    clueSummary: template.clueSummary,
+    nodes: shuffled,
+    correctNodeId: correct.id,
+  };
+}
+
+// ==================== 6. ALCHEMIST: REACTOR PRESSURE STABILIZATION ====================
+
+export interface AlchemistReactorTarget {
+  zoneMin: number; // e.g. 42
+  zoneMax: number; // e.g. 68
+  initialPressure: number;
+  elixirName: string;
+}
+
+const ELIXIR_NAMES = [
+  'Еліксир Точності',
+  'Кристал Рівноваги',
+  'Есенція Ньютона',
+  'Філософський Вектор',
+  'Конденсат Кванта',
+];
+
+export function generateAlchemistReactor(roundIndex: number, seed: number): AlchemistReactorTarget {
+  const rng = createRng(seed + roundIndex * 6133);
+  const center = rng.int(44, 62);
+  return {
+    zoneMin: center - 13,
+    zoneMax: center + 13,
+    initialPressure: rng.next() > 0.5 ? 20 : 82,
+    elixirName: ELIXIR_NAMES[roundIndex % ELIXIR_NAMES.length],
+  };
+}
+
+export function evaluateReactorStabilize(
+  pressure: number,
+  target: AlchemistReactorTarget,
+): { success: boolean; bonusPoints: number; message: string } {
+  if (pressure >= target.zoneMin && pressure <= target.zoneMax) {
+    return {
+      success: true,
+      bonusPoints: 165,
+      message: `${target.elixirName} кристалізовано в ідеальному тиску! (+165 очок)`,
+    };
+  }
+  return {
+    success: false,
+    bonusPoints: 0,
+    message: 'Тиск вийшов за межі золотої зони — пара розсіялася.',
+  };
+}
