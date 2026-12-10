@@ -153,9 +153,9 @@
         "p-cons-12"
       ],
       "conceptIds": [
-        "energy"
-      ],
-      "open": "A reactive-motion worked example remains open."
+        "energy",
+        "reactive-motion"
+      ]
     },
     {
       "section": "Mechanics",
@@ -381,9 +381,10 @@
         "p-mkt-19"
       ],
       "conceptIds": [
-        "solid-liquid"
+        "solid-liquid",
+        "crystal-anisotropy"
       ],
-      "open": "Anisotropy and stress–strain graphs need explanation or exercises."
+      "open": "Stress–strain graph exercises remain open."
     },
     {
       "section": "Molecular physics and thermodynamics",
@@ -677,9 +678,9 @@
       ],
       "conceptIds": [
         "em-waves",
-        "radio-principles"
-      ],
-      "open": "Spectral bands and applications need more detail."
+        "radio-principles",
+        "spectrum-bands"
+      ]
     },
     {
       "section": "Oscillations, waves and optics",
@@ -848,9 +849,9 @@
         "p-rq-13"
       ],
       "conceptIds": [
-        "nuclear-decay"
-      ],
-      "open": "Radiation detection needs an explanation."
+        "nuclear-decay",
+        "radiation-detectors"
+      ]
     },
     {
       "section": "Quantum physics and relativity",

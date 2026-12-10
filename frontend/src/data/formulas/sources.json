@@ -323,6 +323,27 @@
       "url": "https://openstax.org/books/college-physics-2e/pages/13-2-thermal-expansion-of-solids-and-liquids",
       "status": "fetched",
       "checked": "Small-temperature-change linear approximation checked 2026-12-10."
+    },
+    {
+      "id": "openstax-rocket",
+      "title": "OpenStax University Physics, Volume 1: Rocket Propulsion",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/9-7-rocket-propulsion",
+      "status": "fetched",
+      "checked": "Concept and model limitations checked 2026-12-10."
+    },
+    {
+      "id": "openstax-spectrum",
+      "title": "OpenStax University Physics, Volume 2: Electromagnetic Spectrum",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/16-5-the-electromagnetic-spectrum",
+      "status": "fetched",
+      "checked": "Concept and model limitations checked 2026-12-10."
+    },
+    {
+      "id": "openstax-radiation-detectors",
+      "title": "OpenStax College Physics 2e: Radiation Detection",
+      "url": "https://openstax.org/books/college-physics-2e/pages/31-2-radiation-detection-and-detectors",
+      "status": "fetched",
+      "checked": "Concept and model limitations checked 2026-12-10."
     }
   ]
 }

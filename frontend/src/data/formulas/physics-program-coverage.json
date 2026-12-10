@@ -68,7 +68,8 @@
       "conceptIds": [
         "forces",
         "buoyancy",
-        "energy"
+        "energy",
+        "reactive-motion"
       ],
       "open": "Force diagrams, buoyancy experiments and remaining practical outcomes need review."
     },
@@ -180,7 +181,8 @@
         "em-waves",
         "sound-properties",
         "radio-principles",
-        "infra-ultrasound"
+        "infra-ultrasound",
+        "spectrum-bands"
       ],
       "open": "Wave experiments, sound characteristics and radio applications need review."
     },
@@ -209,7 +211,8 @@
         "p-rq-13"
       ],
       "conceptIds": [
-        "nuclear-decay"
+        "nuclear-decay",
+        "radiation-detectors"
       ],
       "open": "Activity, reaction exercises and nuclear applications need review."
     },
@@ -241,7 +244,8 @@
         "energy",
         "relativity",
         "simple-machines",
-        "equilibrium-types"
+        "equilibrium-types",
+        "reactive-motion"
       ],
       "open": "Complete mapping of mechanics, relativity and laboratory outcomes remains open."
     },
@@ -271,7 +275,8 @@
         "solid-liquid",
         "heat-transfer",
         "dew-point",
-        "heat-engine"
+        "heat-engine",
+        "crystal-anisotropy"
       ],
       "open": "Full program outcomes and experimental exercises remain open."
     },
@@ -356,7 +361,9 @@
         "radiation-pressure",
         "atom-spectra",
         "nuclear-energy",
-        "laser"
+        "laser",
+        "spectrum-bands",
+        "radiation-detectors"
       ],
       "open": "Detailed ray diagrams, nuclear-reaction exercises and laboratory outcomes remain open."
     }
