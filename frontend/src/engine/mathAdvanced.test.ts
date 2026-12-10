@@ -315,3 +315,15 @@ test('critical points include nondifferentiable minima and integration retains i
   const arbitraryConstant = 7;
   assert.equal(0 * 4 + arbitraryConstant, arbitraryConstant);
 });
+
+test('calculus interpretations state coordinate signs and the bounded region', () => {
+  const motion = FORMULA_MAP['m-der-17'];
+  assert.match(motion.intuition, /знакову проєкцію/);
+  assert.match(motion.relation?.conditions ?? '', /двічі диференційовна/);
+  assert.ok(FORMULA_MAP['m-int-10'].relation?.conditions?.includes('неперервні'));
+  assert.ok(FORMULA_MAP['m-int-11'].relation?.conditions?.includes('обертання області'));
+  assert.match(FORMULA_MAP['m-int-11'].variables[0].name, /\|f\(x\)\|/);
+  const coordinate = (t: number) => -t;
+  assert.equal(coordinate(1) - coordinate(0), -1); // signed velocity may be negative
+  assert.equal(Math.abs(coordinate(1) - coordinate(0)), 1); // distance is nonnegative
+});
