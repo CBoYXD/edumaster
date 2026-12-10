@@ -45,7 +45,9 @@ test('JSON formula catalog covers all 29 curriculum topics with unique IDs and v
     ids.add(f.id);
     assert.ok(f.latex.trim().length > 0, `Empty latex on ${f.id}`);
     assert.ok(f.wrongLatex.trim().length > 0, `Empty wrongLatex on ${f.id}`);
-    assert.ok(f.variables.length > 0, `Missing variables on ${f.id}`);
+    // A fixed special-angle value contains no variables to define.
+    const fixedAngle = /^\\\\(?:sin|cos|tan|cot)\d+\^\\\\circ\s*=/.test(f.latex);
+    assert.ok(f.variables.length > 0 || fixedAngle, `Missing variables on ${f.id}`);
     assert.ok(f.difficulty >= 1.0 && f.difficulty <= 2.5, `Invalid difficulty on ${f.id}`);
     topicCounts.set(f.topicId, (topicCounts.get(f.topicId) ?? 0) + 1);
   }
