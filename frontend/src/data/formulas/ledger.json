@@ -2013,7 +2013,7 @@
       "status": "open"
     },
     {
-      "area": "Physics: missing topics, wrong records, physics sources, physics tests and the physics reference-sheet check (handed to the physics-and-integration stage, see physicsHandoff).",
+      "area": "Physics: individual scientific and grade audits, missing syllabus outcomes and exercises, source-backed choice uniqueness and complete browser evidence remain open; see physics-program-coverage.json and CONTRACT.md.",
       "stage": "physics-and-integration",
       "status": "open"
     }
@@ -2314,7 +2314,7 @@
     "stage": "physics-and-integration",
     "inherits": [
       "The physics catalog and its tests (the math-only checks in mathAdvanced.test.ts exclude physics).",
-      "The sources field for physics cards (no physics card has sources yet).",
+      "At the step-3 handoff, physics cards had no sources; they now link to primary-relation sources. Individual explanation, grade and distractor audits remain incomplete.",
       "The physics program and reference-sheet rows of the spec (physics tables) and their card mapping.",
       "The same ledger rules: explicit relations, families for shared facts, and grade placement checked against the program."
     ]
