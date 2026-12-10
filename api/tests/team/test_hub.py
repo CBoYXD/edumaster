@@ -1,7 +1,7 @@
-"""The battle hub against real Postgres and real timers.
+"""The battle hub against real Postgres and controlled phase timers.
 
-Only the WebSocket is faked. Durations are shortened per test through the constants module, which the hub
-reads at call time. Each test gets a fresh database (see tests/database.py) and an isolated in-memory store.
+The WebSocket and phase clock are controlled. Each test gets a fresh database (see tests/database.py)
+and an isolated in-memory store.
 """
 
 import asyncio
@@ -20,6 +20,7 @@ from src.database.models.ratings import OnlineRating, TeamMatch, TeamMatchPartic
 from src.ratings.constants import START_RATING
 from src.team import constants as c
 from src.team import hub as hub_module
+from src.team import service as team_service
 from src.team.domain import Round
 from src.team.hub import Connection, Hub
 from src.team.protocol import (
@@ -94,13 +95,35 @@ class Player:
         return [frame['code'] for frame in self.ws.sent if frame.get('type') == 'error']
 
 
+class PhaseClock:
+    def __init__(self) -> None:
+        self.now = 1_000_000
+        self.changed = asyncio.Event()
+
+    async def sleep_until(self, deadline: int) -> None:
+        while self.now < deadline:
+            self.changed.clear()
+            await self.changed.wait()
+
+    async def advance_to(self, deadline: int, task: asyncio.Task[None]) -> None:
+        assert deadline >= self.now
+        self.now = deadline
+        self.changed.set()
+        await task
+
+
+class ClockedStore(Store):
+    clock: PhaseClock
+
+
 @pytest.fixture
-def fast_clock(monkeypatch: pytest.MonkeyPatch) -> None:
-    # A round closes when both seats answer, so this limit never ends a round here. It is long enough that a
-    # loaded machine or a slow command cannot close one by wall-clock timing; deadline tests set their own.
-    monkeypatch.setattr(c, 'ROUND_MS', 20_000)
+def fast_clock(monkeypatch: pytest.MonkeyPatch) -> PhaseClock:
+    clock = PhaseClock()
+    monkeypatch.setattr(hub_module, 'now_ms', lambda: clock.now)
+    monkeypatch.setattr(hub_module, '_sleep_until', clock.sleep_until)
     monkeypatch.setattr(c, 'REVEAL_MS', 20)
     monkeypatch.setattr(c, 'RECONNECT_GRACE_MS', 60_000)
+    return clock
 
 
 @pytest.fixture
@@ -112,9 +135,13 @@ async def hubs() -> AsyncIterator[list[Hub]]:
 
 
 @pytest.fixture
-def new_hub(hubs: list[Hub], sessionmaker: async_sessionmaker[AsyncSession]) -> Callable[[], Hub]:
+def new_hub(
+    hubs: list[Hub], sessionmaker: async_sessionmaker[AsyncSession], fast_clock: PhaseClock
+) -> Callable[[], Hub]:
     def make() -> Hub:
-        hub = Hub(sessionmaker, Store())
+        store = ClockedStore()
+        store.clock = fast_clock
+        hub = Hub(sessionmaker, store)
         hubs.append(hub)
         return hub
 
@@ -178,6 +205,12 @@ async def rating_points(sessionmaker: async_sessionmaker[AsyncSession], user_id:
 
 async def open_round(store: Store, room_code: str, index: int) -> Round:
     """Waits until round `index` accepts answers, i.e. the previous reveal has closed."""
+    room = store.rooms[room_code]
+    previous = room.match.round
+    if previous is not None and previous.revealed and previous.index < index:
+        assert previous.reveal_until_ms is not None
+        assert isinstance(store, ClockedStore)
+        await store.clock.advance_to(previous.reveal_until_ms, room.tasks['phase'])
 
     def open_now() -> bool:
         room = store.rooms.get(room_code)
@@ -208,6 +241,11 @@ async def play_match(a: Player, b: Player, store: Store, room_code: str) -> None
     """Every round: `a` answers correctly, `b` answers wrong, so `a`'s team wins."""
     for index in range(c.ROUNDS):
         await play_round(a, b, store, room_code, index, a_correct=True, b_correct=False)
+    room = store.rooms[room_code]
+    current = room.match.round
+    assert current is not None and current.reveal_until_ms is not None
+    assert isinstance(store, ClockedStore)
+    await store.clock.advance_to(current.reveal_until_ms, room.tasks['phase'])
 
 
 async def duel(hub: Hub, sessionmaker: async_sessionmaker[AsyncSession]) -> tuple[Player, Player, str]:
@@ -256,7 +294,7 @@ async def test_logged_out_session_stops_resolving(
 
 
 async def test_stranger_duel_plays_all_rounds_and_settles_once(
-    fast_clock: None, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
+    fast_clock: PhaseClock, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
 ) -> None:
     hub = new_hub()
     a, b, code = await duel(hub, sessionmaker)
@@ -286,7 +324,7 @@ async def test_stranger_duel_plays_all_rounds_and_settles_once(
 
 
 async def test_round_views_hide_the_correct_choice_until_reveal(
-    fast_clock: None, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
+    fast_clock: PhaseClock, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
 ) -> None:
     hub = new_hub()
     a, b, code = await duel(hub, sessionmaker)
@@ -310,7 +348,7 @@ async def test_round_views_hide_the_correct_choice_until_reveal(
 
 
 async def test_invalid_stale_and_foreign_actions_are_rejected(
-    fast_clock: None, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
+    fast_clock: PhaseClock, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
 ) -> None:
     hub = new_hub()
     a, _, code = await duel(hub, sessionmaker)
@@ -328,7 +366,7 @@ async def test_invalid_stale_and_foreign_actions_are_rejected(
 
 
 async def test_duplicate_answers_from_one_seat_count_once(
-    fast_clock: None, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
+    fast_clock: PhaseClock, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
 ) -> None:
     hub = new_hub()
     a, b, code = await duel(hub, sessionmaker)
@@ -345,12 +383,17 @@ async def test_duplicate_answers_from_one_seat_count_once(
 
 
 async def test_live_scores_stay_at_the_previous_total_until_the_round_reveals(
-    fast_clock: None, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
+    fast_clock: PhaseClock,
+    monkeypatch: pytest.MonkeyPatch,
+    new_hub: Callable[[], Hub],
+    sessionmaker: async_sessionmaker[AsyncSession],
 ) -> None:
     """Each seat's wire view: live scores exclude an open round's points until it reveals."""
     hub = new_hub()
     a, b, code = await duel(hub, sessionmaker)
     current = await open_round(hub.store, code, 0)
+    # Database or scheduler work may take longer than the old real-time test deadline.
+    monkeypatch.setattr(hub_module, 'time', lambda: (fast_clock.now + 21_000) / 1000)
     await a.send(SubmitAnswer(round_id=current.id, choice_id=current.correct_choice_id))
     for viewer in (a, b):
         open_view = viewer.view()
@@ -369,7 +412,7 @@ async def test_live_scores_stay_at_the_previous_total_until_the_round_reveals(
 
 
 async def test_voluntary_leave_during_play_cancels_unrated_and_clears_the_leaver(
-    fast_clock: None, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
+    fast_clock: PhaseClock, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
 ) -> None:
     hub = new_hub()
     a, b, code = await duel(hub, sessionmaker)
@@ -386,7 +429,7 @@ async def test_voluntary_leave_during_play_cancels_unrated_and_clears_the_leaver
 
 
 async def test_friend_duel_starts_only_when_both_are_ready(
-    fast_clock: None, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
+    fast_clock: PhaseClock, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
 ) -> None:
     hub = new_hub()
     host = await player(hub, sessionmaker, 'Господар')
@@ -403,7 +446,7 @@ async def test_friend_duel_starts_only_when_both_are_ready(
 
 
 async def test_friend_room_drops_a_leaver_before_the_match_starts(
-    fast_clock: None, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
+    fast_clock: PhaseClock, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
 ) -> None:
     hub = new_hub()
     host = await player(hub, sessionmaker, 'Господар')
@@ -418,7 +461,7 @@ async def test_friend_room_drops_a_leaver_before_the_match_starts(
 
 
 async def test_two_versus_two_starts_only_when_all_four_are_ready(
-    fast_clock: None, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
+    fast_clock: PhaseClock, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
 ) -> None:
     hub = new_hub()
     players = [await player(hub, sessionmaker, f'Гравець {index}') for index in range(4)]
@@ -437,7 +480,7 @@ async def test_two_versus_two_starts_only_when_all_four_are_ready(
 
 
 async def test_unknown_room_code_and_actions_outside_a_room_are_stable_errors(
-    fast_clock: None, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
+    fast_clock: PhaseClock, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
 ) -> None:
     hub = new_hub()
     lonely = await player(hub, sessionmaker, 'Самотній')
@@ -450,7 +493,7 @@ async def test_unknown_room_code_and_actions_outside_a_room_are_stable_errors(
 
 
 async def test_leaving_the_queue_clears_it_and_its_expiry(
-    fast_clock: None, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
+    fast_clock: PhaseClock, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
 ) -> None:
     hub = new_hub()
     waiting = await player(hub, sessionmaker, 'Альфа')
@@ -463,7 +506,7 @@ async def test_leaving_the_queue_clears_it_and_its_expiry(
 
 
 async def test_queue_entries_expire_on_their_own(
-    fast_clock: None,
+    fast_clock: PhaseClock,
     monkeypatch: pytest.MonkeyPatch,
     new_hub: Callable[[], Hub],
     sessionmaker: async_sessionmaker[AsyncSession],
@@ -472,6 +515,8 @@ async def test_queue_entries_expire_on_their_own(
     hub = new_hub()
     waiting = await player(hub, sessionmaker, 'Альфа')
     await waiting.send(QueueJoin(format='duel'))
+    entry = hub.store.queue('duel')[0]
+    await fast_clock.advance_to(entry.expires_ms, hub.queue_tasks[waiting.user_id])
     await until(lambda: waiting.user_id not in hub.store.presence)
     assert waiting.ws.sent[-1] == {'type': 'queue', 'queue': None, 'reason': 'expired'}
 
@@ -480,7 +525,7 @@ async def test_queue_entries_expire_on_their_own(
 
 
 async def test_reconnect_restores_the_same_slot_round_and_own_answer(
-    fast_clock: None,
+    fast_clock: PhaseClock,
     monkeypatch: pytest.MonkeyPatch,
     new_hub: Callable[[], Hub],
     sessionmaker: async_sessionmaker[AsyncSession],
@@ -526,7 +571,7 @@ async def test_reconnect_restores_the_same_slot_round_and_own_answer(
 @pytest.mark.parametrize('origin', ['queue', 'friend'])
 async def test_last_ready_seat_returning_starts_the_match_at_once(
     origin: str,
-    fast_clock: None,
+    fast_clock: PhaseClock,
     new_hub: Callable[[], Hub],
     sessionmaker: async_sessionmaker[AsyncSession],
 ) -> None:
@@ -556,7 +601,7 @@ async def test_last_ready_seat_returning_starts_the_match_at_once(
 
 
 async def test_failed_resume_lookup_closes_for_a_retry(
-    fast_clock: None,
+    fast_clock: PhaseClock,
     monkeypatch: pytest.MonkeyPatch,
     new_hub: Callable[[], Hub],
     sessionmaker: async_sessionmaker[AsyncSession],
@@ -575,7 +620,7 @@ async def test_failed_resume_lookup_closes_for_a_retry(
 
 
 async def test_grace_expiry_cancels_the_match_unrated(
-    fast_clock: None,
+    fast_clock: PhaseClock,
     monkeypatch: pytest.MonkeyPatch,
     new_hub: Callable[[], Hub],
     sessionmaker: async_sessionmaker[AsyncSession],
@@ -592,7 +637,7 @@ async def test_grace_expiry_cancels_the_match_unrated(
 
 
 async def test_grace_expiry_during_settlement_does_not_settle_twice(
-    fast_clock: None,
+    fast_clock: PhaseClock,
     monkeypatch: pytest.MonkeyPatch,
     new_hub: Callable[[], Hub],
     sessionmaker: async_sessionmaker[AsyncSession],
@@ -626,7 +671,7 @@ async def test_grace_expiry_during_settlement_does_not_settle_twice(
 
 
 async def test_reconnect_during_settlement_keeps_the_write_and_releases_seats(
-    fast_clock: None,
+    fast_clock: PhaseClock,
     monkeypatch: pytest.MonkeyPatch,
     new_hub: Callable[[], Hub],
     sessionmaker: async_sessionmaker[AsyncSession],
@@ -661,8 +706,12 @@ async def test_reconnect_during_settlement_keeps_the_write_and_releases_seats(
 
 
 async def test_restart_before_commit_is_lost_unrated_and_the_next_match_is_playable(
-    fast_clock: None, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
+    fast_clock: PhaseClock,
+    monkeypatch: pytest.MonkeyPatch,
+    new_hub: Callable[[], Hub],
+    sessionmaker: async_sessionmaker[AsyncSession],
 ) -> None:
+    monkeypatch.setattr(team_service, 'new_room_code', lambda _store: 'ABCDEF')
     old = new_hub()
     a, b, code = await duel(old, sessionmaker)
     seed = old.store.rooms[code].match.seed
@@ -681,7 +730,7 @@ async def test_restart_before_commit_is_lost_unrated_and_the_next_match_is_playa
     await a.send(QueueJoin(format='duel'))
     await b.send(QueueJoin(format='duel'))
     next_code = a.view()['roomCode']
-    assert next_code != code
+    assert next_code == code
     await a.send(SetReady(ready=True))
     await b.send(SetReady(ready=True))
     assert a.status() == 'playing'
@@ -690,7 +739,7 @@ async def test_restart_before_commit_is_lost_unrated_and_the_next_match_is_playa
 
 
 async def test_restart_after_commit_rehydrates_the_outcome_for_participants_only(
-    fast_clock: None, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
+    fast_clock: PhaseClock, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
 ) -> None:
     old = new_hub()
     a, b, code = await duel(old, sessionmaker)
@@ -723,7 +772,7 @@ async def test_restart_after_commit_rehydrates_the_outcome_for_participants_only
 
 
 async def test_settlement_failure_is_retryable_and_never_reported_as_rated(
-    fast_clock: None,
+    fast_clock: PhaseClock,
     monkeypatch: pytest.MonkeyPatch,
     new_hub: Callable[[], Hub],
     sessionmaker: async_sessionmaker[AsyncSession],
@@ -756,7 +805,7 @@ async def test_settlement_failure_is_retryable_and_never_reported_as_rated(
 
 
 async def test_settlement_that_does_not_answer_in_time_becomes_retryable(
-    fast_clock: None,
+    fast_clock: PhaseClock,
     monkeypatch: pytest.MonkeyPatch,
     new_hub: Callable[[], Hub],
     sessionmaker: async_sessionmaker[AsyncSession],
@@ -777,7 +826,7 @@ async def test_settlement_that_does_not_answer_in_time_becomes_retryable(
 
 
 async def test_commands_while_settling_are_rejected_until_the_write_resolves(
-    fast_clock: None,
+    fast_clock: PhaseClock,
     monkeypatch: pytest.MonkeyPatch,
     new_hub: Callable[[], Hub],
     sessionmaker: async_sessionmaker[AsyncSession],
@@ -807,7 +856,7 @@ async def test_commands_while_settling_are_rejected_until_the_write_resolves(
 
 
 async def test_superseded_socket_is_closed_and_its_late_close_is_ignored(
-    fast_clock: None, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
+    fast_clock: PhaseClock, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
 ) -> None:
     hub = new_hub()
     a, b, _ = await duel(hub, sessionmaker)
