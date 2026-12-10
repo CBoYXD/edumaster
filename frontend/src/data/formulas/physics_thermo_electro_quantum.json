@@ -3201,7 +3201,8 @@
       "kind": "equality",
       "connector": "=",
       "conditions": "\\text{послідовне з’єднання}"
-    }
+    },
+    "answerFamily": "voltage-series"
   },
   {
     "id": "p-dc-12",
@@ -3236,7 +3237,8 @@
       "kind": "equality",
       "connector": "=",
       "conditions": "\\text{паралельне з’єднання}"
-    }
+    },
+    "answerFamily": "voltage-parallel"
   },
   {
     "id": "p-dc-13",
@@ -3351,7 +3353,8 @@
       "kind": "equality",
       "connector": "=",
       "conditions": "\\text{послідовне з’єднання}"
-    }
+    },
+    "answerFamily": "voltage-series"
   },
   {
     "id": "p-es-13",
@@ -3386,7 +3389,8 @@
       "kind": "equality",
       "connector": "=",
       "conditions": "\\text{паралельне з’єднання}"
-    }
+    },
+    "answerFamily": "voltage-parallel"
   },
   {
     "id": "p-es-14",

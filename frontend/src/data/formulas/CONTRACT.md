@@ -480,3 +480,10 @@ The retrieved grade-9 algebra program (PDF pp. 35–36) covers classical
 probability, counting rules and statistical characteristics. This supports
 `m-comb-4` and `m-comb-8`; the complementary-event rule `m-comb-5` follows
 from the classical definition. Placement of `m-vec-12` remains unverified.
+
+The two exact duplicate voltage relations have deliberate instructional
+contexts: `p-dc-11`/`p-dc-12` teach grade-8 circuits, while
+`p-es-12`/`p-es-13` teach grade-10 capacitor connections. The respective
+series and parallel pairs have shared answer families and are excluded as one
+another's distractors. The exact-text duplicate check does not establish that
+all semantically equivalent but differently written cards have been found.

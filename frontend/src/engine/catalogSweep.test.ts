@@ -54,3 +54,26 @@ test('fixed-seed generation renders each card in all applicable formula modes', 
     }
   }
 });
+
+test('exact duplicate relations have documented alternate instructional contexts', async () => {
+  const { sameAnswer, isDistractorCandidate } = await import('./formulaContract');
+  // Voltage addition and equality occur in grade-8 resistor circuits and grade-10 capacitor circuits.
+  const expected = [['p-dc-11', 'p-es-12'], ['p-dc-12', 'p-es-13']];
+  const byLatex = new Map<string, typeof ALL_FORMULAS>();
+  for (const card of ALL_FORMULAS) {
+    const key = card.latex.replace(/\s+/g, '');
+    byLatex.set(key, [...byLatex.get(key) ?? [], card]);
+  }
+  const duplicates = [...byLatex.values()].filter(cards => cards.length > 1)
+    .map(cards => cards.map(card => card.id).sort()).sort((a, b) => a[0].localeCompare(b[0]));
+  assert.deepEqual(duplicates, expected.map(ids => ids.sort()).sort((a, b) => a[0].localeCompare(b[0])));
+  for (const ids of expected) {
+    const [a, b] = ids.map(id => ALL_FORMULAS.find(card => card.id === id)!);
+    assert.ok(a.answerFamily && a.answerFamily === b.answerFamily);
+    assert.notEqual(a.grade, b.grade);
+    assert.notEqual(a.topicId, b.topicId);
+    assert.ok(sameAnswer(a, b));
+    assert.equal(isDistractorCandidate(a, b), false);
+    assert.equal(isDistractorCandidate(b, a), false);
+  }
+});
