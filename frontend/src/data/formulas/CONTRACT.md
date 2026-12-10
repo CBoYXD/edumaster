@@ -68,6 +68,9 @@ grade placement of every step-2 card is unverified too.
 - The grade-7–9 program is `unverified` (HTTP 403). The grade of every 7–9 card, of the grade-9
   counting cards (`m-comb-4`, `m-comb-5`, `m-comb-8`) and of `m-vec-12` (grade 10, no program
   line) is unverified. `ledger.openCoverage` names them.
+- Thirty-eight inherited math cards that had only the unavailable program or
+  derived-source markers now also cite checked references for their primary
+  mathematical relations. These references do not verify Ukrainian grade placement.
 - The NMT 2026 page gives six section headings only. The topic lists in `nmtMatching` are a mapping
   by this catalog, not a published subtopic list.
 - The 2022 reference sheet has no fractions, percents, linear systems, inequalities, functions,

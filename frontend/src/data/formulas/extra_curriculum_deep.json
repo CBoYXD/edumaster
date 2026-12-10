@@ -335,10 +335,7 @@
       }
     ],
     "intuition": "Відрізок від вершини до центра мас завжди вдвічі довший за відрізок до середини сторони.",
-    "sources": [
-      "mon-geo-7-9",
-      "derived"
-    ]
+    "sources": ["mon-geo-7-9", "derived", "amsi-similarity"]
   },
   {
     "id": "m-ext-11",

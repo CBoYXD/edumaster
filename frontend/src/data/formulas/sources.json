@@ -365,6 +365,146 @@
       "url": "https://iopscience.iop.org/article/10.1088/2040-8986/ade8fb",
       "status": "fetched",
       "checked": "Relevant explanation checked 2026-12-10."
+    },
+    {
+      "id": "openstax-binomial",
+      "title": "OpenStax Algebra and Trigonometry: Binomial Theorem",
+      "url": "https://openstax.org/books/algebra-and-trigonometry/pages/13-6-binomial-theorem",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "openstax-cubes",
+      "title": "OpenStax College Algebra: Factoring Polynomials",
+      "url": "https://openstax.org/books/college-algebra/pages/1-5-factoring-polynomials",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "openstax-probability",
+      "title": "OpenStax Statistics: Probability Terminology",
+      "url": "https://openstax.org/books/statistics/pages/3-1-terminology",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "openstax-mean",
+      "title": "OpenStax Contemporary Mathematics: Mean",
+      "url": "https://openstax.org/books/contemporary-mathematics/pages/8-3-mean-median-and-mode",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "libretexts-amgm",
+      "title": "Mathematics LibreTexts: Arithmetic–Geometric Mean Inequality",
+      "url": "https://math.libretexts.org/Bookshelves/Mathematical_Logic_and_Proof/Gentle_Introduction_to_the_Art_of_Mathematics_%28Fields%29/03%3A_Proof_Techniques_I/3.02%3A_More_Direct_Proofs",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "libretexts-absolute",
+      "title": "Mathematics LibreTexts: Absolute Value",
+      "url": "https://math.libretexts.org/Courses/Cosumnes_River_College/Corequisite_Codex/19%3A_Absolute_Value_Functions/19.01%3A_The_Absolute_Value_Function",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "mathworld-triangle-area",
+      "title": "Wolfram MathWorld: Triangle Area",
+      "url": "https://mathworld.wolfram.com/TriangleArea.html",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "mathworld-equilateral",
+      "title": "Wolfram MathWorld: Equilateral Triangle",
+      "url": "https://mathworld.wolfram.com/EquilateralTriangle.html",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "mathworld-right-triangle",
+      "title": "Wolfram MathWorld: Right Triangle",
+      "url": "https://mathworld.wolfram.com/RightTriangle.html",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "amsi-similarity",
+      "title": "Australian Mathematical Sciences Institute: Similarity",
+      "url": "https://amsi.org.au/teacher_modules/Scale_drawings_and_similarity.html",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "euclid-angle-bisector",
+      "title": "Euclid’s Elements: Angle Bisector Theorem",
+      "url": "https://www.euclids-elements.org/elements/books/bookVI/propositions/propVI3/",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "mathworld-median",
+      "title": "Wolfram MathWorld: Triangle Median",
+      "url": "https://mathworld.wolfram.com/TriangleMedian.html",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "mathworld-parallelogram-law",
+      "title": "Wolfram MathWorld: Parallelogram Law",
+      "url": "https://mathworld.wolfram.com/ParallelogramLaw.html",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "cambridge-quadrilateral-area",
+      "title": "University of Cambridge NRICH: Diagonals for Area",
+      "url": "https://nrich.maths.org/problems/diagonals-area",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "mathworld-tangential",
+      "title": "Wolfram MathWorld: Tangential Quadrilateral",
+      "url": "https://mathworld.wolfram.com/TangentialQuadrilateral.html",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "mathworld-regular-polygon",
+      "title": "Wolfram MathWorld: Regular Polygon",
+      "url": "https://mathworld.wolfram.com/RegularPolygon.html",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "mathworld-annulus",
+      "title": "Wolfram MathWorld: Annulus",
+      "url": "https://mathworld.wolfram.com/Annulus.html",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "mathworld-sector",
+      "title": "Wolfram MathWorld: Circular Sector",
+      "url": "https://mathworld.wolfram.com/CircularSector.html",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "mathworld-segment",
+      "title": "Wolfram MathWorld: Circular Segment",
+      "url": "https://mathworld.wolfram.com/CircularSegment.html",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "amsi-circle",
+      "title": "Australian Mathematical Sciences Institute: Circle Geometry",
+      "url": "https://amsi.org.au/teacher_modules/Circle_Geometry.html",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
     }
   ]
 }

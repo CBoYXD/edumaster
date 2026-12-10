@@ -41,6 +41,23 @@ test('every math card cites at least one resolvable source', () => {
   }
 });
 
+test('inherited math relations previously lacking checked sources cite a checked reference', () => {
+  const ids = `m-comb-4 m-comb-5 m-comb-8 m-ext-10 m-fsu-4 m-fsu-5 m-fsu-6 m-fsu-7
+    m-fsu-8 m-fsu-11 m-pow-13 m-quad-3 m-prog-2 m-prog-6 m-tri-7 m-tri-8 m-tri-9
+    m-tri-10 m-tri-11 m-tri-14 m-tri-15 m-tri-16 m-tri-17 m-quad-g1 m-quad-g2
+    m-quad-g4 m-quad-g7 m-quad-g8 m-quad-g9 m-quad-g10 m-quad-g11 m-circ-3
+    m-circ-4 m-circ-5 m-circ-6 m-circ-7 m-circ-8 m-circ-9`.trim().split(/\s+/);
+  assert.equal(ids.length, 38);
+  for (const id of ids) {
+    const card = FORMULA_MAP[id];
+    assert.ok(card, id);
+    assert.ok(card.sources?.some(sourceId => {
+      const source = sources.sources.find(s => s.id === sourceId);
+      return source && (source.status === 'fetched' || source.status === 'partial');
+    }), id);
+  }
+});
+
 test('grade placement: standard-program topics for grades 10–11 are grade 11 where the program places them there', () => {
   for (const topicId of GRADE_11_TOPICS) {
     for (const card of MATH.filter((f) => f.topicId === topicId)) {

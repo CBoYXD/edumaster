@@ -1761,9 +1761,7 @@
       "connector": "=",
       "conditions": "\\text{рівноймовірні наслідки}"
     },
-    "sources": [
-      "mon-alg-7-9"
-    ]
+    "sources": ["mon-alg-7-9", "nmt-ref-sheet"]
   },
   {
     "id": "m-comb-5",
@@ -1795,9 +1793,7 @@
       }
     ],
     "intuition": "Або подія трапиться, або ні — разом це 100% (одиниця).",
-    "sources": [
-      "mon-alg-7-9"
-    ]
+    "sources": ["mon-alg-7-9", "openstax-probability"]
   },
   {
     "id": "m-comb-6",
@@ -1912,9 +1908,7 @@
       }
     ],
     "intuition": "Додаємо всі спостереження і ділимо порівну між ними.",
-    "sources": [
-      "mon-alg-7-9"
-    ]
+    "sources": ["mon-alg-7-9", "openstax-mean"]
   },
   {
     "id": "m-trig-b13",

@@ -64,7 +64,7 @@
   },
   {
     "id": "m-fsu-4",
-    "sources": ["mon-alg-7-9", "derived"],
+    "sources": ["mon-alg-7-9", "derived", "openstax-binomial"],
     "subject": "math",
     "topicId": "alg-fsu",
     "title": "Куб суми",
@@ -84,7 +84,7 @@
   },
   {
     "id": "m-fsu-5",
-    "sources": ["mon-alg-7-9", "derived"],
+    "sources": ["mon-alg-7-9", "derived", "openstax-binomial"],
     "subject": "math",
     "topicId": "alg-fsu",
     "title": "Куб різниці",
@@ -104,7 +104,7 @@
   },
   {
     "id": "m-fsu-6",
-    "sources": ["mon-alg-7-9", "derived"],
+    "sources": ["mon-alg-7-9", "derived", "openstax-cubes"],
     "subject": "math",
     "topicId": "alg-fsu",
     "title": "Сума кубів",
@@ -124,7 +124,7 @@
   },
   {
     "id": "m-fsu-7",
-    "sources": ["mon-alg-7-9", "derived"],
+    "sources": ["mon-alg-7-9", "derived", "openstax-cubes"],
     "subject": "math",
     "topicId": "alg-fsu",
     "title": "Різниця кубів",
@@ -144,7 +144,7 @@
   },
   {
     "id": "m-fsu-8",
-    "sources": ["mon-alg-7-9", "derived"],
+    "sources": ["mon-alg-7-9", "derived", "openstax-binomial"],
     "subject": "math",
     "topicId": "alg-fsu",
     "title": "Квадрат тричлена",
@@ -208,7 +208,7 @@
   },
   {
     "id": "m-fsu-11",
-    "sources": ["mon-alg-7-9", "derived"],
+    "sources": ["mon-alg-7-9", "derived", "libretexts-amgm"],
     "subject": "math",
     "topicId": "alg-fsu",
     "title": "Нерівність Коші (середнє арифметичне ≥ геометричного)",
@@ -484,7 +484,7 @@
   },
   {
     "id": "m-pow-13",
-    "sources": ["mon-alg-7-9", "derived"],
+    "sources": ["mon-alg-7-9", "derived", "libretexts-absolute"],
     "subject": "math",
     "topicId": "alg-powers",
     "title": "Модуль добутку",
@@ -547,7 +547,7 @@
   },
   {
     "id": "m-quad-3",
-    "sources": ["mon-alg-7-9", "derived"],
+    "sources": ["mon-alg-7-9", "derived", "nmt-ref-sheet"],
     "relation": {"kind": "equality", "connector": "=", "conditions": "b = 2k"},
     "subject": "math",
     "topicId": "alg-quad",
@@ -743,7 +743,7 @@
   },
   {
     "id": "m-prog-2",
-    "sources": ["mon-alg-7-9", "derived"],
+    "sources": ["mon-alg-7-9", "derived", "nmt-ref-sheet"],
     "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{арифметична прогресія}"},
     "subject": "math",
     "topicId": "alg-prog",
@@ -828,7 +828,7 @@
   },
   {
     "id": "m-prog-6",
-    "sources": ["mon-alg-7-9", "derived"],
+    "sources": ["mon-alg-7-9", "derived", "nmt-ref-sheet"],
     "relation": {"kind": "equality", "connector": "=", "conditions": "b_n \\ne 0,\\; \\text{геометрична прогресія}"},
     "subject": "math",
     "topicId": "alg-prog",

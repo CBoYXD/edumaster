@@ -136,7 +136,7 @@
   },
   {
     "id": "m-tri-7",
-    "sources": ["mon-geo-7-9", "derived"],
+    "sources": ["mon-geo-7-9", "derived", "mathworld-triangle-area"],
     "subject": "math",
     "topicId": "geo-tri",
     "title": "Площа трикутника через радіус вписаного кола",
@@ -157,7 +157,7 @@
   },
   {
     "id": "m-tri-8",
-    "sources": ["mon-geo-7-9", "derived"],
+    "sources": ["mon-geo-7-9", "derived", "mathworld-triangle-area"],
     "subject": "math",
     "topicId": "geo-tri",
     "title": "Площа трикутника через радіус описаного кола",
@@ -178,7 +178,7 @@
   },
   {
     "id": "m-tri-9",
-    "sources": ["mon-geo-7-9", "derived"],
+    "sources": ["mon-geo-7-9", "derived", "mathworld-equilateral"],
     "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{правильний трикутник зі стороною } a"},
     "subject": "math",
     "topicId": "geo-tri",
@@ -197,7 +197,7 @@
   },
   {
     "id": "m-tri-10",
-    "sources": ["mon-geo-7-9", "derived"],
+    "sources": ["mon-geo-7-9", "derived", "mathworld-equilateral"],
     "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{правильний трикутник зі стороною } a"},
     "subject": "math",
     "topicId": "geo-tri",
@@ -220,7 +220,7 @@
   {
     "id": "m-tri-11",
     "answerFamily": "geometry.right_triangle.hypotenuse_halves",
-    "sources": ["mon-geo-7-9", "derived"],
+    "sources": ["mon-geo-7-9", "derived", "mathworld-right-triangle"],
     "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{прямокутний трикутник},\\; c \\text{ — гіпотенуза}"},
     "subject": "math",
     "topicId": "geo-tri",
@@ -285,7 +285,7 @@
   },
   {
     "id": "m-tri-14",
-    "sources": ["mon-geo-7-9", "derived"],
+    "sources": ["mon-geo-7-9", "derived", "amsi-similarity"],
     "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{прямокутний трикутник},\\; h_c \\text{ — висота до гіпотенузи}"},
     "subject": "math",
     "topicId": "geo-tri",
@@ -307,7 +307,7 @@
   },
   {
     "id": "m-tri-15",
-    "sources": ["mon-geo-7-9", "derived"],
+    "sources": ["mon-geo-7-9", "derived", "euclid-angle-bisector"],
     "relation": {"kind": "equality", "connector": "=", "conditions": "a_1 \\text{ — відрізок біля сторони } a,\\; b_1 \\text{ — біля сторони } b"},
     "subject": "math",
     "topicId": "geo-tri",
@@ -329,7 +329,7 @@
   },
   {
     "id": "m-tri-16",
-    "sources": ["mon-geo-7-9", "derived"],
+    "sources": ["mon-geo-7-9", "derived", "mathworld-median"],
     "subject": "math",
     "topicId": "geo-tri",
     "title": "Довжина медіани трикутника",
@@ -349,7 +349,7 @@
   },
   {
     "id": "m-tri-17",
-    "sources": ["mon-geo-7-9", "derived"],
+    "sources": ["mon-geo-7-9", "derived", "amsi-similarity"],
     "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{подібні фігури, коефіцієнт } k"},
     "subject": "math",
     "topicId": "geo-tri",
@@ -377,7 +377,7 @@
   },
   {
     "id": "m-quad-g1",
-    "sources": ["mon-geo-7-9", "derived"],
+    "sources": ["mon-geo-7-9", "derived", "nmt-ref-sheet"],
     "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{прямокутник зі сторонами } a, b"},
     "subject": "math",
     "topicId": "geo-quad",
@@ -398,7 +398,7 @@
   },
   {
     "id": "m-quad-g2",
-    "sources": ["mon-geo-7-9", "derived"],
+    "sources": ["mon-geo-7-9", "derived", "mathworld-regular-polygon", "nmt-ref-sheet"],
     "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{квадрат зі стороною } a"},
     "subject": "math",
     "topicId": "geo-quad",
@@ -442,7 +442,7 @@
   },
   {
     "id": "m-quad-g4",
-    "sources": ["mon-geo-7-9", "derived"],
+    "sources": ["mon-geo-7-9", "derived", "mathworld-parallelogram-law"],
     "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{паралелограм}"},
     "subject": "math",
     "topicId": "geo-quad",
@@ -509,7 +509,7 @@
   },
   {
     "id": "m-quad-g7",
-    "sources": ["mon-geo-7-9", "derived"],
+    "sources": ["mon-geo-7-9", "derived", "cambridge-quadrilateral-area"],
     "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{опуклий чотирикутник},\\; \\varphi \\text{ — кут між діагоналями}"},
     "subject": "math",
     "topicId": "geo-quad",
@@ -531,7 +531,7 @@
   },
   {
     "id": "m-quad-g8",
-    "sources": ["mon-geo-7-9", "derived"],
+    "sources": ["mon-geo-7-9", "derived", "mathworld-tangential"],
     "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{чотирикутник описаний навколо кола}"},
     "subject": "math",
     "topicId": "geo-quad",
@@ -552,7 +552,7 @@
   },
   {
     "id": "m-quad-g9",
-    "sources": ["mon-geo-7-9", "derived"],
+    "sources": ["mon-geo-7-9", "derived", "mathworld-regular-polygon"],
     "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{опуклий } n\\text{-кутник},\\; n \\ge 3"},
     "subject": "math",
     "topicId": "geo-quad",
@@ -571,7 +571,7 @@
   },
   {
     "id": "m-quad-g10",
-    "sources": ["mon-geo-7-9", "derived"],
+    "sources": ["mon-geo-7-9", "derived", "mathworld-regular-polygon"],
     "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{правильний } n\\text{-кутник},\\; R \\text{ — радіус описаного кола}"},
     "subject": "math",
     "topicId": "geo-quad",
@@ -593,7 +593,7 @@
   },
   {
     "id": "m-quad-g11",
-    "sources": ["mon-geo-7-9", "derived"],
+    "sources": ["mon-geo-7-9", "derived", "mathworld-regular-polygon"],
     "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{правильний шестикутник зі стороною } a"},
     "subject": "math",
     "topicId": "geo-quad",
@@ -662,7 +662,7 @@
   },
   {
     "id": "m-circ-3",
-    "sources": ["mon-geo-7-9", "derived"],
+    "sources": ["mon-geo-7-9", "derived", "mathworld-annulus"],
     "relation": {"kind": "equality", "connector": "=", "conditions": "R > r"},
     "subject": "math",
     "topicId": "geo-circ",
@@ -683,7 +683,7 @@
   },
   {
     "id": "m-circ-4",
-    "sources": ["mon-geo-7-9", "derived"],
+    "sources": ["mon-geo-7-9", "derived", "mathworld-sector"],
     "subject": "math",
     "topicId": "geo-circ",
     "title": "Довжина дуги кола (у градусах і радіанах)",
@@ -704,7 +704,7 @@
   },
   {
     "id": "m-circ-5",
-    "sources": ["mon-geo-7-9", "derived"],
+    "sources": ["mon-geo-7-9", "derived", "mathworld-sector"],
     "subject": "math",
     "topicId": "geo-circ",
     "title": "Площа кругового сектора",
@@ -725,7 +725,7 @@
   },
   {
     "id": "m-circ-6",
-    "sources": ["mon-geo-7-9", "derived"],
+    "sources": ["mon-geo-7-9", "derived", "mathworld-segment"],
     "relation": {"kind": "equality", "connector": "=", "conditions": "\\alpha \\text{ — центральний кут у радіанах}"},
     "subject": "math",
     "topicId": "geo-circ",
@@ -747,7 +747,7 @@
   },
   {
     "id": "m-circ-7",
-    "sources": ["mon-geo-7-9", "derived"],
+    "sources": ["mon-geo-7-9", "derived", "amsi-circle"],
     "relation": {"kind": "equality", "connector": "=", "conditions": "\\beta \\text{ — вписаний кут},\\; \\smile AB \\text{ — дуга, на яку він спирається}"},
     "subject": "math",
     "topicId": "geo-circ",
@@ -769,7 +769,7 @@
   },
   {
     "id": "m-circ-8",
-    "sources": ["mon-geo-7-9", "derived"],
+    "sources": ["mon-geo-7-9", "derived", "amsi-circle"],
     "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{хорди } AB \\text{ і } CD \\text{ перетинаються в точці } E \\text{ всередині кола}"},
     "subject": "math",
     "topicId": "geo-circ",
@@ -791,7 +791,7 @@
   },
   {
     "id": "m-circ-9",
-    "sources": ["mon-geo-7-9", "derived"],
+    "sources": ["mon-geo-7-9", "derived", "amsi-circle"],
     "relation": {"kind": "equality", "connector": "=", "conditions": "AK \\text{ — дотична},\\; B \\text{ — ближча до } A \\text{ точка перетину січної}"},
     "subject": "math",
     "topicId": "geo-circ",
