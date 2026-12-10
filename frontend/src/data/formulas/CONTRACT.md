@@ -429,6 +429,9 @@ identified as undefined in the topic explanation.
 Audited `rhsAliases` on the angle cards exclude equivalent numeric fragments,
 including the sheet's 1/√3 and its rationalized √3/3 representation. Other
 relations still require their own equivalence review.
+For all 38 special-angle cards, a separate numerical oracle evaluates supported
+integer, decimal, fraction and radical answer fragments over 50 seeds. It does
+not interpret general symbolic expressions and is not a whole-catalog proof.
 Circle and polygon cards now declare their radii, angle ranges and integer
 side counts. Selected distractors remain distinct at zero angle, zero inner
 radius and the square's 45° half-angle.
