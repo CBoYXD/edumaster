@@ -392,3 +392,8 @@ pass does not establish semantic uniqueness for all formula choices.
 The NMT inventory also links explanations of measurement instruments, simple
 machines, equilibrium, sound and radio communication. These descriptions do
 not replace the still-open diagram, experiment and combined-problem exercises.
+
+`physics-nmt-outcomes.json` expands the NMT inventory into grouped outcomes
+from the visually inspected syllabus pages 2–16. Each group links concrete
+cards or explanations, and explicit open notes identify absent practical or
+conceptual work. This is still partial and does not certify card correctness.

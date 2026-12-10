@@ -46,3 +46,17 @@ test('thin-lens sign diagram is linked to the adopted notation and source', () =
   assert.match(lens.body, /F додатна.*від’ємна/);
   assert.ok(lens.sources.includes('openstax-thin-lens'));
 });
+
+test('the partial NMT outcome inventory resolves every linked card and explanation', async () => {
+  const { default: inventory } = await import('../data/formulas/physics-nmt-outcomes.json');
+  const { FORMULA_MAP } = await import('../data/formulas');
+  assert.equal(inventory.status, 'partial');
+  assert.ok(sources.sources.some(source => source.id === inventory.source));
+  assert.ok(inventory.rows.some(row => row.open));
+  for (const row of inventory.rows) {
+    assert.ok(row.outcome && row.pdfPages.every(page => page >= 2 && page <= 16), row.outcome);
+    assert.ok(row.cardIds.length || row.conceptIds.length || row.open, row.outcome);
+    for (const id of row.cardIds) assert.equal(FORMULA_MAP[id]?.subject, 'physics', id);
+    for (const id of row.conceptIds) assert.ok(concepts.some(concept => concept.id === id), id);
+  }
+});
