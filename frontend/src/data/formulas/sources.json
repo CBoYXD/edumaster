@@ -624,6 +624,13 @@
       "url": "https://openstax.org/books/college-physics-2e/pages/28-3-length-contraction",
       "status": "fetched",
       "checked": "Read 2026-12-10: proper length, simultaneous measurements and contraction along the motion."
+    },
+    {
+      "id": "openstax-friction",
+      "title": "OpenStax University Physics, Volume 1: Friction",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: static-friction inequality, limiting equality and kinetic friction."
     }
   ]
 }

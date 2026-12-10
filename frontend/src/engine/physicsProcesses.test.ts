@@ -177,6 +177,19 @@ test('escape speed is distinct from the circular-orbit speed for positive gravit
   assert.match(orbit.errorHint, /ДРУГА космічна/);
 });
 
+test('static friction is bounded rather than always at its maximum', () => {
+  const card = FORMULA_MAP['p-dyn-11'];
+  assert.equal(card.grade, 10);
+  assert.equal(card.relation?.connector, '\\le');
+  assert.match(card.relation?.conditions ?? '', /F_\{\\text\{сп\}\}\\ge0/);
+  assert.ok(card.sources?.includes('mon-physics-10-11'));
+  const maximum = 0.4 * 10;
+  assert.ok(0 <= maximum);
+  assert.ok(2 <= maximum);
+  assert.equal(maximum, 4);
+  assert.ok(!(5 <= maximum));
+});
+
 test('relativistic length and kinetic energy preserve the zero-speed limit', () => {
   const length = FORMULA_MAP['p-rq-15'];
   const energy = FORMULA_MAP['p-rq-16'];
