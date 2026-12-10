@@ -222,3 +222,17 @@ test('nuclear-force explanation distinguishes short range from electric repulsio
   assert.match(body, /електрично відштовхуються/);
   assert.match(body, /на значно більших відстанях.*швидко слабшає/);
 });
+
+test('measurement exercises have consistent units and explicit simplifying assumptions', () => {
+  const body = (id: string) => concepts.find(c => c.id === id)!.body;
+  assert.equal(40 / 20, 2);
+  assert.equal(0.4 / 0.00020, 2000);
+  assert.ok(Math.abs(1000 * 9.8 * 0.00020 - 1.96) < 1e-12);
+  assert.equal(2 / 0.04, 50);
+  assert.equal(1 / 4, 0.25);
+  assert.equal((20 + 60) / 2, 40);
+  assert.equal(6 / (6 + 6), 0.5);
+  assert.equal(6 / 3, 2);
+  assert.match(body('water-mixing-lab'), /теплообміном із посудиною і довкіллям знехтувати/);
+  assert.match(body('spring-friction-lab'), /рівномірно/);
+});

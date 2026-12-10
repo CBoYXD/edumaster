@@ -134,7 +134,8 @@
         "p-kin-19"
       ],
       "conceptIds": [
-        "oscillation-basics-7"
+        "oscillation-basics-7",
+        "pendulum-period-lab"
       ]
     },
     {
@@ -183,7 +184,8 @@
         "p-dyn-4"
       ],
       "conceptIds": [
-        "forces"
+        "forces",
+        "spring-friction-lab"
       ]
     },
     {
@@ -235,7 +237,8 @@
         "p-stat-6"
       ],
       "conceptIds": [
-        "forces"
+        "forces",
+        "density-buoyancy-lab"
       ]
     },
     {
@@ -274,7 +277,8 @@
         "p-stat-10"
       ],
       "conceptIds": [
-        "buoyancy"
+        "buoyancy",
+        "density-buoyancy-lab"
       ]
     },
     {
@@ -367,7 +371,8 @@
       ],
       "conceptIds": [
         "heat-transfer",
-        "states-and-phase"
+        "states-and-phase",
+        "water-mixing-lab"
       ]
     },
     {
@@ -500,7 +505,8 @@
         "p-dc-14"
       ],
       "conceptIds": [
-        "circuit-meters"
+        "circuit-meters",
+        "series-parallel-lab"
       ]
     },
     {

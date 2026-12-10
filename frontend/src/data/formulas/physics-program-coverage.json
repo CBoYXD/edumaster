@@ -47,7 +47,8 @@
         "motion-frame",
         "motion-graphs",
         "oscillation-basics-7",
-        "earth-moon-motion"
+        "earth-moon-motion",
+        "pendulum-period-lab"
       ],
       "open": "Practical graph and experiment activities need exercises."
     },
@@ -78,7 +79,9 @@
         "energy",
         "reactive-motion",
         "weight-weightlessness",
-        "inertia-safety"
+        "inertia-safety",
+        "density-buoyancy-lab",
+        "spring-friction-lab"
       ],
       "open": "Force diagrams, buoyancy experiments and remaining practical outcomes need review."
     },
@@ -124,7 +127,8 @@
         "states-and-phase",
         "modern-materials",
         "heat-pump-example",
-        "water-anomaly"
+        "water-anomaly",
+        "water-mixing-lab"
       ],
       "open": "Experimental, environmental and material-property outcomes need review."
     },
@@ -152,7 +156,8 @@
         "charge-field",
         "circuit-meters",
         "electrical-safety",
-        "rheostat-example"
+        "rheostat-example",
+        "series-parallel-lab"
       ],
       "open": "Circuit diagrams, measurement and electrical-safety activities need review."
     },
