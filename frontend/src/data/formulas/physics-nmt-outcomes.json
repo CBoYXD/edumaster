@@ -110,9 +110,12 @@
         "p-dyn-6",
         "p-dyn-9",
         "p-kin-8",
-        "p-ext-2"
+        "p-ext-2",
+        "p-dyn-12"
       ],
-      "conceptIds": []
+      "conceptIds": [
+        "weight-weightlessness"
+      ]
     },
     {
       "section": "Mechanics",

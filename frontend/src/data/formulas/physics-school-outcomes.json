@@ -159,6 +159,23 @@
       "grade": 7,
       "section": "Forces, fluids and momentum",
       "pdfPages": [
+        22,
+        23
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Weight, gravity and weightlessness",
+      "cardIds": [
+        "p-dyn-12",
+        "p-dyn-2"
+      ],
+      "conceptIds": [
+        "weight-weightlessness"
+      ]
+    },
+    {
+      "grade": 7,
+      "section": "Forces, fluids and momentum",
+      "pdfPages": [
         21,
         22,
         23

@@ -66,13 +66,15 @@
         "p-stat-9",
         "p-stat-10",
         "p-cons-11",
-        "p-cons-12"
+        "p-cons-12",
+        "p-dyn-12"
       ],
       "conceptIds": [
         "forces",
         "buoyancy",
         "energy",
-        "reactive-motion"
+        "reactive-motion",
+        "weight-weightlessness"
       ],
       "open": "Force diagrams, buoyancy experiments and remaining practical outcomes need review."
     },

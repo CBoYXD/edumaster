@@ -2394,5 +2394,54 @@
       "connector": "\\le",
       "conditions": "F_{\\text{сп}}\\ge0,\\;\\mu_{\\text{с}}\\ge0,\\;N\\ge0,\\;\\text{модель сухого тертя}"
     }
+  },
+  {
+    "id": "p-dyn-12",
+    "subject": "physics",
+    "topicId": "phy-dyn",
+    "title": "Вага тіла без вертикального прискорення",
+    "grade": 7,
+    "difficulty": 1.2,
+    "latex": "P = mg",
+    "lhs": "P",
+    "rhsTokens": [
+      "m",
+      "g"
+    ],
+    "wrongLatex": "P = mg+1\\,\\text{Н}",
+    "errorHint": "За зазначених умов модуль ваги дорівнює mg; додатковий 1 Н не входить до формули.",
+    "detectiveClue": "Модуль ваги тіла на горизонтальній опорі без вертикального прискорення.",
+    "alchemistIngredients": [
+      "m",
+      "g"
+    ],
+    "variables": [
+      {
+        "symbol": "P",
+        "name": "Модуль сили, з якою тіло діє на опору",
+        "unit": "Н"
+      },
+      {
+        "symbol": "m",
+        "name": "Маса тіла",
+        "unit": "кг"
+      },
+      {
+        "symbol": "g",
+        "name": "Модуль прискорення вільного падіння",
+        "unit": "м/с²"
+      }
+    ],
+    "intuition": "Вага — сила дії тіла на опору. За відсутності інших вертикальних сил та вертикального прискорення її модуль дорівнює mg; сила тяжіння прикладена до самого тіла.",
+    "sources": [
+      "mon-physics-7-9",
+      "openstax-elevator"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "m>0,\\;g>0,\\;a_y=0,\\;\\text{горизонтальна опора},\\;\\text{інші вертикальні сили відсутні}"
+    },
+    "answerFamily": "apparent-weight"
   }
 ]

@@ -501,3 +501,10 @@ The half-angle expression for sin α and the plain sin α fragment have curated
 aliases, with the former's restricted domain retained; integer 2 and 2/1 are
 also excluded as alternate fragments. The statements using these fragments
 remain separate when their instructional contexts differ.
+
+`p-dyn-12` supplies the grade-7 weight relation for an unaccelerated
+horizontal support, distinct from the force of gravity on the body. Its
+answer family also covers the accelerated-support case `p-ext-2`; the
+`weight-weightlessness` explanation distinguishes the force on the support
+from gravity during free fall. The adopted grade-7 program includes both
+weight and weightlessness (PDF pp. 22–23).

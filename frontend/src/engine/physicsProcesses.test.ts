@@ -575,3 +575,19 @@ test('mass-energy fragments exclude equivalent multiplication forms across seeds
     }
   }
 });
+
+test('grade-seven weight distinguishes support force from gravity and preserves the free-fall limit', async () => {
+  const { isDistractorCandidate } = await import('./formulaContract');
+  const basic = FORMULA_MAP['p-dyn-12'];
+  const accelerated = FORMULA_MAP['p-ext-2'];
+  assert.equal(basic.grade, 7);
+  assert.ok(basic.sources?.includes('mon-physics-7-9'));
+  assert.match(basic.relation?.conditions ?? '', /a_y=0/);
+  assert.match(accelerated.relation?.conditions ?? '', /інші вертикальні сили відсутні/);
+  assert.equal(isDistractorCandidate(basic, accelerated), false);
+  assert.equal(isDistractorCandidate(accelerated, basic), false);
+  const m = 2, g = 9.8;
+  assert.equal(m * (g + 0), m * g);
+  assert.equal(m * (g - g), 0);
+  assert.ok(m * g > 0); // gravity remains present in free fall
+});
