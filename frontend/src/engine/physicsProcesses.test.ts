@@ -237,3 +237,13 @@ test('reviewed decoys remain different at zero change, vacuum and unit magnifica
   const imageDistance = 2, objectDistance = 2;
   assert.notEqual(imageDistance / objectDistance, imageDistance / objectDistance + 1);
 });
+
+test('projectile and inherited hints preserve their stated physical scope', () => {
+  assert.match(FORMULA_MAP['p-kin-9'].relation!.conditions!, /0\\le\\alpha\\le\\pi\/2/);
+  assert.match(FORMULA_MAP['p-cons-1'].detectiveClue, /зміна/);
+  assert.match(FORMULA_MAP['p-es-3'].detectiveClue, /знакового заряду/);
+  assert.match(FORMULA_MAP['p-ext-3'].errorHint, /неконсервативних сил/);
+  for (const id of ['p-stat-5', 'p-opt-1', 'p-emw-3', 'p-rq-4']) {
+    assert.match(FORMULA_MAP[id].wrongLatex, /\+1/, id);
+  }
+});

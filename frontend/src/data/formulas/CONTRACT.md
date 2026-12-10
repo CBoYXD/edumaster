@@ -365,3 +365,9 @@ Selected incorrect choices were also checked in limiting cases: the
 resistance-temperature decoy differs at ΔT=0, the magnification decoy differs
 at |f|=d, and the point-charge energy decoys violate the declared zero-energy reference
 for both charge signs and zero charge.
+
+The inherited-card review further clarifies projectile launch-angle limits,
+impulse versus its conservation law, signed electrical work, heat-engine
+wording and the no-net-work condition for mechanical-energy conservation.
+Selected wrong choices were changed where equality of piston areas, identical
+refractive indices, transformer ratios or an energy reference made them true.
