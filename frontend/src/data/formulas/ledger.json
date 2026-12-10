@@ -1038,6 +1038,42 @@
       "from": 10,
       "to": 11,
       "reason": "Adopted physics audit program places mechanical pendulums in grade 10 and full-circuit current in grade 11."
+    },
+    {
+      "formulaId": "p-stat-2",
+      "from": 7,
+      "to": 8,
+      "reason": "The adopted MON physics 7–9 program places moment, work, power, mechanical energy and efficiency in grade 8, topic 1 (PDF p. 25)."
+    },
+    {
+      "formulaId": "p-cons-2",
+      "from": 7,
+      "to": 8,
+      "reason": "The adopted MON physics 7–9 program places moment, work, power, mechanical energy and efficiency in grade 8, topic 1 (PDF p. 25)."
+    },
+    {
+      "formulaId": "p-cons-3",
+      "from": 7,
+      "to": 8,
+      "reason": "The adopted MON physics 7–9 program places moment, work, power, mechanical energy and efficiency in grade 8, topic 1 (PDF p. 25)."
+    },
+    {
+      "formulaId": "p-cons-4",
+      "from": 7,
+      "to": 8,
+      "reason": "The adopted MON physics 7–9 program places moment, work, power, mechanical energy and efficiency in grade 8, topic 1 (PDF p. 25)."
+    },
+    {
+      "formulaId": "p-cons-5",
+      "from": 7,
+      "to": 8,
+      "reason": "The adopted MON physics 7–9 program places moment, work, power, mechanical energy and efficiency in grade 8, topic 1 (PDF p. 25)."
+    },
+    {
+      "formulaId": "p-cons-6",
+      "from": 7,
+      "to": 8,
+      "reason": "The adopted MON physics 7–9 program places moment, work, power, mechanical energy and efficiency in grade 8, topic 1 (PDF p. 25)."
     }
   ],
   "openValidationIssues": [],

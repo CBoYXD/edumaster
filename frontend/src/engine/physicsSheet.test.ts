@@ -47,3 +47,9 @@ test('first-page additions state division and signed motion boundaries', () => {
   assert.match(FORMULA_MAP['p-dyn-8'].intuition, /різні тіла/);
   assert.match(FORMULA_MAP['p-stat-8'].relation?.conditions ?? '', /S>0/);
 });
+
+test('adopted grade-eight mechanics retains the inherited card IDs', () => {
+  for (const id of ['p-stat-2', 'p-cons-2', 'p-cons-3', 'p-cons-4', 'p-cons-5', 'p-cons-6']) {
+    assert.equal(FORMULA_MAP[id]?.grade, 8, id);
+  }
+});

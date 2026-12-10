@@ -187,3 +187,9 @@ missing relations from that page; `physicsSheet.test.ts` checks their links and
 rendering. The sheet does not assign school grades, so the grades of these new
 cards require verification against the adopted programs. All four pages have now been visually inspected, and 31 further sheet relations were added. Complete row mapping, inherited-card source audit and integration checks remain open. Source metadata applies to the added relations, not a claim that the
 whole catalog has been audited.
+
+The adopted MON grades 7–9 physics program places moments, work, power,
+mechanical energy and efficiency in grade 8, topic 1 (PDF p. 25). The six
+inherited cards `p-stat-2` and `p-cons-2`–`p-cons-6` were moved from grade 7
+to grade 8 without changing their IDs. This check does not audit the grades of
+the other inherited cards.

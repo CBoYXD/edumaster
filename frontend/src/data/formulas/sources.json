@@ -50,6 +50,13 @@
       "url": "https://testportal.gov.ua/wp-content/uploads/2026/01/Fizyka_dovidkovi-materialy_2026.pdf",
       "status": "partial",
       "checked": "2026-12-10: усі чотири сторінки перевірено за зображеннями PDF; повне зіставлення рядків із каталогом залишається відкритим."
+    },
+    {
+      "id": "mon-physics-7-9",
+      "title": "МОН: модельна навчальна програма «Фізика. 7–9 класи», 2024",
+      "url": "https://mon.gov.ua/static-objects/mon/sites/1/zagalna%20serednya/Navchalni.prohramy/2024/Model.navch.prohr.5-9.klas-2024/31-12-2024/fizyka-7-9-kl-kreminskyy-ta-in-31-12-2024.pdf",
+      "status": "partial",
+      "checked": "2026-12-10: прочитано структуру курсу та тему 1 восьмого класу на с. 25 PDF: момент сили, робота, потужність, енергія та ККД. Повне зіставлення решти програми залишається відкритим."
     }
   ]
 }
