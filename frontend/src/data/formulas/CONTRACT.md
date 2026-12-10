@@ -250,3 +250,9 @@ Five further sourced relations cover absolute hydrostatic pressure, gravitationa
 acceleration, charged-particle orbit radius, reflection and absorbed dose
 (`p-stat-9`, `p-dyn-9`, `p-mag-8`, `p-opt-9`, `p-rq-13`). Grade placement
 and the rest of the source program audit remain open.
+
+The inherited mechanics and thermal audit also records projection conventions
+for `p-kin-1`, `p-kin-2`, `p-kin-4`, `p-kin-5`; model boundaries for the
+spring, friction, hydraulic press, humidity and transformer cards; and clearer
+heat, energy and Carnot-cycle explanations. These changes do not complete the
+remaining inherited-card audit.

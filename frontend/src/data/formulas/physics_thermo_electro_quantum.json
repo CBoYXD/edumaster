@@ -146,7 +146,9 @@
   },
   {
     "id": "p-mkt-6",
-    "sources": ["nmt-physics-sheet-2026"],
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
     "subject": "physics",
     "topicId": "phy-mkt",
     "title": "Відносна вологість повітря",
@@ -154,16 +156,35 @@
     "difficulty": 1.2,
     "latex": "\\varphi = \\frac{p}{p_{\\text{н}}} \\cdot 100\\% = \\frac{\\rho}{\\rho_{\\text{н}}} \\cdot 100\\%",
     "lhs": "\\varphi",
-    "rhsTokens": ["\\frac{p}{p_{\\text{н}}}", "\\cdot 100\\%"],
+    "rhsTokens": [
+      "\\frac{p}{p_{\\text{н}}}",
+      "\\cdot 100\\%"
+    ],
     "wrongLatex": "\\varphi = \\frac{p_{\\text{н}}}{p} \\cdot 100\\%",
     "errorHint": "Ділиться поточний тиск пари p на тиск насиченої пари p_н при тій самій температурі.",
     "detectiveClue": "Визначення ступеня насичення повітря водяною парою.",
-    "alchemistIngredients": ["p", "p_{\\text{н}}"],
-    "variables": [
-      { "symbol": "\\varphi", "name": "Відносна вологість", "unit": "%" },
-      { "symbol": "p_{\\text{н}}", "name": "Тиск насиченої пари", "unit": "Па" }
+    "alchemistIngredients": [
+      "p",
+      "p_{\\text{н}}"
     ],
-    "intuition": "Скільки відсотків від максимально можливої кількості пари вже є в повітрі."
+    "variables": [
+      {
+        "symbol": "\\varphi",
+        "name": "Відносна вологість",
+        "unit": "%"
+      },
+      {
+        "symbol": "p_{\\text{н}}",
+        "name": "Тиск насиченої пари",
+        "unit": "Па"
+      }
+    ],
+    "intuition": "Відношення парціального тиску пари до тиску насиченої пари за тієї самої температури. Рівність відношень густин використовує наближення ідеальної пари.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "p_{\\text{н}}>0,\\;\\rho_{\\text{н}}>0,\\;\\text{порівняння за однакової температури}"
+    }
   },
   {
     "id": "p-th-1",
@@ -189,7 +210,9 @@
   },
   {
     "id": "p-th-2",
-    "sources": ["nmt-physics-sheet-2026"],
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
     "subject": "physics",
     "topicId": "phy-thermo",
     "title": "Теплота плавлення, пароутворення та згоряння палива",
@@ -197,19 +220,36 @@
     "difficulty": 1.1,
     "latex": "Q_{\\text{пл}} = \\lambda m, \\quad Q_{\\text{пар}} = L m, \\quad Q_{\\text{зг}} = q m",
     "lhs": "Q_{\\text{пл}}",
-    "rhsTokens": ["\\lambda", "m"],
+    "rhsTokens": [
+      "\\lambda",
+      "m"
+    ],
     "wrongLatex": "Q_{\\text{пл}} = \\lambda m \\Delta t",
     "errorHint": "Під час плавлення або кипіння температура НЕ змінюється, тому Δt у формулі немає!",
     "detectiveClue": "Енергія фазового переходу речовини при сталій температурі.",
-    "alchemistIngredients": ["\\lambda", "m"],
-    "variables": [
-      { "symbol": "\\lambda, L, q", "name": "Питомі теплоти плавлення, пароутворення, згоряння", "unit": "Дж/кг" }
+    "alchemistIngredients": [
+      "\\lambda",
+      "m"
     ],
-    "intuition": "Уся підведена теплота йде на руйнування кристалічних або міжмолекулярних зв’язків."
+    "variables": [
+      {
+        "symbol": "\\lambda, L, q",
+        "name": "Питомі теплоти плавлення, пароутворення, згоряння",
+        "unit": "Дж/кг"
+      }
+    ],
+    "intuition": "Плавлення та випаровування поглинають енергію за сталої температури фазового переходу; під час повного згоряння палива енергія виділяється.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "m\\ge0,\\;\\text{фазовий перехід за сталої температури; повне згоряння}"
+    }
   },
   {
     "id": "p-th-3",
-    "sources": ["nmt-physics-sheet-2026"],
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
     "subject": "physics",
     "topicId": "phy-thermo",
     "title": "Внутрішня енергія одноатомного ідеального газу",
@@ -217,15 +257,32 @@
     "difficulty": 1.4,
     "latex": "U = \\frac{3}{2} \\nu R T = \\frac{3}{2} p V",
     "lhs": "U",
-    "rhsTokens": ["\\frac{3}{2}", "\\nu R T"],
+    "rhsTokens": [
+      "\\frac{3}{2}",
+      "\\nu R T"
+    ],
     "wrongLatex": "U = \\frac{2}{3} \\nu R T",
     "errorHint": "Для одноатомного газу коефіцієнт завжди 3/2 (три ступені вільності поступального руху).",
     "detectiveClue": "Запас теплової енергії одноатомного газу (гелію, аргону, неону).",
-    "alchemistIngredients": ["\\frac{3}{2}", "\\nu", "R", "T"],
-    "variables": [
-      { "symbol": "U", "name": "Внутрішня енергія газу", "unit": "Дж" }
+    "alchemistIngredients": [
+      "\\frac{3}{2}",
+      "\\nu",
+      "R",
+      "T"
     ],
-    "intuition": "Сума енергій (3/2 kT) усіх N молекул дає 3/2 νRT."
+    "variables": [
+      {
+        "symbol": "U",
+        "name": "Внутрішня енергія газу",
+        "unit": "Дж"
+      }
+    ],
+    "intuition": "Сума енергій (3/2 kT) усіх N молекул дає 3/2 νRT.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\text{одноатомний ідеальний газ},\\;T>0"
+    }
   },
   {
     "id": "p-th-4",
@@ -276,7 +333,9 @@
   },
   {
     "id": "p-th-5",
-    "sources": ["nmt-physics-sheet-2026"],
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
     "subject": "physics",
     "topicId": "phy-thermo",
     "title": "ККД теплового двигуна та ідеального циклу Карно",
@@ -284,16 +343,34 @@
     "difficulty": 1.5,
     "latex": "\\eta = \\frac{Q_1 - |Q_2|}{Q_1}, \\quad \\eta_{\\max} = \\frac{T_1 - T_2}{T_1}",
     "lhs": "\\eta_{\\max}",
-    "rhsTokens": ["\\frac{T_1 - T_2}{T_1}"],
+    "rhsTokens": [
+      "\\frac{T_1 - T_2}{T_1}"
+    ],
     "wrongLatex": "\\eta_{\\max} = \\frac{T_1 - T_2}{T_2}",
     "errorHint": "У знаменнику завжди стоїть температура НАГРІВНИКА T₁ (у кельвінах!).",
     "detectiveClue": "Гранично можлива ефективність теплової машини між нагрівником T₁ і холодильником T₂.",
-    "alchemistIngredients": ["T_1 - T_2", "T_1"],
-    "variables": [
-      { "symbol": "T_1", "name": "Температура нагрівника", "unit": "К" },
-      { "symbol": "T_2", "name": "Температура холодильника", "unit": "К" }
+    "alchemistIngredients": [
+      "T_1 - T_2",
+      "T_1"
     ],
-    "intuition": "ККД ніколи не може сягнути 100%, бо неможливо досягти T₂ = 0 К."
+    "variables": [
+      {
+        "symbol": "T_1",
+        "name": "Температура нагрівника",
+        "unit": "К"
+      },
+      {
+        "symbol": "T_2",
+        "name": "Температура холодильника",
+        "unit": "К"
+      }
+    ],
+    "intuition": "ККД оборотного циклу Карно визначається абсолютними температурами двох резервуарів. За T₂ = T₁ він дорівнює нулю; за додатної температури холодильника менший за 100%.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "T_1>0,\\;0<T_2\\le T_1,\\;\\text{оборотний цикл між двома резервуарами}"
+    }
   },
   {
     "id": "p-es-1",
@@ -778,7 +855,9 @@
   },
   {
     "id": "p-emw-3",
-    "sources": ["nmt-physics-sheet-2026"],
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
     "subject": "physics",
     "topicId": "phy-emw",
     "title": "Коефіцієнт трансформації (ідеальний трансформатор)",
@@ -786,15 +865,29 @@
     "difficulty": 1.4,
     "latex": "k = \\frac{U_1}{U_2} = \\frac{N_1}{N_2} = \\frac{I_2}{I_1}",
     "lhs": "\\frac{U_1}{U_2}",
-    "rhsTokens": ["\\frac{N_1}{N_2}"],
+    "rhsTokens": [
+      "\\frac{N_1}{N_2}"
+    ],
     "wrongLatex": "\\frac{U_1}{U_2} = \\frac{I_1}{I_2}",
     "errorHint": "За законом збереження потужності U₁I₁ = U₂I₂, тому струми обернено пропорційні напругам: I₂/I₁!",
     "detectiveClue": "Підвищення або зниження напруги в трансформаторі з обмотками N₁ і N₂ витків.",
-    "alchemistIngredients": ["N_1", "N_2"],
-    "variables": [
-      { "symbol": "N_1, N_2", "name": "Кількість витків первинної та вторинної обмоток", "unit": "шт." }
+    "alchemistIngredients": [
+      "N_1",
+      "N_2"
     ],
-    "intuition": "Виграємо в напрузі — у стільки ж разів програємо в силі струму."
+    "variables": [
+      {
+        "symbol": "N_1, N_2",
+        "name": "Кількість витків первинної та вторинної обмоток",
+        "unit": "шт."
+      }
+    ],
+    "intuition": "Виграємо в напрузі — у стільки ж разів програємо в силі струму.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "N_1,N_2>0,\\;U_2\\ne0,\\;I_1\\ne0,\\;\\text{ідеальний навантажений трансформатор}"
+    }
   },
   {
     "id": "p-opt-1",

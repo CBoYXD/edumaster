@@ -1,7 +1,9 @@
 [
   {
     "id": "p-kin-1",
-    "sources": ["nmt-physics-sheet-2026"],
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Швидкість рівномірного прямолінійного руху",
@@ -9,21 +11,45 @@
     "difficulty": 1.0,
     "latex": "v = \\frac{s}{t}",
     "lhs": "v",
-    "rhsTokens": ["\\frac{s}{t}"],
+    "rhsTokens": [
+      "\\frac{s}{t}"
+    ],
     "wrongLatex": "v = s \\cdot t",
     "errorHint": "Шлях ділиться на час (м/с), а не множиться.",
     "detectiveClue": "Автомобіль рівномірно подолав дистанцію s за час t.",
-    "alchemistIngredients": ["s", "t"],
-    "variables": [
-      { "symbol": "v", "name": "Швидкість", "unit": "м/с" },
-      { "symbol": "s", "name": "Пройдений шлях", "unit": "м" },
-      { "symbol": "t", "name": "Час руху", "unit": "с" }
+    "alchemistIngredients": [
+      "s",
+      "t"
     ],
-    "intuition": "Скільки метрів тіло проходить за кожну секунду."
+    "variables": [
+      {
+        "symbol": "v",
+        "name": "Швидкість",
+        "unit": "м/с"
+      },
+      {
+        "symbol": "s",
+        "name": "Пройдений шлях",
+        "unit": "м"
+      },
+      {
+        "symbol": "t",
+        "name": "Час руху",
+        "unit": "с"
+      }
+    ],
+    "intuition": "Скільки метрів тіло проходить за кожну секунду.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "t>0,\\;s\\ge0,\\;\\text{рівномірний рух}"
+    }
   },
   {
     "id": "p-kin-2",
-    "sources": ["nmt-physics-sheet-2026"],
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Прискорення при рівноприскореному русі",
@@ -31,16 +57,34 @@
     "difficulty": 1.0,
     "latex": "a = \\frac{v - v_0}{t}",
     "lhs": "a",
-    "rhsTokens": ["\\frac{v - v_0}{t}"],
+    "rhsTokens": [
+      "\\frac{v - v_0}{t}"
+    ],
     "wrongLatex": "a = \\frac{v + v_0}{t}",
     "errorHint": "У чисельнику стоїть ЗМІНА швидкості (кінцева мінус початкова): v − v₀.",
     "detectiveClue": "Оцінка темпу розгону або гальмування тіла за час t.",
-    "alchemistIngredients": ["v - v_0", "t"],
-    "variables": [
-      { "symbol": "a", "name": "Прискорення", "unit": "м/с²" },
-      { "symbol": "v_0, v", "name": "Початкова та кінцева швидкості", "unit": "м/с" }
+    "alchemistIngredients": [
+      "v - v_0",
+      "t"
     ],
-    "intuition": "На скільки м/с змінюється швидкість щосекунди."
+    "variables": [
+      {
+        "symbol": "a",
+        "name": "Прискорення",
+        "unit": "м/с²"
+      },
+      {
+        "symbol": "v_0, v",
+        "name": "Початкова та кінцева швидкості",
+        "unit": "м/с"
+      }
+    ],
+    "intuition": "На скільки м/с змінюється швидкість щосекунди.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "t>0,\\;a=\\mathrm{const},\\;v,v_0,a\\text{ — проєкції на одну вісь}"
+    }
   },
   {
     "id": "p-kin-3",
@@ -103,7 +147,9 @@
   },
   {
     "id": "p-kin-4",
-    "sources": ["nmt-physics-sheet-2026"],
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Формула переміщення без часу",
@@ -111,22 +157,41 @@
     "difficulty": 1.4,
     "latex": "s = \\frac{v^2 - v_0^2}{2a}",
     "lhs": "s",
-    "rhsTokens": ["\\frac{v^2 - v_0^2}{2a}"],
-    "relation": { "kind": "equality", "connector": "=", "conditions": "a \\ne 0,\\; a = \\text{const}" },
+    "rhsTokens": [
+      "\\frac{v^2 - v_0^2}{2a}"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a\\ne0,\\;a=\\mathrm{const},\\;s,v,v_0,a\\text{ — проєкції на одну вісь}"
+    },
     "answerFamily": "kin.displacement.const_accel",
     "wrongLatex": "s = \\frac{v^2 - v_0^2}{a}",
     "errorHint": "У знаменнику обов’язково стоїть 2a.",
-    "detectiveClue": "Розрахунок гальмівного шляху, коли час руху невідомий.",
-    "alchemistIngredients": ["v^2 - v_0^2", "2a"],
+    "detectiveClue": "Проєкція переміщення за сталого прискорення, коли час руху невідомий.",
+    "alchemistIngredients": [
+      "v^2 - v_0^2",
+      "2a"
+    ],
     "variables": [
-      { "symbol": "s", "name": "Переміщення", "unit": "м" },
-      { "symbol": "v_0, v", "name": "Початкова та кінцева швидкості", "unit": "м/с" }
+      {
+        "symbol": "s",
+        "name": "Переміщення",
+        "unit": "м"
+      },
+      {
+        "symbol": "v_0, v",
+        "name": "Початкова та кінцева швидкості",
+        "unit": "м/с"
+      }
     ],
     "intuition": "Фактично це теорема про кінетичну енергію, поділена на масу m."
   },
   {
     "id": "p-kin-5",
-    "sources": ["nmt-physics-sheet-2026"],
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Переміщення через середню швидкість",
@@ -134,15 +199,33 @@
     "difficulty": 1.1,
     "latex": "s = \\frac{v_0 + v}{2} \\cdot t",
     "lhs": "s",
-    "rhsTokens": ["\\frac{v_0 + v}{2}", "\\cdot", "t"],
-    "relation": { "kind": "equality", "connector": "=", "conditions": "a = \\text{const}" },
+    "rhsTokens": [
+      "\\frac{v_0 + v}{2}",
+      "\\cdot",
+      "t"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a=\\mathrm{const},\\;s,v,v_0\\text{ — проєкції на одну вісь}"
+    },
     "answerFamily": "kin.displacement.const_accel",
     "wrongLatex": "s = \\frac{v - v_0}{2} \\cdot t",
     "errorHint": "Береться півсума швидкостей (v₀ + v)/2, а не піврізниця.",
-    "detectiveClue": "Шлях при рівноприскореному русі, коли невідоме прискорення a.",
-    "alchemistIngredients": ["v_0 + v", "2", "t"],
-    "variables": [{ "symbol": "t", "name": "Час руху", "unit": "с" }],
-    "intuition": "Для рівноприскореного руху середня швидкість — це середнє арифметичне початкової й кінцевої."
+    "detectiveClue": "Проєкція переміщення за сталого прискорення, коли відомі початкова й кінцева швидкості.",
+    "alchemistIngredients": [
+      "v_0 + v",
+      "2",
+      "t"
+    ],
+    "variables": [
+      {
+        "symbol": "t",
+        "name": "Час руху",
+        "unit": "с"
+      }
+    ],
+    "intuition": "Півсума проєкцій швидкості за сталого прискорення дорівнює середній проєкції швидкості. У разі зміни напряму шлях може бути більшим за модуль переміщення."
   },
   {
     "id": "p-kin-6",
@@ -321,7 +404,9 @@
   },
   {
     "id": "p-dyn-3",
-    "sources": ["nmt-physics-sheet-2026"],
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
     "subject": "physics",
     "topicId": "phy-dyn",
     "title": "Закон Гука (сила пружності)",
@@ -329,20 +414,41 @@
     "difficulty": 1.1,
     "latex": "F_{\\text{пр}} = k \\cdot |\\Delta x|",
     "lhs": "F_{\\text{пр}}",
-    "rhsTokens": ["k", "|\\Delta x|"],
+    "rhsTokens": [
+      "k",
+      "|\\Delta x|"
+    ],
     "wrongLatex": "F_{\\text{пр}} = \\frac{k}{\\Delta x}",
     "errorHint": "Чим сильніше розтягнута пружина, тим більша сила пружності — вони прямо пропорційні.",
     "detectiveClue": "Пружна деформація пружини або стрижня жорсткістю k.",
-    "alchemistIngredients": ["k", "\\Delta x"],
-    "variables": [
-      { "symbol": "k", "name": "Жорсткість пружини", "unit": "Н/м" },
-      { "symbol": "\\Delta x", "name": "Видовження (деформація)", "unit": "м" }
+    "alchemistIngredients": [
+      "k",
+      "\\Delta x"
     ],
-    "intuition": "Сила пружності завжди напрямлена проти зміщення, намагаючись повернути тіло в початковий стан."
+    "variables": [
+      {
+        "symbol": "k",
+        "name": "Жорсткість пружини",
+        "unit": "Н/м"
+      },
+      {
+        "symbol": "\\Delta x",
+        "name": "Видовження (деформація)",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Сила пружності завжди напрямлена проти зміщення, намагаючись повернути тіло в початковий стан.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "k>0,\\;\\text{лінійна пружна деформація}"
+    }
   },
   {
     "id": "p-dyn-4",
-    "sources": ["nmt-physics-sheet-2026"],
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
     "subject": "physics",
     "topicId": "phy-dyn",
     "title": "Сила тертя ковзання",
@@ -350,16 +456,35 @@
     "difficulty": 1.1,
     "latex": "F_{\\text{тер}} = \\mu N",
     "lhs": "F_{\\text{тер}}",
-    "rhsTokens": ["\\mu", "N"],
+    "rhsTokens": [
+      "\\mu",
+      "N"
+    ],
     "wrongLatex": "F_{\\text{тер}} = \\frac{N}{\\mu}",
     "errorHint": "Сила тертя дорівнює добутку коефіцієнта тертя μ на силу реакції опори N.",
     "detectiveClue": "Опір ковзанню тіла по шорсткій поверхні.",
-    "alchemistIngredients": ["\\mu", "N"],
-    "variables": [
-      { "symbol": "\\mu", "name": "Коефіцієнт тертя ковзання", "unit": "безрозм." },
-      { "symbol": "N", "name": "Сила нормальної реакції опори", "unit": "Н" }
+    "alchemistIngredients": [
+      "\\mu",
+      "N"
     ],
-    "intuition": "На похилій площині N = mg cos α, тому F_тер = μmg cos α."
+    "variables": [
+      {
+        "symbol": "\\mu",
+        "name": "Коефіцієнт тертя ковзання",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "N",
+        "name": "Сила нормальної реакції опори",
+        "unit": "Н"
+      }
+    ],
+    "intuition": "Для тіла на похилій площині без інших сил із нормальною складовою N = mg cos α; інакше реакцію знаходять із рівняння руху.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\mu\\ge0,\\;N\\ge0,\\;\\text{ковзання}"
+    }
   },
   {
     "id": "p-dyn-5",
@@ -519,7 +644,9 @@
   },
   {
     "id": "p-stat-5",
-    "sources": ["nmt-physics-sheet-2026"],
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
     "subject": "physics",
     "topicId": "phy-stat",
     "title": "Гідравлічний прес (закон Паскаля)",
@@ -527,16 +654,34 @@
     "difficulty": 1.2,
     "latex": "\\frac{F_2}{F_1} = \\frac{S_2}{S_1}",
     "lhs": "\\frac{F_2}{F_1}",
-    "rhsTokens": ["\\frac{S_2}{S_1}"],
+    "rhsTokens": [
+      "\\frac{S_2}{S_1}"
+    ],
     "wrongLatex": "\\frac{F_2}{F_1} = \\frac{S_1}{S_2}",
     "errorHint": "У скільки разів більша площа великого поршня S₂, у стільки ж разів більша виграна сила F₂.",
     "detectiveClue": "Виграш у силі в гідравлічному домкраті за законом Паскаля.",
-    "alchemistIngredients": ["S_2", "S_1"],
-    "variables": [
-      { "symbol": "F_1, F_2", "name": "Сили на малому й великому поршнях", "unit": "Н" },
-      { "symbol": "S_1, S_2", "name": "Площі поршнів", "unit": "м²" }
+    "alchemistIngredients": [
+      "S_2",
+      "S_1"
     ],
-    "intuition": "Тиск під обома поршнями однаковий: F₁/S₁ = F₂/S₂."
+    "variables": [
+      {
+        "symbol": "F_1, F_2",
+        "name": "Сили на малому й великому поршнях",
+        "unit": "Н"
+      },
+      {
+        "symbol": "S_1, S_2",
+        "name": "Площі поршнів",
+        "unit": "м²"
+      }
+    ],
+    "intuition": "Тиск під обома поршнями однаковий: F₁/S₁ = F₂/S₂.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "F_1\\ne0,\\;S_1>0,\\;S_2>0,\\;\\text{ідеальний прес, поршні на одному рівні}"
+    }
   },
   {
     "id": "p-cons-1",
@@ -640,7 +785,9 @@
   },
   {
     "id": "p-cons-4",
-    "sources": ["nmt-physics-sheet-2026"],
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
     "subject": "physics",
     "topicId": "phy-cons",
     "title": "Кінетична енергія",
@@ -648,23 +795,41 @@
     "difficulty": 1.1,
     "latex": "E_{\\text{к}} = \\frac{m v^2}{2}",
     "lhs": "E_{\\text{к}}",
-    "rhsTokens": ["\\frac{m v^2}{2}"],
+    "rhsTokens": [
+      "\\frac{m v^2}{2}"
+    ],
     "wrongLatex": "E_{\\text{к}} = m v^2",
     "errorHint": "Обов’язкове ділення на 2: mv²/2.",
     "detectiveClue": "Енергія рухомого автомобіля масою m зі швидкістю v.",
-    "alchemistIngredients": ["m", "v^2", "2"],
+    "alchemistIngredients": [
+      "m",
+      "v^2",
+      "2"
+    ],
     "proportionality": {
       "variableLatex": "v",
       "changeLabel": "збільшити швидкість у 3 рази",
       "correctOutcome": "кінетична енергія збільшиться в 9 разів",
-      "distractors": ["збільшиться в 3 рази", "збільшиться в 6 разів", "зменшиться в 3 рази"],
+      "distractors": [
+        "збільшиться в 3 рази",
+        "збільшиться в 6 разів",
+        "зменшиться в 3 рази"
+      ],
       "explanation": "Швидкість входить у квадраті: 3² = 9."
     },
     "variables": [
-      { "symbol": "E_{\\text{к}}", "name": "Кінетична енергія", "unit": "Дж" },
-      { "symbol": "v", "name": "Швидкість тіла", "unit": "м/с" }
+      {
+        "symbol": "E_{\\text{к}}",
+        "name": "Кінетична енергія",
+        "unit": "Дж"
+      },
+      {
+        "symbol": "v",
+        "name": "Швидкість тіла",
+        "unit": "м/с"
+      }
     ],
-    "intuition": "Енергія руху; саме тому гальмівний шлях при подвоєнні швидкості зростає в 4 рази."
+    "intuition": "Кінетична енергія пропорційна квадрату швидкості. Гальмівний шлях зростає в чотири рази при подвоєнні швидкості лише за однакової сталої гальмівної сили."
   },
   {
     "id": "p-cons-5",

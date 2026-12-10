@@ -64,3 +64,17 @@ test('reference-sheet group mapping resolves cards and keeps identified gaps vis
   assert.ok(coverage.rows.some(row => row.printedGroup === 'SI prefixes' && row.open));
   assert.ok(coverage.rows.some(row => row.printedGroup === 'Special angle table' && row.open));
 });
+
+test('audited inherited models state signed and limiting conventions in questions', () => {
+  const ids = ['p-kin-1', 'p-kin-2', 'p-kin-4', 'p-kin-5', 'p-dyn-3', 'p-dyn-4', 'p-stat-5', 'p-mkt-6', 'p-th-2', 'p-th-3', 'p-th-5', 'p-emw-3'];
+  for (const id of ids) {
+    const card = FORMULA_MAP[id];
+    assert.ok(card.relation?.conditions, id);
+    assert.doesNotThrow(() => katex.renderToString(card.relation!.conditions!, { throwOnError: true }), id);
+    const task = buildFormulaTask('terminal_patch', card, ALL_FORMULAS, createRng(7), 0);
+    assert.equal(task.conditionLatex, card.relation.conditions, id);
+  }
+  assert.match(FORMULA_MAP['p-kin-5'].intuition, /шлях може бути більшим/);
+  assert.match(FORMULA_MAP['p-th-5'].intuition, /дорівнює нулю/);
+  assert.match(FORMULA_MAP['p-dyn-4'].intuition, /без інших сил/);
+});
