@@ -22,6 +22,9 @@ test('current-in-media explanations distinguish carriers and discharge regimes',
   const discharge = concepts.find(c => c.id === 'media-discharge')!;
   assert.match(discharge.body, /зовнішнього йонізатора/);
   assert.match(discharge.body, /p–n-перехід/);
+  const superconductivity = concepts.find(c => c.id === 'superconductivity')!;
+  assert.ok(superconductivity.grades.includes(9));
+  assert.ok(superconductivity.sources.includes('mon-physics-7-9'));
 });
 
 test('every grade-tagged explanation is reachable through a topic with formula cards', async () => {

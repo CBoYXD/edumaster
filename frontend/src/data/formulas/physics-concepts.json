@@ -454,13 +454,15 @@
     "id": "superconductivity",
     "topicId": "phy-media",
     "grades": [
+      9,
       11
     ],
     "title": "Надпровідність",
     "body": "Деякі матеріали за температури нижче критичної переходять у надпровідний стан із нульовим електричним опором. Надто сильне магнітне поле або струм можуть зруйнувати цей стан; надпровідні магніти застосовують, зокрема, в медичних томографах.",
     "sources": [
       "nmt-physics-syllabus",
-      "openstax-superconductivity"
+      "openstax-superconductivity",
+      "mon-physics-7-9"
     ]
   },
   {

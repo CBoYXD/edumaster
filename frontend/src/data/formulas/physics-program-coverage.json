@@ -159,7 +159,8 @@
       "conceptIds": [
         "media-carriers",
         "media-discharge",
-        "semiconductor-devices"
+        "semiconductor-devices",
+        "superconductivity"
       ],
       "open": "Device diagrams and detailed experimental outcomes remain open."
     },
