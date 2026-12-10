@@ -371,3 +371,7 @@ impulse versus its conservation law, signed electrical work, heat-engine
 wording and the no-net-work condition for mechanical-energy conservation.
 Selected wrong choices were changed where equality of piston areas, identical
 refractive indices, transformer ratios or an energy reference made them true.
+
+Candidate selection also excludes other catalog cards with the same normalized
+left-hand premise. This conservative guard reduces ambiguous alternate forms;
+it does not establish catalog-wide mathematical equivalence.

@@ -200,3 +200,11 @@ test('answer keys preserve physical labels in text subscripts', () => {
   assert.notEqual(answerKey(buoyancy.latex), answerKey(buoyancy.wrongLatex));
   assert.notEqual(answerKey(efficiency.latex), answerKey(efficiency.wrongLatex));
 });
+
+test('another true relation for the same premise is excluded from distractors', () => {
+  const target = card({ id: 'pressure-a', lhs: 'p', latex: 'p = nkT', rhsTokens: ['nkT'] });
+  const alternate = card({ id: 'pressure-b', lhs: 'p', latex: 'p = \\frac{F}{S}', rhsTokens: ['\\frac{F}{S}'] });
+  const unrelated = card({ id: 'work', lhs: 'A', latex: 'A = Fs', rhsTokens: ['Fs'] });
+  assert.equal(isDistractorCandidate(target, alternate), false);
+  assert.equal(isDistractorCandidate(target, unrelated), true);
+});

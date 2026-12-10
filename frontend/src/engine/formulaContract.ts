@@ -119,6 +119,9 @@ export function sameAnswer(a: FormulaSeed, b: FormulaSeed): boolean {
  */
 export function isDistractorCandidate(target: FormulaSeed, candidate: FormulaSeed): boolean {
   if (sameAnswer(target, candidate)) return false;
+  // A different true identity for the same left-hand quantity can also answer the prompt
+  // under a narrower set of assumptions. Exclude it unless choices are curated explicitly.
+  if (target.lhs && candidate.lhs && answerKey(target.lhs) === answerKey(candidate.lhs)) return false;
   return answerKey(candidate.latex) !== answerKey(target.wrongLatex);
 }
 
