@@ -18,6 +18,31 @@ const PHYSICS_SCOPE = ['phy-kin', 'phy-dyn', 'phy-cons'];
 const DISPLACEMENT_FAMILY = 'kin.displacement.const_accel';
 const SEED_SWEEP = 211;
 
+test('audited numeric aliases are rejected as fragment distractors', () => {
+  for (let i = 1; i <= 26; i++) {
+    const target = FORMULA_MAP[`m-trig-t${i}`];
+    for (const [index, alias] of (target.rhsAliases ?? []).entries()) {
+      const candidate: FormulaItem = {
+        ...target, id: `test-alias-${i}-${index}`, lhs: 'z', latex: `z = ${alias}`,
+        rhsTokens: [alias], rhsAliases: undefined,
+      };
+      const picked = pickDistractorLabels(target, [candidate], createRng(42), 1, 'rhs', false, [candidate]);
+      assert.deepEqual(picked, [], `${target.id}: ${alias}`);
+    }
+  }
+  const target = FORMULA_MAP['m-trig-t13'];
+  const equivalent = '\\frac{1}{\\sqrt{3}}';
+  const candidate: FormulaItem = {
+    ...target, id: 'test-alias-control', lhs: 'z', latex: `z = ${equivalent}`,
+    rhsTokens: [equivalent], rhsAliases: undefined,
+  };
+  assert.deepEqual(
+    pickDistractorLabels({ ...target, rhsAliases: undefined }, [candidate], createRng(42), 1, 'rhs', false, [candidate]),
+    [equivalent],
+  );
+  assert.ok(Math.abs(Math.sqrt(3) / 3 - 1 / Math.sqrt(3)) < 1e-12);
+});
+
 function formula(id: string): FormulaItem {
   const f = FORMULA_MAP[id];
   assert.ok(f, `missing card ${id}`);

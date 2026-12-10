@@ -2266,6 +2266,7 @@
   },
   {
     "id": "m-trig-t1",
+    "rhsAliases": ["0.5", "\\frac12"],
     "sources": [
       "mon-std-10-11",
       "nmt-ref-sheet"
@@ -2297,6 +2298,7 @@
   },
   {
     "id": "m-trig-t2",
+    "rhsAliases": ["0.5", "\\frac12"],
     "sources": [
       "mon-std-10-11",
       "nmt-ref-sheet"
@@ -2328,6 +2330,7 @@
   },
   {
     "id": "m-trig-t3",
+    "rhsAliases": ["1.0", "\\frac{2}{2}"],
     "sources": [
       "mon-std-10-11",
       "nmt-ref-sheet"
@@ -3350,6 +3353,7 @@
   },
   {
     "id": "m-trig-t5",
+    "rhsAliases": ["0.0", "\\frac{0}{1}"],
     "subject": "math",
     "topicId": "alg-trig-base",
     "title": "Табличне значення sin 0°",
@@ -3385,6 +3389,7 @@
   },
   {
     "id": "m-trig-t6",
+    "rhsAliases": ["\\frac{1}{\\sqrt{2}}"],
     "subject": "math",
     "topicId": "alg-trig-base",
     "title": "Табличне значення sin 45°",
@@ -3420,6 +3425,7 @@
   },
   {
     "id": "m-trig-t7",
+    "rhsAliases": ["1.0", "\\frac{2}{2}"],
     "subject": "math",
     "topicId": "alg-trig-base",
     "title": "Табличне значення sin 90°",
@@ -3455,6 +3461,7 @@
   },
   {
     "id": "m-trig-t8",
+    "rhsAliases": ["1.0", "\\frac{2}{2}"],
     "subject": "math",
     "topicId": "alg-trig-base",
     "title": "Табличне значення cos 0°",
@@ -3525,6 +3532,7 @@
   },
   {
     "id": "m-trig-t10",
+    "rhsAliases": ["\\frac{1}{\\sqrt{2}}"],
     "subject": "math",
     "topicId": "alg-trig-base",
     "title": "Табличне значення cos 45°",
@@ -3560,6 +3568,7 @@
   },
   {
     "id": "m-trig-t11",
+    "rhsAliases": ["0.0", "\\frac{0}{1}"],
     "subject": "math",
     "topicId": "alg-trig-base",
     "title": "Табличне значення cos 90°",
@@ -3595,6 +3604,7 @@
   },
   {
     "id": "m-trig-t12",
+    "rhsAliases": ["0.0", "\\frac{0}{1}"],
     "subject": "math",
     "topicId": "alg-trig-base",
     "title": "Табличне значення tg 0°",
@@ -3630,6 +3640,7 @@
   },
   {
     "id": "m-trig-t13",
+    "rhsAliases": ["\\frac{1}{\\sqrt{3}}"],
     "subject": "math",
     "topicId": "alg-trig-base",
     "title": "Табличне значення tg 30°",
@@ -3735,6 +3746,7 @@
   },
   {
     "id": "m-trig-t16",
+    "rhsAliases": ["1.0", "\\frac{2}{2}"],
     "subject": "math",
     "topicId": "alg-trig-base",
     "title": "Табличне значення ctg 45°",
@@ -3770,6 +3782,7 @@
   },
   {
     "id": "m-trig-t17",
+    "rhsAliases": ["\\frac{1}{\\sqrt{3}}"],
     "subject": "math",
     "topicId": "alg-trig-base",
     "title": "Табличне значення ctg 60°",
@@ -3805,6 +3818,7 @@
   },
   {
     "id": "m-trig-t18",
+    "rhsAliases": ["0.0", "\\frac{0}{1}"],
     "subject": "math",
     "topicId": "alg-trig-base",
     "title": "Табличне значення ctg 90°",
@@ -3840,6 +3854,7 @@
   },
   {
     "id": "m-trig-t19",
+    "rhsAliases": ["0.0", "\\frac{0}{1}"],
     "subject": "math",
     "topicId": "alg-trig-base",
     "title": "Табличне значення sin 180°",
@@ -3874,6 +3889,7 @@
   },
   {
     "id": "m-trig-t20",
+    "rhsAliases": ["-1.0", "-\\frac{2}{2}"],
     "subject": "math",
     "topicId": "alg-trig-base",
     "title": "Табличне значення sin 270°",
@@ -3908,6 +3924,7 @@
   },
   {
     "id": "m-trig-t21",
+    "rhsAliases": ["0.0", "\\frac{0}{1}"],
     "subject": "math",
     "topicId": "alg-trig-base",
     "title": "Табличне значення sin 360°",
@@ -3942,6 +3959,7 @@
   },
   {
     "id": "m-trig-t22",
+    "rhsAliases": ["-1.0", "-\\frac{2}{2}"],
     "subject": "math",
     "topicId": "alg-trig-base",
     "title": "Табличне значення cos 180°",
@@ -3976,6 +3994,7 @@
   },
   {
     "id": "m-trig-t23",
+    "rhsAliases": ["0.0", "\\frac{0}{1}"],
     "subject": "math",
     "topicId": "alg-trig-base",
     "title": "Табличне значення cos 270°",
@@ -4010,6 +4029,7 @@
   },
   {
     "id": "m-trig-t24",
+    "rhsAliases": ["1.0", "\\frac{2}{2}"],
     "subject": "math",
     "topicId": "alg-trig-base",
     "title": "Табличне значення cos 360°",
@@ -4044,6 +4064,7 @@
   },
   {
     "id": "m-trig-t25",
+    "rhsAliases": ["0.0", "\\frac{0}{1}"],
     "subject": "math",
     "topicId": "alg-trig-base",
     "title": "Табличне значення tg 180°",
@@ -4078,6 +4099,7 @@
   },
   {
     "id": "m-trig-t26",
+    "rhsAliases": ["0.0", "\\frac{0}{1}"],
     "subject": "math",
     "topicId": "alg-trig-base",
     "title": "Табличне значення tg 360°",

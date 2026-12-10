@@ -79,6 +79,8 @@ export interface FormulaSeed {
    * never a distractor for another member, even if the two are not identical in every context.
    */
   answerFamily?: string;
+  /** Audited equivalent right-hand sides excluded from fragment distractors. */
+  rhsAliases?: string[];
   /** Ukrainian sentence appended to prompts, e.g. a variable restriction for a time-domain answer. */
   answerScope?: string;
   /** Reviewed false statements, used only when the candidate pool cannot supply enough distractors. */

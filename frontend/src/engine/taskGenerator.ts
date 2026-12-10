@@ -109,6 +109,7 @@ export function pickDistractorLabels(
   universe: FormulaItem[] = ALL_FORMULAS,
 ): string[] {
   const used = new Set<string>([answerKey(cardLabel(target, field))]);
+  if (field === 'rhs') for (const alias of target.rhsAliases ?? []) used.add(answerKey(alias));
   if (field === 'latex') used.add(answerKey(target.wrongLatex));
   const picked: string[] = [];
   const take = (label: string): void => {

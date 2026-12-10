@@ -12,6 +12,7 @@ All are optional; the defaults are safe and checked by the validator.
 | `relation` | `{ kind, connector, conditions? }`. `kind` is one of `equality`, `equivalence`, `inequality`, `implication`, `standalone`. `connector` is the LaTeX drawn between the premise (`lhs`) and the result (`rhsTokens`); `null` only for `standalone`. `conditions` is LaTeX shown with the question. |
 | `dimension` | `2` or `3` for coordinate statements. Any `;`-separated coordinate list in `rhsTokens` must have that many coordinates. |
 | `answerFamily` | Cards with the same value can state overlapping facts under their conditions. A family member is never a distractor for another member, whatever its text. |
+| `rhsAliases` | Audited equivalent right-hand fragments, excluded from fragment distractors. Coverage is explicit and remains partial. |
 | `answerScope` | Ukrainian sentence appended to prompts that select an answer, e.g. a time-domain restriction on variables. |
 | `vettedWrong` | Reviewed false statements. Used only when the eligible candidate pool cannot supply enough wrong options. Never used by `find_error`, where every other option must be true. |
 
@@ -425,6 +426,9 @@ The rendered math sheet's eight additional entries at 180°, 270° and 360°
 are `m-trig-t19`–`m-trig-t26`; together with the previous cards, all 22
 defined sin/cos/tan cells are represented, while tan 90° and tan 270° are
 identified as undefined in the topic explanation.
+Audited `rhsAliases` on the angle cards exclude equivalent numeric fragments,
+including the sheet's 1/√3 and its rationalized √3/3 representation. Other
+relations still require their own equivalence review.
 
 Condition rendering wraps top-level comma- and semicolon-separated LaTeX
 clauses in the curriculum and session views. The underlying task condition is

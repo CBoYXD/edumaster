@@ -16,7 +16,7 @@ test('all catalog cards have valid topic links and renderable LaTeX fields', () 
     assert.ok(TOPIC_MAP[card.topicId], card.id);
     assert.equal(TOPIC_MAP[card.topicId].subject, card.subject, card.id);
     const fields = [card.latex, card.lhs, card.wrongLatex, ...card.rhsTokens,
-      ...card.variables.map(variable => variable.symbol), ...card.vettedWrong ?? [],
+      ...card.variables.map(variable => variable.symbol), ...card.vettedWrong ?? [], ...card.rhsAliases ?? [],
       ...(card.distractorTokens ?? []), ...(card.alchemistIngredients ?? []),
       ...(card.relation?.conditions ? [card.relation.conditions] : []),
       ...(card.proportionality ? [card.proportionality.variableLatex] : []),
