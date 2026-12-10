@@ -978,7 +978,9 @@
   },
   {
     "id": "p-rq-6",
-    "sources": ["nmt-physics-sheet-2026"],
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
     "subject": "physics",
     "topicId": "phy-rel-q",
     "title": "Дефект мас і енергія зв’язку атомного ядра",
@@ -986,14 +988,69 @@
     "difficulty": 1.8,
     "latex": "\\Delta m = Z m_p + (A - Z) m_n - M_{\\text{я}}, \\quad E_{\\text{зв}} = \\Delta m \\cdot c^2",
     "lhs": "E_{\\text{зв}}",
-    "rhsTokens": ["\\Delta m", "\\cdot", "c^2"],
+    "rhsTokens": [
+      "\\Delta m",
+      "\\cdot",
+      "c^2"
+    ],
     "wrongLatex": "E_{\\text{зв}} = \\Delta m c^2+1\\,\\text{Дж}",
     "errorHint": "Для зв’язаного ядра енергія зв’язку невід’ємна; для одного нуклона дефект мас дорівнює нулю. За вказаних умов правильна залежність не містить додаткового ненульового доданка з указаною одиницею.",
     "detectiveClue": "Обчислення енергії, необхідної для повного розщеплення ядра на протони й нейтрони.",
-    "alchemistIngredients": ["\\Delta m", "c^2"],
-    "variables": [{"symbol": "\\Delta m", "name": "Дефект маси ядра", "unit": "кг"}, {"symbol": "Z", "name": "Кількість протонів", "unit": "безрозм."}, {"symbol": "A", "name": "Кількість нуклонів", "unit": "безрозм."}, {"symbol": "m_p", "name": "Маса протона", "unit": "кг"}, {"symbol": "m_n", "name": "Маса нейтрона", "unit": "кг"}, {"symbol": "M_{\\text{я}}", "name": "Маса ядра", "unit": "кг"}, {"symbol": "E_{\\text{зв}}", "name": "Енергія зв’язку ядра", "unit": "Дж"}, {"symbol": "c", "name": "Швидкість світла у вакуумі", "unit": "м/с"}],
+    "alchemistIngredients": [
+      "\\Delta m",
+      "c^2"
+    ],
+    "variables": [
+      {
+        "symbol": "\\Delta m",
+        "name": "Дефект маси ядра",
+        "unit": "кг"
+      },
+      {
+        "symbol": "Z",
+        "name": "Кількість протонів",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "A",
+        "name": "Кількість нуклонів",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "m_p",
+        "name": "Маса протона",
+        "unit": "кг"
+      },
+      {
+        "symbol": "m_n",
+        "name": "Маса нейтрона",
+        "unit": "кг"
+      },
+      {
+        "symbol": "M_{\\text{я}}",
+        "name": "Маса ядра",
+        "unit": "кг"
+      },
+      {
+        "symbol": "E_{\\text{зв}}",
+        "name": "Енергія зв’язку ядра",
+        "unit": "Дж"
+      },
+      {
+        "symbol": "c",
+        "name": "Швидкість світла у вакуумі",
+        "unit": "м/с"
+      }
+    ],
     "intuition": "Різниця мас при утворенні ядра виділяється у вигляді енергії Δm·c².",
-    "relation": {"kind": "equality", "connector": "=", "conditions": "A,Z\\in\\mathbb Z,\\;\\text{зв’язане ядро},\\;A\\ge Z\\ge0"}
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "A,Z\\in\\mathbb Z,\\;\\text{зв’язане ядро},\\;A\\ge Z\\ge0"
+    },
+    "rhsAliases": [
+      "\\Delta m c^2"
+    ]
   },
   {
     "id": "p-mkt-7",
@@ -2707,12 +2764,17 @@
     ],
     "intuition": "Зміна енергії спокою системи дорівнює зміні її інваріантної маси, помноженій на квадрат швидкості світла; знак зміни визначається кінцевим мінус початковий стан.",
     "sources": [
-      "nmt-physics-sheet-2026", "mon-physics-10-11"],
+      "nmt-physics-sheet-2026",
+      "mon-physics-10-11"
+    ],
     "relation": {
       "kind": "equality",
       "connector": "=",
       "conditions": "\\Delta m=m_2-m_1"
-    }
+    },
+    "rhsAliases": [
+      "\\Delta m \\cdot c^2"
+    ]
   },
   {
     "id": "p-mkt-19",

@@ -562,3 +562,16 @@ test('vector error choices contradict the zero vector even at rest', () => {
   assert.equal(Math.hypot(0, 0, 0), 0);
   assert.notEqual(Math.hypot(0, 0, 0), 1);
 });
+
+test('mass-energy fragments exclude equivalent multiplication forms across seeds and pools', () => {
+  const cards = [FORMULA_MAP['p-rq-6'], FORMULA_MAP['p-rq-12']];
+  const canonical = (s: string) => s.replace(/\s|\\cdot/g, '');
+  for (const card of cards) {
+    assert.ok(card.rhsAliases?.some(alias => canonical(alias) === canonical(card.rhsTokens.join(' '))));
+    for (const pool of [cards, ALL_FORMULAS]) for (let seed = 1; seed <= 211; seed++) {
+      const task = buildFormulaTask('terminal_patch', card, pool, createRng(seed), 0);
+      const matches = task.options!.filter(option => canonical(option.label) === canonical(card.rhsTokens.join(' ')));
+      assert.equal(matches.length, 1, `${card.id}: seed ${seed}`);
+    }
+  }
+});

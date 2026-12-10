@@ -492,3 +492,8 @@ The independent radical-value oracle also sweeps every catalog target whose
 result is a supported literal number (49 at this revision) over 50 fixed
 seeds. This additional numerical check does not interpret general symbolic
 answers and does not close the catalog-wide equivalence audit.
+
+The energy-of-binding and rest-energy-change cards use different physical
+meanings for Δm, but their right-hand fragments Δm·c² and Δmc² are algebraic
+aliases. Their curated `rhsAliases` prevent both fragments appearing in the
+same terminal question; the complete statements remain separate cards.
