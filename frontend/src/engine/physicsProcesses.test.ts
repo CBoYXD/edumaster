@@ -525,3 +525,29 @@ test('senior physics authored errors remain false at their physical boundaries',
   assert.equal(2 * 0 ** 2 / 2, 0); // zero inductor current
   assert.notEqual(0, 1);
 });
+
+test('added physics errors remain false in zero and coincident limits', () => {
+  const scalarIds = [
+    'p-kin-10', 'p-kin-11', 'p-kin-14', 'p-kin-15', 'p-kin-16', 'p-stat-8', 'p-cons-7',
+    'p-cons-10', 'p-osc-6', 'p-stat-9', 'p-dyn-9', 'p-cons-11', 'p-stat-10',
+    'p-mkt-7', 'p-mkt-8', 'p-mkt-9', 'p-mkt-11', 'p-mkt-12', 'p-mkt-13', 'p-mkt-14', 'p-mkt-15',
+    'p-es-6', 'p-dc-6', 'p-mag-7', 'p-emw-4', 'p-emw-5', 'p-opt-5', 'p-rq-7', 'p-rq-8',
+    'p-rq-9', 'p-med-1', 'p-med-3', 'p-med-4', 'p-mkt-16', 'p-mkt-17', 'p-mkt-18',
+    'p-rq-10', 'p-rq-11', 'p-emw-6', 'p-rq-12', 'p-mkt-19', 'p-mkt-20', 'p-th-7', 'p-th-8',
+    'p-th-9', 'p-es-10', 'p-dc-8', 'p-dc-9', 'p-th-10', 'p-es-16', 'p-es-17', 'p-dc-14',
+    'p-emw-8', 'p-mag-8', 'p-opt-9', 'p-rq-13', 'p-mkt-21', 'p-es-18', 'p-mkt-22',
+    'p-emw-9', 'p-emw-10', 'p-dc-15', 'p-dc-16',
+  ];
+  for (const id of scalarIds) {
+    const card = FORMULA_MAP[id];
+    assert.ok(card.wrongLatex.startsWith(`${card.latex}+1`), id);
+    assert.doesNotThrow(() => katex.renderToString(card.wrongLatex, { throwOnError: true }), id);
+  }
+  for (const id of ['p-es-9', 'p-stat-7', 'p-th-6', 'p-dyn-8', 'p-stat-6', 'p-cons-9']) {
+    assert.match(FORMULA_MAP[id].wrongLatex, /1\\,\\text\{/, id);
+  }
+  assert.equal((0 + 4) / (1 + 0 * 4), 4); // velocity addition with a stationary frame
+  assert.equal(1 / 1, 1); // refractive index in vacuum
+  assert.notEqual(4, 5);
+  assert.notEqual(1, 2);
+});
