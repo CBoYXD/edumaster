@@ -218,9 +218,11 @@
         "measure-instruments",
         "simple-machines",
         "pressure-device-example",
-        "stroboscope-example"
+        "stroboscope-example",
+        "communicating-vessels-example",
+        "pulley-lever-example"
       ],
-      "open": "Pump, lock, communicating-vessel and additional experimental-data exercises remain open."
+      "open": "Pump operation and further experimental-data interpretation remain open."
     },
     {
       "section": "Mechanics",
@@ -601,9 +603,10 @@
         "p-dc-16"
       ],
       "conceptIds": [
-        "circuit-meters"
+        "circuit-meters",
+        "diode-graph-example"
       ],
-      "open": "Named apparatus, field diagrams, experiment planning and graph exercises remain open."
+      "open": "Field diagrams, apparatus, experiment planning and additional graph exercises remain open."
     },
     {
       "section": "Oscillations, waves and optics",
@@ -721,9 +724,10 @@
       "conceptIds": [
         "optics-rays",
         "optics-lens-signs",
-        "lens-ray-construction"
+        "lens-ray-construction",
+        "lens-calculation-example"
       ],
-      "open": "Full ray-construction exercises remain open."
+      "open": "Further ray-construction diagrams and exercises remain open."
     },
     {
       "section": "Oscillations, waves and optics",

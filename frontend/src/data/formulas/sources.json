@@ -540,6 +540,13 @@
       "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/9-2-sum-and-difference-identities",
       "status": "fetched",
       "checked": "Read 2026-12-10: sine difference identity and tangent as sine over cosine imply the cited tangent-difference relation where both cosines are nonzero."
+    },
+    {
+      "id": "openstax-semiconductor-diode",
+      "title": "OpenStax University Physics, Volume 3: Semiconductor Devices",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/9-7-semiconductor-devices",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: forward and reverse bias and the nonlinear diode current–voltage relation."
     }
   ]
 }

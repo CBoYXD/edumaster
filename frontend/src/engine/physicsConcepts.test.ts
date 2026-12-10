@@ -90,3 +90,11 @@ test('measurement and magnetic-direction examples retain the sign and aliasing c
   assert.match(body('stroboscope-example'), /цілому числу обертів.*перевіряють/);
   assert.match(body('magnetic-direction-example'), /праворуч.*вгору.*⊙.*негативного.*⊗.*паралельна.*нулю/);
 });
+
+test('worked devices, diode and lens explanations retain their physical assumptions', () => {
+  const body = (id: string) => concepts.find(concept => concept.id === id)?.body ?? '';
+  assert.match(body('communicating-vessels-example'), /однорідною.*зовнішні тиски різні/);
+  assert.match(body('pulley-lever-example'), /30 Н.*0,20 м.*20 Н.*0,30 м.*6 Н·м/);
+  assert.match(body('lens-calculation-example'), /d = 30 см.*f = \+15 см.*d = 5 см.*f = −10 см/);
+  assert.match(body('diode-graph-example'), /прямому.*зворотного.*не є омічним/);
+});
