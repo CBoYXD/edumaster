@@ -3347,5 +3347,495 @@
       "connector": "\\iff",
       "conditions": "a \\ge 0"
     }
+  },
+  {
+    "id": "m-trig-t5",
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення sin 0°",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\sin0 = 0",
+    "lhs": "\\sin0",
+    "rhsTokens": [
+      "0"
+    ],
+    "wrongLatex": "\\sin0 = 1",
+    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "detectiveClue": "Табличне значення sin 0°",
+    "alchemistIngredients": [
+      "0"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "sources": [
+      "nmt-ref-sheet",
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "m-trig-t6",
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення sin 45°",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\sin\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}",
+    "lhs": "\\sin\\frac{\\pi}{4}",
+    "rhsTokens": [
+      "\\frac{\\sqrt{2}}{2}"
+    ],
+    "wrongLatex": "\\sin\\frac{\\pi}{4} = \\frac12",
+    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "detectiveClue": "Табличне значення sin 45°",
+    "alchemistIngredients": [
+      "\\frac{\\sqrt{2}}{2}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "sources": [
+      "nmt-ref-sheet",
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "m-trig-t7",
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення sin 90°",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\sin\\frac{\\pi}{2} = 1",
+    "lhs": "\\sin\\frac{\\pi}{2}",
+    "rhsTokens": [
+      "1"
+    ],
+    "wrongLatex": "\\sin\\frac{\\pi}{2} = 0",
+    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "detectiveClue": "Табличне значення sin 90°",
+    "alchemistIngredients": [
+      "1"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "sources": [
+      "nmt-ref-sheet",
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "m-trig-t8",
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення cos 0°",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\cos0 = 1",
+    "lhs": "\\cos0",
+    "rhsTokens": [
+      "1"
+    ],
+    "wrongLatex": "\\cos0 = 0",
+    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "detectiveClue": "Табличне значення cos 0°",
+    "alchemistIngredients": [
+      "1"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "sources": [
+      "nmt-ref-sheet",
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "m-trig-t9",
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення cos 30°",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\cos\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{2}",
+    "lhs": "\\cos\\frac{\\pi}{6}",
+    "rhsTokens": [
+      "\\frac{\\sqrt{3}}{2}"
+    ],
+    "wrongLatex": "\\cos\\frac{\\pi}{6} = \\frac12",
+    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "detectiveClue": "Табличне значення cos 30°",
+    "alchemistIngredients": [
+      "\\frac{\\sqrt{3}}{2}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "sources": [
+      "nmt-ref-sheet",
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "m-trig-t10",
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення cos 45°",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\cos\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}",
+    "lhs": "\\cos\\frac{\\pi}{4}",
+    "rhsTokens": [
+      "\\frac{\\sqrt{2}}{2}"
+    ],
+    "wrongLatex": "\\cos\\frac{\\pi}{4} = \\frac12",
+    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "detectiveClue": "Табличне значення cos 45°",
+    "alchemistIngredients": [
+      "\\frac{\\sqrt{2}}{2}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "sources": [
+      "nmt-ref-sheet",
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "m-trig-t11",
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення cos 90°",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\cos\\frac{\\pi}{2} = 0",
+    "lhs": "\\cos\\frac{\\pi}{2}",
+    "rhsTokens": [
+      "0"
+    ],
+    "wrongLatex": "\\cos\\frac{\\pi}{2} = 1",
+    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "detectiveClue": "Табличне значення cos 90°",
+    "alchemistIngredients": [
+      "0"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "sources": [
+      "nmt-ref-sheet",
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "m-trig-t12",
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення tg 0°",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\tan0 = 0",
+    "lhs": "\\tan0",
+    "rhsTokens": [
+      "0"
+    ],
+    "wrongLatex": "\\tan0 = 1",
+    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "detectiveClue": "Табличне значення tg 0°",
+    "alchemistIngredients": [
+      "0"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "sources": [
+      "nmt-ref-sheet",
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "m-trig-t13",
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення tg 30°",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\tan\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{3}",
+    "lhs": "\\tan\\frac{\\pi}{6}",
+    "rhsTokens": [
+      "\\frac{\\sqrt{3}}{3}"
+    ],
+    "wrongLatex": "\\tan\\frac{\\pi}{6} = 1",
+    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "detectiveClue": "Табличне значення tg 30°",
+    "alchemistIngredients": [
+      "\\frac{\\sqrt{3}}{3}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "sources": [
+      "nmt-ref-sheet",
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "m-trig-t14",
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення tg 60°",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\tan\\frac{\\pi}{3} = \\sqrt{3}",
+    "lhs": "\\tan\\frac{\\pi}{3}",
+    "rhsTokens": [
+      "\\sqrt{3}"
+    ],
+    "wrongLatex": "\\tan\\frac{\\pi}{3} = 1",
+    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "detectiveClue": "Табличне значення tg 60°",
+    "alchemistIngredients": [
+      "\\sqrt{3}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "sources": [
+      "nmt-ref-sheet",
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "m-trig-t15",
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення ctg 30°",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\cot\\frac{\\pi}{6} = \\sqrt{3}",
+    "lhs": "\\cot\\frac{\\pi}{6}",
+    "rhsTokens": [
+      "\\sqrt{3}"
+    ],
+    "wrongLatex": "\\cot\\frac{\\pi}{6} = 1",
+    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "detectiveClue": "Табличне значення ctg 30°",
+    "alchemistIngredients": [
+      "\\sqrt{3}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "sources": [
+      "nmt-ref-sheet",
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "m-trig-t16",
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення ctg 45°",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\cot\\frac{\\pi}{4} = 1",
+    "lhs": "\\cot\\frac{\\pi}{4}",
+    "rhsTokens": [
+      "1"
+    ],
+    "wrongLatex": "\\cot\\frac{\\pi}{4} = 0",
+    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "detectiveClue": "Табличне значення ctg 45°",
+    "alchemistIngredients": [
+      "1"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "sources": [
+      "nmt-ref-sheet",
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "m-trig-t17",
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення ctg 60°",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\cot\\frac{\\pi}{3} = \\frac{\\sqrt{3}}{3}",
+    "lhs": "\\cot\\frac{\\pi}{3}",
+    "rhsTokens": [
+      "\\frac{\\sqrt{3}}{3}"
+    ],
+    "wrongLatex": "\\cot\\frac{\\pi}{3} = 1",
+    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "detectiveClue": "Табличне значення ctg 60°",
+    "alchemistIngredients": [
+      "\\frac{\\sqrt{3}}{3}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "sources": [
+      "nmt-ref-sheet",
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "m-trig-t18",
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення ctg 90°",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\cot\\frac{\\pi}{2} = 0",
+    "lhs": "\\cot\\frac{\\pi}{2}",
+    "rhsTokens": [
+      "0"
+    ],
+    "wrongLatex": "\\cot\\frac{\\pi}{2} = 1",
+    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "detectiveClue": "Табличне значення ctg 90°",
+    "alchemistIngredients": [
+      "0"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "sources": [
+      "nmt-ref-sheet",
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
   }
 ]

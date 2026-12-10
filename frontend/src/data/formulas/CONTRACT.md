@@ -73,23 +73,22 @@ grade placement of every step-2 card is unverified too.
   tangents or transformations. Those sections are matched by topic, not by the sheet.
 - Diagrams (space figures and sections, the frequency chart) have no card type. Their description is
   in `intuition`.
-- The sheet's trig value table has 24 cells; `m-trig-t1`–`t4` cover four of them.
+- At step 3 only four special-angle values had cards; later additions cover all 18 defined cells of the five-angle physics sheet, with its two undefined cells explained as concepts.
 
 ## Physics handoff (step 3 → physics-and-integration stage)
 
 - The token/LaTeX mismatches on `p-dc-4`, `p-opt-2`, `p-rq-3`, `p-rq-5` and `p-ext-7`
   have been corrected. `ledger.openValidationIssues` is empty; this validator does not establish
   scientific correctness or complete coverage.
-- None of the 78 physics cards has a `sources` field yet. `mathAdvanced.test.ts` filters to math and
-  does not check physics.
+- At the step-3 handoff, none of the 78 physics cards had a `sources` field. Later source links are recorded below; `mathAdvanced.test.ts` still filters to math.
 - `ledger.physicsHandoff` lists what the physics stage inherits.
 
 ## Partial physics corrections; integration remains open
 
-Some inherited physics records now state the relevant signs and restrictions, and the three grade
-changes are recorded in `ledger.gradeChanges`. `physicsCorrections.test.ts` checks rendering and
-propagation of the revised conditions and feedback. No new physics cards were added. The 78 physics
-cards still need individual source audits and source links, the missing school and NMT outcomes
+At the partial-corrections checkpoint, some inherited physics records stated the relevant signs and restrictions, and the three grade
+changes were recorded in `ledger.gradeChanges`. `physicsCorrections.test.ts` checks rendering and
+propagation of the revised conditions and feedback. No new physics cards were added in that checkpoint. The 78 physics
+cards still need individual explanatory, condition and grade audits, the missing school and NMT outcomes
 still need cards or documented non-formula treatments, and the whole-catalog equivalence and
 browser evidence required for integration have not been completed. The existing open physics
 coverage entry remains open. Mechanical pendulums are assigned to grade 10 under the adopted audit
@@ -302,3 +301,8 @@ resolution, absolute error against a known true value, and relative uncertainty;
 the latter two are distinct concepts. Dedicated prefix-conversion exercises
 remain open. The new topic is included in the dynamically generated physics
 preset and has cards, so it is not an empty chapter.
+
+The two NMT reference sheets' special-angle table now has all 18 defined
+numeric cells as cards (`m-trig-t1`–`m-trig-t18`). The undefined tangent at
+90° and cotangent at 0° are stated as concepts in the trigonometry topic
+rather than represented as numeric formulas.

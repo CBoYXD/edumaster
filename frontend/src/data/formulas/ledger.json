@@ -1932,6 +1932,31 @@
         "m-vec-9"
       ],
       "note": "Each card has resolvable sources (mathAdvanced.test.ts) and validates clean (formulaContract.test.ts). The row names the topic group only; per-card claims are in fixed[] and gradeChanges[]."
+    },
+    {
+      "row": "Physics and mathematics reference-sheet special-angle numeric values",
+      "status": "covered",
+      "cardIds": [
+        "m-trig-t1",
+        "m-trig-t2",
+        "m-trig-t3",
+        "m-trig-t4",
+        "m-trig-t5",
+        "m-trig-t6",
+        "m-trig-t7",
+        "m-trig-t8",
+        "m-trig-t9",
+        "m-trig-t10",
+        "m-trig-t11",
+        "m-trig-t12",
+        "m-trig-t13",
+        "m-trig-t14",
+        "m-trig-t15",
+        "m-trig-t16",
+        "m-trig-t17",
+        "m-trig-t18"
+      ],
+      "note": "The 18 defined numeric cells for 0°, 30°, 45°, 60°, 90° are represented; tan 90° and cot 0° are undefined and explained in the topic description."
     }
   ],
   "closedCoverage": [
