@@ -729,6 +729,20 @@
       "url": "https://openstax.org/books/physics/pages/4-2-newtons-first-law-of-motion-inertia",
       "status": "fetched",
       "checked": "Read 2026-12-10: inertia, inertial frames and relation to mass."
+    },
+    {
+      "id": "nasa-moon-periods",
+      "title": "NASA Science: Top Moon Questions",
+      "url": "https://science.nasa.gov/moon/top-moon-questions/",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: lunar orbital and phase periods."
+    },
+    {
+      "id": "nasa-earth-motion",
+      "title": "NASA Science: Reference Systems",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter2-1/",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: Earth rotation relative to the Sun and orbital period."
     }
   ]
 }

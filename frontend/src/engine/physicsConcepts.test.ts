@@ -178,3 +178,10 @@ test('inertia explanation identifies the inertial frame and transport safety', (
   assert.match(body, /нульовою рівнодійною/);
   assert.match(body, /ремінь безпеки/);
 });
+
+test('Earth–Moon example distinguishes sidereal and phase periods', () => {
+  const body = concepts.find(c => c.id === 'earth-moon-motion')!.body;
+  assert.match(body, /27,3 доби відносно далеких зір/);
+  assert.match(body, /29,5 доби/);
+  assert.match(body, /системи відліку/);
+});

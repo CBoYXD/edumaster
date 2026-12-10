@@ -110,6 +110,23 @@
         21
       ],
       "source": "mon-physics-7-9",
+      "outcome": "Earth and Moon as examples of relative periodic motion",
+      "cardIds": [
+        "p-kin-14",
+        "p-kin-15"
+      ],
+      "conceptIds": [
+        "earth-moon-motion"
+      ]
+    },
+    {
+      "grade": 7,
+      "section": "Motion, path and oscillation basics",
+      "pdfPages": [
+        20,
+        21
+      ],
+      "source": "mon-physics-7-9",
       "outcome": "Uniform circular motion, period and frequency",
       "cardIds": [
         "p-kin-14",
