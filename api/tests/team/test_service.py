@@ -190,9 +190,10 @@ def test_match_waits_until_every_seat_is_ready_and_connected() -> None:
     service.set_ready(store, 'u2', True, NOW)
     assert host.status is Status.WAITING  # ready, but its connection is down
 
-    service.reconnect(store, 'u2')
-    service.set_ready(store, 'u2', True, NOW)
+    # The last seat returns with everyone ready: the match starts on reconnect, not on the next ready tap.
+    service.reconnect(store, 'u2', NOW)
     assert host.status is Status.PLAYING
+    assert host.round is not None and host.round.index == 0
 
 
 def test_switching_team_needs_room_capacity_and_clears_readiness() -> None:
@@ -281,7 +282,7 @@ def test_reconnect_within_grace_keeps_the_same_slot_and_round() -> None:
     match = start_duel(store)
     round_id = match.round.id
     service.disconnect(store, 'u1')
-    service.reconnect(store, 'u1')
+    service.reconnect(store, 'u1', NOW)
     assert match.seat_of('u1').connected is True
     assert match.round.id == round_id
     service.on_grace_expired(store, match.room_code, 'u1')
@@ -353,6 +354,22 @@ def test_points_are_server_derived_from_the_clock() -> None:
     service.answer(store, 'u2', round_.id, wrong_choice(match), NOW)
     assert match.seat_of('u1').score == c.BASE_POINTS + c.SPEED_BONUS_MAX
     assert match.seat_of('u2').score == 0
+
+
+def test_points_join_the_score_only_at_reveal() -> None:
+    """Before the reveal every published score is the previous round's total, whatever was answered."""
+    store = Store()
+    match = start_duel(store)
+    round_ = match.round
+    assert round_ is not None
+    service.answer(store, 'u1', round_.id, round_.correct_choice_id, NOW)
+    assert match.seat_of('u1').score == 0
+    assert match.team_score('alpha') == 0
+    assert round_.answers['u1'].points > 0  # the points are recorded, just not yet counted
+    service.answer(store, 'u2', round_.id, wrong_choice(match), NOW)
+    assert round_.revealed
+    assert match.seat_of('u1').score == round_.answers['u1'].points
+    assert match.team_score('alpha') == round_.answers['u1'].points
 
 
 def test_speed_bonus_is_linear_and_bounded() -> None:

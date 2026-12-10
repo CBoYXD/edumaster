@@ -96,7 +96,9 @@ class Player:
 
 @pytest.fixture
 def fast_clock(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(c, 'ROUND_MS', 1000)
+    # A round closes when both seats answer, so this limit never ends a round here. It is long enough that a
+    # loaded machine or a slow command cannot close one by wall-clock timing; deadline tests set their own.
+    monkeypatch.setattr(c, 'ROUND_MS', 20_000)
     monkeypatch.setattr(c, 'REVEAL_MS', 20)
     monkeypatch.setattr(c, 'RECONNECT_GRACE_MS', 60_000)
 
@@ -329,7 +331,7 @@ async def test_duplicate_answers_from_one_seat_count_once(
     fast_clock: None, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
 ) -> None:
     hub = new_hub()
-    a, _, code = await duel(hub, sessionmaker)
+    a, b, code = await duel(hub, sessionmaker)
     current = await open_round(hub.store, code, 0)
     command = SubmitAnswer(round_id=current.id, choice_id=current.correct_choice_id)
     await asyncio.gather(a.send(command), a.send(command), a.send(command))
@@ -337,7 +339,33 @@ async def test_duplicate_answers_from_one_seat_count_once(
     points = current.answers[a.user_id].points
     assert points >= c.BASE_POINTS
     a_seat = a.view()['youSeatIndex']
+    assert a.view()['seats'][a_seat]['score'] == 0  # counted at reveal, not when the answer lands
+    await b.send(SubmitAnswer(round_id=current.id, choice_id=choice_for(current, correct=False)))
     assert a.view()['seats'][a_seat]['score'] == points
+
+
+async def test_live_scores_stay_at_the_previous_total_until_the_round_reveals(
+    fast_clock: None, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
+) -> None:
+    """Each seat's wire view: live scores exclude an open round's points until it reveals."""
+    hub = new_hub()
+    a, b, code = await duel(hub, sessionmaker)
+    current = await open_round(hub.store, code, 0)
+    await a.send(SubmitAnswer(round_id=current.id, choice_id=current.correct_choice_id))
+    for viewer in (a, b):
+        open_view = viewer.view()
+        assert [seat['score'] for seat in open_view['seats']] == [0, 0]
+        assert [team['score'] for team in open_view['teams']] == [0, 0]
+
+    await b.send(SubmitAnswer(round_id=current.id, choice_id=choice_for(current, correct=False)))
+    a_seat = a.view()['youSeatIndex']
+    for viewer in (a, b):
+        revealed = viewer.view()
+        assert revealed['round']['revealed'] is True
+        assert revealed['seats'][a_seat]['score'] == current.answers[a.user_id].points > 0
+        a_team = revealed['seats'][a_seat]['teamId']
+        team = next(team for team in revealed['teams'] if team['id'] == a_team)
+        assert team['score'] == revealed['seats'][a_seat]['score']
 
 
 async def test_voluntary_leave_during_play_cancels_unrated_and_clears_the_leaver(
@@ -477,6 +505,57 @@ async def test_reconnect_restores_the_same_slot_round_and_own_answer(
     assert b.view()['seats'][before['youSeatIndex']]['connected'] is True
 
 
+@pytest.mark.parametrize('origin', ['queue', 'friend'])
+async def test_last_ready_seat_returning_starts_the_match_at_once(
+    origin: str,
+    fast_clock: None,
+    new_hub: Callable[[], Hub],
+    sessionmaker: async_sessionmaker[AsyncSession],
+) -> None:
+    """A ready match waits while one seat is away; the seat's return starts it at once."""
+    hub = new_hub()
+    stays = await player(hub, sessionmaker, 'Альфа')
+    leaves_and_returns = await player(hub, sessionmaker, 'Бета')
+    if origin == 'queue':
+        await stays.send(QueueJoin(format='duel'))
+        await leaves_and_returns.send(QueueJoin(format='duel'))
+    else:
+        await stays.send(CreateRoom(format='duel'))
+        await leaves_and_returns.send(JoinRoom(code=stays.view()['roomCode']))
+    code = stays.view()['roomCode']
+
+    await leaves_and_returns.send(SetReady(ready=True))
+    await hub.close(leaves_and_returns.conn)
+    await stays.send(SetReady(ready=True))
+    assert stays.status() == 'waiting'  # ready, but one seat has no connection
+
+    leaves_and_returns.reconnect(hub)
+    await leaves_and_returns.hello()
+    assert stays.status() == 'playing'
+    assert leaves_and_returns.status() == 'playing'
+    assert leaves_and_returns.view()['round']['index'] == 0
+    assert code in hub.store.rooms
+
+
+async def test_failed_resume_lookup_closes_for_a_retry(
+    fast_clock: None,
+    monkeypatch: pytest.MonkeyPatch,
+    new_hub: Callable[[], Hub],
+    sessionmaker: async_sessionmaker[AsyncSession],
+) -> None:
+    hub = new_hub()
+    a = await player(hub, sessionmaker, 'Альфа')
+
+    async def broken(*args: object, **kwargs: object) -> None:
+        raise RuntimeError('database is down')
+
+    monkeypatch.setattr(hub_module, 'load_settled_battle', broken)
+    await a.send(Resume(room_code='ABCDEF', seed=7))
+    assert a.errors() == ['internal']
+    assert a.ws.closed_with == hub_module.WS_TRY_AGAIN
+    assert a.conn.closed is True
+
+
 async def test_grace_expiry_cancels_the_match_unrated(
     fast_clock: None,
     monkeypatch: pytest.MonkeyPatch,
@@ -516,7 +595,9 @@ async def test_grace_expiry_during_settlement_does_not_settle_twice(
     await play_match(a, b, hub.store, code)
     await until(lambda: a.status() == 'settling')
     await hub.close(a.conn)
-    await asyncio.sleep(0.15)  # several grace periods pass while the write is in flight
+    grace_key = f'grace:{a.user_id}'
+    # Wait for this seat's grace timer to fire (it removes its own key), not for a fixed delay.
+    await until(lambda: grace_key not in hub.store.rooms[code].tasks)
     assert len(calls) == 1
     assert b.status() == 'settling'
 

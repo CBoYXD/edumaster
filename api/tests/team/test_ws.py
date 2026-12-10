@@ -229,9 +229,10 @@ def test_storage_failure_fails_one_command_closed_and_keeps_the_socket(
         assert read_frame(ws, 'queue')['queue'] is not None
 
 
-def test_storage_failure_during_hello_keeps_the_socket_so_hello_can_be_retried(
+def test_storage_failure_during_hello_closes_with_a_retryable_code(
     client: TestClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    """An unverifiable session cannot restore a seat: close 1013 so the client reconnects."""
     token = register(client, 'Тест')
     with open_socket(client, token) as ws:
 
@@ -241,6 +242,11 @@ def test_storage_failure_during_hello_keeps_the_socket_so_hello_can_be_retried(
         monkeypatch.setattr(Hub, 'account', broken_lookup)
         ws.send_json({'type': 'hello'})
         assert read_frame(ws, 'error')['code'] == 'internal'
+        with pytest.raises(WebSocketDisconnect) as closed:
+            ws.receive_json()
+        assert closed.value.code == 1013
 
-        monkeypatch.undo()
-        hello(ws)
+    monkeypatch.undo()
+    with open_socket(client, token) as retry:
+        hello(retry)
+        assert read_frame(retry, 'battle')['battle'] is None

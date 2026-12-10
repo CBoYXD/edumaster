@@ -53,6 +53,7 @@ from src.team.schemas import battle_view, lost_battle_view, queue_view, stored_b
 logger = logging.getLogger(__name__)
 
 WS_POLICY_VIOLATION = 1008
+WS_TRY_AGAIN = 1013  # a transient server failure: the client reconnects and says hello again
 WS_REPLACED = 4000
 
 
@@ -92,6 +93,7 @@ class Connection:
         self.ws = ws
         self.token = token
         self.user_id: str | None = None
+        self.closed = False  # set once the server has asked the socket to close
 
     async def send_json(self, data: object) -> None:
         try:
@@ -103,6 +105,7 @@ class Connection:
         await self.send_json({'type': 'error', 'code': code, 'message': message})
 
     async def close(self, code: int) -> None:
+        self.closed = True
         try:
             await self.ws.close(code=code)
         except RuntimeError, WebSocketDisconnect:
@@ -135,7 +138,9 @@ class Hub:
         if previous is not None and previous is not conn:
             await previous.close(WS_REPLACED)
 
-        match = service.reconnect(self.store, account.user_id)
+        # Reattaching may start the match (the last seat back, everyone ready), so it runs before
+        # the state is sent.
+        match = service.reconnect(self.store, account.user_id, now_ms())
         if match is not None:
             self._cancel_grace(match.room_code, account.user_id)
         # Greet first, then this seat's own state; the other seats hear that it is back.
@@ -143,6 +148,7 @@ class Hub:
         await self._send_state(conn, account.user_id)
         if match is not None:
             await self._publish(match, skip=account.user_id)
+            self._arm(self._room(match))
 
     async def close(self, conn: Connection) -> None:
         user_id = conn.user_id
@@ -239,7 +245,15 @@ class Hub:
         if room is not None and room.match.seed == seed and room.match.seat_of(user_id) is not None:
             await conn.send_json(self._battle_message(room.match, user_id))
             return
-        settled = await load_settled_battle(self.sessionmaker, room_code, seed, UUID(user_id))
+        try:
+            settled = await load_settled_battle(self.sessionmaker, room_code, seed, UUID(user_id))
+        except Exception:
+            # Storage is unreadable: the client must not keep a stale view. Closing makes the client
+            # reconnect and resume.
+            logger.exception('Battle resume lookup failed for room %s', room_code)
+            await conn.error('internal', 'Внутрішня помилка сервера. Спробуйте ще раз.')
+            await conn.close(WS_TRY_AGAIN)
+            return
         if settled is not None:
             view = stored_battle_view(settled, room_code, seed, settled.format, user_id, now_ms())
             await conn.send_json({'type': 'battle', 'battle': view.model_dump(by_alias=True)})

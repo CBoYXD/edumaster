@@ -222,8 +222,7 @@ def set_ready(store: Store, user_id: str, ready: bool, now: int) -> Match:
     seat = match.seat_of(user_id)
     assert seat is not None  # presence and seats are kept in step
     seat.ready = ready
-    if _can_start(match):
-        start_match(match, now)
+    start_if_ready(match, now)
     return match
 
 
@@ -260,6 +259,14 @@ def start_match(match: Match, now: int) -> None:
     for seat in match.seats:
         seat.score = 0
     _start_round(match, 0, now)
+
+
+def start_if_ready(match: Match, now: int) -> bool:
+    """Starts the match when the roster and readiness rules hold. Returns whether it started."""
+    if not _can_start(match):
+        return False
+    start_match(match, now)
+    return True
 
 
 def leave(store: Store, user_id: str, now: int) -> Match | None:
@@ -310,7 +317,8 @@ def disconnect(store: Store, user_id: str) -> Match | None:
     return room.match
 
 
-def reconnect(store: Store, user_id: str) -> Match | None:
+def reconnect(store: Store, user_id: str, now: int) -> Match | None:
+    """Re-attaches a held seat. A waiting room whose last seat returns with everyone ready starts now."""
     presence = store.presence.get(user_id)
     if presence is None or presence.kind != 'room':
         return None
@@ -321,6 +329,7 @@ def reconnect(store: Store, user_id: str) -> Match | None:
     if seat is None:
         return None
     seat.connected = True
+    start_if_ready(room.match, now)
     return room.match
 
 
@@ -391,9 +400,6 @@ def answer(store: Store, user_id: str, round_id: str, choice_id: str, now: int) 
 
     correct = choice_id == current.correct_choice_id
     points = c.BASE_POINTS + round_bonus(current.deadline_ms - now) if correct else 0
-    seat = match.seat_of(user_id)
-    assert seat is not None
-    seat.score += points
     current.answers[user_id] = Answer(choice_id=choice_id, correct=correct, points=points)
     if len(current.answers) == len(match.seats):
         _end_round(match, now)
@@ -405,6 +411,9 @@ def _end_round(match: Match, now: int) -> None:
     for seat in match.seats:
         if seat.user_id not in current.answers:
             current.answers[seat.user_id] = Answer(choice_id=None, correct=False, points=0)
+    # Points count toward the seat score only at reveal, so live scores show the previous total until then.
+    for seat in match.seats:
+        seat.score += current.answers[seat.user_id].points
     current.reveal_until_ms = now + c.REVEAL_MS
     match.phase_seq += 1
 

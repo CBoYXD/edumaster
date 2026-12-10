@@ -82,6 +82,9 @@ export function BattleView({ battle, connection, syncedAt, error, actions }: Bat
             <span className="text-sm font-medium" style={{ color: team.colorHex }}>
               {team.name}
             </span>
+            {battle.format === 'team2v2' && you?.teamId === team.id && (
+              <span className="ml-2 text-xs text-stone-600">(ваша команда)</span>
+            )}
             <span className="ml-2 font-mono text-lg text-stone-900">{team.score}</span>
           </li>
         ))}
@@ -102,7 +105,8 @@ export function BattleView({ battle, connection, syncedAt, error, actions }: Bat
                 onClick={() => actions.submitAnswer(round.id, choice.id)}
                 className={`min-h-12 rounded-xl border-2 px-4 py-3 text-left transition disabled:cursor-not-allowed ${CHOICE_STYLE[choice.state]}`}
               >
-                <span className="text-base">{choice.label}</span>
+                <span className="block text-base">{choice.label}</span>
+                {choice.note && <span className="mt-1 block text-xs text-stone-700">{choice.note}</span>}
               </button>
             ))}
           </div>
@@ -122,6 +126,7 @@ export function BattleView({ battle, connection, syncedAt, error, actions }: Bat
               </p>
               <p className="text-xs text-stone-500">
                 {seat.tierName} · {seat.ratingPoints}
+                {seat.teamName !== null && ` · ${seat.teamName}`}
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-3 text-sm">

@@ -23,12 +23,16 @@ export interface ChoiceModel {
   label: string;
   state: ChoiceState;
   disabled: boolean;
+  /** Plain-text meaning of the state ("your answer", "correct answer"), so colour is never the only cue. */
+  note: string | null;
 }
 
 export interface SeatModel {
   key: string;
   name: string;
   teamId: BattleTeamId;
+  /** Team name in a two-versus-two battle; null in a duel, where teams are one seat each. */
+  teamName: string | null;
   tierName: string;
   ratingPoints: number;
   ready: boolean;
@@ -109,7 +113,10 @@ export function describeBattle(
   remainingMs: number | null,
 ): BattleScreen {
   const you = battle.youSeatIndex !== null ? battle.seats[battle.youSeatIndex] : undefined;
-  const seats = battle.seats.map((seat) => seatModel(seat));
+  const teamNames = new Map(battle.teams.map((team) => [team.id, team.name]));
+  const seats = battle.seats.map((seat) =>
+    seatModel(seat, battle.format === 'team2v2' ? (teamNames.get(seat.teamId) ?? null) : null),
+  );
   const choices = choiceModels(battle, connection, remainingMs);
   const base = {
     seats,
@@ -124,7 +131,11 @@ export function describeBattle(
     canToggleReady: battle.status === 'waiting' && you !== undefined && connection === 'open',
     readyLabel: you?.ready ? 'Скасувати готовність' : 'Я готовий',
     canSwitchTeam:
-      battle.status === 'waiting' && battle.format === 'team2v2' && you !== undefined && connection === 'open',
+      battle.status === 'waiting' &&
+      battle.format === 'team2v2' &&
+      you !== undefined &&
+      connection === 'open' &&
+      hasFreeSeatOnOtherTeam(battle, you.teamId),
     canRetry: battle.status === 'failed' && battle.settleRetryable && connection === 'open',
     canLeave: battle.status !== 'settling',
     leaveLabel: leaveLabel(battle.status),
@@ -142,11 +153,26 @@ export function describeBattle(
       };
     case 'playing': {
       const round = battle.round;
+      if (connection !== 'open') {
+        // No answer prompt without a live socket: a tap could not reach the server, so none is drawn.
+        return {
+          ...base,
+          tone: connection === 'closed' ? 'danger' : 'live',
+          title: connection === 'closed' ? 'Зв’язок із сервером розірвано' : 'Перепідключення…',
+          subtitle:
+            connection === 'closed'
+              ? 'Відповідь не приймається. Вийдіть з матчу, щоб повернутися до лобі.'
+              : 'Відповідь не приймається, поки немає зв’язку.',
+          choices: [],
+          canAnswer: false,
+          timerSeconds: null,
+        };
+      }
       return {
         ...base,
         tone: 'live',
         title: round ? `Питання ${round.index + 1} з ${round.total}` : 'Матч триває',
-        subtitle: offline || roundSubtitle(battle, remainingMs),
+        subtitle: roundSubtitle(battle, remainingMs),
         stem: round?.stem ?? null,
         roundLabel: round ? `Питання ${round.index + 1} з ${round.total}` : null,
         timerSeconds: remainingMs === null ? null : secondsOf(remainingMs),
@@ -194,11 +220,12 @@ export function canSubmitAnswer(battle: BattleView, connection: ConnectionState,
   return choiceModels(battle, connection, remainingMs).some((choice) => !choice.disabled);
 }
 
-function seatModel(seat: BattleSeat): SeatModel {
+function seatModel(seat: BattleSeat, teamName: string | null): SeatModel {
   return {
     key: `seat-${seat.seatIndex}`,
     name: seat.isYou ? `${seat.callsign} (ви)` : seat.callsign,
     teamId: seat.teamId,
+    teamName,
     tierName: seat.tierName,
     ratingPoints: seat.ratingPoints,
     ready: seat.ready,
@@ -207,6 +234,14 @@ function seatModel(seat: BattleSeat): SeatModel {
     isYou: seat.isYou,
     score: seat.score,
   };
+}
+
+/** Seats per team in the two-versus-two format; a team with no free seat cannot take a switch. */
+const TEAM2V2_SEATS_PER_TEAM = 2;
+
+function hasFreeSeatOnOtherTeam(battle: BattleView, myTeam: BattleTeamId): boolean {
+  const other = battle.teams.find((team) => team.id === otherTeam(myTeam));
+  return other !== undefined && other.seatCount < TEAM2V2_SEATS_PER_TEAM;
 }
 
 function choiceModels(
@@ -218,16 +253,27 @@ function choiceModels(
   if (battle.status !== 'playing' || !round) return [];
   const open = !round.revealed && round.myChoiceId === null && connection === 'open' && (remainingMs ?? 1) > 0;
   return round.choices.map((choice: BattleChoice) => {
+    const mine = choice.id === round.myChoiceId;
     let state: ChoiceState = 'open';
+    let note: string | null = null;
     if (round.revealed) {
-      if (choice.id === round.correctChoiceId) state = 'correct';
-      else if (choice.id === round.myChoiceId) state = 'wrong';
-      else state = 'locked';
-    } else if (choice.id === round.myChoiceId) {
+      if (choice.id === round.correctChoiceId) {
+        state = 'correct';
+        note = mine ? 'Правильно: ваша відповідь' : 'Правильна відповідь';
+      } else if (mine) {
+        state = 'wrong';
+        note = 'Ваша відповідь: неправильно';
+      } else {
+        state = 'locked';
+      }
+    } else if (mine) {
       state = 'picked';
+      note = 'Ваш вибір';
+    } else if (!open) {
+      state = 'locked'; // answered or out of time: the remaining options are shown dimmed, not as open
     }
     const disabled = state !== 'open' || !open;
-    return { id: choice.id, label: choice.label, state, disabled };
+    return { id: choice.id, label: choice.label, state, disabled, note };
   });
 }
 
@@ -289,7 +335,7 @@ function leaveLabel(status: BattleView['status']): string {
 }
 
 function reconnectingPrefix(connection: ConnectionState): string {
-  return connection === 'closed' ? '' : 'Перепідключення… ';
+  return connection === 'closed' ? 'Немає зв’язку. ' : 'Перепідключення… ';
 }
 
 function signed(value: number): string {

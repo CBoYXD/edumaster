@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { LogIn } from 'lucide-react';
-import type { BattleActions } from '../hooks/useBattleSocket';
+import type { BattleActions, QueueNotice } from '../hooks/useBattleSocket';
 import type { BattleFormat, BattleQueue } from '../types/battle';
 import type { PlayerProfile } from '../types/curriculum';
 import { useElapsed } from './battle/BattleView';
@@ -16,6 +16,7 @@ interface TeamLobbyViewProps {
   profile: PlayerProfile;
   connection: ConnectionState;
   queue: BattleQueue | null;
+  queueNotice: QueueNotice | null;
   syncedAt: number;
   error: string | null;
   actions: BattleActions;
@@ -24,12 +25,17 @@ interface TeamLobbyViewProps {
 
 const FORMATS: BattleFormat[] = ['duel', 'team2v2'];
 const ROOM_CODE_MAX = 8;
+const QUEUE_NOTICE_TEXT: Record<QueueNotice, string> = {
+  expired: 'Пошук завершився без суперника. Спробуйте ще раз.',
+  interrupted: 'Пошук перервано: зв’язок із сервером втрачено. Почніть пошук знову.',
+};
 
 /** Entry point for online battles: pick a format, then find a stranger, open a friend room, or join by code. */
 export function TeamLobbyView({
   profile,
   connection,
   queue,
+  queueNotice,
   syncedAt,
   error,
   actions,
@@ -75,6 +81,12 @@ export function TeamLobbyView({
           Ваш рейтинг: <span className="font-mono">{profile.onlineRatingPoints}</span> · {tier.name}
         </p>
       </header>
+
+      {queueNotice !== null && !searching && (
+        <p role="status" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-stone-800">
+          {QUEUE_NOTICE_TEXT[queueNotice]}
+        </p>
+      )}
 
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-2 text-sm font-medium text-stone-700">Формат</legend>
@@ -126,7 +138,7 @@ export function TeamLobbyView({
             className="min-h-14 rounded-2xl bg-stone-900 px-5 py-3 text-left text-white disabled:opacity-50"
           >
             <span className="block font-semibold">Знайти суперника</span>
-            <span className="block text-sm text-stone-300">Випадковий гравець вашого рівня</span>
+            <span className="block text-sm text-stone-300">Випадковий суперник із черги</span>
           </button>
           <button
             type="button"

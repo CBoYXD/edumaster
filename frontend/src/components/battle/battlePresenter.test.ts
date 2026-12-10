@@ -239,3 +239,77 @@ describe('timers and copy', () => {
     assert.equal(new Set(texts).size, reasons.length);
   });
 });
+
+describe('live connection and two-versus-two readability', () => {
+  test('without an open socket the round shows no answer prompt, and Leave still works', () => {
+    const playing = battle({ status: 'playing', round: round() });
+    for (const connection of ['closed', 'reconnecting'] as const) {
+      const screen = describeBattle(playing, connection, 3000);
+      assert.equal(screen.stem, null, connection);
+      assert.deepEqual(screen.choices, [], connection);
+      assert.equal(screen.canAnswer, false, connection);
+      assert.equal(screen.timerSeconds, null, connection);
+      assert.equal(screen.canLeave, true, connection);
+    }
+    assert.equal(describeBattle(playing, 'closed', 3000).tone, 'danger');
+    assert.match(describeBattle(playing, 'closed', 3000).title, /Зв’язок/);
+  });
+
+  test('a closed socket in the waiting room says there is no connection and offers no ready toggle', () => {
+    const waiting = describeBattle(battle(), 'closed', 1000);
+    assert.match(waiting.subtitle, /^Немає зв’язку\. /);
+    assert.equal(waiting.canToggleReady, false);
+  });
+
+  test('team switching needs a free seat on the other team', () => {
+    const full = battle({
+      format: 'team2v2',
+      teams: [
+        { ...TEAMS[0], seatCount: 2 },
+        { ...TEAMS[1], seatCount: 2 },
+      ],
+    });
+    assert.equal(describeBattle(full, 'open', 1000).canSwitchTeam, false);
+
+    const free = battle({
+      format: 'team2v2',
+      teams: [
+        { ...TEAMS[0], seatCount: 2 },
+        { ...TEAMS[1], seatCount: 1 },
+      ],
+    });
+    assert.equal(describeBattle(free, 'open', 1000).canSwitchTeam, true);
+  });
+
+  test('seats name their team only in a two-versus-two battle', () => {
+    const teamBattle = battle({ format: 'team2v2' });
+    assert.equal(describeBattle(teamBattle, 'open', 1000).seats[0]?.teamName, 'Команда Альфа');
+    assert.equal(describeBattle(teamBattle, 'open', 1000).seats[1]?.teamName, 'Команда Омега');
+    assert.equal(describeBattle(battle(), 'open', 1000).seats[0]?.teamName, null);
+  });
+
+  test('revealed answers say in words which option is correct and which was mine', () => {
+    const revealed = battle({
+      status: 'playing',
+      round: round({ revealed: true, correctChoiceId: 'c-a', myChoiceId: 'c-a' }),
+    });
+    const screen = describeBattle(revealed, 'open', null);
+    assert.equal(screen.choices.find((choice) => choice.id === 'c-a')?.note, 'Правильно: ваша відповідь');
+    assert.equal(screen.choices.find((choice) => choice.id === 'c-b')?.note, null);
+
+    const wrong = battle({
+      status: 'playing',
+      round: round({ revealed: true, correctChoiceId: 'c-a', myChoiceId: 'c-b' }),
+    });
+    const wrongScreen = describeBattle(wrong, 'open', null);
+    assert.equal(wrongScreen.choices.find((choice) => choice.id === 'c-a')?.note, 'Правильна відповідь');
+    assert.equal(wrongScreen.choices.find((choice) => choice.id === 'c-b')?.note, 'Ваша відповідь: неправильно');
+  });
+
+  test('after my pick the other options are dimmed, not drawn as open', () => {
+    const picked = battle({ status: 'playing', round: round({ myChoiceId: 'c-b' }) });
+    const screen = describeBattle(picked, 'open', 3000);
+    assert.equal(screen.choices.find((choice) => choice.id === 'c-a')?.state, 'locked');
+    assert.equal(screen.choices.find((choice) => choice.id === 'c-b')?.note, 'Ваш вибір');
+  });
+});

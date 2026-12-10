@@ -11,7 +11,7 @@ from starlette.websockets import WebSocketDisconnect
 
 from src.auth.service import SESSION_COOKIE
 from src.config import get_settings
-from src.team.hub import WS_POLICY_VIOLATION, Account, Connection, Hub
+from src.team.hub import WS_POLICY_VIOLATION, WS_TRY_AGAIN, Account, Connection, Hub
 from src.team.protocol import Hello, ProtocolError, parse_client_message
 
 WS_MESSAGE_TOO_BIG = 1009
@@ -48,7 +48,10 @@ async def _dispatch(hub: Hub, conn: Connection, command: object) -> bool:
     if isinstance(command, Hello):
         ok, account = await _account_or_none(hub, conn)
         if not ok:
-            return True
+            # The session could not be verified, so the seat cannot be restored on this socket. Close with a
+            # retryable code: the client reconnects with backoff and says hello again.
+            await conn.close(WS_TRY_AGAIN)
+            return False
         if account is None:
             await conn.error('auth_required', 'Потрібен вхід в акаунт, щоб грати онлайн.')
             await conn.close(WS_POLICY_VIOLATION)
@@ -66,7 +69,7 @@ async def _dispatch(hub: Hub, conn: Connection, command: object) -> bool:
         await conn.close(WS_POLICY_VIOLATION)
         return False
     await hub.handle(conn, account, command)  # type: ignore[arg-type]
-    return True
+    return not conn.closed
 
 
 @router.websocket('/ws/team')

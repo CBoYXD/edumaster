@@ -69,6 +69,16 @@ function FormulariumApp() {
   const { battle } = battleSocket;
   const refreshedBattleRef = useRef<string | null>(null);
 
+  // A battle is shown on the team tab. When a new battle appears (a match formed, a friend room joined, a resume),
+  // bring the player there; afterwards the tabs stay free and returning to the team tab restores the battle.
+  // Adjusted during render (React's "storing information from previous renders"), so the switch lands in the same pass.
+  const battleRoomCode = battle?.roomCode ?? null;
+  const [shownBattleRoom, setShownBattleRoom] = useState<string | null>(null);
+  if (battleRoomCode !== shownBattleRoom) {
+    setShownBattleRoom(battleRoomCode);
+    if (battleRoomCode !== null) setActiveTab('team');
+  }
+
   // A finished, rated battle changes the signed-in player's online rating: refresh the account once per match.
   useEffect(() => {
     if (!battle || battle.status !== 'finished' || !battle.result) return;
@@ -146,8 +156,8 @@ function FormulariumApp() {
       );
     }
 
-    // A live battle takes over the body until it is left; the tabs stay usable underneath.
-    if (battle) {
+    // A live battle is shown on the team tab until it is left; the other tabs render their own content.
+    if (battle && activeTab === 'team') {
       return (
         <BattleView
           battle={battle}
@@ -197,6 +207,7 @@ function FormulariumApp() {
             profile={profile}
             connection={battleSocket.connection}
             queue={battleSocket.queue}
+            queueNotice={battleSocket.queueNotice}
             syncedAt={battleSocket.syncedAt}
             error={battleSocket.error}
             actions={battleSocket.actions}

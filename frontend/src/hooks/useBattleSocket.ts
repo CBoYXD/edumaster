@@ -10,14 +10,21 @@ import type {
 } from '../types/battle';
 
 const CONNECTION_ERROR = 'Не вдалося підключитися до сервера. Перевірте з’єднання.';
+const SESSION_ENDED_MESSAGE = 'Сесію завершено. Увійдіть знову, щоб продовжити.';
 const RESUME_KEY = 'formulariumBattleResume';
-/** Bounded reconnect: four attempts, then the socket stays closed until the player retries. */
+/**
+ * Reconnect backoff. The delay grows to the last entry and stays there: while the page is signed in the socket keeps
+ * retrying, so a battle held on the server is picked up again after an outage instead of being left stale.
+ */
 const RECONNECT_DELAYS_MS = [1000, 2000, 4000, 8000];
 /** Close code the server uses for a refused session (see api/src/team/ws.py). */
 const CLOSE_SESSION_REFUSED = 1008;
 /** Close code for a socket superseded by a newer one for the same account. Reconnecting would only supersede it back. */
 const CLOSE_REPLACED = 4000;
 const REPLACED_MESSAGE = 'Гра відкрита в іншій вкладці. Оновіть сторінку, щоб продовжити тут.';
+
+/** Why a search for an opponent ended without the player cancelling it. */
+export type QueueNotice = 'expired' | 'interrupted';
 
 interface ResumeTicket {
   roomCode: string;
@@ -86,6 +93,7 @@ export interface BattleActions {
 export interface BattleSocket {
   battle: BattleView | null;
   queue: BattleQueue | null;
+  queueNotice: QueueNotice | null;
   connection: ConnectionState;
   error: string | null;
   /** Client time (ms) when the latest battle or queue frame arrived; with the server's deadlines it gives countdowns. */
@@ -95,12 +103,13 @@ export interface BattleSocket {
 
 /**
  * The battle socket for a signed-in player. The server owns every state change; this hook keeps the latest view,
- * reconnects with a bounded backoff, and resumes an open battle after a reconnect. Frames from a superseded
- * socket are ignored, so a stale connection cannot overwrite the current view.
+ * reconnects with a capped backoff, and resumes an open battle after a reconnect. Frames from a superseded socket are
+ * ignored, so a stale connection cannot overwrite the current view.
  */
 export function useBattleSocket(enabled: boolean): BattleSocket {
   const [battle, setBattle] = useState<BattleView | null>(null);
   const [queue, setQueue] = useState<BattleQueue | null>(null);
+  const [queueNotice, setQueueNotice] = useState<QueueNotice | null>(null);
   const [connection, setConnection] = useState<ConnectionState>('idle');
   const [error, setError] = useState<string | null>(null);
   const [syncedAt, setSyncedAt] = useState(0);
@@ -111,7 +120,10 @@ export function useBattleSocket(enabled: boolean): BattleSocket {
   const timerRef = useRef<number | null>(null);
   const wantedRef = useRef(false);
   const helloPendingRef = useRef(false);
+  // A leave pressed while no socket was open. It is sent on the next hello, before any state is shown again.
+  const pendingLeaveRef = useRef(false);
   const battleRef = useRef<BattleView | null>(null);
+  const queueRef = useRef<BattleQueue | null>(null);
   const connectRef = useRef<() => void>(() => undefined);
 
   const clearTimer = useCallback(() => {
@@ -121,9 +133,12 @@ export function useBattleSocket(enabled: boolean): BattleSocket {
     }
   }, []);
 
-  const send = useCallback((frame: ClientFrame) => {
+  /** Sends a frame if the socket is open. Returns false when nothing was sent, so the caller can say so. */
+  const send = useCallback((frame: ClientFrame): boolean => {
     const socket = socketRef.current;
-    if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(frame));
+    if (socket?.readyState !== WebSocket.OPEN) return false;
+    socket.send(JSON.stringify(frame));
+    return true;
   }, []);
 
   const applyBattle = useCallback((next: BattleView | null) => {
@@ -133,6 +148,20 @@ export function useBattleSocket(enabled: boolean): BattleSocket {
     setSyncedAt(Date.now());
     setError(null);
   }, []);
+
+  const applyQueue = useCallback((next: BattleQueue | null) => {
+    queueRef.current = next;
+    setQueue(next);
+  }, []);
+
+  /** Clears the held battle and search on this device. Used by Leave, which must work even without a connection. */
+  const dropLocal = useCallback(() => {
+    battleRef.current = null;
+    setBattle(null);
+    applyQueue(null);
+    setQueueNotice(null);
+    writeResume(null);
+  }, [applyQueue]);
 
   const handleFrame = useCallback(
     (frame: ServerFrame) => {
@@ -146,8 +175,16 @@ export function useBattleSocket(enabled: boolean): BattleSocket {
       const firstAfterHello = helloPendingRef.current;
       helloPendingRef.current = false;
 
+      if (firstAfterHello && pendingLeaveRef.current) {
+        pendingLeaveRef.current = false;
+        send({ type: 'leave_room' });
+        return;
+      }
+
       if (frame.type === 'queue') {
-        setQueue(frame.queue);
+        applyQueue(frame.queue);
+        if (frame.queue !== null) setQueueNotice(null);
+        else if (frame.reason === 'expired') setQueueNotice('expired');
         setSyncedAt(Date.now());
         setError(null);
         return;
@@ -160,10 +197,13 @@ export function useBattleSocket(enabled: boolean): BattleSocket {
           return;
         }
       }
-      if (frame.battle !== null) setQueue(null);
+      if (frame.battle !== null) {
+        applyQueue(null);
+        setQueueNotice(null);
+      }
       applyBattle(frame.battle);
     },
-    [applyBattle, send],
+    [applyBattle, applyQueue, send],
   );
 
   const connect = useCallback(() => {
@@ -202,10 +242,16 @@ export function useBattleSocket(enabled: boolean): BattleSocket {
         setConnection('closed');
         return;
       }
+      if (queueRef.current !== null) {
+        // The server drops a search when its socket closes, so the search is over; say so instead of going quiet.
+        applyQueue(null);
+        setQueueNotice('interrupted');
+      }
       if (event.code === CLOSE_SESSION_REFUSED) {
         // The session is gone: reconnecting would only be refused again.
         wantedRef.current = false;
         setConnection('closed');
+        setError(SESSION_ENDED_MESSAGE);
         return;
       }
       if (event.code === CLOSE_REPLACED) {
@@ -215,17 +261,12 @@ export function useBattleSocket(enabled: boolean): BattleSocket {
         setError(REPLACED_MESSAGE);
         return;
       }
-      if (attemptRef.current >= RECONNECT_DELAYS_MS.length) {
-        setConnection('closed');
-        setError(CONNECTION_ERROR);
-        return;
-      }
-      const delay = RECONNECT_DELAYS_MS[attemptRef.current] ?? RECONNECT_DELAYS_MS.at(-1) ?? 1000;
+      const delay = RECONNECT_DELAYS_MS[Math.min(attemptRef.current, RECONNECT_DELAYS_MS.length - 1)] ?? 1000;
       attemptRef.current += 1;
       setConnection('reconnecting');
       timerRef.current = window.setTimeout(() => connectRef.current(), delay);
     };
-  }, [clearTimer, handleFrame]);
+  }, [applyQueue, clearTimer, handleFrame]);
 
   useEffect(() => {
     connectRef.current = connect;
@@ -234,13 +275,15 @@ export function useBattleSocket(enabled: boolean): BattleSocket {
   useEffect(() => {
     if (!enabled) {
       wantedRef.current = false;
+      pendingLeaveRef.current = false;
       clearTimer();
       generationRef.current += 1;
       socketRef.current?.close();
       socketRef.current = null;
       battleRef.current = null;
       setBattle(null);
-      setQueue(null);
+      applyQueue(null);
+      setQueueNotice(null);
       setConnection('idle');
       setError(null);
       writeResume(null);
@@ -256,22 +299,36 @@ export function useBattleSocket(enabled: boolean): BattleSocket {
       socketRef.current?.close();
       socketRef.current = null;
     };
-  }, [enabled, connect, clearTimer]);
+  }, [enabled, connect, clearTimer, applyQueue]);
 
-  const actions = useMemo<BattleActions>(
-    () => ({
-      queueJoin: (format) => send({ type: 'queue_join', format }),
-      queueLeave: () => send({ type: 'queue_leave' }),
-      createRoom: (format) => send({ type: 'create_room', format }),
-      joinRoom: (roomCode) => send({ type: 'join_room', roomCode }),
-      switchTeam: (team) => send({ type: 'switch_team', team }),
-      setReady: (ready) => send({ type: 'set_ready', ready }),
-      leaveRoom: () => send({ type: 'leave_room' }),
-      submitAnswer: (roundId, choiceId) => send({ type: 'submit_answer', roundId, choiceId }),
-      retrySettlement: () => send({ type: 'retry_settlement' }),
-    }),
-    [send],
-  );
+  const actions = useMemo<BattleActions>(() => {
+    /** A command that needs the server. Without an open socket it is refused visibly, never dropped silently. */
+    const command = (frame: ClientFrame) => {
+      if (!send(frame)) setError(CONNECTION_ERROR);
+    };
+    return {
+      queueJoin: (format) => {
+        setQueueNotice(null);
+        command({ type: 'queue_join', format });
+      },
+      queueLeave: () => {
+        // Local first: the search is cancelled on this device at once, and the server hears about it when it can.
+        applyQueue(null);
+        setQueueNotice(null);
+        if (!send({ type: 'queue_leave' })) pendingLeaveRef.current = true;
+      },
+      createRoom: (format) => command({ type: 'create_room', format }),
+      joinRoom: (roomCode) => command({ type: 'join_room', roomCode }),
+      switchTeam: (team) => command({ type: 'switch_team', team }),
+      setReady: (ready) => command({ type: 'set_ready', ready }),
+      leaveRoom: () => {
+        dropLocal();
+        if (!send({ type: 'leave_room' })) pendingLeaveRef.current = true;
+      },
+      submitAnswer: (roundId, choiceId) => command({ type: 'submit_answer', roundId, choiceId }),
+      retrySettlement: () => command({ type: 'retry_settlement' }),
+    };
+  }, [applyQueue, dropLocal, send]);
 
-  return { battle, queue, connection, error, syncedAt, actions };
+  return { battle, queue, queueNotice, connection, error, syncedAt, actions };
 }
