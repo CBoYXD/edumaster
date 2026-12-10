@@ -96,7 +96,7 @@ coverage entry remains open. Mechanical pendulums are assigned to grade 10 under
 program; full-circuit current is in grade 11 in the standard physics program.
 The latter placement is listed in the [MON standard-level physics program](https://mon.gov.ua/static-objects/mon/sites/1/zagalna%20serednya/programy-10-11-klas/2018-2019/fizika-10-11-avtorskij-kolektiv-pid-kerivnicztvom-lokteva-vm.pdf),
 page 20 of the PDF. The [UCEQA 2026 physics reference sheet](https://testportal.gov.ua/wp-content/uploads/2026/01/Fizyka_dovidkovi-materialy_2026.pdf)
-remains to be mapped row by row.
+is now mapped in grouped rows on all four pages, with explicit open notes in `physics-sheet-coverage.json`.
 
 ## Known limits (step 2)
 
@@ -200,8 +200,8 @@ The NMT sheet's current-in-media block now has a dedicated `phy-media` topic:
 `p-med-1`–`p-med-4` cover drift speed, the linear temperature dependence of
 resistance, electrolysis mass and the electrochemical equivalent. The school
 program also requires explanations of carriers, discharges and the p–n
-junction; those non-formula outcomes remain open and are not represented as
-formula drills. The new topic is included by the existing subject preset, which
+junction; later explanations address these non-formula outcomes while related
+experimental work remains open. The new topic is included by the existing subject preset, which
 is generated from `TOPICS`.
 
 ## Additional physics relations: isoprocesses and radioactive decay
@@ -306,8 +306,7 @@ and saved progress are retained.
 `phy-measure` exposes the SI-prefix table as explanatory content rather than
 pretending that a table is one formula. `p-meas-1`–`p-meas-3` provide scale
 resolution, absolute error against a known true value, and relative uncertainty;
-the latter two are distinct concepts. Dedicated prefix-conversion exercises
-remain open. The new topic is included in the dynamically generated physics
+the latter two are distinct concepts. Later cards provide prefix-conversion exercises. The new topic is included in the dynamically generated physics
 preset and has cards, so it is not an empty chapter.
 
 The two NMT reference sheets' special-angle table now has all 18 defined
@@ -464,7 +463,9 @@ outcome has been audited; the parent sections retain their open notes.
 All 78 inherited physics cards now have explicit checks for the symbols in
 their variable rows, including units and signed quantities where applicable.
 The list is checked against the base IDs; variable coverage alone does not
-prove every physical condition, grade or distractor.
+prove every physical condition, grade or distractor. Added mechanics, thermal,
+electrical, wave and quantum cards now also identify their relation symbols and
+units; this does not certify their complete domains, grades or distractors.
 Magnetic flux, LC radiation and RMS heating explanations now state their
 geometry or comparison assumptions. The grating, full-circuit, Carnot and
 decay distractors were checked at zero-order, zero-EMF, equal-temperature
