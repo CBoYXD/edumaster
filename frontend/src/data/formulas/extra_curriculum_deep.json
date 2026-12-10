@@ -379,6 +379,7 @@
   },
   {
     "id": "p-ext-1",
+    "sources": ["openstax-velocities"],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Закон додавання швидкостей (Галілея)",
@@ -406,10 +407,12 @@
         "unit": "м/с"
       }
     ],
-    "intuition": "За течією модулі додаються, проти течії — віднімаються, поперек — √(v₁² + v₂²)."
+    "intuition": "За течією модулі додаються, проти течії — віднімаються, поперек — √(v₁² + v₂²).",
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{галілеєве додавання швидкостей відносно узгоджених систем відліку}"}
   },
   {
     "id": "p-ext-2",
+    "sources": ["openstax-elevator"],
     "subject": "physics",
     "topicId": "phy-dyn",
     "title": "Вага тіла при русі з вертикальним прискоренням",
@@ -449,6 +452,7 @@
   },
   {
     "id": "p-ext-3",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-cons",
     "title": "Закон збереження повної механічної енергії",
@@ -485,6 +489,7 @@
   },
   {
     "id": "p-ext-4",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-estat",
     "title": "Паралельне та послідовне з’єднання конденсаторів",
@@ -516,6 +521,7 @@
   },
   {
     "id": "p-ext-5",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-emw",
     "title": "Індуктивний та ємнісний опори в колі змінного струму",
@@ -549,6 +555,7 @@
   },
   {
     "id": "p-ext-6",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-opt",
     "title": "Граничний кут повного внутрішнього відбивання",
@@ -577,6 +584,7 @@
   },
   {
     "id": "p-ext-7",
+    "sources": ["openstax-relativity"],
     "subject": "physics",
     "topicId": "phy-rel-q",
     "title": "Релятивістський імпульс та уповільнення часу (СТВ)",
@@ -615,6 +623,7 @@
   },
   {
     "id": "p-ext-8",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-rel-q",
     "title": "Червона межа фотоефекту",

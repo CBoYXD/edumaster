@@ -39,3 +39,16 @@ test('process domains and decay limiting behavior are explicit', () => {
   assert.ok(Math.abs(Math.exp(-decayConstant * halfLife) - 0.5) < 1e-12);
   assert.equal(decayConstant * 0, 0);
 });
+
+test('every physics card links to a registered, retrieved primary-relation source', () => {
+  const physics = ALL_FORMULAS.filter(card => card.subject === 'physics');
+  assert.ok(physics.length >= 78);
+  for (const card of physics) {
+    assert.ok(card.sources?.length, card.id);
+    for (const id of card.sources) {
+      const source = sources.sources.find(item => item.id === id);
+      assert.ok(source, `${card.id}: ${id}`);
+      assert.notEqual(source.status, 'unverified', `${card.id}: ${id}`);
+    }
+  }
+});

@@ -1,6 +1,7 @@
 [
   {
     "id": "p-kin-1",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Швидкість рівномірного прямолінійного руху",
@@ -22,6 +23,7 @@
   },
   {
     "id": "p-kin-2",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Прискорення при рівноприскореному русі",
@@ -42,6 +44,7 @@
   },
   {
     "id": "p-kin-3",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Переміщення при рівноприскореному русі",
@@ -100,6 +103,7 @@
   },
   {
     "id": "p-kin-4",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Формула переміщення без часу",
@@ -122,6 +126,7 @@
   },
   {
     "id": "p-kin-5",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Переміщення через середню швидкість",
@@ -141,6 +146,7 @@
   },
   {
     "id": "p-kin-6",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Доцентрове прискорення",
@@ -169,6 +175,7 @@
   },
   {
     "id": "p-kin-7",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Зв’язок лінійної та кутової швидкості, періоду й частоти",
@@ -189,6 +196,7 @@
   },
   {
     "id": "p-kin-8",
+    "sources": ["openstax-freefall"],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Висота вільного падіння та швидкість при падінні",
@@ -230,6 +238,7 @@
   },
   {
     "id": "p-kin-9",
+    "sources": ["openstax-projectiles"],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Максимальна висота й дальність польоту тіла, кинутого під кутом α",
@@ -269,6 +278,7 @@
   },
   {
     "id": "p-dyn-1",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-dyn",
     "title": "Другий закон Ньютона",
@@ -290,6 +300,7 @@
   },
   {
     "id": "p-dyn-2",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-dyn",
     "title": "Сила тяжіння",
@@ -310,6 +321,7 @@
   },
   {
     "id": "p-dyn-3",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-dyn",
     "title": "Закон Гука (сила пружності)",
@@ -330,6 +342,7 @@
   },
   {
     "id": "p-dyn-4",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-dyn",
     "title": "Сила тертя ковзання",
@@ -350,6 +363,7 @@
   },
   {
     "id": "p-dyn-5",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-dyn",
     "title": "Закон всесвітнього тяжіння",
@@ -377,6 +391,7 @@
   },
   {
     "id": "p-dyn-6",
+    "sources": ["openstax-orbits"],
     "subject": "physics",
     "topicId": "phy-dyn",
     "title": "Перша космічна швидкість",
@@ -393,10 +408,12 @@
       { "symbol": "v_1", "name": "Перша космічна швидкість (для Землі ≈ 7,9 км/с)", "unit": "м/с" },
       { "symbol": "R", "name": "Радіус планети", "unit": "м" }
     ],
-    "intuition": "Прирівняйте силу тяжіння mg до доцентрової mv²/R."
+    "intuition": "Прирівняйте силу тяжіння mg до доцентрової mv²/R.",
+    "relation": {"kind": "equality", "connector": "=", "conditions": "R>0,\\; g=GM/R^2,\\; \\text{колова орбіта біля поверхні, без опору}"}
   },
   {
     "id": "p-stat-1",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-stat",
     "title": "Густина речовини",
@@ -418,6 +435,7 @@
   },
   {
     "id": "p-stat-2",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-stat",
     "title": "Момент сили та правило моментів",
@@ -438,6 +456,7 @@
   },
   {
     "id": "p-stat-3",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-stat",
     "title": "Тиск стовпа рідини (надлишковий)",
@@ -479,6 +498,7 @@
   },
   {
     "id": "p-stat-4",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-stat",
     "title": "Сила Архімеда (виштовхувальна сила)",
@@ -499,6 +519,7 @@
   },
   {
     "id": "p-stat-5",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-stat",
     "title": "Гідравлічний прес (закон Паскаля)",
@@ -519,6 +540,7 @@
   },
   {
     "id": "p-cons-1",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-cons",
     "title": "Імпульс тіла та імпульс сили",
@@ -558,6 +580,7 @@
   },
   {
     "id": "p-cons-2",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-cons",
     "title": "Механічна робота",
@@ -578,6 +601,7 @@
   },
   {
     "id": "p-cons-3",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-cons",
     "title": "Середня механічна потужність",
@@ -616,6 +640,7 @@
   },
   {
     "id": "p-cons-4",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-cons",
     "title": "Кінетична енергія",
@@ -643,6 +668,7 @@
   },
   {
     "id": "p-cons-5",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-cons",
     "title": "Потенціальна енергія (у полі тяжіння та пружини)",
@@ -663,6 +689,7 @@
   },
   {
     "id": "p-cons-6",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-cons",
     "title": "Коефіцієнт корисної дії (ККД) механізму",
@@ -697,6 +724,7 @@
   },
   {
     "id": "p-osc-1",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-osc",
     "title": "Зв’язок періоду, частоти та циклічної частоти",
@@ -718,6 +746,7 @@
   },
   {
     "id": "p-osc-2",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-osc",
     "title": "Період коливань математичного маятника",
@@ -768,6 +797,7 @@
   },
   {
     "id": "p-osc-3",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-osc",
     "title": "Період коливань пружинного маятника",
@@ -807,6 +837,7 @@
   },
   {
     "id": "p-osc-4",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-osc",
     "title": "Довжина хвилі",
@@ -828,6 +859,7 @@
   },
   {
     "id": "p-osc-5",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-osc",
     "title": "Максимальні швидкість і прискорення гармонічних коливань",

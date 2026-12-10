@@ -221,3 +221,18 @@ separate heat terms, charge conservation, field work, EMF and ideal
 series/parallel circuits and capacitors are represented by `p-mkt-19`–
 `p-mkt-20`, `p-th-7`–`p-th-9`, `p-es-9`–`p-es-14` and `p-dc-8`–
 `p-dc-13`. Conditions on source and circuit models remain part of each card.
+
+The inherited cards whose principal relations appear on the four rendered
+pages of the 2026 physics sheet now link to that sheet. This is evidence of
+matching the displayed relations, not an audit of each card's explanations,
+distractors, grade or full domain; those checks remain open. The sheet does not
+assign grades and omits many necessary conditions. The inherited cards without
+that source need another directly checked source.
+
+The eight remaining inherited physics relations have separate scientific
+source links in `sources.json`: free fall, projectiles, circular orbits,
+Coulomb's law in an idealized dielectric, parallel resistance, Galilean
+velocity addition, apparent weight and special relativity. Adding those links
+checks the primary relations only; individual explanatory, grade, distractor
+and domain audits remain open. The orbital, dielectric and Galilean cards now
+state additional model conditions.

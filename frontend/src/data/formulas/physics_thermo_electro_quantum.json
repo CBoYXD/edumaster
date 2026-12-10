@@ -1,6 +1,7 @@
 [
   {
     "id": "p-mkt-1",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-mkt",
     "title": "Кількість речовини та число молекул",
@@ -39,6 +40,7 @@
   },
   {
     "id": "p-mkt-2",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-mkt",
     "title": "Основне рівняння МКТ ідеального газу",
@@ -60,6 +62,7 @@
   },
   {
     "id": "p-mkt-3",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-mkt",
     "title": "Середня кінетична енергія молекул і зв’язок p = nkT",
@@ -80,6 +83,7 @@
   },
   {
     "id": "p-mkt-4",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-mkt",
     "title": "Рівняння стану ідеального газу (Менделєєва — Клапейрона)",
@@ -108,6 +112,7 @@
   },
   {
     "id": "p-mkt-5",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-mkt",
     "title": "Об’єднаний газовий закон (Клапейрона) та ізопроцеси",
@@ -141,6 +146,7 @@
   },
   {
     "id": "p-mkt-6",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-mkt",
     "title": "Відносна вологість повітря",
@@ -161,6 +167,7 @@
   },
   {
     "id": "p-th-1",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-thermo",
     "title": "Кількість теплоти при нагріванні / охолодженні",
@@ -182,6 +189,7 @@
   },
   {
     "id": "p-th-2",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-thermo",
     "title": "Теплота плавлення, пароутворення та згоряння палива",
@@ -201,6 +209,7 @@
   },
   {
     "id": "p-th-3",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-thermo",
     "title": "Внутрішня енергія одноатомного ідеального газу",
@@ -220,6 +229,7 @@
   },
   {
     "id": "p-th-4",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-thermo",
     "title": "Перший закон термодинаміки та робота газу",
@@ -266,6 +276,7 @@
   },
   {
     "id": "p-th-5",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-thermo",
     "title": "ККД теплового двигуна та ідеального циклу Карно",
@@ -286,6 +297,7 @@
   },
   {
     "id": "p-es-1",
+    "sources": ["ut-dielectric"],
     "subject": "physics",
     "topicId": "phy-estat",
     "title": "Закон Кулона",
@@ -310,10 +322,12 @@
       { "symbol": "q_1, q_2", "name": "Заряди", "unit": "Кл" },
       { "symbol": "\\varepsilon", "name": "Діелектрична проникність середовища", "unit": "безрозм." }
     ],
-    "intuition": "Точний електричний двійник закону всесвітнього тяжіння, тільки заряди можуть ще й відштовхуватися."
+    "intuition": "Точний електричний двійник закону всесвітнього тяжіння, тільки заряди можуть ще й відштовхуватися.",
+    "relation": {"kind": "equality", "connector": "=", "conditions": "r>0,\\; \\varepsilon>0,\\; \\text{однорідний ізотропний діелектрик}"}
   },
   {
     "id": "p-es-2",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-estat",
     "title": "Напруженість електричного поля",
@@ -352,6 +366,7 @@
   },
   {
     "id": "p-es-3",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-estat",
     "title": "Потенціал, напруга та робота електричного поля",
@@ -372,6 +387,7 @@
   },
   {
     "id": "p-es-4",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-estat",
     "title": "Електроємність і плоский конденсатор",
@@ -399,6 +415,7 @@
   },
   {
     "id": "p-es-5",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-estat",
     "title": "Енергія зарядженого конденсатора",
@@ -418,6 +435,7 @@
   },
   {
     "id": "p-dc-1",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-dc",
     "title": "Сила струму та опір провідника",
@@ -439,6 +457,7 @@
   },
   {
     "id": "p-dc-2",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-dc",
     "title": "Закон Ома для ділянки кола",
@@ -460,6 +479,7 @@
   },
   {
     "id": "p-dc-3",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-dc",
     "title": "Закон Ома для повного кола",
@@ -498,6 +518,7 @@
   },
   {
     "id": "p-dc-4",
+    "sources": ["openstax-parallel"],
     "subject": "physics",
     "topicId": "phy-dc",
     "title": "Послідовне та паралельне з’єднання резисторів",
@@ -531,6 +552,7 @@
   },
   {
     "id": "p-dc-5",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-dc",
     "title": "Потужність струму та закон Джоуля — Ленца",
@@ -551,6 +573,7 @@
   },
   {
     "id": "p-mag-1",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-mag",
     "title": "Сила Ампера",
@@ -571,6 +594,7 @@
   },
   {
     "id": "p-mag-2",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-mag",
     "title": "Магнітна складова сили Лоренца",
@@ -609,6 +633,7 @@
   },
   {
     "id": "p-mag-3",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-mag",
     "title": "Магнітний потік",
@@ -629,6 +654,7 @@
   },
   {
     "id": "p-mag-4",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-mag",
     "title": "Середня ЕРС електромагнітної індукції",
@@ -664,6 +690,7 @@
   },
   {
     "id": "p-mag-5",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-mag",
     "title": "ЕРС самоіндукції та енергія магнітного поля котушки",
@@ -684,6 +711,7 @@
   },
   {
     "id": "p-emw-1",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-emw",
     "title": "Формула Томсона (період коливального контуру)",
@@ -711,6 +739,7 @@
   },
   {
     "id": "p-emw-2",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-emw",
     "title": "Діючі значення змінного струму та напруги",
@@ -749,6 +778,7 @@
   },
   {
     "id": "p-emw-3",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-emw",
     "title": "Коефіцієнт трансформації (ідеальний трансформатор)",
@@ -768,6 +798,7 @@
   },
   {
     "id": "p-opt-1",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-opt",
     "title": "Закон заломлення світла (Снелліуса)",
@@ -788,6 +819,7 @@
   },
   {
     "id": "p-opt-2",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-opt",
     "title": "Формула тонкої лінзи та оптична сила",
@@ -834,6 +866,7 @@
   },
   {
     "id": "p-opt-3",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-opt",
     "title": "Лінійне збільшення лінзи",
@@ -867,6 +900,7 @@
   },
   {
     "id": "p-opt-4",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-opt",
     "title": "Формула дифракційної ґратки",
@@ -888,6 +922,7 @@
   },
   {
     "id": "p-rq-1",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-rel-q",
     "title": "Взаємозв’язок маси та енергії (Ейнштейна)",
@@ -922,6 +957,7 @@
   },
   {
     "id": "p-rq-2",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-rel-q",
     "title": "Енергія та імпульс фотона",
@@ -942,6 +978,7 @@
   },
   {
     "id": "p-rq-3",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-rel-q",
     "title": "Рівняння Ейнштейна для зовнішнього фотоефекту",
@@ -983,6 +1020,7 @@
   },
   {
     "id": "p-rq-4",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-rel-q",
     "title": "Постулат Бора (випромінювання й поглинання кванта атомом)",
@@ -1015,6 +1053,7 @@
   },
   {
     "id": "p-rq-5",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-rel-q",
     "title": "Закон радіоактивного розпаду",
@@ -1055,6 +1094,7 @@
   },
   {
     "id": "p-rq-6",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-rel-q",
     "title": "Дефект мас і енергія зв’язку атомного ядра",
