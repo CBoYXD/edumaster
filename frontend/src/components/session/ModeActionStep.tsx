@@ -5,6 +5,7 @@ import type { WorldMode } from '../../types/curriculum';
 import { ModeActionPanel, type ModeActionResult } from '../ModeActionPanel';
 
 interface ModeActionStepProps {
+  paused: boolean;
   world: WorldMode;
   worldName: string;
   index: number;
@@ -19,6 +20,7 @@ interface ModeActionStepProps {
 
 /** Step 2: the interactive mode action unlocked by a correct answer. */
 export const ModeActionStep: React.FC<ModeActionStepProps> = ({
+  paused,
   world,
   worldName,
   index,
@@ -40,6 +42,7 @@ export const ModeActionStep: React.FC<ModeActionStepProps> = ({
     </div>
 
     <ModeActionPanel
+      paused={paused}
       key={`action-${world}-${index}`}
       world={world}
       roundIndex={index}

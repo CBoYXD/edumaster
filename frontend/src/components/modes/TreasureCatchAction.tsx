@@ -12,10 +12,11 @@ import type { ModeActionResult } from './types';
 const TREASURE_ROUND_MS = 5500;
 
 export const TreasureCatchAction: React.FC<{
+  paused: boolean;
   roundIndex: number;
   seed: number;
   onComplete: (result: ModeActionResult) => void;
-}> = ({ roundIndex, seed, onComplete }) => {
+}> = ({ paused, roundIndex, seed, onComplete }) => {
   const [drops, setDrops] = useState<TreasureDrop[]>(() =>
     createTreasureWave(seed, roundIndex, 11),
   );
@@ -27,6 +28,7 @@ export const TreasureCatchAction: React.FC<{
   const finishedRef = useRef(false);
   const goldRef = useRef(0);
   const caughtRef = useRef(0);
+  const elapsedRef = useRef(0);
 
   const finishWave = useCallback(() => {
     if (finishedRef.current) return;
@@ -42,14 +44,16 @@ export const TreasureCatchAction: React.FC<{
 
   // Smooth clamped rAF simulation for falling treasures
   useEffect(() => {
+    if (paused) return;
     let rafId = 0;
     let lastTime = performance.now();
-    let totalElapsed = 0;
+    let totalElapsed = elapsedRef.current;
 
     const tick = (now: number) => {
       const dtSec = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
       totalElapsed += dtSec * 1000;
+      elapsedRef.current = totalElapsed;
       setElapsedMs(totalElapsed);
 
       setDrops((prev) =>
@@ -73,7 +77,7 @@ export const TreasureCatchAction: React.FC<{
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [finishWave]);
+  }, [paused, finishWave]);
 
   const handleCatch = useCallback(
     (dropId: string) => {
@@ -104,6 +108,7 @@ export const TreasureCatchAction: React.FC<{
 
   // Keyboard 1-5 to catch lowest active item in lane
   useEffect(() => {
+    if (paused) return;
     const onKey = (e: KeyboardEvent) => {
       if (!['1', '2', '3', '4', '5'].includes(e.key)) return;
       const lane = Number(e.key) - 1;
@@ -116,7 +121,7 @@ export const TreasureCatchAction: React.FC<{
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [drops, handleCatch]);
+  }, [paused, drops, handleCatch]);
 
   const timeLeftSec = Math.max(0, (TREASURE_ROUND_MS - elapsedMs) / 1000);
 

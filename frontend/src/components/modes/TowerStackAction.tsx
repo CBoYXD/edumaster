@@ -6,10 +6,11 @@ import type { ModeActionResult } from './types';
 
 // Tallest tower (вежа — kahoot interactive block stacking)
 export const TowerStackAction: React.FC<{
+  paused: boolean;
   towerFloors: TowerFloor[];
   roundIndex: number;
   onComplete: (result: ModeActionResult) => void;
-}> = ({ towerFloors, roundIndex, onComplete }) => {
+}> = ({ paused, towerFloors, roundIndex, onComplete }) => {
   const prevTop = towerFloors[towerFloors.length - 1];
   const [movingX, setMovingX] = useState(10);
   const xRef = useRef(10);
@@ -24,7 +25,7 @@ export const TowerStackAction: React.FC<{
   const speedPctPerSec = Math.min(72, 36 + roundIndex * 4);
 
   useEffect(() => {
-    if (droppedResult) return;
+    if (paused || droppedResult) return;
     let rafId = 0;
     let lastTime = performance.now();
 
@@ -47,7 +48,7 @@ export const TowerStackAction: React.FC<{
 
     rafId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafId);
-  }, [droppedResult, prevTop.width, speedPctPerSec]);
+  }, [paused, droppedResult, prevTop.width, speedPctPerSec]);
 
   const handleDrop = useCallback(() => {
     if (droppedResult) return;
@@ -75,6 +76,7 @@ export const TowerStackAction: React.FC<{
   }, [droppedResult, prevTop, onComplete]);
 
   useEffect(() => {
+    if (paused) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.code === 'Space' || e.key === 'Enter') {
         e.preventDefault();
@@ -83,7 +85,7 @@ export const TowerStackAction: React.FC<{
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [handleDrop]);
+  }, [paused, handleDrop]);
 
   const visibleFloors = [
     ...towerFloors.slice(-6),

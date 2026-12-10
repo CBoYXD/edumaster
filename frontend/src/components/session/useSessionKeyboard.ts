@@ -4,6 +4,7 @@ import { OPTION_HOTKEYS } from './constants';
 import type { AnswerFeedback, SessionPhase } from './types';
 
 interface UseSessionKeyboardParams {
+  paused: boolean;
   finished: boolean;
   phase: SessionPhase;
   feedback: AnswerFeedback | null;
@@ -16,6 +17,7 @@ interface UseSessionKeyboardParams {
 
 /** Esc exits, Enter/Space skips a wrong answer, 1-4 pick an answer option. */
 export function useSessionKeyboard({
+  paused,
   finished,
   phase,
   feedback,
@@ -26,6 +28,7 @@ export function useSessionKeyboard({
   onSelectOption,
 }: UseSessionKeyboardParams): void {
   useEffect(() => {
+    if (paused) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (finished || phase !== 'question') return;
       if (e.key === 'Escape') {
@@ -46,5 +49,5 @@ export function useSessionKeyboard({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [finished, phase, feedback, task, lives, onExit, advanceToNext, onSelectOption]);
+  }, [paused, finished, phase, feedback, task, lives, onExit, advanceToNext, onSelectOption]);
 }

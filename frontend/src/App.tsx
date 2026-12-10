@@ -232,6 +232,7 @@ function FormulariumApp() {
           )}
           <GameSessionView
             key={`${activeSession.world}-${activeSession.seed}`}
+            paused={Boolean(battle && activeTab === 'team')}
             world={activeSession.world}
             sessionType={activeSession.sessionType}
             tasks={activeSession.tasks}

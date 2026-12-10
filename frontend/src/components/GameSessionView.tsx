@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { WORLD_MAP } from '../data/topics';
 import { getComboMultiplier } from '../engine/scoring';
 import type { GameTask, SessionType, TaskAnswerEvent, WorldMode } from '../types/curriculum';
@@ -22,6 +22,7 @@ import { WORLD_THEMES } from './session/worldThemes';
 import { WorldStatusStrip } from './session/WorldStatusStrip';
 
 interface GameSessionViewProps {
+  paused: boolean;
   world: WorldMode;
   sessionType: SessionType;
   tasks: GameTask[];
@@ -37,6 +38,7 @@ interface GameSessionViewProps {
 }
 
 export const GameSessionView: React.FC<GameSessionViewProps> = ({
+  paused,
   world,
   sessionType,
   tasks,
@@ -59,13 +61,14 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
     world,
     seed,
     taskCount: tasks.length,
-    bombCountdownActive: world === 'sapper' && isTimed && !finished,
+    bombCountdownActive: world === 'sapper' && isTimed && !finished && !paused,
     onBombTimerExpired: finish,
   });
   const { applyModeAction } = mode;
 
   const answer = useTaskAnswer({
     world,
+    paused,
     isTimed,
     task: currentTask,
     index,
@@ -87,6 +90,7 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
     onSessionComplete,
   });
   useSessionKeyboard({
+    paused,
     finished,
     phase,
     feedback,
@@ -112,6 +116,22 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
     },
     [applyModeAction, applyActionBonus, isTimed, finish, advanceToNext, lives],
   );
+
+  // An action may have scheduled its completion just before the battle appeared.
+  const pendingAction = useRef<ModeActionResult | null>(null);
+  const pausedRef = useRef(paused);
+  useLayoutEffect(() => { pausedRef.current = paused; }, [paused]);
+  const completeVisibleAction = useCallback((result: ModeActionResult) => {
+    if (pausedRef.current) pendingAction.current = result;
+    else handleModeActionComplete(result);
+  }, [handleModeActionComplete]);
+  useEffect(() => {
+    if (!paused && pendingAction.current) {
+      const result = pendingAction.current;
+      pendingAction.current = null;
+      handleModeActionComplete(result);
+    }
+  }, [paused, handleModeActionComplete]);
 
   if (finished) {
     return (
@@ -187,6 +207,7 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
         >
           {phase === 'mode_action' ? (
             <ModeActionStep
+              paused={paused}
               world={world}
               worldName={worldCfg.name}
               index={index}
@@ -195,7 +216,7 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
               bombState={mode.bombState}
               terminalState={mode.terminalState}
               towerFloors={mode.towerFloors}
-              onComplete={handleModeActionComplete}
+              onComplete={completeVisibleAction}
             />
           ) : (
             <QuestionStep

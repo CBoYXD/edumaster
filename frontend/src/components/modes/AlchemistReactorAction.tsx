@@ -6,17 +6,18 @@ import type { ModeActionResult } from './types';
 
 // Alchemist: interactive reactor pressure stabilization
 export const AlchemistReactorAction: React.FC<{
+  paused: boolean;
   roundIndex: number;
   seed: number;
   onComplete: (result: ModeActionResult) => void;
-}> = ({ roundIndex, seed, onComplete }) => {
+}> = ({ paused, roundIndex, seed, onComplete }) => {
   const target = useMemo(() => generateAlchemistReactor(roundIndex, seed), [roundIndex, seed]);
   const [pressure, setPressure] = useState(target.initialPressure);
   const [resolved, setResolved] = useState<{ success: boolean; message: string } | null>(null);
 
   // Live gentle drift in reactor pressure until player locks it in the golden zone
   useEffect(() => {
-    if (resolved) return;
+    if (paused || resolved) return;
     const id = setInterval(() => {
       setPressure((p) => {
         const drift = p < 50 ? -1.4 : 1.4;
@@ -24,7 +25,7 @@ export const AlchemistReactorAction: React.FC<{
       });
     }, 180);
     return () => clearInterval(id);
-  }, [resolved]);
+  }, [paused, resolved]);
 
   const handleLock = () => {
     if (resolved) return;
