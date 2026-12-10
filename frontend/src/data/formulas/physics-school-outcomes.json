@@ -219,7 +219,8 @@
         "p-dyn-14"
       ],
       "conceptIds": [
-        "forces"
+        "forces",
+        "force-directions-example"
       ]
     },
     {
@@ -462,7 +463,8 @@
       "outcome": "Electric field strength and field lines",
       "cardIds": [],
       "conceptIds": [
-        "charge-field"
+        "charge-field",
+        "electric-field-directions"
       ]
     },
     {
@@ -613,7 +615,8 @@
       "conceptIds": [
         "magnetic-induction",
         "magnetic-materials",
-        "magnetic-direction-example"
+        "magnetic-direction-example",
+        "wire-field-direction"
       ]
     },
     {
@@ -707,7 +710,8 @@
       "outcome": "Straight-line light propagation, shadow and penumbra",
       "cardIds": [],
       "conceptIds": [
-        "shadow-penumbra"
+        "shadow-penumbra",
+        "eclipses-moon-phases"
       ]
     },
     {
@@ -746,7 +750,8 @@
       "conceptIds": [
         "optics-lens-signs",
         "lens-ray-construction",
-        "lens-calculation-example"
+        "lens-calculation-example",
+        "diverging-lens-example"
       ]
     },
     {

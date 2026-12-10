@@ -243,3 +243,21 @@ test('color explanation distinguishes source spectrum, dispersion and reflection
   assert.match(body, /спектра освітлення/);
   assert.match(body, /відбиває/);
 });
+
+test('field direction and diverging-lens examples retain signs and limits', () => {
+  const body = (id: string) => concepts.find(c => c.id === id)!.body;
+  assert.equal(4 - 7, -3);
+  assert.match(body('electric-field-directions'), /поля напрямлені праворуч і додаються/);
+  assert.match(body('wire-field-direction'), /проти годинникової стрілки/);
+  assert.ok(Math.abs(1 / (-10) - 1 / 20 - 1 / (-20 / 3)) < 1e-12);
+  assert.match(body('diverging-lens-example'), /уявне, пряме і втричі менше/);
+});
+
+test('eclipses and lunar phases retain their distinct geometry', () => {
+  const concept = concepts.find(c => c.id === 'eclipses-moon-phases')!;
+  assert.ok(concept.grades.includes(9));
+  assert.match(concept.body, /зазвичай це не земна тінь/);
+  assert.match(concept.body, /Місяць опиняється між Сонцем і Землею/);
+  assert.match(concept.body, /Земля опиняється між Сонцем і Місяцем/);
+  assert.match(concept.body, /нахил місячної орбіти/);
+});

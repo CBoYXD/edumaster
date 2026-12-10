@@ -81,7 +81,8 @@
         "weight-weightlessness",
         "inertia-safety",
         "density-buoyancy-lab",
-        "spring-friction-lab"
+        "spring-friction-lab",
+        "force-directions-example"
       ],
       "open": "Force diagrams, buoyancy experiments and remaining practical outcomes need review."
     },
@@ -157,7 +158,8 @@
         "circuit-meters",
         "electrical-safety",
         "rheostat-example",
-        "series-parallel-lab"
+        "series-parallel-lab",
+        "electric-field-directions"
       ],
       "open": "Circuit diagrams, measurement and electrical-safety activities need review."
     },
@@ -188,7 +190,8 @@
       "conceptIds": [
         "magnetic-induction",
         "magnetic-materials",
-        "earth-magnetic-compass"
+        "earth-magnetic-compass",
+        "wire-field-direction"
       ],
       "open": "Field diagrams, vector direction rules and experimental outcomes remain open."
     },
@@ -229,7 +232,9 @@
         "eye-vision",
         "optical-instruments",
         "shadow-penumbra",
-        "light-sources-color"
+        "light-sources-color",
+        "diverging-lens-example",
+        "eclipses-moon-phases"
       ],
       "open": "Ray diagrams, instruments and experimental activities remain open."
     },

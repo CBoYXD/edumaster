@@ -98,7 +98,8 @@
       ],
       "conceptIds": [
         "forces",
-        "inertia-safety"
+        "inertia-safety",
+        "force-directions-example"
       ]
     },
     {
@@ -437,7 +438,8 @@
         "p-es-16"
       ],
       "conceptIds": [
-        "charge-field"
+        "charge-field",
+        "electric-field-directions"
       ]
     },
     {
@@ -571,7 +573,8 @@
         "magnetic-induction",
         "magnetic-direction-example",
         "field-direction-exercise",
-        "earth-magnetic-compass"
+        "earth-magnetic-compass",
+        "wire-field-direction"
       ],
       "open": "Further conductor and field-direction diagrams remain open."
     },
@@ -746,7 +749,8 @@
         "optics-lens-signs",
         "lens-ray-construction",
         "lens-calculation-example",
-        "virtual-lens-example"
+        "virtual-lens-example",
+        "diverging-lens-example"
       ],
       "open": "Further virtual-image ray-construction diagrams and exercises remain open."
     },
