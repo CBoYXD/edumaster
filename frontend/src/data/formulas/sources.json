@@ -183,6 +183,27 @@
       "url": "https://openstax.org/books/calculus-volume-2/pages/3-glossary",
       "status": "fetched",
       "checked": "Absolute error against a known actual value, checked 2026-12-10; not a general uncertainty estimate."
+    },
+    {
+      "id": "openstax-first-law",
+      "title": "OpenStax College Physics: First Law and Simple Processes",
+      "url": "https://openstax.org/books/college-physics/pages/15-2-the-first-law-of-thermodynamics-and-some-simple-processes",
+      "status": "fetched",
+      "checked": "Relation and assumptions checked 2026-12-10."
+    },
+    {
+      "id": "openstax-potential",
+      "title": "OpenStax College Physics 2e: Potential Due to a Point Charge",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-3-electrical-potential-due-to-a-point-charge",
+      "status": "fetched",
+      "checked": "Relation and assumptions checked 2026-12-10."
+    },
+    {
+      "id": "openstax-buoyancy",
+      "title": "OpenStax University Physics, Volume 1: Archimedes’ Principle",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy",
+      "status": "fetched",
+      "checked": "Relation and assumptions checked 2026-12-10."
     }
   ]
 }

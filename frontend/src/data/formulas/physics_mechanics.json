@@ -1959,5 +1959,40 @@
       "connector": "=",
       "conditions": "x\\ne0,\\quad\\Delta x\\ge0"
     }
+  },
+  {
+    "id": "p-stat-10",
+    "subject": "physics",
+    "topicId": "phy-stat",
+    "title": "Рівновага тіла, що плаває",
+    "grade": 7,
+    "difficulty": 1.1,
+    "latex": "F_{\\text{А}} = mg",
+    "lhs": "F_{\\text{А}}",
+    "rhsTokens": [
+      "mg"
+    ],
+    "wrongLatex": "F_{\\text{А}} = m/g",
+    "errorHint": "Тіло плаває в рівновазі, коли виштовхувальна сила дорівнює силі тяжіння; додаткові вертикальні сили відсутні.",
+    "detectiveClue": "Рівновага тіла, що плаває. Тіло плаває в рівновазі, коли виштовхувальна сила дорівнює силі тяжіння; додаткові вертикальні сили відсутні.",
+    "alchemistIngredients": [
+      "mg"
+    ],
+    "variables": [
+      {
+        "symbol": "F_{\\text{А}}",
+        "name": "Рівновага тіла, що плаває",
+        "unit": "Н"
+      }
+    ],
+    "intuition": "Тіло плаває в рівновазі, коли виштовхувальна сила дорівнює силі тяжіння; додаткові вертикальні сили відсутні.",
+    "sources": [
+      "openstax-buoyancy"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "m>0,\\quad g>0,\\quad \\text{рівновага}"
+    }
   }
 ]

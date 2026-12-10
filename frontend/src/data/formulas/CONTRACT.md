@@ -313,3 +313,8 @@ particular the finite-difference self-induction expression on `p-mag-5` is now
 explicitly an average, the normal-incidence Snell ratio is not claimed to be
 defined, and the zero-frequency capacitive limit is distinguished from the
 formula's domain. Additional auditing and source coverage remain open.
+
+Five additional relations cover floating equilibrium (`p-stat-10`), particle
+concentration (`p-mkt-21`), adiabatic and isothermal first-law cases
+(`p-th-11`–`p-th-12`) and point-charge potential (`p-es-18`). Each lists its
+model or sign conventions and a checked source.

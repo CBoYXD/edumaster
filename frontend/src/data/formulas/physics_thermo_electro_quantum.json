@@ -3447,5 +3447,145 @@
       "connector": "=",
       "conditions": "m>0,\\quad E_{\\text{погл}}\\ge0"
     }
+  },
+  {
+    "id": "p-mkt-21",
+    "subject": "physics",
+    "topicId": "phy-mkt",
+    "title": "Концентрація частинок",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "n = \\frac{N}{V}",
+    "lhs": "n",
+    "rhsTokens": [
+      "\\frac{N}{V}"
+    ],
+    "wrongLatex": "n = NV",
+    "errorHint": "Концентрація — кількість частинок, поділена на об’єм; для порожнього об’єму N=0 і концентрація дорівнює нулю.",
+    "detectiveClue": "Концентрація частинок. Концентрація — кількість частинок, поділена на об’єм; для порожнього об’єму N=0 і концентрація дорівнює нулю.",
+    "alchemistIngredients": [
+      "\\frac{N}{V}"
+    ],
+    "variables": [
+      {
+        "symbol": "n",
+        "name": "Концентрація частинок",
+        "unit": "м⁻³"
+      }
+    ],
+    "intuition": "Концентрація — кількість частинок, поділена на об’єм; для порожнього об’єму N=0 і концентрація дорівнює нулю.",
+    "sources": [
+      "mon-physics-10-11"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "N\\ge0,\\quad V>0"
+    }
+  },
+  {
+    "id": "p-th-11",
+    "subject": "physics",
+    "topicId": "phy-thermo",
+    "title": "Перший закон: адіабатний процес",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\Delta U = -A",
+    "lhs": "\\Delta U",
+    "rhsTokens": [
+      "-A"
+    ],
+    "wrongLatex": "\\Delta U = A",
+    "errorHint": "За відсутності теплообміну Q=0, тому зміна внутрішньої енергії дорівнює мінус роботі, виконаній газом.",
+    "detectiveClue": "Перший закон: адіабатний процес. За відсутності теплообміну Q=0, тому зміна внутрішньої енергії дорівнює мінус роботі, виконаній газом.",
+    "alchemistIngredients": [
+      "-A"
+    ],
+    "variables": [
+      {
+        "symbol": "\\Delta U",
+        "name": "Перший закон: адіабатний процес",
+        "unit": "Дж"
+      }
+    ],
+    "intuition": "За відсутності теплообміну Q=0, тому зміна внутрішньої енергії дорівнює мінус роботі, виконаній газом.",
+    "sources": [
+      "openstax-first-law"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "Q=0,\\quad A\\text{ — робота газу}"
+    }
+  },
+  {
+    "id": "p-th-12",
+    "subject": "physics",
+    "topicId": "phy-thermo",
+    "title": "Перший закон: ізотермічний ідеальний газ",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "Q = A",
+    "lhs": "Q",
+    "rhsTokens": [
+      "A"
+    ],
+    "wrongLatex": "Q = -A",
+    "errorHint": "Для ідеального газу за сталої температури ΔU=0, тому теплота, отримана газом, дорівнює роботі газу.",
+    "detectiveClue": "Перший закон: ізотермічний ідеальний газ. Для ідеального газу за сталої температури ΔU=0, тому теплота, отримана газом, дорівнює роботі газу.",
+    "alchemistIngredients": [
+      "A"
+    ],
+    "variables": [
+      {
+        "symbol": "Q",
+        "name": "Перший закон: ізотермічний ідеальний газ",
+        "unit": "Дж"
+      }
+    ],
+    "intuition": "Для ідеального газу за сталої температури ΔU=0, тому теплота, отримана газом, дорівнює роботі газу.",
+    "sources": [
+      "openstax-first-law"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "T=\\mathrm{const},\\quad\\text{ідеальний газ},\\quad A\\text{ — робота газу}"
+    }
+  },
+  {
+    "id": "p-es-18",
+    "subject": "physics",
+    "topicId": "phy-estat",
+    "title": "Потенціал точкового заряду",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\varphi = k\\frac{Q}{r}",
+    "lhs": "\\varphi",
+    "rhsTokens": [
+      "k\\frac{Q}{r}"
+    ],
+    "wrongLatex": "\\varphi = k\\frac{Q}{r^2}",
+    "errorHint": "Потенціал у вакуумі пропорційний заряду зі знаком; нуль потенціалу обрано на нескінченності.",
+    "detectiveClue": "Потенціал точкового заряду. Потенціал у вакуумі пропорційний заряду зі знаком; нуль потенціалу обрано на нескінченності.",
+    "alchemistIngredients": [
+      "k\\frac{Q}{r}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\varphi",
+        "name": "Потенціал точкового заряду",
+        "unit": "В"
+      }
+    ],
+    "intuition": "Потенціал у вакуумі пропорційний заряду зі знаком; нуль потенціалу обрано на нескінченності.",
+    "sources": [
+      "openstax-potential"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "r>0,\\quad\\varphi(\\infty)=0,\\quad\\text{вакуум}"
+    }
   }
 ]

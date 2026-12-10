@@ -155,3 +155,13 @@ test('average induction, normal incidence and DC limits are distinguished', () =
   assert.match(FORMULA_MAP['p-ext-5'].relation!.conditions!, /\\omega>0/);
   assert.match(FORMULA_MAP['p-rq-6'].errorHint, /дорівнює нулю/);
 });
+
+test('special cases name physical signs, boundaries and sources', () => {
+  assert.match(FORMULA_MAP['p-stat-10'].intuition, /додаткові вертикальні сили відсутні/);
+  assert.match(FORMULA_MAP['p-mkt-21'].relation!.conditions!, /V>0/);
+  assert.match(FORMULA_MAP['p-th-11'].relation!.conditions!, /Q=0/);
+  assert.match(FORMULA_MAP['p-th-11'].rhsTokens.join(''), /^-A$/);
+  assert.match(FORMULA_MAP['p-th-12'].intuition, /ΔU=0/);
+  assert.match(FORMULA_MAP['p-es-18'].intuition, /заряду зі знаком/);
+  assert.ok(FORMULA_MAP['p-es-18'].sources?.includes('openstax-potential'));
+});
