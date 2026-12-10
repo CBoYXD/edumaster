@@ -375,3 +375,7 @@ refractive indices, transformer ratios or an energy reference made them true.
 Candidate selection also excludes other catalog cards with the same normalized
 left-hand premise. This conservative guard reduces ambiguous alternate forms;
 it does not establish catalog-wide mathematical equivalence.
+
+The optics explanation includes a thin-lens sign diagram. It uses the catalog's
+notation (d for object distance, f for signed image distance, F for signed
+focal length) and labels real and virtual image positions as alternatives.

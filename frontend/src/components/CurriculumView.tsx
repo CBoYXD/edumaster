@@ -64,6 +64,30 @@ function FormulaSources({ formula }: { formula: Pick<FormulaItem, 'sources'> }) 
   );
 }
 
+function LensSignDiagram() {
+  return (
+    <figure className="my-3">
+      <svg viewBox="0 0 300 120" role="img" aria-label="Предмет і два альтернативні положення зображення відносно тонкої лінзи" className="h-auto w-full">
+        <line x1="10" y1="65" x2="290" y2="65" stroke="currentColor" />
+        <line x1="150" y1="15" x2="150" y2="110" stroke="currentColor" strokeWidth="2" />
+        <line x1="45" y1="65" x2="45" y2="30" stroke="currentColor" strokeWidth="2" />
+        <path d="M40 37 L45 30 L50 37" fill="none" stroke="currentColor" strokeWidth="2" />
+        <line x1="100" y1="65" x2="100" y2="37" stroke="currentColor" strokeWidth="2" strokeDasharray="4 3" />
+        <path d="M95 44 L100 37 L105 44" fill="none" stroke="currentColor" strokeWidth="2" />
+        <line x1="245" y1="65" x2="245" y2="100" stroke="currentColor" strokeWidth="2" />
+        <path d="M240 93 L245 100 L250 93" fill="none" stroke="currentColor" strokeWidth="2" />
+        <text x="40" y="20" fontSize="14">1</text>
+        <text x="95" y="27" fontSize="14">2</text>
+        <text x="155" y="23" fontSize="14">3</text>
+        <text x="240" y="55" fontSize="14">4</text>
+      </svg>
+      <figcaption className="text-xs leading-relaxed text-stone-700">
+        1 — предмет (d &gt; 0); 2 — уявне зображення (f &lt; 0); 3 — лінза; 4 — дійсне зображення (f &gt; 0). Зображення 2 і 4 — альтернативні випадки.
+      </figcaption>
+    </figure>
+  );
+}
+
 export function searchFormulas(
   formulas: FormulaItem[],
   query: string,
@@ -622,6 +646,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                     <article key={concept.id} className="rounded-xl border border-stone-200 bg-white p-4">
                       <h3 className="text-sm font-bold text-stone-900">{concept.title}</h3>
                       <p className="mt-2 text-sm leading-relaxed text-stone-700">{concept.body}</p>
+                      {'diagram' in concept && concept.diagram === 'lens-signs' && <LensSignDiagram />}
                       <FormulaSources formula={concept} />
                     </article>
                   ))}

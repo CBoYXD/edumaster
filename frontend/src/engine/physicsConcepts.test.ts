@@ -37,3 +37,12 @@ test('partial school and NMT mapping links real cards and explanations and retai
     for (const id of row.conceptIds) assert.ok(concepts.some(c => c.id === id), `${row.section}: ${id}`);
   }
 });
+
+test('thin-lens sign diagram is linked to the adopted notation and source', () => {
+  const lens = concepts.find(c => c.id === 'optics-lens-signs');
+  assert.ok(lens);
+  assert.equal(lens.diagram, 'lens-signs');
+  assert.match(lens.body, /f > 0.*f < 0/);
+  assert.match(lens.body, /F додатна.*від’ємна/);
+  assert.ok(lens.sources.includes('openstax-thin-lens'));
+});

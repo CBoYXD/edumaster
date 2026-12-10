@@ -239,6 +239,13 @@
       "url": "https://openstax.org/books/college-physics-2e/pages/21-4-dc-voltmeters-and-ammeters",
       "status": "fetched",
       "checked": "Series multiplier and parallel shunt relations checked 2026-12-10."
+    },
+    {
+      "id": "openstax-thin-lens",
+      "title": "OpenStax University Physics, Volume 3: Thin Lenses",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses",
+      "status": "fetched",
+      "checked": "Thin-lens sign conventions and real/virtual image distances checked 2026-12-10; notation adapted to the catalog."
     }
   ]
 }
