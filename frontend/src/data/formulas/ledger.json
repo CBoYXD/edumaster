@@ -1074,6 +1074,54 @@
       "from": 7,
       "to": 8,
       "reason": "The adopted MON physics 7–9 program places moment, work, power, mechanical energy and efficiency in grade 8, topic 1 (PDF p. 25)."
+    },
+    {
+      "formulaId": "p-kin-2",
+      "from": 9,
+      "to": 10,
+      "reason": "MON standard-level program, grade 10 mechanics (PDF p. 16)."
+    },
+    {
+      "formulaId": "p-kin-3",
+      "from": 9,
+      "to": 10,
+      "reason": "MON standard-level program, grade 10 mechanics (PDF p. 16)."
+    },
+    {
+      "formulaId": "p-kin-4",
+      "from": 9,
+      "to": 10,
+      "reason": "MON standard-level program, grade 10 mechanics (PDF p. 16)."
+    },
+    {
+      "formulaId": "p-kin-5",
+      "from": 9,
+      "to": 10,
+      "reason": "MON standard-level program, grade 10 mechanics (PDF p. 16)."
+    },
+    {
+      "formulaId": "p-kin-8",
+      "from": 9,
+      "to": 10,
+      "reason": "MON standard-level program, grade 10 mechanics (PDF p. 16)."
+    },
+    {
+      "formulaId": "p-dyn-1",
+      "from": 9,
+      "to": 10,
+      "reason": "MON standard-level program, grade 10 mechanics (PDF p. 16)."
+    },
+    {
+      "formulaId": "p-ext-1",
+      "from": 9,
+      "to": 10,
+      "reason": "MON standard-level program, grade 10 mechanics (PDF p. 16)."
+    },
+    {
+      "formulaId": "p-ext-3",
+      "from": 9,
+      "to": 8,
+      "reason": "Adopted MON model program, grade 8 topic 1 (PDF p. 25)."
     }
   ],
   "openValidationIssues": [],

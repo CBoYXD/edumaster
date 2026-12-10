@@ -85,3 +85,13 @@ test('grade-nine current-in-media outcomes follow the adopted program', () => {
     assert.ok(FORMULA_MAP[id].sources?.includes('mon-physics-7-9'), id);
   }
 });
+
+test('mechanics placement distinguishes adopted grade-seven and grade-ten outcomes', () => {
+  for (const id of ['p-kin-2', 'p-kin-3', 'p-kin-4', 'p-kin-5', 'p-dyn-1', 'p-dyn-8']) {
+    assert.equal(FORMULA_MAP[id].grade, 10, id);
+    assert.ok(FORMULA_MAP[id].sources?.includes('mon-physics-10-11'), id);
+  }
+  for (const id of ['p-cons-11', 'p-cons-12']) assert.equal(FORMULA_MAP[id].grade, 7, id);
+  assert.equal(FORMULA_MAP['p-cons-9'].answerFamily, FORMULA_MAP['p-cons-12'].answerFamily);
+  assert.equal(FORMULA_MAP['p-stat-7'].grade, 8);
+});

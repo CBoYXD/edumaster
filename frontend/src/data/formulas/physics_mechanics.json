@@ -48,12 +48,11 @@
   {
     "id": "p-kin-2",
     "sources": [
-      "nmt-physics-sheet-2026"
-    ],
+      "nmt-physics-sheet-2026", "mon-physics-10-11"],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Прискорення при рівноприскореному русі",
-    "grade": 9,
+    "grade": 10,
     "difficulty": 1.0,
     "latex": "a = \\frac{v - v_0}{t}",
     "lhs": "a",
@@ -88,11 +87,11 @@
   },
   {
     "id": "p-kin-3",
-    "sources": ["nmt-physics-sheet-2026"],
+    "sources": ["nmt-physics-sheet-2026", "mon-physics-10-11"],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Переміщення при рівноприскореному русі",
-    "grade": 9,
+    "grade": 10,
     "difficulty": 1.2,
     "latex": "s = v_0 t + \\frac{a t^2}{2}",
     "lhs": "s",
@@ -148,12 +147,11 @@
   {
     "id": "p-kin-4",
     "sources": [
-      "nmt-physics-sheet-2026"
-    ],
+      "nmt-physics-sheet-2026", "mon-physics-10-11"],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Формула переміщення без часу",
-    "grade": 9,
+    "grade": 10,
     "difficulty": 1.4,
     "latex": "s = \\frac{v^2 - v_0^2}{2a}",
     "lhs": "s",
@@ -190,12 +188,11 @@
   {
     "id": "p-kin-5",
     "sources": [
-      "nmt-physics-sheet-2026"
-    ],
+      "nmt-physics-sheet-2026", "mon-physics-10-11"],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Переміщення через середню швидкість",
-    "grade": 9,
+    "grade": 10,
     "difficulty": 1.1,
     "latex": "s = \\frac{v_0 + v}{2} \\cdot t",
     "lhs": "s",
@@ -279,11 +276,11 @@
   },
   {
     "id": "p-kin-8",
-    "sources": ["openstax-freefall"],
+    "sources": ["openstax-freefall", "mon-physics-10-11"],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Висота вільного падіння та швидкість при падінні",
-    "grade": 9,
+    "grade": 10,
     "difficulty": 1.2,
     "latex": "h = \\frac{g t^2}{2}, \\quad v = \\sqrt{2gh}",
     "lhs": "v",
@@ -361,11 +358,11 @@
   },
   {
     "id": "p-dyn-1",
-    "sources": ["nmt-physics-sheet-2026"],
+    "sources": ["nmt-physics-sheet-2026", "mon-physics-10-11"],
     "subject": "physics",
     "topicId": "phy-dyn",
     "title": "Другий закон Ньютона",
-    "grade": 9,
+    "grade": 10,
     "difficulty": 1.0,
     "latex": "\\vec{F} = m\\vec{a}",
     "lhs": "\\vec{F}",
@@ -1118,7 +1115,7 @@
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Проєкція швидкості при сталому прискоренні",
-    "grade": 9,
+    "grade": 10,
     "difficulty": 1.0,
     "latex": "v_x = v_{0x}+a_x t",
     "lhs": "v_x",
@@ -1140,8 +1137,7 @@
     ],
     "intuition": "Доданок aₓt має одиниці швидкості; при гальмуванні його знак протилежний початковій швидкості.",
     "sources": [
-      "nmt-physics-sheet-2026"
-    ],
+      "nmt-physics-sheet-2026", "mon-physics-10-11"],
     "relation": {
       "kind": "equality",
       "connector": "=",
@@ -1153,7 +1149,7 @@
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Координата при сталому прискоренні",
-    "grade": 9,
+    "grade": 10,
     "difficulty": 1.0,
     "latex": "x = x_0+v_{0x}t+\\frac{a_x t^2}{2}",
     "lhs": "x",
@@ -1175,8 +1171,7 @@
     ],
     "intuition": "Координата дорівнює початковій координаті плюс знакова проєкція переміщення.",
     "sources": [
-      "nmt-physics-sheet-2026"
-    ],
+      "nmt-physics-sheet-2026", "mon-physics-10-11"],
     "relation": {
       "kind": "equality",
       "connector": "=",
@@ -1363,7 +1358,7 @@
     "subject": "physics",
     "topicId": "phy-dyn",
     "title": "Рівнодійна сил",
-    "grade": 9,
+    "grade": 10,
     "difficulty": 1.0,
     "latex": "\\vec F = \\sum_i\\vec F_i",
     "lhs": "\\vec F",
@@ -1385,15 +1380,14 @@
     ],
     "intuition": "Сили додаються як вектори; дві рівні протилежні сили дають нульову рівнодійну.",
     "sources": [
-      "nmt-physics-sheet-2026"
-    ]
+      "nmt-physics-sheet-2026", "mon-physics-10-11"]
   },
   {
     "id": "p-dyn-8",
     "subject": "physics",
     "topicId": "phy-dyn",
     "title": "Третій закон Ньютона",
-    "grade": 9,
+    "grade": 10,
     "difficulty": 1.0,
     "latex": "\\vec F_{12} = -\\vec F_{21}",
     "lhs": "\\vec F_{12}",
@@ -1415,8 +1409,7 @@
     ],
     "intuition": "Сили взаємодії діють на різні тіла, однакові за модулем і протилежні за напрямом.",
     "sources": [
-      "nmt-physics-sheet-2026"
-    ]
+      "nmt-physics-sheet-2026", "mon-physics-10-11"]
   },
   {
     "id": "p-stat-6",
@@ -1453,7 +1446,7 @@
     "subject": "physics",
     "topicId": "phy-stat",
     "title": "Рівновага моментів",
-    "grade": 7,
+    "grade": 8,
     "difficulty": 1.0,
     "latex": "\\sum_i M_i = 0",
     "lhs": "\\sum_i M_i",
@@ -1475,8 +1468,7 @@
     ],
     "intuition": "Алгебраїчна сума моментів відносно вибраної осі дорівнює нулю; напрями обертання мають протилежні знаки.",
     "sources": [
-      "nmt-physics-sheet-2026"
-    ]
+      "nmt-physics-sheet-2026", "mon-physics-7-9"]
   },
   {
     "id": "p-stat-8",
@@ -1518,7 +1510,7 @@
     "subject": "physics",
     "topicId": "phy-cons",
     "title": "Повна механічна енергія",
-    "grade": 9,
+    "grade": 8,
     "difficulty": 1.1,
     "latex": "E = E_{\\text{к}}+E_{\\text{п}}",
     "lhs": "E",
@@ -1540,15 +1532,14 @@
     ],
     "intuition": "Механічна енергія є сумою кінетичної та потенціальної енергій.",
     "sources": [
-      "nmt-physics-sheet-2026"
-    ]
+      "nmt-physics-sheet-2026", "mon-physics-7-9"]
   },
   {
     "id": "p-cons-8",
     "subject": "physics",
     "topicId": "phy-cons",
     "title": "Теорема про кінетичну енергію",
-    "grade": 9,
+    "grade": 10,
     "difficulty": 1.1,
     "latex": "A_{\\text{рівн}} = \\Delta E_{\\text{к}}",
     "lhs": "A_{\\text{рівн}}",
@@ -1570,15 +1561,15 @@
     ],
     "intuition": "Робота рівнодійної всіх сил дорівнює зміні кінетичної енергії; при гальмуванні вона від’ємна.",
     "sources": [
-      "nmt-physics-sheet-2026"
-    ]
+      "nmt-physics-sheet-2026", "mon-physics-10-11"]
   },
   {
     "id": "p-cons-9",
+    "answerFamily": "momentum.conservation",
     "subject": "physics",
     "topicId": "phy-cons",
     "title": "Закон збереження імпульсу",
-    "grade": 9,
+    "grade": 10,
     "difficulty": 1.1,
     "latex": "\\sum_i\\vec p_{i,\\text{до}} = \\sum_i\\vec p_{i,\\text{після}}",
     "lhs": "\\sum_i\\vec p_{i,\\text{до}}",
@@ -1600,8 +1591,7 @@
     ],
     "intuition": "Векторний сумарний імпульс замкненої системи зберігається, зокрема при непружному зіткненні.",
     "sources": [
-      "nmt-physics-sheet-2026"
-    ],
+      "nmt-physics-sheet-2026", "mon-physics-10-11"],
     "relation": {
       "kind": "equality",
       "connector": "=",
@@ -1777,5 +1767,78 @@
       "connector": "=",
       "conditions": "r>0,\\quad \\text{поза сферичним тілом}"
     }
+  },
+  {
+    "id": "p-cons-11",
+    "subject": "physics",
+    "topicId": "phy-cons",
+    "title": "Імпульс тіла вздовж прямої",
+    "grade": 7,
+    "difficulty": 1.1,
+    "latex": "p_x = mv_x",
+    "lhs": "p_x",
+    "rhsTokens": [
+      "mv_x"
+    ],
+    "wrongLatex": "p_x = m/v_x",
+    "errorHint": "Проєкція імпульсу дорівнює добутку маси на проєкцію швидкості; вона може бути від’ємною.",
+    "detectiveClue": "Імпульс тіла вздовж прямої. Проєкція імпульсу дорівнює добутку маси на проєкцію швидкості; вона може бути від’ємною.",
+    "alchemistIngredients": [
+      "mv_x"
+    ],
+    "variables": [
+      {
+        "symbol": "p_x",
+        "name": "Імпульс тіла вздовж прямої",
+        "unit": "кг·м/с"
+      }
+    ],
+    "intuition": "Проєкція імпульсу дорівнює добутку маси на проєкцію швидкості; вона може бути від’ємною.",
+    "sources": [
+      "mon-physics-7-9",
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "m>0"
+    }
+  },
+  {
+    "id": "p-cons-12",
+    "subject": "physics",
+    "topicId": "phy-cons",
+    "title": "Збереження імпульсу вздовж прямої",
+    "grade": 7,
+    "difficulty": 1.1,
+    "latex": "\\sum_i p_{ix,\\text{до}} = \\sum_i p_{ix,\\text{після}}",
+    "lhs": "\\sum_i p_{ix,\\text{до}}",
+    "rhsTokens": [
+      "\\sum_i p_{ix,\\text{після}}"
+    ],
+    "wrongLatex": "\\sum_i p_{ix,\\text{до}} = 0",
+    "errorHint": "В ізольованій системі алгебраїчна сума проєкцій імпульсів до та після взаємодії однакова; вона не обов’язково дорівнює нулю.",
+    "detectiveClue": "Збереження імпульсу вздовж прямої. В ізольованій системі алгебраїчна сума проєкцій імпульсів до та після взаємодії однакова; вона не обов’язково дорівнює нулю.",
+    "alchemistIngredients": [
+      "\\sum_i p_{ix,\\text{після}}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\sum_i p_{ix,\\text{до}}",
+        "name": "Збереження імпульсу вздовж прямої",
+        "unit": "кг·м/с"
+      }
+    ],
+    "intuition": "В ізольованій системі алгебраїчна сума проєкцій імпульсів до та після взаємодії однакова; вона не обов’язково дорівнює нулю.",
+    "sources": [
+      "mon-physics-7-9",
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\text{замкнена система; одна вісь}"
+    },
+    "answerFamily": "momentum.conservation"
   }
 ]

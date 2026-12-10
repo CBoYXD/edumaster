@@ -276,3 +276,17 @@ Search, formula sheets and flashcards now display declared conditions and
 source references; unverified and partially checked sources are labeled.
 Search intersects the subject and grade filters, covered by
 `curriculumSearch.test.ts`. Flashcard conditions are visible before flipping.
+
+The adopted grade-7 model program teaches momentum conservation for motion
+along one line (PDF p. 22); `p-cons-11` and `p-cons-12` give that scoped
+practice separately from the general vector statements. The grade-10 standard
+program places uniformly accelerated motion and Newton's laws in mechanics
+(PDF p. 16), while the grade-8 model program covers mechanical energy and
+moments (PDF p. 25). Affected inherited grade changes are in the ledger; IDs
+remain unchanged. The grade-7 and general momentum-conservation drills share
+an answer family so their statements cannot distract from one another.
+
+The current-in-media topic description provides a non-formula explanation of
+charge carriers, gas discharge and the p–n junction, as requested in the
+adopted grade-9 program (PDF p. 32). More detailed diagrams and exercises for
+these concepts are not yet present.

@@ -162,6 +162,13 @@
       "url": "https://openstax.org/books/chemistry/pages/21-6-biological-effects-of-radiation",
       "status": "fetched",
       "checked": "Primary relation and physical assumptions checked 2026-12-10; grade placement remains to be checked."
+    },
+    {
+      "id": "mon-physics-10-11",
+      "title": "МОН: фізика 10–11 класів, рівень стандарту",
+      "url": "https://mon.gov.ua/static-objects/mon/sites/1/zagalna%20serednya/programy-10-11-klas/2018-2019/fizika-10-11-avtorskij-kolektiv-pid-kerivnicztvom-lokteva-vm.pdf",
+      "status": "partial",
+      "checked": "2026-12-10: grade-10 mechanics and electric field sections on PDF pp. 15–19; grade-11 electrodynamics on p. 20. Complete outcome audit remains open."
     }
   ]
 }
