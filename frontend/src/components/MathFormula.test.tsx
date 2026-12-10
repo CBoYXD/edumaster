@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import katex from 'katex';
 import { ALL_FORMULAS } from '../data/formulas';
 import { splitConditionLatex } from './MathFormula';
+import { splitDisplayLatex } from '../engine/conditionLatex';
 
 test('condition clauses wrap at top-level separators without splitting grouped text', () => {
   assert.deepEqual(splitConditionLatex('x_{1,2}>0,\\;\\text{a, b};\\;y<0'), [
@@ -14,6 +15,20 @@ test('condition clauses wrap at top-level separators without splitting grouped t
     'x\\in\\left(0,\\;1\\right),', 'y>0',
   ]);
   assert.deepEqual(splitConditionLatex(''), []);
+});
+
+test('displayed statements wrap at safe boundaries and every fragment renders', () => {
+  assert.deepEqual(splitDisplayLatex('a=b,\\quad c=d'), ['a', '=b,', 'c', '=d']);
+  assert.deepEqual(splitDisplayLatex('x>0\\Rightarrow x^2>0'), ['x>0', '\\Rightarrow x^2>0']);
+  assert.deepEqual(splitDisplayLatex('\\left(x\\Rightarrow y\\right)'), ['\\left(x\\Rightarrow y\\right)']);
+  assert.deepEqual(splitDisplayLatex('\\begin{cases}x=1\\end{cases}\\Rightarrow y=2'), [
+    '\\begin{cases}x=1\\end{cases}', '\\Rightarrow y', '=2',
+  ]);
+  for (const card of ALL_FORMULAS) {
+    for (const part of splitDisplayLatex(card.latex)) {
+      assert.doesNotThrow(() => katex.renderToString(part, { throwOnError: true, strict: false }), `${card.id}: ${part}`);
+    }
+  }
 });
 
 test('every catalog condition remains renderable when wrapped into clauses', () => {

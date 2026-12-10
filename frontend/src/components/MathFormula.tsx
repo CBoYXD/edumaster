@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import katex from 'katex';
-import { splitConditionLatex } from '../engine/conditionLatex';
+import { splitConditionLatex, splitDisplayLatex } from '../engine/conditionLatex';
 
 export { splitConditionLatex } from '../engine/conditionLatex';
 
@@ -12,23 +12,36 @@ interface MathFormulaProps {
 
 export const MathFormula: React.FC<MathFormulaProps> = React.memo(
   ({ latex, displayMode = false, className = '' }) => {
-    const html = useMemo(() => {
-      try {
-        return katex.renderToString(latex, {
-          displayMode,
-          throwOnError: false,
-          strict: false,
-          trust: false,
-        });
-      } catch {
-        return latex;
-      }
+    const htmlParts = useMemo(() => {
+      const parts = displayMode ? splitDisplayLatex(latex) : [latex];
+      return parts.map(part => {
+        try {
+          return katex.renderToString(part, {
+            displayMode,
+            throwOnError: false,
+            strict: false,
+            trust: false,
+          });
+        } catch {
+          return part;
+        }
+      });
     }, [latex, displayMode]);
+
+    if (htmlParts.length > 1) {
+      return (
+        <span className={`inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 ${className}`}>
+          {htmlParts.map((html, index) => (
+            <span key={index} className="max-w-full overflow-x-auto" dangerouslySetInnerHTML={{ __html: html }} />
+          ))}
+        </span>
+      );
+    }
 
     return (
       <span
         className={`inline-block align-middle max-w-full overflow-x-auto ${className}`}
-        dangerouslySetInnerHTML={{ __html: html }}
+        dangerouslySetInnerHTML={{ __html: htmlParts[0] ?? '' }}
       />
     );
   },

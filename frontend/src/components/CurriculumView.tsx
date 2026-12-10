@@ -452,7 +452,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                 return (
                   <div
                     key={f.id}
-                    className="rounded-xl border border-stone-200 bg-white p-4 shadow-xs"
+                    className="min-w-0 rounded-xl border border-stone-200 bg-white p-4 shadow-xs"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
