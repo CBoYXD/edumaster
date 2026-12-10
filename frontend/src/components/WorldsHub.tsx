@@ -84,13 +84,14 @@ export const WorldsHub: React.FC<WorldsHubProps> = ({
             </p>
           </div>
 
-          <section aria-labelledby="hub-scope" className="mt-3 md:mt-5">
-            <h2 id="hub-scope" className="ui-heading text-lg">
+          <section aria-labelledby="hub-scope" className="contents md:block md:mt-5">
+            <h2 id="hub-scope" className="ui-heading mt-3 text-lg md:mt-0">
               {isFullCourse
                 ? `Загальний мікс курсу: усі ${TOPICS.length} тем (${ALL_FORMULAS.length} формул)`
                 : `Обрано тем: ${selectedTopicIds.length} (${activeFormulas.length} формул)`}
             </h2>
 
+            <div className="order-2 md:order-none">
             {showTopicTable ? (
               <table className="mt-2 w-full border-2 border-ink bg-sheet text-left text-[13px] leading-tight md:text-sm">
                 <thead className="ui-label border-b-2 border-ink">
@@ -149,6 +150,7 @@ export const WorldsHub: React.FC<WorldsHubProps> = ({
               <button type="button" onClick={onOpenCurriculum} className="ui-link">
                 Налаштувати теми →
               </button>
+            </div>
             </div>
           </section>
         </div>
