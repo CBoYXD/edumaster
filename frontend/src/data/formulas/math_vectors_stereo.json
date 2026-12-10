@@ -1,82 +1,152 @@
 [
   {
     "id": "m-vec-1",
+    "sources": [
+      "nmt-ref-sheet"
+    ],
     "subject": "math",
     "topicId": "geo-vec",
-    "title": "Координати вектора за початком і кінцем",
-    "grade": 9,
+    "title": "Координати вектора в просторі за початком і кінцем",
+    "grade": 11,
     "difficulty": 1.0,
     "latex": "\\overrightarrow{AB} = (x_B - x_A;\\; y_B - y_A;\\; z_B - z_A)",
     "lhs": "\\overrightarrow{AB}",
-    "rhsTokens": ["(x_B - x_A;\\; y_B - y_A;\\; z_B - z_A)"],
+    "rhsTokens": [
+      "(x_B - x_A;\\; y_B - y_A;\\; z_B - z_A)"
+    ],
     "wrongLatex": "\\overrightarrow{AB} = (x_A - x_B;\\; y_A - y_B;\\; z_A - z_B)",
     "errorHint": "Завжди від координат КІНЦЯ (B) віднімають координати ПОЧАТКУ (A)!",
     "detectiveClue": "Задано координати точок A і B — знайти координати напрямленого відрізка AB.",
-    "alchemistIngredients": ["x_B - x_A", "y_B - y_A", "z_B - z_A"],
-    "variables": [
-      { "symbol": "A, B", "name": "Початок і кінець вектора", "unit": "безрозм." }
+    "alchemistIngredients": [
+      "x_B - x_A",
+      "y_B - y_A",
+      "z_B - z_A"
     ],
-    "intuition": "Правило «кінець мінус початок»."
+    "variables": [
+      {
+        "symbol": "A, B",
+        "name": "Початок і кінець вектора",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Правило «кінець мінус початок».",
+    "dimension": 3
   },
   {
     "id": "m-vec-2",
+    "sources": [
+      "nmt-ref-sheet"
+    ],
     "subject": "math",
     "topicId": "geo-vec",
-    "title": "Координати середини відрізка",
-    "grade": 9,
+    "title": "Координати середини відрізка в просторі",
+    "grade": 11,
     "difficulty": 1.0,
-    "latex": "M\\left(\\frac{x_1+x_2}{2};\\; \\frac{y_1+y_2}{2};\\; \\frac{z_1+z_2}{2}\\right)",
+    "latex": "x_M = \\frac{x_1 + x_2}{2}, \\quad y_M = \\frac{y_1 + y_2}{2}, \\quad z_M = \\frac{z_1 + z_2}{2}",
     "lhs": "x_M",
-    "rhsTokens": ["\\frac{x_1 + x_2}{2}"],
+    "rhsTokens": [
+      "\\frac{x_1 + x_2}{2}"
+    ],
     "wrongLatex": "x_M = \\frac{x_2 - x_1}{2}",
     "errorHint": "Координати середини — це середнє арифметичне (півсума) координат кінців, а не піврізниця.",
     "detectiveClue": "Пошук центра відрізка або центра кола за кінцями діаметра.",
-    "alchemistIngredients": ["x_1 + x_2", "2"],
-    "variables": [
-      { "symbol": "M", "name": "Середина відрізка AB", "unit": "безрозм." }
+    "alchemistIngredients": [
+      "x_1 + x_2",
+      "2"
     ],
-    "intuition": "Додайте однойменні координати кінців і поділіть навпіл."
+    "variables": [
+      {
+        "symbol": "M",
+        "name": "Середина відрізка AB",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Додайте однойменні координати кінців і поділіть навпіл.",
+    "dimension": 3
   },
   {
     "id": "m-vec-3",
+    "sources": [
+      "nmt-ref-sheet"
+    ],
     "subject": "math",
     "topicId": "geo-vec",
-    "title": "Довжина (модуль) вектора у 2D та 3D",
-    "grade": 9,
+    "title": "Довжина вектора в просторі",
+    "grade": 11,
     "difficulty": 1.1,
     "latex": "|\\vec{a}| = \\sqrt{a_x^2 + a_y^2 + a_z^2}",
     "lhs": "|\\vec{a}|",
-    "rhsTokens": ["\\sqrt{a_x^2 + a_y^2 + a_z^2}"],
+    "rhsTokens": [
+      "\\sqrt{a_x^2 + a_y^2 + a_z^2}"
+    ],
     "wrongLatex": "|\\vec{a}| = a_x^2 + a_y^2 + a_z^2",
     "errorHint": "Не забудьте квадратний корень! Сума квадратів координат — це квадрат довжини.",
     "detectiveClue": "Обчислення модуля вектора за його координатами.",
-    "alchemistIngredients": ["\\sqrt{}", "a_x^2", "a_y^2", "a_z^2"],
-    "variables": [
-      { "symbol": "a_x, a_y, a_z", "name": "Координати вектора", "unit": "м" }
+    "alchemistIngredients": [
+      "\\sqrt{}",
+      "a_x^2",
+      "a_y^2",
+      "a_z^2"
     ],
-    "intuition": "Просторова теорема Піфагора (на площині просто відкидаємо a_z)."
+    "variables": [
+      {
+        "symbol": "a_x, a_y, a_z",
+        "name": "Координати вектора",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Просторова теорема Піфагора (на площині просто відкидаємо a_z).",
+    "dimension": 3
   },
   {
     "id": "m-vec-4",
+    "sources": [
+      "nmt-ref-sheet"
+    ],
     "subject": "math",
     "topicId": "geo-vec",
-    "title": "Відстань між двома точками",
-    "grade": 9,
+    "title": "Відстань між двома точками простору",
+    "grade": 11,
     "difficulty": 1.1,
     "latex": "AB = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}",
     "lhs": "AB",
-    "rhsTokens": ["\\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2 + (z_2-z_1)^2}"],
+    "rhsTokens": [
+      "\\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2 + (z_2-z_1)^2}"
+    ],
     "wrongLatex": "AB = \\sqrt{(x_2 + x_1)^2 + (y_2 + y_1)^2 + (z_2 + z_1)^2}",
     "errorHint": "Під квадратами стоїть РІЗНИЦЯ координат (Δx, Δy, Δz), а не сума.",
     "detectiveClue": "Довжина відрізка між точками A(x₁, y₁, z₁) та B(x₂, y₂, z₂).",
-    "alchemistIngredients": ["(x_2-x_1)^2", "(y_2-y_1)^2", "(z_2-z_1)^2"],
-    "variables": [
-      { "symbol": "AB", "name": "Відстань між точками", "unit": "м" }
+    "alchemistIngredients": [
+      "(x_2-x_1)^2",
+      "(y_2-y_1)^2",
+      "(z_2-z_1)^2"
     ],
-    "intuition": "Це довжина вектора AB."
+    "variables": [
+      {
+        "symbol": "AB",
+        "name": "Відстань між точками",
+        "unit": "од. довжини"
+      },
+      {
+        "symbol": "(x_1;y_1;z_1)",
+        "name": "Координати першої точки",
+        "unit": "од. довжини"
+      },
+      {
+        "symbol": "(x_2;y_2;z_2)",
+        "name": "Координати другої точки",
+        "unit": "од. довжини"
+      }
+    ],
+    "intuition": "Це довжина вектора AB.",
+    "dimension": 3
   },
   {
     "id": "m-vec-5",
+    "sources": [
+      "nmt-ref-sheet",
+      "derived"
+    ],
     "subject": "math",
     "topicId": "geo-vec",
     "title": "Додавання векторів і множення вектора на число",
@@ -84,37 +154,73 @@
     "difficulty": 1.0,
     "latex": "\\vec{a} + \\vec{b} = (a_x + b_x;\\; a_y + b_y), \\quad k\\vec{a} = (ka_x;\\; ka_y)",
     "lhs": "k\\vec{a}",
-    "rhsTokens": ["(ka_x;\\; ka_y;\\; ka_z)"],
-    "wrongLatex": "k\\vec{a} = (k + a_x;\\; k + a_y;\\; k + a_z)",
+    "rhsTokens": [
+      "(ka_x;\\; ka_y)"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\vec{a} = (a_x;\\; a_y)"
+    },
+    "dimension": 2,
+    "wrongLatex": "k\\vec{a} = (k + a_x;\\; k + a_y)",
     "errorHint": "При множенні вектора на скаляр k кожна координата МНОЖИТЬСЯ на k, а не додається.",
     "detectiveClue": "Лінійні операції над векторами в координатній формі.",
-    "alchemistIngredients": ["k a_x", "k a_y", "k a_z"],
+    "alchemistIngredients": [
+      "k a_x",
+      "k a_y"
+    ],
     "variables": [
-      { "symbol": "k", "name": "Дійсний множник (скаляр)", "unit": "безрозм." }
+      {
+        "symbol": "k",
+        "name": "Дійсний множник (скаляр)",
+        "unit": "безрозм."
+      }
     ],
     "intuition": "Усі координати змінюються синхронно в k разів."
   },
   {
     "id": "m-vec-6",
+    "sources": [
+      "nmt-scope-2026",
+      "derived"
+    ],
     "subject": "math",
     "topicId": "geo-vec",
     "title": "Умова колінеарності (паралельності) векторів",
     "grade": 9,
     "difficulty": 1.4,
-    "latex": "\\frac{a_x}{b_x} = \\frac{a_y}{b_y} = \\frac{a_z}{b_z} = k \\iff \\vec{a} = k\\vec{b}",
+    "latex": "\\vec{a} \\parallel \\vec{b} \\iff \\exists k \\in \\mathbb{R}:\\; \\vec{a} = k\\vec{b}",
     "lhs": "\\vec{a} \\parallel \\vec{b}",
-    "rhsTokens": ["\\frac{a_x}{b_x} = \\frac{a_y}{b_y} = \\frac{a_z}{b_z}"],
-    "wrongLatex": "a_x b_x + a_y b_y + a_z b_z = 0",
-    "errorHint": "Нульовий скалярний добуток — це умова ПЕРПЕНДИКУЛЯРНОСТІ; для колінеарності відповідні координати пропорційні!",
-    "detectiveClue": "Перевірка, чи лежать два вектори на паралельних прямих.",
-    "alchemistIngredients": ["a_x/b_x", "a_y/b_y", "a_z/b_z"],
-    "variables": [
-      { "symbol": "k", "name": "Коефіцієнт пропорційності", "unit": "безрозм." }
+    "rhsTokens": [
+      "\\exists k \\in \\mathbb{R}:\\; \\vec{a} = k\\vec{b}"
     ],
-    "intuition": "Якщо k > 0 — вектори співнапрямлені; якщо k < 0 — протилежно напрямлені."
+    "relation": {
+      "kind": "equivalence",
+      "connector": "\\iff",
+      "conditions": "\\vec{a} \\ne \\vec{0},\\; \\vec{b} \\ne \\vec{0}"
+    },
+    "wrongLatex": "\\vec{a} \\parallel \\vec{b} \\iff a_x b_x + a_y b_y + a_z b_z = 0",
+    "errorHint": "Нульовий скалярний добуток — це умова ПЕРПЕНДИКУЛЯРНОСТІ; для паралельності потрібен множник k: a⃗ = k·b⃗ (для ненульових векторів).",
+    "detectiveClue": "Перевірка, чи лежать два вектори на паралельних прямих.",
+    "alchemistIngredients": [
+      "\\exists k",
+      "\\vec{a} = k\\vec{b}"
+    ],
+    "variables": [
+      {
+        "symbol": "k",
+        "name": "Коефіцієнт пропорційності",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Якщо k > 0 — вектори співнапрямлені; якщо k < 0 — протилежно напрямлені. Нульовий вектор за домовленістю паралельний будь-якому вектору, тому картка стосується ненульових векторів."
   },
   {
     "id": "m-vec-7",
+    "sources": [
+      "nmt-ref-sheet"
+    ],
     "subject": "math",
     "topicId": "geo-vec",
     "title": "Скалярний добуток (геометричне означення)",
@@ -122,51 +228,102 @@
     "difficulty": 1.3,
     "latex": "\\vec{a} \\cdot \\vec{b} = |\\vec{a}|\\,|\\vec{b}|\\cos\\varphi",
     "lhs": "\\vec{a} \\cdot \\vec{b}",
-    "rhsTokens": ["|\\vec{a}|", "|\\vec{b}|", "\\cos\\varphi"],
+    "rhsTokens": [
+      "|\\vec{a}|",
+      "|\\vec{b}|",
+      "\\cos\\varphi"
+    ],
     "wrongLatex": "\\vec{a} \\cdot \\vec{b} = |\\vec{a}|\\,|\\vec{b}|\\sin\\varphi",
     "errorHint": "У скалярному добутку стоїть КОСИНУС кута (для перпендикулярних векторів cos 90° = 0).",
     "detectiveClue": "Добуток модулів двох векторів на косинус кута між ними.",
-    "alchemistIngredients": ["|\\vec{a}|", "|\\vec{b}|", "\\cos\\varphi"],
+    "alchemistIngredients": [
+      "|\\vec{a}|",
+      "|\\vec{b}|",
+      "\\cos\\varphi"
+    ],
     "variables": [
-      { "symbol": "\\varphi", "name": "Кут між векторами (0° ≤ φ ≤ 180°)", "unit": "° / рад" }
+      {
+        "symbol": "\\varphi",
+        "name": "Кут між векторами (0° ≤ φ ≤ 180°)",
+        "unit": "° / рад"
+      }
     ],
     "intuition": "Гострий кут → добуток > 0; прямий → 0; тупий → < 0."
   },
   {
     "id": "m-vec-8",
+    "sources": [
+      "nmt-ref-sheet"
+    ],
     "subject": "math",
     "topicId": "geo-vec",
-    "title": "Скалярний добуток у координатах (2D і 3D)",
-    "grade": 9,
+    "title": "Скалярний добуток у просторових координатах",
+    "grade": 11,
     "difficulty": 1.2,
     "latex": "\\vec{a} \\cdot \\vec{b} = a_x b_x + a_y b_y + a_z b_z",
     "lhs": "\\vec{a} \\cdot \\vec{b}",
-    "rhsTokens": ["a_x b_x", "+", "a_y b_y", "+", "a_z b_z"],
+    "rhsTokens": [
+      "a_x b_x",
+      "+",
+      "a_y b_y",
+      "+",
+      "a_z b_z"
+    ],
     "wrongLatex": "\\vec{a} \\cdot \\vec{b} = (a_x b_x;\\; a_y b_y;\\; a_z b_z)",
     "errorHint": "Скалярний добуток — це ЧИСЛО (сума добутків координат), а не вектор!",
     "detectiveClue": "Швидке обчислення скалярного добутку за координатами двох векторів.",
-    "alchemistIngredients": ["a_x b_x", "a_y b_y", "a_z b_z"],
-    "variables": [
-      { "symbol": "\\vec{a} \\cdot \\vec{b}", "name": "Скалярний добуток (число)", "unit": "безрозм." }
+    "alchemistIngredients": [
+      "a_x b_x",
+      "a_y b_y",
+      "a_z b_z"
     ],
-    "intuition": "Множимо x на x, y на y, z на z і додаємо в одне число."
+    "variables": [
+      {
+        "symbol": "\\vec{a} \\cdot \\vec{b}",
+        "name": "Скалярний добуток (число)",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Множимо x на x, y на y, z на z і додаємо в одне число.",
+    "dimension": 3
   },
   {
     "id": "m-vec-9",
+    "sources": [
+      "nmt-scope-2026",
+      "derived"
+    ],
     "subject": "math",
     "topicId": "geo-vec",
-    "title": "Умова перпендикулярності векторів",
-    "grade": 9,
+    "title": "Умова перпендикулярності векторів у просторі",
+    "grade": 11,
     "difficulty": 1.2,
     "latex": "\\vec{a} \\perp \\vec{b} \\iff a_x b_x + a_y b_y + a_z b_z = 0",
     "lhs": "\\vec{a} \\perp \\vec{b}",
-    "rhsTokens": ["a_x b_x + a_y b_y + a_z b_z", "=", "0"],
+    "rhsTokens": [
+      "a_x b_x + a_y b_y + a_z b_z",
+      "=",
+      "0"
+    ],
+    "relation": {
+      "kind": "equivalence",
+      "connector": "\\iff",
+      "conditions": "\\vec{a} \\ne \\vec{0},\\; \\vec{b} \\ne \\vec{0}"
+    },
+    "dimension": 3,
     "wrongLatex": "\\vec{a} \\perp \\vec{b} \\iff a_x b_x + a_y b_y + a_z b_z = 1",
     "errorHint": "cos 90° = 0, отже скалярний добуток перпендикулярних векторів дорівнює НУЛЮ.",
     "detectiveClue": "Найчастіша задача НМТ: знайти параметр x, при якому два вектори перпендикулярні.",
-    "alchemistIngredients": ["\\vec{a} \\cdot \\vec{b}", "0"],
+    "alchemistIngredients": [
+      "\\vec{a} \\cdot \\vec{b}",
+      "0"
+    ],
     "variables": [
-      { "symbol": "\\vec{a}, \\vec{b}", "name": "Ненульові вектори", "unit": "безрозм." }
+      {
+        "symbol": "\\vec{a}, \\vec{b}",
+        "name": "Ненульові вектори",
+        "unit": "безрозм."
+      }
     ],
     "intuition": "Перпендикулярні вектори ↔ скалярний добуток дорівнює 0."
   },
@@ -174,38 +331,96 @@
     "id": "m-vec-10",
     "subject": "math",
     "topicId": "geo-vec",
-    "title": "Косинус кута між двома векторами",
-    "grade": 10,
+    "title": "Косинус кута між векторами в просторі",
+    "grade": 11,
     "difficulty": 1.6,
     "latex": "\\cos\\varphi = \\frac{a_x b_x + a_y b_y + a_z b_z}{\\sqrt{a_x^2+a_y^2+a_z^2}\\cdot\\sqrt{b_x^2+b_y^2+b_z^2}}",
     "lhs": "\\cos\\varphi",
-    "rhsTokens": ["\\frac{\\vec{a} \\cdot \\vec{b}}{|\\vec{a}|\\,|\\vec{b}|}"],
+    "rhsTokens": [
+      "\\frac{a_x b_x + a_y b_y + a_z b_z}{\\sqrt{a_x^2+a_y^2+a_z^2}\\cdot\\sqrt{b_x^2+b_y^2+b_z^2}}"
+    ],
     "wrongLatex": "\\cos\\varphi = \\frac{|\\vec{a}|\\,|\\vec{b}|}{\\vec{a} \\cdot \\vec{b}}",
     "errorHint": "Косинус не перевищує 1, тому скалярний добуток ділиться на добуток модулів.",
     "detectiveClue": "Знаходження кута між векторами або ребрами в просторі координатним методом.",
-    "alchemistIngredients": ["\\vec{a} \\cdot \\vec{b}", "|\\vec{a}|\\,|\\vec{b}|"],
-    "variables": [{ "symbol": "\\varphi", "name": "Кут між векторами", "unit": "° / рад" }],
-    "intuition": "Виразіть cos φ напряму з означення скалярного добутку."
+    "alchemistIngredients": [
+      "\\vec{a} \\cdot \\vec{b}",
+      "|\\vec{a}|\\,|\\vec{b}|"
+    ],
+    "variables": [
+      {
+        "symbol": "\\varphi",
+        "name": "Кут між ненульовими векторами",
+        "unit": "рад"
+      },
+      {
+        "symbol": "(a_x;a_y;a_z)",
+        "name": "Координати першого вектора",
+        "unit": "од. довжини"
+      },
+      {
+        "symbol": "(b_x;b_y;b_z)",
+        "name": "Координати другого вектора",
+        "unit": "од. довжини"
+      }
+    ],
+    "intuition": "Виразіть cos φ напряму з означення скалярного добутку.",
+    "dimension": 3,
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a_x^2+a_y^2+a_z^2 \\ne 0,\\; b_x^2+b_y^2+b_z^2 \\ne 0"
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-vec-11",
+    "sources": [
+      "nmt-ref-sheet"
+    ],
     "subject": "math",
     "topicId": "geo-vec",
-    "title": "Рівняння кола та рівняння сфери",
+    "title": "Рівняння кола на координатній площині",
     "grade": 9,
     "difficulty": 1.3,
-    "latex": "(x - x_0)^2 + (y - y_0)^2 = R^2, \\quad (x - x_0)^2 + (y - y_0)^2 + (z - z_0)^2 = R^2",
+    "latex": "(x - x_0)^2 + (y - y_0)^2 = R^2",
     "lhs": "(x - x_0)^2 + (y - y_0)^2",
-    "rhsTokens": ["R^2"],
-    "wrongLatex": "(x - x_0)^2 + (y - y_0)^2 = R",
-    "errorHint": "У правій частині стоїть КВАДРАТ радіуса R², а не сам радіус R!",
-    "detectiveClue": "Рівняння всіх точок площини (кола) або простору (сфери) на відстані R від центра.",
-    "alchemistIngredients": ["(x-x_0)^2", "(y-y_0)^2", "R^2"],
-    "variables": [
-      { "symbol": "(x_0, y_0, z_0)", "name": "Центр кола / сфери", "unit": "безрозм." },
-      { "symbol": "R", "name": "Радіус", "unit": "м" }
+    "rhsTokens": [
+      "R^2"
     ],
-    "intuition": "Квадрат відстані від точки (x, y) до центра дорівнює R²."
+    "wrongLatex": "(x - x_0)^2 + (y - y_0)^2 = R^2+R^2",
+    "errorHint": "Права частина дорівнює R²; додатковий доданок R² ненульовий для додатного радіуса.",
+    "detectiveClue": "Рівняння всіх точок площини на відстані R від центра кола.",
+    "alchemistIngredients": [
+      "(x-x_0)^2",
+      "(y-y_0)^2",
+      "R^2"
+    ],
+    "variables": [
+      {
+        "symbol": "(x_0,y_0)",
+        "name": "Координати центра кола",
+        "unit": "од. довжини"
+      },
+      {
+        "symbol": "(x,y)",
+        "name": "Координати точки кола",
+        "unit": "од. довжини"
+      },
+      {
+        "symbol": "R",
+        "name": "Додатний радіус кола",
+        "unit": "од. довжини"
+      }
+    ],
+    "intuition": "Квадрат відстані від точки (x, y) до центра дорівнює R².",
+    "dimension": 2,
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "R>0"
+    }
   },
   {
     "id": "m-vec-12",
@@ -216,132 +431,265 @@
     "difficulty": 1.9,
     "latex": "d = \\frac{|Ax_0 + By_0 + C|}{\\sqrt{A^2 + B^2}}",
     "lhs": "d",
-    "rhsTokens": ["\\frac{|Ax_0 + By_0 + C|}{\\sqrt{A^2 + B^2}}"],
+    "rhsTokens": [
+      "\\frac{|Ax_0 + By_0 + C|}{\\sqrt{A^2 + B^2}}"
+    ],
     "wrongLatex": "d = \\frac{Ax_0 + By_0 + C}{A^2 + B^2}",
     "errorHint": "У чисельнику береться модуль, а в знаменнику — довжина вектора нормалі √(A² + B²).",
     "detectiveClue": "Найкоротша відстань від точки M(x₀, y₀) до прямої Ax + By + C = 0.",
-    "alchemistIngredients": ["|Ax_0+By_0+C|", "\\sqrt{A^2+B^2}"],
-    "variables": [
-      { "symbol": "A, B, C", "name": "Коефіцієнти прямої", "unit": "безрозм." },
-      { "symbol": "(x_0, y_0)", "name": "Координати точки", "unit": "м" }
+    "alchemistIngredients": [
+      "|Ax_0+By_0+C|",
+      "\\sqrt{A^2+B^2}"
     ],
-    "intuition": "Підставте точку в рівняння прямої, візьміть модуль і поділіть на довжину нормалі (A; B)."
+    "variables": [
+      {
+        "symbol": "A, B, C",
+        "name": "Коефіцієнти прямої",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "(x_0, y_0)",
+        "name": "Координати точки",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Підставте точку в рівняння прямої, візьміть модуль і поділіть на довжину нормалі (A; B).",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "(A;\\; B) \\ne (0;\\; 0)"
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-stp-1",
     "subject": "math",
     "topicId": "geo-stereo-poly",
     "title": "Куб: площа поверхні, об’єм і діагональ",
-    "grade": 10,
+    "grade": 11,
     "difficulty": 1.0,
     "latex": "S_{\\text{повн}} = 6a^2, \\quad V = a^3, \\quad d = a\\sqrt{3}",
     "lhs": "S_{\\text{повн}},\\; V,\\; d",
-    "rhsTokens": ["6a^2", "\\quad", "a^3", "\\quad", "a\\sqrt{3}"],
+    "rhsTokens": [
+      "6a^2",
+      "\\quad",
+      "a^3",
+      "\\quad",
+      "a\\sqrt{3}"
+    ],
     "wrongLatex": "d = a\\sqrt{2}",
     "errorHint": "a√2 — це діагональ однієї грані (квадрата), а просторова діагональ куба дорівнює a√3.",
     "detectiveClue": "Усі основні виміри куба з ребром a.",
-    "alchemistIngredients": ["6a^2", "a^3", "a\\sqrt{3}"],
-    "variables": [{ "symbol": "a", "name": "Ребро куба", "unit": "м" }],
-    "intuition": "У куба 6 квадратних граней по a², об’єм a·a·a і діагональ √(a²+a²+a²) = a√3."
+    "alchemistIngredients": [
+      "6a^2",
+      "a^3",
+      "a\\sqrt{3}"
+    ],
+    "variables": [
+      {
+        "symbol": "a",
+        "name": "Ребро куба",
+        "unit": "м"
+      }
+    ],
+    "intuition": "У куба 6 квадратних граней по a², об’єм a·a·a і діагональ √(a²+a²+a²) = a√3.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-stp-2",
     "subject": "math",
     "topicId": "geo-stereo-poly",
     "title": "Прямокутний паралелепіпед: об’єм, поверхня й діагональ",
-    "grade": 10,
+    "grade": 11,
     "difficulty": 1.1,
     "latex": "V = abc, \\quad S_{\\text{повн}} = 2(ab + bc + ac), \\quad d^2 = a^2 + b^2 + c^2",
     "lhs": "S_{\\text{повн}}",
-    "rhsTokens": ["2", "(ab + bc + ac)"],
+    "rhsTokens": [
+      "2",
+      "(ab + bc + ac)"
+    ],
     "wrongLatex": "S_{\\text{повн}} = ab + bc + ac",
     "errorHint": "У паралелепіпеда кожна грань має парну протилежну, тому суму множать на 2.",
     "detectiveClue": "Площа обгортки, місткість і просторова діагональ коробки розмірами a × b × c.",
-    "alchemistIngredients": ["2", "ab + bc + ac"],
-    "variables": [
-      { "symbol": "a, b, c", "name": "Три лінійні виміри паралелепіпеда", "unit": "м" }
+    "alchemistIngredients": [
+      "2",
+      "ab + bc + ac"
     ],
-    "intuition": "Три пари однакових прямокутних граней."
+    "variables": [
+      {
+        "symbol": "a, b, c",
+        "name": "Три лінійні виміри паралелепіпеда",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Три пари однакових прямокутних граней.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-stp-3",
     "subject": "math",
     "topicId": "geo-stereo-poly",
     "title": "Об’єм будь-якої призми",
-    "grade": 10,
+    "grade": 11,
     "difficulty": 1.1,
     "latex": "V = S_{\\text{осн}} \\cdot h",
     "lhs": "V",
-    "rhsTokens": ["S_{\\text{осн}}", "\\cdot", "h"],
+    "rhsTokens": [
+      "S_{\\text{осн}}",
+      "\\cdot",
+      "h"
+    ],
     "wrongLatex": "V = \\frac{1}{3} S_{\\text{осн}} \\cdot h",
     "errorHint": "Множник ⅓ належить піраміді й конусу; у призми та циліндра об’єм просто S_осн · h.",
     "detectiveClue": "Місткість прямої або похилої призми з площею основи S_осн і висотою h.",
-    "alchemistIngredients": ["S_{\\text{осн}}", "h"],
-    "variables": [
-      { "symbol": "S_{\\text{осн}}", "name": "Площадь основи", "unit": "м²" },
-      { "symbol": "h", "name": "Висота призми", "unit": "м" }
+    "alchemistIngredients": [
+      "S_{\\text{осн}}",
+      "h"
     ],
-    "intuition": "Стопка однакових «аркушів» площею S_осн висотою h."
+    "variables": [
+      {
+        "symbol": "S_{\\text{осн}}",
+        "name": "Площа основи",
+        "unit": "м²"
+      },
+      {
+        "symbol": "h",
+        "name": "Висота призми",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Стопка однакових «аркушів» площею S_осн висотою h.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-stp-4",
     "subject": "math",
     "topicId": "geo-stereo-poly",
     "title": "Площа бічної й повної поверхні прямої призми",
-    "grade": 10,
+    "grade": 11,
     "difficulty": 1.2,
     "latex": "S_{\\text{біч}} = P_{\\text{осн}} \\cdot h, \\quad S_{\\text{повн}} = S_{\\text{біч}} + 2S_{\\text{осн}}",
     "lhs": "S_{\\text{біч}}",
-    "rhsTokens": ["P_{\\text{осн}}", "\\cdot", "h"],
+    "rhsTokens": [
+      "P_{\\text{осн}}",
+      "\\cdot",
+      "h"
+    ],
     "wrongLatex": "S_{\\text{повн}} = S_{\\text{біч}} + S_{\\text{осн}}",
     "errorHint": "У призми ДВІ рівні основи (нижня й верхня), тому додається саме 2S_осн.",
     "detectiveClue": "Площа стінок прямої призми через периметр основи та висоту.",
-    "alchemistIngredients": ["P_{\\text{осн}}", "h", "2S_{\\text{осн}}"],
-    "variables": [
-      { "symbol": "P_{\\text{осн}}", "name": "Периметр основи", "unit": "м" },
-      { "symbol": "h", "name": "Бічне ребро (висота)", "unit": "м" }
+    "alchemistIngredients": [
+      "P_{\\text{осн}}",
+      "h",
+      "2S_{\\text{осн}}"
     ],
-    "intuition": "Розгортка бічної поверхні — прямокутник шириною P_осн і висотою h."
+    "variables": [
+      {
+        "symbol": "P_{\\text{осн}}",
+        "name": "Периметр основи",
+        "unit": "м"
+      },
+      {
+        "symbol": "h",
+        "name": "Бічне ребро (висота)",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Розгортка бічної поверхні — прямокутник шириною P_осн і висотою h.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-stp-5",
     "subject": "math",
     "topicId": "geo-stereo-poly",
     "title": "Об’єм піраміди",
-    "grade": 10,
+    "grade": 11,
     "difficulty": 1.2,
     "latex": "V = \\frac{1}{3} S_{\\text{осн}} \\cdot h",
     "lhs": "V",
-    "rhsTokens": ["\\frac{1}{3}", "S_{\\text{осн}}", "h"],
+    "rhsTokens": [
+      "\\frac{1}{3}",
+      "S_{\\text{осн}}",
+      "h"
+    ],
     "wrongLatex": "V = \\frac{1}{2} S_{\\text{осн}} \\cdot h",
     "errorHint": "У просторі 3D гостроверхі фігури (піраміда, конус) мають коефіцієнт ⅓, а не ½.",
     "detectiveClue": "Об’єм будь-якої піраміди з площею основи S_осн і висотою h.",
-    "alchemistIngredients": ["\\frac{1}{3}", "S_{\\text{осн}}", "h"],
-    "variables": [
-      { "symbol": "S_{\\text{осн}}", "name": "Площа основи", "unit": "м²" },
-      { "symbol": "h", "name": "Висота піраміди", "unit": "м" }
+    "alchemistIngredients": [
+      "\\frac{1}{3}",
+      "S_{\\text{осн}}",
+      "h"
     ],
-    "intuition": "Рівно третина об’єму призми з такою самою основою та висотою."
+    "variables": [
+      {
+        "symbol": "S_{\\text{осн}}",
+        "name": "Площа основи",
+        "unit": "м²"
+      },
+      {
+        "symbol": "h",
+        "name": "Висота піраміди",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Рівно третина об’єму призми з такою самою основою та висотою.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-stp-6",
     "subject": "math",
     "topicId": "geo-stereo-poly",
     "title": "Площа бічної поверхні правильної піраміди",
-    "grade": 10,
+    "grade": 11,
     "difficulty": 1.4,
     "latex": "S_{\\text{біч}} = \\frac{1}{2} P_{\\text{осн}} \\cdot l, \\quad S_{\\text{повн}} = S_{\\text{біч}} + S_{\\text{осн}}",
     "lhs": "S_{\\text{біч}}",
-    "rhsTokens": ["\\frac{1}{2}", "P_{\\text{осн}}", "l"],
+    "rhsTokens": [
+      "\\frac{1}{2}",
+      "P_{\\text{осн}}",
+      "l"
+    ],
     "wrongLatex": "S_{\\text{біч}} = P_{\\text{осн}} \\cdot l",
     "errorHint": "Кожна бічна грань — трикутник, тому обов’язковий множник ½ перед периметром і апофемою l.",
     "detectiveClue": "Сума площ усіх бічних трикутних граней правильної піраміди через апофему l.",
-    "alchemistIngredients": ["\\frac{1}{2}", "P_{\\text{осн}}", "l"],
-    "variables": [
-      { "symbol": "P_{\\text{осн}}", "name": "Периметр основи", "unit": "м" },
-      { "symbol": "l", "name": "Апофема (висота бічної грані)", "unit": "м" }
+    "alchemistIngredients": [
+      "\\frac{1}{2}",
+      "P_{\\text{осн}}",
+      "l"
     ],
-    "intuition": "½ a₁l + ½ a₂l + … = ½ P_осн · l."
+    "variables": [
+      {
+        "symbol": "P_{\\text{осн}}",
+        "name": "Периметр основи",
+        "unit": "м"
+      },
+      {
+        "symbol": "l",
+        "name": "Апофема (висота бічної грані)",
+        "unit": "м"
+      }
+    ],
+    "intuition": "½ a₁l + ½ a₂l + … = ½ P_осн · l.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "правильна піраміда"
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-stp-7",
@@ -352,16 +700,33 @@
     "difficulty": 1.9,
     "latex": "V = \\frac{1}{3} h \\left(S_1 + \\sqrt{S_1 S_2} + S_2\\right)",
     "lhs": "V",
-    "rhsTokens": ["\\frac{1}{3} h", "\\left(S_1 + \\sqrt{S_1 S_2} + S_2\\right)"],
+    "rhsTokens": [
+      "\\frac{1}{3} h",
+      "\\left(S_1 + \\sqrt{S_1 S_2} + S_2\\right)"
+    ],
     "wrongLatex": "V = \\frac{1}{3} h (S_1 + S_2)",
     "errorHint": "У дужках три доданки: нижня основа, середнє геометричне √(S₁S₂) і верхня основа!",
     "detectiveClue": "Об’єм піраміди зі зрізаною паралельно основі верхівкою.",
-    "alchemistIngredients": ["\\frac{1}{3} h", "S_1 + \\sqrt{S_1 S_2} + S_2"],
-    "variables": [
-      { "symbol": "S_1, S_2", "name": "Площі нижньої й верхньої основ", "unit": "м²" },
-      { "symbol": "h", "name": "Висота зрізаної піраміди", "unit": "м" }
+    "alchemistIngredients": [
+      "\\frac{1}{3} h",
+      "S_1 + \\sqrt{S_1 S_2} + S_2"
     ],
-    "intuition": "Перевірка: якщо S₂ = 0 (ціла піраміда), формула перетворюється на ⅓ S₁h; якщо S₁ = S₂ (призма) — на S₁h."
+    "variables": [
+      {
+        "symbol": "S_1, S_2",
+        "name": "Площі нижньої й верхньої основ",
+        "unit": "м²"
+      },
+      {
+        "symbol": "h",
+        "name": "Висота зрізаної піраміди",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Перевірка: якщо S₂ = 0 (ціла піраміда), формула перетворюється на ⅓ S₁h; якщо S₁ = S₂ (призма) — на S₁h.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-stp-8",
@@ -372,34 +737,78 @@
     "difficulty": 1.9,
     "latex": "S_{\\text{повн}} = a^2\\sqrt{3}, \\quad V = \\frac{a^3\\sqrt{2}}{12}",
     "lhs": "V",
-    "rhsTokens": ["\\frac{a^3\\sqrt{2}}{12}"],
+    "rhsTokens": [
+      "\\frac{a^3\\sqrt{2}}{12}"
+    ],
     "wrongLatex": "V = \\frac{a^3\\sqrt{3}}{12}",
     "errorHint": "В об’ємі правильного тетраедра стоїть √2/12 (бо висота h = a√6/3, і ⅓ · a²√3/4 · a√6/3 = a³√2/12).",
     "detectiveClue": "Об’єм піраміди, усі 4 грані якої — рівносторонні трикутники зі стороною a.",
-    "alchemistIngredients": ["a^3", "\\sqrt{2}", "12"],
-    "variables": [{ "symbol": "a", "name": "Ребро правильного тетраедра", "unit": "м" }],
-    "intuition": "4 грані по a²√3/4 дають S = a²√3."
+    "alchemistIngredients": [
+      "a^3",
+      "\\sqrt{2}",
+      "12"
+    ],
+    "variables": [
+      {
+        "symbol": "a",
+        "name": "Ребро правильного тетраедра",
+        "unit": "м"
+      }
+    ],
+    "intuition": "4 грані по a²√3/4 дають S = a²√3.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-stp-9",
     "subject": "math",
     "topicId": "geo-stereo-poly",
     "title": "Теорема Ейлера для опуклих многогранників",
-    "grade": 10,
+    "grade": 11,
     "difficulty": 1.4,
     "latex": "B - P + \\Gamma = 2",
     "lhs": "B - P + \\Gamma",
-    "rhsTokens": ["2"],
-    "wrongLatex": "B + P - \\Gamma = 2",
-    "errorHint": "Вершини мінус Ребра плюс Грані завжди дорівнюють 2 (для куба: 8 − 12 + 6 = 2).",
-    "detectiveClue": "Топологічний зв’язок між кількістю вершин, ребер і граней будь-якого опуклого многогранника.",
-    "alchemistIngredients": ["B", "-P", "+\\Gamma"],
-    "variables": [
-      { "symbol": "B", "name": "Кількість вершин", "unit": "шт." },
-      { "symbol": "P", "name": "Кількість ребер", "unit": "шт." },
-      { "symbol": "\\Gamma", "name": "Кількість граней", "unit": "шт." }
+    "rhsTokens": [
+      "2"
     ],
-    "intuition": "Перевіряйте на кубі: 8 вершин − 12 ребер + 6 граней = 2."
+    "wrongLatex": "B + P - \\Gamma = 2",
+    "errorHint": "Для опуклого многогранника вершини мінус ребра плюс грані дорівнюють 2 (для куба: 8 − 12 + 6 = 2).",
+    "detectiveClue": "Топологічний зв’язок між кількістю вершин, ребер і граней будь-якого опуклого многогранника.",
+    "alchemistIngredients": [
+      "B",
+      "-P",
+      "+\\Gamma"
+    ],
+    "variables": [
+      {
+        "symbol": "B",
+        "name": "Кількість вершин",
+        "unit": "шт."
+      },
+      {
+        "symbol": "P",
+        "name": "Кількість ребер",
+        "unit": "шт."
+      },
+      {
+        "symbol": "\\Gamma",
+        "name": "Кількість граней",
+        "unit": "шт."
+      }
+    ],
+    "intuition": "Перевіряйте на кубі: 8 вершин − 12 ребер + 6 граней = 2.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "опуклий многогранник"
+    },
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "rhsAliases": [
+      "\\frac{2}{1}"
+    ]
   },
   {
     "id": "m-str-1",
@@ -410,23 +819,46 @@
     "difficulty": 1.1,
     "latex": "V = \\pi R^2 h",
     "lhs": "V",
-    "rhsTokens": ["\\pi", "R^2", "h"],
+    "rhsTokens": [
+      "\\pi",
+      "R^2",
+      "h"
+    ],
     "wrongLatex": "V = 2\\pi R h",
     "errorHint": "2πRh — площа бічної поверхні, а об’єм — площа круга основи πR² помножена на висоту h.",
     "detectiveClue": "Місткість циліндричного резервуара радіуса R та висоти h.",
-    "alchemistIngredients": ["\\pi", "R^2", "h"],
+    "alchemistIngredients": [
+      "\\pi",
+      "R^2",
+      "h"
+    ],
     "proportionality": {
       "variableLatex": "R",
       "changeLabel": "збільшити в 2 рази (при сталій висоті h)",
       "correctOutcome": "збільшиться в 4 рази",
-      "distractors": ["збільшиться в 2 рази", "збільшиться в 8 разів", "зменшиться в 2 рази"],
+      "distractors": [
+        "збільшиться в 2 рази",
+        "збільшиться в 8 разів",
+        "зменшиться в 2 рази"
+      ],
       "explanation": "Радіус входить у квадраті (R²): 2² = 4."
     },
     "variables": [
-      { "symbol": "R", "name": "Радіус основи", "unit": "м" },
-      { "symbol": "h", "name": "Висота циліндра", "unit": "м" }
+      {
+        "symbol": "R",
+        "name": "Радіус основи",
+        "unit": "м"
+      },
+      {
+        "symbol": "h",
+        "name": "Висота циліндра",
+        "unit": "м"
+      }
     ],
-    "intuition": "Площа дна πR² помножена на висоту h."
+    "intuition": "Площа дна πR² помножена на висоту h.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-str-2",
@@ -437,16 +869,33 @@
     "difficulty": 1.2,
     "latex": "S_{\\text{біч}} = 2\\pi R h, \\quad S_{\\text{повн}} = 2\\pi R(h + R)",
     "lhs": "S_{\\text{біч}}",
-    "rhsTokens": ["2\\pi R", "\\cdot", "h"],
+    "rhsTokens": [
+      "2\\pi R h"
+    ],
     "wrongLatex": "S_{\\text{повн}} = 2\\pi R h + \\pi R^2",
     "errorHint": "У циліндра ДВІ круглі основи (верх і низ), тому S_повн = 2πRh + 2πR² = 2πR(h + R).",
     "detectiveClue": "Площа металу для виготовлення закритої циліндричної банки.",
-    "alchemistIngredients": ["2\\pi R", "h", "2\\pi R^2"],
-    "variables": [
-      { "symbol": "R", "name": "Радіус основи", "unit": "м" },
-      { "symbol": "h", "name": "Висота (твірна)", "unit": "м" }
+    "alchemistIngredients": [
+      "2\\pi R",
+      "h",
+      "2\\pi R^2"
     ],
-    "intuition": "Розгорніть етикетку з банки — прямокутник 2πR × h плюс два круги по πR²."
+    "variables": [
+      {
+        "symbol": "R",
+        "name": "Радіус основи",
+        "unit": "м"
+      },
+      {
+        "symbol": "h",
+        "name": "Висота (твірна)",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Розгорніть етикетку з банки — прямокутник 2πR × h плюс два круги по πR².",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-str-3",
@@ -457,16 +906,35 @@
     "difficulty": 1.2,
     "latex": "V = \\frac{1}{3} \\pi R^2 h",
     "lhs": "V",
-    "rhsTokens": ["\\frac{1}{3}", "\\pi R^2", "h"],
+    "rhsTokens": [
+      "\\frac{1}{3}",
+      "\\pi R^2",
+      "h"
+    ],
     "wrongLatex": "V = \\pi R^2 h",
     "errorHint": "Конус має об’єм у 3 рази менший за циліндр — обов’язковий множник ⅓.",
     "detectiveClue": "Місткість конічної лійки радіуса R та висоти h.",
-    "alchemistIngredients": ["\\frac{1}{3}", "\\pi R^2", "h"],
-    "variables": [
-      { "symbol": "R", "name": "Радіус основи", "unit": "м" },
-      { "symbol": "h", "name": "Висота конуса", "unit": "м" }
+    "alchemistIngredients": [
+      "\\frac{1}{3}",
+      "\\pi R^2",
+      "h"
     ],
-    "intuition": "Рівно третина об’єму описаного циліндра."
+    "variables": [
+      {
+        "symbol": "R",
+        "name": "Радіус основи",
+        "unit": "м"
+      },
+      {
+        "symbol": "h",
+        "name": "Висота конуса",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Рівно третина об’єму описаного циліндра.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-str-4",
@@ -477,16 +945,35 @@
     "difficulty": 1.4,
     "latex": "S_{\\text{біч}} = \\pi R l, \\quad S_{\\text{повн}} = \\pi R(l + R)",
     "lhs": "S_{\\text{біч}}",
-    "rhsTokens": ["\\pi", "R", "l"],
+    "rhsTokens": [
+      "\\pi",
+      "R",
+      "l"
+    ],
     "wrongLatex": "S_{\\text{біч}} = \\pi R h",
     "errorHint": "У формулу поверхні конуса входить ТВІРНА l = √(R² + h²), а не висота h!",
     "detectiveClue": "Площа тканини на конусний намет із радіусом R і твірною l.",
-    "alchemistIngredients": ["\\pi", "R", "l"],
-    "variables": [
-      { "symbol": "R", "name": "Радіус основи", "unit": "м" },
-      { "symbol": "l", "name": "Твірна конуса", "unit": "м" }
+    "alchemistIngredients": [
+      "\\pi",
+      "R",
+      "l"
     ],
-    "intuition": "Розгортка — сектор радіуса l з довжиною дуги 2πR: ½ · 2πR · l = πRl."
+    "variables": [
+      {
+        "symbol": "R",
+        "name": "Радіус основи",
+        "unit": "м"
+      },
+      {
+        "symbol": "l",
+        "name": "Твірна конуса",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Розгортка — сектор радіуса l з довжиною дуги 2πR: ½ · 2πR · l = πRl.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-str-5",
@@ -497,16 +984,35 @@
     "difficulty": 1.9,
     "latex": "V = \\frac{1}{3}\\pi h(R^2 + Rr + r^2), \\quad S_{\\text{біч}} = \\pi(R + r)l",
     "lhs": "S_{\\text{біч}}",
-    "rhsTokens": ["\\pi", "(R + r)", "l"],
+    "rhsTokens": [
+      "\\pi",
+      "(R + r)",
+      "l"
+    ],
     "wrongLatex": "V = \\frac{1}{3}\\pi h(R^2 + r^2)",
     "errorHint": "У формулі об’єму зрізаного конуса в дужках обов’язково є середній доданок +Rr!",
     "detectiveClue": "Об’єм і площа стінки відра (зрізаного конуса) з радіусами R і r.",
-    "alchemistIngredients": ["\\pi", "(R + r)", "l"],
-    "variables": [
-      { "symbol": "R, r", "name": "Радіуси нижньої та верхньої основ", "unit": "м" },
-      { "symbol": "l", "name": "Твірна зрізаного конуса", "unit": "м" }
+    "alchemistIngredients": [
+      "\\pi",
+      "(R + r)",
+      "l"
     ],
-    "intuition": "Бічна поверхня нагадує трапецію: півсума довжин кіл (2πR + 2πr)/2 помножена на l."
+    "variables": [
+      {
+        "symbol": "R, r",
+        "name": "Радіуси нижньої та верхньої основ",
+        "unit": "м"
+      },
+      {
+        "symbol": "l",
+        "name": "Твірна зрізаного конуса",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Бічна поверхня нагадує трапецію: півсума довжин кіл (2πR + 2πr)/2 помножена на l.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-str-6",
@@ -517,20 +1023,41 @@
     "difficulty": 1.3,
     "latex": "V = \\frac{4}{3} \\pi R^3",
     "lhs": "V",
-    "rhsTokens": ["\\frac{4}{3}", "\\pi", "R^3"],
+    "rhsTokens": [
+      "\\frac{4}{3}",
+      "\\pi",
+      "R^3"
+    ],
     "wrongLatex": "V = 4\\pi R^3",
     "errorHint": "Коефіцієнт об’єму кулі — 4/3, а 4πR² — це площа сфери.",
     "detectiveClue": "Місткість сферичної посудини радіуса R.",
-    "alchemistIngredients": ["\\frac{4}{3}", "\\pi", "R^3"],
+    "alchemistIngredients": [
+      "\\frac{4}{3}",
+      "\\pi",
+      "R^3"
+    ],
     "proportionality": {
       "variableLatex": "R",
       "changeLabel": "збільшити в 2 рази",
       "correctOutcome": "збільшиться в 8 разів",
-      "distractors": ["збільшиться в 4 рази", "збільшиться в 2 рази", "збільшиться в 6 разів"],
+      "distractors": [
+        "збільшиться в 4 рази",
+        "збільшиться в 2 рази",
+        "збільшиться в 6 разів"
+      ],
       "explanation": "Радіус входить у кубі (R³): 2³ = 8."
     },
-    "variables": [{ "symbol": "R", "name": "Радіус кулі", "unit": "м" }],
-    "intuition": "Похідна об’єму кулі (4/3 πR³)' за R точно дорівнює площі сфери 4πR²!"
+    "variables": [
+      {
+        "symbol": "R",
+        "name": "Радіус кулі",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Похідна об’єму кулі (4/3 πR³)' за R точно дорівнює площі сфери 4πR²!",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-str-7",
@@ -541,13 +1068,30 @@
     "difficulty": 1.3,
     "latex": "S = 4\\pi R^2 = \\pi d^2",
     "lhs": "S",
-    "rhsTokens": ["4", "\\pi", "R^2"],
+    "rhsTokens": [
+      "4",
+      "\\pi",
+      "R^2"
+    ],
     "wrongLatex": "S = 2\\pi R^2",
     "errorHint": "Повна сфера має площу рівно 4 великі круги (4πR²), а 2πR² — це лише півсфера.",
     "detectiveClue": "Площа оболонки кулі радіуса R.",
-    "alchemistIngredients": ["4", "\\pi", "R^2"],
-    "variables": [{ "symbol": "R", "name": "Радіус сфери", "unit": "м" }],
-    "intuition": "Шкірка апельсина заповнює рівно 4 круги такого ж радіуса."
+    "alchemistIngredients": [
+      "4",
+      "\\pi",
+      "R^2"
+    ],
+    "variables": [
+      {
+        "symbol": "R",
+        "name": "Радіус сфери",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Шкірка апельсина заповнює рівно 4 круги такого ж радіуса.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-str-8",
@@ -558,16 +1102,33 @@
     "difficulty": 2.1,
     "latex": "V = \\pi h^2\\left(R - \\frac{h}{3}\\right), \\quad S_{\\text{шапки}} = 2\\pi R h",
     "lhs": "S_{\\text{шапки}}",
-    "rhsTokens": ["2\\pi R", "h"],
+    "rhsTokens": [
+      "2\\pi R",
+      "h"
+    ],
     "wrongLatex": "S_{\\text{шапки}} = 4\\pi R h",
     "errorHint": "Площа сферичного сегмента заввишки h дорівнює 2πRh (при h = 2R дає повну сферу 4πR²).",
     "detectiveClue": "Частина кулі, відтята площиною на висоту h від полюса.",
-    "alchemistIngredients": ["2\\pi R", "h"],
-    "variables": [
-      { "symbol": "R", "name": "Радіус кулі", "unit": "м" },
-      { "symbol": "h", "name": "Висота кульового сегмента", "unit": "м" }
+    "alchemistIngredients": [
+      "2\\pi R",
+      "h"
     ],
-    "intuition": "Площа пояса на сфері дивовижно проста — вона залежить лише від R і висоти h, як у циліндра!"
+    "variables": [
+      {
+        "symbol": "R",
+        "name": "Радіус кулі",
+        "unit": "м"
+      },
+      {
+        "symbol": "h",
+        "name": "Висота кульового сегмента",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Площа пояса на сфері дивовижно проста — вона залежить лише від R і висоти h, як у циліндра!",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-str-9",
@@ -578,19 +1139,1381 @@
     "difficulty": 1.3,
     "latex": "\\frac{S_1}{S_2} = k^2, \\quad \\frac{V_1}{V_2} = k^3",
     "lhs": "\\frac{V_1}{V_2}",
-    "rhsTokens": ["k^3"],
+    "rhsTokens": [
+      "k^3"
+    ],
     "wrongLatex": "\\frac{V_1}{V_2} = k^2",
     "errorHint": "Площі ростуть як k², а об’єми подібних тіл — як КУБ коефіцієнта подібності k³!",
     "detectiveClue": "У скільки разів зросте об’єм подібної фігури, якщо всі її ребра збільшити в k разів?",
-    "alchemistIngredients": ["k^3"],
+    "alchemistIngredients": [
+      "k^3"
+    ],
     "proportionality": {
       "variableLatex": "k",
       "changeLabel": "збільшити всі лінійні розміри тіла в 2 рази",
       "correctOutcome": "об’єм збільшиться в 8 разів",
-      "distractors": ["об’єм збільшиться в 4 рази", "об’єм збільшиться в 2 рази", "об’єм збільшиться в 6 разів"],
+      "distractors": [
+        "об’єм збільшиться в 4 рази",
+        "об’єм збільшиться в 2 рази",
+        "об’єм збільшиться в 6 разів"
+      ],
       "explanation": "Об’єм масштабується в k³ разів: 2³ = 8."
     },
-    "variables": [{ "symbol": "k", "name": "Коефіцієнт подібності", "unit": "безрозм." }],
-    "intuition": "Довжина → k¹, площа → k², об’єм → k³."
+    "variables": [
+      {
+        "symbol": "k",
+        "name": "Коефіцієнт подібності",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Довжина → k¹, площа → k², об’єм → k³.",
+    "sources": [
+      "mon-std-10-11"
+    ]
+  },
+  {
+    "id": "m-vec-13",
+    "sources": [
+      "mon-geo-7-9",
+      "nmt-ref-sheet"
+    ],
+    "subject": "math",
+    "topicId": "geo-vec",
+    "title": "Координати вектора на площині",
+    "grade": 9,
+    "difficulty": 1.5,
+    "latex": "\\overrightarrow{AB} = (x_B - x_A;\\; y_B - y_A)",
+    "lhs": "\\overrightarrow{AB}",
+    "rhsTokens": [
+      "(x_B - x_A;\\; y_B - y_A)"
+    ],
+    "wrongLatex": "\\overrightarrow{AB} = (x_A - x_B;\\; y_A - y_B)",
+    "errorHint": "Координати вектора — від кінця (B) віднімаємо початок (A).",
+    "detectiveClue": "Табличне співвідношення: координати вектора на площині.",
+    "alchemistIngredients": [
+      "(x_B - x_A;\\; y_B - y_A)"
+    ],
+    "variables": [
+      {
+        "symbol": "A",
+        "name": "Початок вектора: точка A",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "B",
+        "name": "Кінець вектора: точка B",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "x_A",
+        "name": "Абсциса точки A",
+        "unit": "м"
+      },
+      {
+        "symbol": "y_A",
+        "name": "Ордината точки A",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Правило «кінець мінус початок» на площині.",
+    "dimension": 2
+  },
+  {
+    "id": "m-vec-14",
+    "sources": [
+      "mon-geo-7-9",
+      "nmt-ref-sheet"
+    ],
+    "subject": "math",
+    "topicId": "geo-vec",
+    "title": "Координати середини відрізка на площині",
+    "grade": 9,
+    "difficulty": 1.5,
+    "latex": "x_M = \\frac{x_1 + x_2}{2}, \\quad y_M = \\frac{y_1 + y_2}{2}",
+    "lhs": "x_M",
+    "rhsTokens": [
+      "\\frac{x_1 + x_2}{2}"
+    ],
+    "wrongLatex": "x_M = \\frac{x_2 - x_1}{2}",
+    "errorHint": "Координати середини — півсума, а не піврізниця.",
+    "detectiveClue": "Табличне співвідношення: координати середини відрізка на площині.",
+    "alchemistIngredients": [
+      "\\frac{x_1 + x_2}{2}"
+    ],
+    "variables": [
+      {
+        "symbol": "x_1",
+        "name": "Абсциса першого кінця відрізка",
+        "unit": "м"
+      },
+      {
+        "symbol": "y_1",
+        "name": "Ордината першого кінця відрізка",
+        "unit": "м"
+      },
+      {
+        "symbol": "x_2",
+        "name": "Абсциса другого кінця відрізка",
+        "unit": "м"
+      },
+      {
+        "symbol": "y_2",
+        "name": "Ордината другого кінця відрізка",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Середнє арифметичне координат кінців відрізка.",
+    "dimension": 2
+  },
+  {
+    "id": "m-vec-15",
+    "sources": [
+      "mon-geo-7-9",
+      "nmt-ref-sheet"
+    ],
+    "subject": "math",
+    "topicId": "geo-vec",
+    "title": "Довжина вектора на площині",
+    "grade": 9,
+    "difficulty": 1.5,
+    "latex": "|\\vec{a}| = \\sqrt{a_x^2 + a_y^2}",
+    "lhs": "|\\vec{a}|",
+    "rhsTokens": [
+      "\\sqrt{a_x^2 + a_y^2}"
+    ],
+    "wrongLatex": "|\\vec{a}| = a_x^2 + a_y^2",
+    "errorHint": "Не забудьте корінь: сума квадратів дає квадрат довжини.",
+    "detectiveClue": "Табличне співвідношення: довжина вектора на площині.",
+    "alchemistIngredients": [
+      "\\sqrt{a_x^2 + a_y^2}"
+    ],
+    "variables": [
+      {
+        "symbol": "a_x",
+        "name": "Координата x вектора a",
+        "unit": "м"
+      },
+      {
+        "symbol": "a_y",
+        "name": "Координата y вектора a",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Теорема Піфагора для катетів a_x і a_y.",
+    "dimension": 2
+  },
+  {
+    "id": "m-vec-16",
+    "sources": [
+      "mon-geo-7-9",
+      "nmt-ref-sheet"
+    ],
+    "subject": "math",
+    "topicId": "geo-vec",
+    "title": "Відстань між двома точками на площині",
+    "grade": 9,
+    "difficulty": 1.5,
+    "latex": "AB = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}",
+    "lhs": "AB",
+    "rhsTokens": [
+      "\\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}"
+    ],
+    "wrongLatex": "AB = \\sqrt{(x_2 + x_1)^2 + (y_2 + y_1)^2}",
+    "errorHint": "Під квадратами стоїть різниця координат, а не сума.",
+    "detectiveClue": "Табличне співвідношення: відстань між двома точками на площині.",
+    "alchemistIngredients": [
+      "\\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}"
+    ],
+    "variables": [
+      {
+        "symbol": "x_1",
+        "name": "Абсциса першої точки",
+        "unit": "м"
+      },
+      {
+        "symbol": "y_1",
+        "name": "Ордината першої точки",
+        "unit": "м"
+      },
+      {
+        "symbol": "x_2",
+        "name": "Абсциса другої точки",
+        "unit": "м"
+      },
+      {
+        "symbol": "y_2",
+        "name": "Ордината другої точки",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Довжина вектора AB на площині.",
+    "dimension": 2
+  },
+  {
+    "id": "m-vec-17",
+    "sources": [
+      "mon-geo-7-9",
+      "nmt-ref-sheet"
+    ],
+    "subject": "math",
+    "topicId": "geo-vec",
+    "title": "Скалярний добуток на площині",
+    "grade": 9,
+    "difficulty": 1.5,
+    "latex": "\\vec{a} \\cdot \\vec{b} = a_x b_x + a_y b_y",
+    "lhs": "\\vec{a} \\cdot \\vec{b}",
+    "rhsTokens": [
+      "a_x b_x + a_y b_y"
+    ],
+    "wrongLatex": "\\vec{a} \\cdot \\vec{b} = a_x b_y + a_y b_x",
+    "errorHint": "Координати множаться однойменні: x на x, y на y.",
+    "detectiveClue": "Табличне співвідношення: скалярний добуток на площині.",
+    "alchemistIngredients": [
+      "a_x b_x + a_y b_y"
+    ],
+    "variables": [
+      {
+        "symbol": "a_x",
+        "name": "Координата x вектора a",
+        "unit": "м"
+      },
+      {
+        "symbol": "a_y",
+        "name": "Координата y вектора a",
+        "unit": "м"
+      },
+      {
+        "symbol": "b_x",
+        "name": "Координата x вектора b",
+        "unit": "м"
+      },
+      {
+        "symbol": "b_y",
+        "name": "Координата y вектора b",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Сума добутків однойменних координат.",
+    "dimension": 2
+  },
+  {
+    "id": "m-vec-18",
+    "sources": [
+      "mon-geo-7-9",
+      "nmt-ref-sheet"
+    ],
+    "subject": "math",
+    "topicId": "geo-vec",
+    "title": "Умова перпендикулярності векторів на площині",
+    "grade": 9,
+    "difficulty": 1.5,
+    "latex": "\\vec{a} \\perp \\vec{b} \\iff a_x b_x + a_y b_y = 0",
+    "lhs": "\\vec{a} \\perp \\vec{b}",
+    "rhsTokens": [
+      "a_x b_x + a_y b_y = 0"
+    ],
+    "wrongLatex": "\\vec{a} \\perp \\vec{b} \\iff a_x b_x - a_y b_y = 0",
+    "errorHint": "На площині скалярний добуток — сума добутків однойменних координат; різниця — помилка.",
+    "detectiveClue": "Табличне співвідношення: умова перпендикулярності векторів на площині.",
+    "alchemistIngredients": [
+      "a_x b_x + a_y b_y = 0"
+    ],
+    "variables": [
+      {
+        "symbol": "a_x",
+        "name": "Координата x вектора a",
+        "unit": "м"
+      },
+      {
+        "symbol": "a_y",
+        "name": "Координата y вектора a",
+        "unit": "м"
+      },
+      {
+        "symbol": "b_x",
+        "name": "Координата x вектора b",
+        "unit": "м"
+      },
+      {
+        "symbol": "b_y",
+        "name": "Координата y вектора b",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Нульовий скалярний добуток означає прямий кут.",
+    "dimension": 2,
+    "relation": {
+      "kind": "equivalence",
+      "connector": "\\iff",
+      "conditions": "\\vec{a} \\ne \\vec{0},\\; \\vec{b} \\ne \\vec{0}"
+    }
+  },
+  {
+    "id": "m-vec-19",
+    "sources": [
+      "mon-geo-7-9",
+      "nmt-ref-sheet"
+    ],
+    "subject": "math",
+    "topicId": "geo-vec",
+    "title": "Косинус кута між векторами на площині",
+    "grade": 9,
+    "difficulty": 1.5,
+    "latex": "\\cos\\varphi = \\frac{a_x b_x + a_y b_y}{\\sqrt{a_x^2+a_y^2}\\cdot\\sqrt{b_x^2+b_y^2}}",
+    "lhs": "\\cos\\varphi",
+    "rhsTokens": [
+      "\\frac{a_x b_x + a_y b_y}{\\sqrt{a_x^2+a_y^2}\\cdot\\sqrt{b_x^2+b_y^2}}"
+    ],
+    "wrongLatex": "\\cos\\varphi = \\frac{a_x b_x + a_y b_y}{a_x^2+a_y^2}",
+    "errorHint": "У знаменнику — добуток довжин векторів (квадратні корені), а не квадрат однієї з них.",
+    "detectiveClue": "Табличне співвідношення: косинус кута між векторами на площині.",
+    "alchemistIngredients": [
+      "\\frac{a_x b_x + a_y b_y}{\\sqrt{a_x^2+a_y^2}\\cdot\\sqrt{b_x^2+b_y^2}}"
+    ],
+    "variables": [
+      {
+        "symbol": "a_x",
+        "name": "Координата x вектора a",
+        "unit": "м"
+      },
+      {
+        "symbol": "a_y",
+        "name": "Координата y вектора a",
+        "unit": "м"
+      },
+      {
+        "symbol": "b_x",
+        "name": "Координата x вектора b",
+        "unit": "м"
+      },
+      {
+        "symbol": "b_y",
+        "name": "Координата y вектора b",
+        "unit": "м"
+      },
+      {
+        "symbol": "\\varphi",
+        "name": "Кут φ між векторами",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "cos φ = (a⃗·b⃗)/(|a⃗||b⃗|), записаний у координатах.",
+    "dimension": 2,
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\vec{a} \\ne \\vec{0},\\; \\vec{b} \\ne \\vec{0}"
+    }
+  },
+  {
+    "id": "m-vec-20",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "geo-vec",
+    "title": "Рівняння сфери",
+    "grade": 11,
+    "difficulty": 1.5,
+    "latex": "(x - x_0)^2 + (y - y_0)^2 + (z - z_0)^2 = R^2",
+    "lhs": "(x - x_0)^2 + (y - y_0)^2 + (z - z_0)^2",
+    "rhsTokens": [
+      "R^2"
+    ],
+    "wrongLatex": "(x - x_0)^2 + (y - y_0)^2 + (z - z_0)^2 = R^2+R^2",
+    "errorHint": "Права частина дорівнює R²; додатковий доданок R² ненульовий для додатного радіуса.",
+    "detectiveClue": "Табличне співвідношення: рівняння сфери.",
+    "alchemistIngredients": [
+      "R^2"
+    ],
+    "variables": [
+      {
+        "symbol": "x_0",
+        "name": "Абсциса центра",
+        "unit": "м"
+      },
+      {
+        "symbol": "y_0",
+        "name": "Ордината центра",
+        "unit": "м"
+      },
+      {
+        "symbol": "z_0",
+        "name": "Апліката центра",
+        "unit": "м"
+      },
+      {
+        "symbol": "R",
+        "name": "Радіус сфери R (R > 0)",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Сфера — множина точок простору на відстані R від центра.",
+    "dimension": 3,
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "R > 0"
+    }
+  },
+  {
+    "id": "m-str-10",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "geo-stereo-round",
+    "title": "Твірна конуса",
+    "grade": 11,
+    "difficulty": 1.5,
+    "latex": "l^2 = h^2 + R^2",
+    "lhs": "l^2",
+    "rhsTokens": [
+      "h^2 + R^2"
+    ],
+    "wrongLatex": "l^2 = h^2 - R^2",
+    "errorHint": "Твірна — гіпотенуза прямокутного осьового перерізу, тому R² і h² додаються.",
+    "detectiveClue": "Табличне співвідношення: твірна конуса.",
+    "alchemistIngredients": [
+      "h^2 + R^2"
+    ],
+    "variables": [
+      {
+        "symbol": "l",
+        "name": "Твірна конуса l",
+        "unit": "м"
+      },
+      {
+        "symbol": "h",
+        "name": "Висота конуса h",
+        "unit": "м"
+      },
+      {
+        "symbol": "R",
+        "name": "Радіус основи R",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Прямокутний трикутник з катетами R і h та гіпотенузою l.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "l \\text{ — твірна}"
+    }
+  },
+  {
+    "id": "m-str-11",
+    "sources": [
+      "derived",
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "geo-stereo-round",
+    "title": "Об’єм сферичного сектора",
+    "grade": 11,
+    "difficulty": 1.5,
+    "latex": "V_{\\text{сект}} = \\frac{2}{3}\\pi R^2 h",
+    "lhs": "V_{\\text{сект}}",
+    "rhsTokens": [
+      "\\frac{2}{3}\\pi R^2 h"
+    ],
+    "wrongLatex": "V_{\\text{сект}} = \\frac{4}{3}\\pi R^2 h",
+    "errorHint": "Сферичний сектор з висотою шапки h має об’єм (2π/3)R²h; 4π/3 — це коефіцієнт для повної кулі.",
+    "detectiveClue": "Табличне співвідношення: об’єм сферичного сектора.",
+    "alchemistIngredients": [
+      "\\frac{2}{3}\\pi R^2 h"
+    ],
+    "variables": [
+      {
+        "symbol": "V",
+        "name": "Об’єм сектора V",
+        "unit": "м³"
+      },
+      {
+        "symbol": "R",
+        "name": "Радіус кулі R",
+        "unit": "м"
+      },
+      {
+        "symbol": "h",
+        "name": "Висота сегмента-основи h (0 ≤ h ≤ R)",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Сектор — конус з вершиною в центрі кулі плюс сферичний сегмент; при h = R дає половину кулі.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "0 \\le h \\le R"
+    }
+  },
+  {
+    "id": "m-str-12",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "geo-stereo-round",
+    "title": "Осьовий переріз циліндра",
+    "grade": 11,
+    "difficulty": 1.5,
+    "latex": "S_{\\text{ос}} = 2Rh",
+    "lhs": "S_{\\text{ос}}",
+    "rhsTokens": [
+      "2Rh"
+    ],
+    "wrongLatex": "S_{\\text{ос}} = \\pi R^2 h",
+    "errorHint": "Осьовий переріз — прямокутник зі сторонами 2R (діаметр) і h, а не круг.",
+    "detectiveClue": "Табличне співвідношення: осьовий переріз циліндра.",
+    "alchemistIngredients": [
+      "2Rh"
+    ],
+    "variables": [
+      {
+        "symbol": "S_{\\text{ос}}",
+        "name": "Площа осьового перерізу",
+        "unit": "м²"
+      },
+      {
+        "symbol": "R",
+        "name": "Радіус основи R",
+        "unit": "м"
+      },
+      {
+        "symbol": "h",
+        "name": "Висота циліндра h",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Переріз через вісь: діаметр 2R і висота h."
+  },
+  {
+    "id": "m-str-13",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "geo-stereo-round",
+    "title": "Осьовий переріз конуса",
+    "grade": 11,
+    "difficulty": 1.5,
+    "latex": "S_{\\text{ос}} = Rh",
+    "lhs": "S_{\\text{ос}}",
+    "rhsTokens": [
+      "Rh"
+    ],
+    "wrongLatex": "S_{\\text{ос}} = Rl",
+    "errorHint": "Осьовий переріз конуса — рівнобедрений трикутник з основою 2R і висотою h; площа ½·2R·h = Rh.",
+    "detectiveClue": "Табличне співвідношення: осьовий переріз конуса.",
+    "alchemistIngredients": [
+      "Rh"
+    ],
+    "variables": [
+      {
+        "symbol": "S_{\\text{ос}}",
+        "name": "Площа осьового перерізу",
+        "unit": "м²"
+      },
+      {
+        "symbol": "R",
+        "name": "Радіус основи R",
+        "unit": "м"
+      },
+      {
+        "symbol": "h",
+        "name": "Висота конуса h",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Висота трикутника — висота конуса h, основа — діаметр 2R."
+  },
+  {
+    "id": "m-str-14",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "geo-stereo-round",
+    "title": "Переріз сфери площиною",
+    "grade": 11,
+    "difficulty": 1.5,
+    "latex": "r^2 = R^2 - d^2",
+    "lhs": "r^2",
+    "rhsTokens": [
+      "R^2 - d^2"
+    ],
+    "wrongLatex": "r^2 = R^2 + d^2",
+    "errorHint": "Радіус перерізу r менший за R, тому R² − d²; при d = R переріз — точка.",
+    "detectiveClue": "Табличне співвідношення: переріз сфери площиною.",
+    "alchemistIngredients": [
+      "R^2 - d^2"
+    ],
+    "variables": [
+      {
+        "symbol": "r",
+        "name": "Радіус перерізу r",
+        "unit": "м"
+      },
+      {
+        "symbol": "R",
+        "name": "Радіус сфери R",
+        "unit": "м"
+      },
+      {
+        "symbol": "d",
+        "name": "Відстань від центра до площини d (d ≤ R)",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Прямокутний трикутник: R (гіпотенуза), d (відстань до площини), r (радіус перерізу).",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "d \\le R"
+    }
+  },
+  {
+    "id": "m-str-15",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "geo-stereo-round",
+    "title": "Паралельний переріз конуса подібний основі",
+    "grade": 11,
+    "difficulty": 1.5,
+    "latex": "\\frac{r_1}{R} = \\frac{h_1}{h}",
+    "lhs": "\\frac{r_1}{R}",
+    "rhsTokens": [
+      "\\frac{h_1}{h}"
+    ],
+    "wrongLatex": "\\frac{r_1}{R} = \\frac{h}{h_1}",
+    "errorHint": "Переріз паралельний основі дає подібний круг: радіуси пропорційні висотам від вершини.",
+    "detectiveClue": "Табличне співвідношення: паралельний переріз конуса подібний основі.",
+    "alchemistIngredients": [
+      "\\frac{h_1}{h}"
+    ],
+    "variables": [
+      {
+        "symbol": "r_1",
+        "name": "Радіус меншого перерізу r₁",
+        "unit": "м"
+      },
+      {
+        "symbol": "R",
+        "name": "Радіус основи R",
+        "unit": "м"
+      },
+      {
+        "symbol": "h_1",
+        "name": "Відстань від вершини до перерізу h₁",
+        "unit": "м"
+      },
+      {
+        "symbol": "h",
+        "name": "Висота конуса h",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Подібність: відношення радіусів дорівнює відношенню відстаней від вершини.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "0 < h_1 < h"
+    }
+  },
+  {
+    "id": "m-sp-1",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "geo-space",
+    "title": "Пряма паралельна площині",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "a \\parallel b,\\; b \\subset \\alpha,\\; a \\not\\subset \\alpha \\Rightarrow a \\parallel \\alpha",
+    "lhs": "a \\parallel b,\\; b \\subset \\alpha,\\; a \\not\\subset \\alpha",
+    "rhsTokens": [
+      "a \\parallel \\alpha"
+    ],
+    "wrongLatex": "a \\parallel b,\\; b \\subset \\alpha,\\; a \\not\\subset \\alpha \\Rightarrow a \\perp \\alpha",
+    "errorHint": "Пряма паралельна площині, якщо паралельна прямій у площині й не лежить у ній.",
+    "detectiveClue": "Табличне співвідношення: пряма паралельна площині.",
+    "alchemistIngredients": [
+      "a \\parallel \\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "a",
+        "name": "Пряма a",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "b",
+        "name": "Пряма b, що лежить у площині α",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "\\alpha",
+        "name": "Площина α",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Ознака паралельності прямої і площини (достатня умова).",
+    "relation": {
+      "kind": "implication",
+      "connector": "\\Rightarrow"
+    }
+  },
+  {
+    "id": "m-sp-2",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "geo-space",
+    "title": "Ознака паралельності площин",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "a,\\, b \\subset \\alpha,\\; a \\cap b = O,\\; a \\parallel \\beta,\\; b \\parallel \\beta \\Rightarrow \\alpha \\parallel \\beta",
+    "lhs": "a,\\, b \\subset \\alpha,\\; a \\cap b = O,\\; a \\parallel \\beta,\\; b \\parallel \\beta",
+    "rhsTokens": [
+      "\\alpha \\parallel \\beta"
+    ],
+    "wrongLatex": "a,\\, b \\subset \\alpha,\\; a \\cap b = O,\\; a \\parallel \\beta,\\; b \\parallel \\beta \\Rightarrow \\alpha \\perp \\beta",
+    "errorHint": "Дві прямі в одній площині, паралельні другій площині, роблять площини паралельними (умова: прямі перетинаються).",
+    "detectiveClue": "Табличне співвідношення: ознака паралельності площин.",
+    "alchemistIngredients": [
+      "\\alpha \\parallel \\beta"
+    ],
+    "variables": [
+      {
+        "symbol": "a",
+        "name": "Пряма a в площині α",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "b",
+        "name": "Пряма b в площині α",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "O",
+        "name": "Точка перетину O прямих a і b",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "\\alpha",
+        "name": "Площина α",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "\\beta",
+        "name": "Площина β",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Ознака паралельності двох площин.",
+    "relation": {
+      "kind": "implication",
+      "connector": "\\Rightarrow"
+    }
+  },
+  {
+    "id": "m-sp-3",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "geo-space",
+    "title": "Ознака перпендикулярності прямої і площини",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "a \\perp c,\\; a \\perp d,\\; c \\cap d = O,\\; c,\\, d \\subset \\alpha \\Rightarrow a \\perp \\alpha",
+    "lhs": "a \\perp c,\\; a \\perp d,\\; c \\cap d = O,\\; c,\\, d \\subset \\alpha",
+    "rhsTokens": [
+      "a \\perp \\alpha"
+    ],
+    "wrongLatex": "a \\perp c,\\; a \\perp d,\\; c \\cap d = O,\\; c,\\, d \\subset \\alpha \\Rightarrow a \\parallel \\alpha",
+    "errorHint": "Перпендикулярність до двох прямих, що перетинаються в площині, дає перпендикулярність до площини.",
+    "detectiveClue": "Табличне співвідношення: ознака перпендикулярності прямої і площини.",
+    "alchemistIngredients": [
+      "a \\perp \\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "a",
+        "name": "Пряма a, перпендикулярна до площини α",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "c",
+        "name": "Пряма c в площині α",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "d",
+        "name": "Пряма d в площині α",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "O",
+        "name": "Точка перетину O прямих c і d",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "\\alpha",
+        "name": "Площина α",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Ознака: пряма перпендикулярна площині, якщо вона ⊥ двом перетинним прямим цієї площини.",
+    "relation": {
+      "kind": "implication",
+      "connector": "\\Rightarrow"
+    }
+  },
+  {
+    "id": "m-sp-4",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "geo-space",
+    "title": "Теорема про три перпендикуляри",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "AO \\perp \\alpha,\\; b \\subset \\alpha,\\; b \\perp OC \\Rightarrow b \\perp AC",
+    "lhs": "AO \\perp \\alpha,\\; b \\subset \\alpha,\\; b \\perp OC",
+    "rhsTokens": [
+      "b \\perp AC"
+    ],
+    "wrongLatex": "AO \\perp \\alpha,\\; b \\subset \\alpha,\\; b \\perp OC \\Rightarrow b \\parallel AC",
+    "errorHint": "OC — проекція похилої AC на площину α; пряма b ⊥ OC є ⊥ і до похилої AC.",
+    "detectiveClue": "Табличне співвідношення: теорема про три перпендикуляри.",
+    "alchemistIngredients": [
+      "b \\perp AC"
+    ],
+    "variables": [
+      {
+        "symbol": "A",
+        "name": "Точка A поза площиною α",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "O",
+        "name": "Основа перпендикуляра O (AO ⊥ α)",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "C",
+        "name": "Точка C ∈ b",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "b",
+        "name": "Пряма b в площині α",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "\\alpha",
+        "name": "Площина α",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "AO — перпендикуляр до α, AC — похила, OC — її проекція.",
+    "relation": {
+      "kind": "implication",
+      "connector": "\\Rightarrow"
+    }
+  },
+  {
+    "id": "m-sp-5",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "geo-space",
+    "title": "Ознака перпендикулярності площин",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "a \\subset \\alpha,\\; a \\perp \\beta \\Rightarrow \\alpha \\perp \\beta",
+    "lhs": "a \\subset \\alpha,\\; a \\perp \\beta",
+    "rhsTokens": [
+      "\\alpha \\perp \\beta"
+    ],
+    "wrongLatex": "a \\subset \\alpha,\\; a \\perp \\beta \\Rightarrow \\alpha \\parallel \\beta",
+    "errorHint": "Площина, що проходить через пряму, перпендикулярну до іншої площини, перпендикулярна їй.",
+    "detectiveClue": "Табличне співвідношення: ознака перпендикулярності площин.",
+    "alchemistIngredients": [
+      "\\alpha \\perp \\beta"
+    ],
+    "variables": [
+      {
+        "symbol": "a",
+        "name": "Пряма a в площині α",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "\\alpha",
+        "name": "Площина α",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "\\beta",
+        "name": "Площина β",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Ознака перпендикулярності двох площин.",
+    "relation": {
+      "kind": "implication",
+      "connector": "\\Rightarrow"
+    }
+  },
+  {
+    "id": "m-sp-6",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "geo-space",
+    "title": "Транзитивність паралельності прямих у просторі",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "a \\parallel b,\\; b \\parallel c \\Rightarrow a \\parallel c",
+    "lhs": "a \\parallel b,\\; b \\parallel c",
+    "rhsTokens": [
+      "a \\parallel c"
+    ],
+    "wrongLatex": "a \\parallel b,\\; b \\parallel c \\Rightarrow a \\perp c",
+    "errorHint": "Паралельність прямих у просторі транзитивна (за умови різних прямих).",
+    "detectiveClue": "Табличне співвідношення: транзитивність паралельності прямих у просторі.",
+    "alchemistIngredients": [
+      "a \\parallel c"
+    ],
+    "variables": [
+      {
+        "symbol": "a",
+        "name": "Пряма a",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "b",
+        "name": "Пряма b",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "c",
+        "name": "Пряма c",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Три паралельні прямі, як у площині.",
+    "relation": {
+      "kind": "implication",
+      "connector": "\\Rightarrow",
+      "conditions": "a,\\, b,\\, c \\text{ різні}"
+    }
+  },
+  {
+    "id": "m-sp-7",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "geo-space",
+    "title": "Відстань від точки до площини",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "d(M,\\alpha) = MH",
+    "lhs": "d(M,\\alpha)",
+    "rhsTokens": [
+      "MH"
+    ],
+    "wrongLatex": "d(M,\\alpha) = MA",
+    "errorHint": "Відстань до площини — довжина перпендикуляра MH; похила MA не менша, ніж MH.",
+    "detectiveClue": "Табличне співвідношення: відстань від точки до площини.",
+    "alchemistIngredients": [
+      "MH"
+    ],
+    "variables": [
+      {
+        "symbol": "M",
+        "name": "Точка M поза площиною α",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "H",
+        "name": "Основа перпендикуляра H",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "\\alpha",
+        "name": "Площина α",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "H — основа перпендикуляра з точки M на площину α; MH ≤ MA для будь-якої точки A ∈ α.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "H \\text{ — основа перпендикуляра}"
+    }
+  },
+  {
+    "id": "m-sp-8",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "geo-space",
+    "title": "Ортогональна проекція відрізка",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "AB' = AB\\cos\\varphi",
+    "lhs": "AB'",
+    "rhsTokens": [
+      "AB\\cos\\varphi"
+    ],
+    "wrongLatex": "AB' = AB\\sin\\varphi",
+    "errorHint": "Проекція відрізка на площину дорівнює його довжині, помноженій на cos кута з площиною.",
+    "detectiveClue": "Табличне співвідношення: ортогональна проекція відрізка.",
+    "alchemistIngredients": [
+      "AB\\cos\\varphi"
+    ],
+    "variables": [
+      {
+        "symbol": "A",
+        "name": "Кінець відрізка A",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "B",
+        "name": "Кінець відрізка B",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "B'",
+        "name": "Проекція точки B на площину",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "\\varphi",
+        "name": "Кут нахилу φ відрізка до площини",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "φ — кут між прямою AB і площиною; при φ = 0 проекція дорівнює самому відрізку.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "B' \\text{ — проекція } B \\text{ на площину},\\; \\varphi \\in [0;\\, \\frac{\\pi}{2}]"
+    }
+  },
+  {
+    "id": "m-sp-9",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "geo-space",
+    "title": "Кут між мимобіжними прямими",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "\\varphi(a,b) = \\varphi(a',b')",
+    "lhs": "\\varphi(a,b)",
+    "rhsTokens": [
+      "\\varphi(a',b')"
+    ],
+    "wrongLatex": "\\varphi(a,b) = \\varphi(a,c)",
+    "errorHint": "Кут між мимобіжними прямими — кут між паралельними до них прямими, що перетинаються. Для a, b, c різних напрямів він не обов’язково дорівнює 90°.",
+    "detectiveClue": "Табличне співвідношення: кут між мимобіжними прямими.",
+    "alchemistIngredients": [
+      "\\varphi(a',b')"
+    ],
+    "variables": [
+      {
+        "symbol": "a",
+        "name": "Пряма a",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "b",
+        "name": "Пряма b (мимобіжна з a)",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "a'",
+        "name": "Пряма a′ ∥ a, що перетинає b′",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "b'",
+        "name": "Пряма b′ ∥ b, що перетинає a′",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "\\varphi",
+        "name": "Кут φ між мимобіжними прямими",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Переносимо прямі паралельно, щоб вони перетнулися.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a' \\parallel a,\\; b' \\parallel b,\\; a' \\cap b' \\ne \\varnothing"
+    }
+  },
+  {
+    "id": "m-sp-10",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "geo-space",
+    "title": "Площа ортогональної проекції многокутника",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "S_{\\text{пр}} = S\\cos\\varphi",
+    "lhs": "S_{\\text{пр}}",
+    "rhsTokens": [
+      "S\\cos\\varphi"
+    ],
+    "wrongLatex": "S_{\\text{пр}} = S\\sin\\varphi",
+    "errorHint": "Проекція площі: S_пр = S·cos φ, де φ — кут між площинами (косинус, а не синус).",
+    "detectiveClue": "Табличне співвідношення: площа ортогональної проекції многокутника.",
+    "alchemistIngredients": [
+      "S\\cos\\varphi"
+    ],
+    "variables": [
+      {
+        "symbol": "S",
+        "name": "Площа многокутника S",
+        "unit": "м²"
+      },
+      {
+        "symbol": "\\varphi",
+        "name": "Кут φ між площиною многокутника і площиною проекції",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Площа проекції зменшується з ростом кута між площинами.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\varphi \\text{ — кут між площинами}"
+    }
+  },
+  {
+    "id": "m-vsp-1",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "geo-vec",
+    "title": "Кут між прямою і площиною",
+    "grade": 11,
+    "difficulty": 1.5,
+    "latex": "\\sin\\varphi = \\frac{|\\vec{a} \\cdot \\vec{n}|}{|\\vec{a}|\\,|\\vec{n}|}",
+    "lhs": "\\sin\\varphi",
+    "rhsTokens": [
+      "\\frac{|\\vec{a} \\cdot \\vec{n}|}{|\\vec{a}|\\,|\\vec{n}|}"
+    ],
+    "wrongLatex": "\\sin\\varphi = \\frac{|\\vec{a} \\cdot \\vec{n}|}{|\\vec{a}|}",
+    "errorHint": "Синус кута з площиною — це косинус кута між напрямним вектором прямої і нормаллю; знаменник містить обидві довжини.",
+    "detectiveClue": "Табличне співвідношення: кут між прямою і площиною.",
+    "alchemistIngredients": [
+      "\\frac{|\\vec{a} \\cdot \\vec{n}|}{|\\vec{a}|\\,|\\vec{n}|}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\varphi",
+        "name": "Кут φ між прямою і площиною",
+        "unit": "рад"
+      },
+      {
+        "symbol": "\\vec{a}",
+        "name": "Напрямний вектор прямої a",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "\\vec{n}",
+        "name": "Вектор нормалі площини n",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "φ — кут між прямою з напрямним вектором a⃗ і площиною з нормаллю n⃗.",
+    "dimension": 3,
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\vec{a} \\ne \\vec{0},\\; \\vec{n} \\ne \\vec{0}"
+    }
+  },
+  {
+    "id": "m-vsp-2",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "geo-vec",
+    "title": "Кут між двома площинами",
+    "grade": 11,
+    "difficulty": 1.5,
+    "latex": "\\cos\\varphi = \\frac{|\\vec{n}_1 \\cdot \\vec{n}_2|}{|\\vec{n}_1|\\,|\\vec{n}_2|}",
+    "lhs": "\\cos\\varphi",
+    "rhsTokens": [
+      "\\frac{|\\vec{n}_1 \\cdot \\vec{n}_2|}{|\\vec{n}_1|\\,|\\vec{n}_2|}"
+    ],
+    "wrongLatex": "\\sin\\varphi = \\frac{|\\vec{n}_1 \\cdot \\vec{n}_2|}{|\\vec{n}_1|\\,|\\vec{n}_2|}",
+    "errorHint": "Кут між площинами (0° ≤ φ ≤ 90°) — через cos, з модулем скалярного добутку нормалей.",
+    "detectiveClue": "Табличне співвідношення: кут між двома площинами.",
+    "alchemistIngredients": [
+      "\\frac{|\\vec{n}_1 \\cdot \\vec{n}_2|}{|\\vec{n}_1|\\,|\\vec{n}_2|}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\varphi",
+        "name": "Кут φ між площинами",
+        "unit": "рад"
+      },
+      {
+        "symbol": "\\vec{n}_1",
+        "name": "Нормальний вектор першої площини",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "\\vec{n}_2",
+        "name": "Нормальний вектор другої площини",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Кут між площинами дорівнює куту між їхніми нормалями (або його доповнює до 180°).",
+    "dimension": 3,
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\vec{n}_1 \\ne \\vec{0},\\; \\vec{n}_2 \\ne \\vec{0}"
+    }
+  },
+  {
+    "id": "m-vsp-3",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "geo-vec",
+    "title": "Відстань від точки до площини в координатах",
+    "grade": 11,
+    "difficulty": 1.5,
+    "latex": "d = \\frac{|Ax_0 + By_0 + Cz_0 + D|}{\\sqrt{A^2 + B^2 + C^2}}",
+    "lhs": "d",
+    "rhsTokens": [
+      "\\frac{|Ax_0 + By_0 + Cz_0 + D|}{\\sqrt{A^2 + B^2 + C^2}}"
+    ],
+    "wrongLatex": "d = \\frac{Ax_0 + By_0 + Cz_0 + D}{A^2 + B^2 + C^2}",
+    "errorHint": "Модуль у чисельнику і корінь у знаменнику — аналог відстані до прямої на площині.",
+    "detectiveClue": "Табличне співвідношення: відстань від точки до площини в координатах.",
+    "alchemistIngredients": [
+      "\\frac{|Ax_0 + By_0 + Cz_0 + D|}{\\sqrt{A^2 + B^2 + C^2}}"
+    ],
+    "variables": [
+      {
+        "symbol": "d",
+        "name": "Відстань d від точки до площини",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "A",
+        "name": "Коефіцієнт A площини",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "B",
+        "name": "Коефіцієнт B площини",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "C",
+        "name": "Коефіцієнт C площини",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "D",
+        "name": "Вільний член D площини",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "x_0",
+        "name": "Координата x точки",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "y_0",
+        "name": "Координата y точки",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "z_0",
+        "name": "Координата z точки",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Підставте точку в рівняння площини Ax + By + Cz + D = 0, візьміть модуль і поділіть на |n⃗|.",
+    "dimension": 3,
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "(A;\\; B;\\; C) \\ne (0;\\; 0;\\; 0)"
+    }
+  },
+  {
+    "id": "m-vsp-4",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "geo-vec",
+    "title": "Кут між прямими у просторі",
+    "grade": 11,
+    "difficulty": 1.5,
+    "latex": "\\cos\\varphi = \\frac{|\\vec{a} \\cdot \\vec{b}|}{|\\vec{a}|\\,|\\vec{b}|}",
+    "lhs": "\\cos\\varphi",
+    "rhsTokens": [
+      "\\frac{|\\vec{a} \\cdot \\vec{b}|}{|\\vec{a}|\\,|\\vec{b}|}"
+    ],
+    "wrongLatex": "\\cos\\varphi = \\frac{\\vec{a} \\cdot \\vec{b}}{|\\vec{a}| + |\\vec{b}|}",
+    "errorHint": "Кут між прямими (0° < φ ≤ 90°) — через модуль скалярного добутку напрямних векторів.",
+    "detectiveClue": "Табличне співвідношення: кут між прямими у просторі.",
+    "alchemistIngredients": [
+      "\\frac{|\\vec{a} \\cdot \\vec{b}|}{|\\vec{a}|\\,|\\vec{b}|}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\varphi",
+        "name": "Кут φ між прямими",
+        "unit": "рад"
+      },
+      {
+        "symbol": "\\vec{a}",
+        "name": "Напрямний вектор прямої a",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "\\vec{b}",
+        "name": "Напрямний вектор прямої b",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Напрямні вектори прямих; знак скалярного добутку не важливий для кута між прямими.",
+    "dimension": 3,
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\vec{a} \\ne \\vec{0},\\; \\vec{b} \\ne \\vec{0}"
+    }
   }
 ]

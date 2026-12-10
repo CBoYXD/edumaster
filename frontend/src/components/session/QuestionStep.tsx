@@ -1,7 +1,7 @@
 import React, { type FormEvent, type RefObject } from 'react';
 import { Sparkles } from 'lucide-react';
 import type { GameTask, WorldMode } from '../../types/curriculum';
-import { MathFormula } from '../MathFormula';
+import { MathConditions, MathFormula } from '../MathFormula';
 import { AnswerOptions } from './AnswerOptions';
 import { InterrogationChoice } from './InterrogationChoice';
 import { NumericAnswer } from './NumericAnswer';
@@ -60,13 +60,20 @@ export const QuestionStep: React.FC<QuestionStepProps> = ({
         {/* Never uppercased: titles carry symbols such as «sin α» where case matters. */}
         <h2 className="ui-title text-2xl normal-case sm:text-3xl">{task.title}</h2>
         <p className={`mt-2 text-[15px] leading-relaxed sm:text-base ${theme.textMuted}`}>
-          {task.prompt}
+          {task.questionText}
         </p>
       </div>
 
       {task.lhsLatex && (
         <div className="ui-formula ui-formula-wrap mt-4 px-4 py-3 text-center text-xl sm:text-2xl">
           <MathFormula latex={task.lhsLatex} displayMode />
+        </div>
+      )}
+
+      {task.conditionLatex && (
+        <div className={`mt-3 text-center text-sm sm:text-base ${theme.textMuted}`}>
+          <span className="mr-2 font-bold">Умови:</span>
+          <MathConditions latex={task.conditionLatex} />
         </div>
       )}
 

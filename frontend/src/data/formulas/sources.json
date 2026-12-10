@@ -1,0 +1,783 @@
+{
+  "schema": 1,
+  "$comment": "Named sources for formula cards. A card's `sources` lists ids from this file. `status` says what was checked: fetched (content read), partial (only a summary or an extract was read), unverified (could not be retrieved; placement or wording is not checked), derived (the statement follows from the sources by an identity or definition, shown in the card's intuition).",
+  "sources": [
+    {
+      "id": "nmt-ref-sheet",
+      "title": "НМТ з математики: довідкові матеріали (PDF, testportal.gov.ua, файл 2022-04)",
+      "url": "https://testportal.gov.ua/wp-content/uploads/2022/04/ZNO_Math_dovidkovy-materialy.pdf",
+      "status": "partial",
+      "checked": "Текст витягнуто з PDF локально (pdftotext) 2026-12-10; блок прямокутного трикутника перевірено за зображенням сторінки 3. Інші таблиці в текстовому витягу частково нечитабельні. Розділи про дроби, відсотки, лінійні системи, нерівності, функції, дотичні й перетворення на аркуші відсутні."
+    },
+    {
+      "id": "nmt-scope-2026",
+      "title": "УЦОЯО: НМТ 2026, математика (перелік розділів)",
+      "url": "https://testportal.gov.ua/matematyka-2026/",
+      "status": "partial",
+      "checked": "Сторінку отримано 2026-12-10 (через інструмент отримання вмісту). Шість розділів: «Числа і вирази»; «Рівняння, нерівності і їх системи»; «Функції»; «Елементи комбінаторики, початки теорії ймовірностей та елементи математичної статистики»; «Планіметрія»; «Стереометрія». Підтеми за класами на сторінці не наведено; програма на окремій сторінці /progmath/ та PDF-характеристика 2026 (формат: 22 завдання, схема балів) не дають переліку змісту. Розділи карток прив’язано до шести заголовків."
+    },
+    {
+      "id": "mon-alg-7-9",
+      "title": "МОН: модельна навчальна програма «Алгебра. 7–9 класи» (Мерзляк та ін.), 2023",
+      "url": "https://mon.gov.ua/static-objects/mon/sites/1/zagalna%20serednya/Navchalni.prohramy/2023/Model.navch.prohr.5-9.klas/Matem.osv.galuz-2023/Alhebra.7-9.klas.Merzlyak.30.08.2023.pdf",
+      "status": "partial",
+      "checked": "PDF отримано через переглядач вмісту 2026-12-10 після HTTP 403 при прямому доступі. Вибірково звірено розподіл тем: 7 клас с. 18–23, 8 клас с. 24–30, 9 клас с. 31–37; повна перевірка кожної картки залишається відкритою."
+    },
+    {
+      "id": "mon-std-10-11",
+      "title": "МОН: навчальна програма «Математика» для 10–11 класів, рівень стандарту (копія PDF)",
+      "url": "https://matematichka.at.ua/normativni_doc/matem_st.pdf",
+      "status": "partial",
+      "checked": "Текст PDF витягнуто локально (pdftotext) 2026-12-10 і прочитано: 10 клас (алгебра: Тема 1 функції й корені, Тема 2 тригонометрія з формулами зведення та додавання; геометрія: Тема 1 паралельність, Тема 2 перпендикулярність) і 11 клас (алгебра: Тема 3 показникова та логарифмічна функції, Тема 4 похідна, Тема 5 інтеграл, Тема 6 комбінаторика й ймовірність; геометрія: Тема 3 координати і вектори, Тема 4 геометричні тіла). Офіційний індекс МОН недоступний (HTTP 403), редакцію й рік документа не перевірено."
+    },
+    {
+      "id": "mon-geo-7-9",
+      "title": "МОН: модельна навчальна програма «Геометрія. 7–9 класи» (Мерзляк та ін.), 2023",
+      "url": "https://mon.gov.ua/static-objects/mon/sites/1/zagalna%20serednya/Navchalni.prohramy/2023/Model.navch.prohr.5-9.klas/Matem.osv.galuz-2023/Heometriya.7-9.kl.Mierzliak.ta.in.30.08.2023.pdf",
+      "status": "partial",
+      "checked": "PDF отримано через переглядач вмісту 2026-12-10 після HTTP 403 при прямому доступі. Повна перевірка класів кожної картки за програмою залишається відкритою."
+    },
+    {
+      "id": "derived",
+      "title": "Вивід із перелічених джерел: тотожність, означення або алгебраїчне перетворення",
+      "url": null,
+      "status": "derived",
+      "checked": "Не окреме джерело. Картка, позначена цим id, спирається на перелічені вище джерела; вивід записано в полі intuition або errorHint."
+    },
+    {
+      "id": "nmt-physics-sheet-2026",
+      "title": "УЦОЯО: НМТ 2026, фізика — довідкові матеріали",
+      "url": "https://testportal.gov.ua/wp-content/uploads/2026/01/Fizyka_dovidkovi-materialy_2026.pdf",
+      "status": "partial",
+      "checked": "2026-12-10: усі чотири сторінки перевірено за зображеннями PDF; повне зіставлення рядків із каталогом залишається відкритим."
+    },
+    {
+      "id": "mon-physics-7-9",
+      "title": "МОН: модельна навчальна програма «Фізика. 7–9 класи», 2024",
+      "url": "https://mon.gov.ua/static-objects/mon/sites/1/zagalna%20serednya/Navchalni.prohramy/2024/Model.navch.prohr.5-9.klas-2024/31-12-2024/fizyka-7-9-kl-kreminskyy-ta-in-31-12-2024.pdf",
+      "status": "partial",
+      "checked": "2026-12-10: прочитано структуру курсу та тему 1 восьмого класу на с. 25 PDF: момент сили, робота, потужність, енергія та ККД. Повне зіставлення решти програми залишається відкритим."
+    },
+    {
+      "id": "openstax-thermo-processes",
+      "title": "OpenStax University Physics, Volume 2: Thermodynamic Processes",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/3-4-thermodynamic-processes",
+      "status": "fetched",
+      "checked": "Ideal-gas isothermal, isobaric and isochoric process definitions checked 2026-12-10; the relations follow from the ideal gas equation for a fixed amount."
+    },
+    {
+      "id": "openstax-radioactive-decay",
+      "title": "OpenStax University Physics, Volume 3: Radioactive Decay",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/10-3-radioactive-decay",
+      "status": "fetched",
+      "checked": "Activity, exponential decay and half-life relation checked 2026-12-10."
+    },
+    {
+      "id": "openstax-nuclear-reactions",
+      "title": "OpenStax University Physics, Volume 3: Nuclear Reactions",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/10-4-nuclear-reactions",
+      "status": "fetched",
+      "checked": "Alpha, beta-minus and gamma decay and charge and nucleon conservation checked 2026-12-10."
+    },
+    {
+      "id": "openstax-freefall",
+      "title": "OpenStax College Physics 2e: Falling Objects",
+      "url": "https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects",
+      "status": "fetched",
+      "checked": "Primary relation checked 2026-12-10; grade and full card review remain open."
+    },
+    {
+      "id": "openstax-projectiles",
+      "title": "OpenStax University Physics, Volume 1: Projectile Motion",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion",
+      "status": "fetched",
+      "checked": "Primary relation checked 2026-12-10; grade and full card review remain open."
+    },
+    {
+      "id": "openstax-orbits",
+      "title": "OpenStax University Physics, Volume 1: Gravitation Key Equations",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/13-key-equations",
+      "status": "fetched",
+      "checked": "Primary relation checked 2026-12-10; grade and full card review remain open."
+    },
+    {
+      "id": "ut-dielectric",
+      "title": "University of Texas: Electrostatics of Dielectrics, page 18",
+      "url": "https://web2.ph.utexas.edu/~vadim/Classes/2024f-emt/bound.pdf",
+      "status": "fetched",
+      "checked": "Primary relation checked 2026-12-10; grade and full card review remain open."
+    },
+    {
+      "id": "openstax-parallel",
+      "title": "OpenStax University Physics, Volume 2: Resistors in Series and Parallel",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel",
+      "status": "fetched",
+      "checked": "Primary relation checked 2026-12-10; grade and full card review remain open."
+    },
+    {
+      "id": "openstax-velocities",
+      "title": "OpenStax College Physics 2e: Addition of Velocities",
+      "url": "https://openstax.org/books/college-physics-2e/pages/3-5-addition-of-velocities",
+      "status": "fetched",
+      "checked": "Primary relation checked 2026-12-10; grade and full card review remain open."
+    },
+    {
+      "id": "openstax-elevator",
+      "title": "OpenStax College Physics: Further Applications of Newton’s Laws",
+      "url": "https://openstax.org/books/college-physics/pages/4-7-further-applications-of-newtons-laws-of-motion",
+      "status": "fetched",
+      "checked": "Primary relation checked 2026-12-10; grade and full card review remain open."
+    },
+    {
+      "id": "openstax-relativity",
+      "title": "OpenStax University Physics, Volume 3: Relativity Key Equations",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/5-key-equations",
+      "status": "fetched",
+      "checked": "Primary relation checked 2026-12-10; grade and full card review remain open."
+    },
+    {
+      "id": "openstax-hydrostatic",
+      "title": "OpenStax University Physics, Volume 1: Fluids, Density, and Pressure",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure",
+      "status": "fetched",
+      "checked": "Primary relation and physical assumptions checked 2026-12-10; grade placement remains to be checked."
+    },
+    {
+      "id": "openstax-gravity",
+      "title": "OpenStax University Physics, Volume 1: Gravitation Near Earth’s Surface",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/13-2-gravitation-near-earths-surface",
+      "status": "fetched",
+      "checked": "Primary relation and physical assumptions checked 2026-12-10; grade placement remains to be checked."
+    },
+    {
+      "id": "openstax-orbit-magnetic",
+      "title": "OpenStax University Physics, Volume 2: Motion of a Charged Particle in a Magnetic Field",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/11-3-motion-of-a-charged-particle-in-a-magnetic-field",
+      "status": "fetched",
+      "checked": "Primary relation and physical assumptions checked 2026-12-10; grade placement remains to be checked."
+    },
+    {
+      "id": "openstax-reflection",
+      "title": "OpenStax University Physics, Volume 3: The Law of Reflection",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/1-2-the-law-of-reflection",
+      "status": "fetched",
+      "checked": "Primary relation and physical assumptions checked 2026-12-10; grade placement remains to be checked."
+    },
+    {
+      "id": "openstax-dose",
+      "title": "OpenStax Chemistry: Biological Effects of Radiation",
+      "url": "https://openstax.org/books/chemistry/pages/21-6-biological-effects-of-radiation",
+      "status": "fetched",
+      "checked": "Primary relation and physical assumptions checked 2026-12-10; grade placement remains to be checked."
+    },
+    {
+      "id": "mon-physics-10-11",
+      "title": "МОН: фізика 10–11 класів, рівень стандарту",
+      "url": "https://mon.gov.ua/static-objects/mon/sites/1/zagalna%20serednya/programy-10-11-klas/2018-2019/fizika-10-11-avtorskij-kolektiv-pid-kerivnicztvom-lokteva-vm.pdf",
+      "status": "partial",
+      "checked": "2026-12-10: grade-10 mechanics and electric field sections on PDF pp. 15–19; grade-11 electrodynamics on p. 20. Complete outcome audit remains open."
+    },
+    {
+      "id": "openstax-uncertainty",
+      "title": "OpenStax University Physics, Volume 1: Significant Figures",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/1-6-significant-figures",
+      "status": "fetched",
+      "checked": "Absolute and relative uncertainty compared with measurements, checked 2026-12-10."
+    },
+    {
+      "id": "openstax-absolute-error",
+      "title": "OpenStax Calculus, Volume 2: Glossary",
+      "url": "https://openstax.org/books/calculus-volume-2/pages/3-glossary",
+      "status": "fetched",
+      "checked": "Absolute error against a known actual value, checked 2026-12-10; not a general uncertainty estimate."
+    },
+    {
+      "id": "openstax-first-law",
+      "title": "OpenStax College Physics: First Law and Simple Processes",
+      "url": "https://openstax.org/books/college-physics/pages/15-2-the-first-law-of-thermodynamics-and-some-simple-processes",
+      "status": "fetched",
+      "checked": "Relation and assumptions checked 2026-12-10."
+    },
+    {
+      "id": "openstax-potential",
+      "title": "OpenStax College Physics 2e: Potential Due to a Point Charge",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-3-electrical-potential-due-to-a-point-charge",
+      "status": "fetched",
+      "checked": "Relation and assumptions checked 2026-12-10."
+    },
+    {
+      "id": "openstax-buoyancy",
+      "title": "OpenStax University Physics, Volume 1: Archimedes’ Principle",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy",
+      "status": "fetched",
+      "checked": "Relation and assumptions checked 2026-12-10."
+    },
+    {
+      "id": "openstax-capillary",
+      "title": "OpenStax College Physics 2e: Surface Tension and Capillary Action",
+      "url": "https://openstax.org/books/college-physics-2e/pages/11-8-cohesion-and-adhesion-in-liquids-surface-tension-and-capillary-action",
+      "status": "fetched",
+      "checked": "Model and relation checked 2026-12-10."
+    },
+    {
+      "id": "openstax-ac-power",
+      "title": "OpenStax University Physics, Volume 2: Power in an AC Circuit",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/15-4-power-in-an-ac-circuit",
+      "status": "fetched",
+      "checked": "Model and relation checked 2026-12-10."
+    },
+    {
+      "id": "openstax-rlc",
+      "title": "OpenStax College Physics: RLC Series AC Circuits",
+      "url": "https://openstax.org/books/college-physics/pages/23-12-rlc-series-ac-circuits",
+      "status": "fetched",
+      "checked": "Model and relation checked 2026-12-10."
+    },
+    {
+      "id": "nmt-physics-syllabus",
+      "title": "УЦОЯО: програма зовнішнього оцінювання з фізики",
+      "url": "https://testportal.gov.ua/wp-content/uploads/2016/12/Programa_2020_fizyka.pdf",
+      "status": "partial",
+      "checked": "2026-12-10: visually inspected scanned syllabus pages 2–16; group-level links are partial and the individual learning outcomes remain open."
+    },
+    {
+      "id": "openstax-meters",
+      "title": "OpenStax College Physics 2e: DC Voltmeters and Ammeters",
+      "url": "https://openstax.org/books/college-physics-2e/pages/21-4-dc-voltmeters-and-ammeters",
+      "status": "fetched",
+      "checked": "Series multiplier and parallel shunt relations checked 2026-12-10."
+    },
+    {
+      "id": "openstax-thin-lens",
+      "title": "OpenStax University Physics, Volume 3: Thin Lenses",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses",
+      "status": "fetched",
+      "checked": "Thin-lens sign conventions and real/virtual image distances checked 2026-12-10; notation adapted to the catalog."
+    },
+    {
+      "id": "openstax-magnetism-matter",
+      "title": "OpenStax University Physics, Volume 2: Magnetism in Matter",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/12-7-magnetism-in-matter",
+      "status": "fetched",
+      "checked": "Diamagnetic, paramagnetic and ferromagnetic behavior checked 2026-12-10."
+    },
+    {
+      "id": "openstax-radiation-pressure",
+      "title": "OpenStax University Physics, Volume 2: Momentum and Radiation Pressure",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/16-4-momentum-and-radiation-pressure",
+      "status": "fetched",
+      "checked": "Photon momentum transfer and radiation pressure checked 2026-12-10."
+    },
+    {
+      "id": "openstax-sound",
+      "title": "OpenStax University Physics, Volume 1: Sound",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/17-introduction",
+      "status": "fetched",
+      "checked": "Infrasound, ultrasound and typical human hearing limits checked 2026-12-10."
+    },
+    {
+      "id": "openstax-atom-structure",
+      "title": "OpenStax Physics: The Structure of the Atom",
+      "url": "https://openstax.org/books/physics/pages/22-1-the-structure-of-the-atom",
+      "status": "fetched",
+      "checked": "Rutherford experiment and atomic spectra checked 2026-12-10."
+    },
+    {
+      "id": "openstax-fission-fusion",
+      "title": "OpenStax Physics: Nuclear Fission and Fusion",
+      "url": "https://openstax.org/books/physics/pages/22-4-nuclear-fission-and-fusion",
+      "status": "fetched",
+      "checked": "Fission, chain reaction, reactors and fusion overview checked 2026-12-10."
+    },
+    {
+      "id": "openstax-superconductivity",
+      "title": "OpenStax University Physics, Volume 3: Superconductivity",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/9-8-superconductivity",
+      "status": "fetched",
+      "checked": "Explanation checked 2026-12-10."
+    },
+    {
+      "id": "openstax-lasers",
+      "title": "OpenStax University Physics, Volume 3: Lasers",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/8-6-lasers",
+      "status": "fetched",
+      "checked": "Explanation checked 2026-12-10."
+    },
+    {
+      "id": "openstax-inclined-plane",
+      "title": "OpenStax Physics: Inclined Planes",
+      "url": "https://openstax.org/books/physics/pages/5-4-inclined-planes",
+      "status": "fetched",
+      "checked": "Inclined-plane force decomposition checked 2026-12-10."
+    },
+    {
+      "id": "openstax-simple-machines",
+      "title": "OpenStax Physics: Simple Machines",
+      "url": "https://openstax.org/books/physics/pages/9-3-simple-machines",
+      "status": "fetched",
+      "checked": "Ideal work and inclined-plane mechanical advantage checked 2026-12-10."
+    },
+    {
+      "id": "openstax-thermal-expansion",
+      "title": "OpenStax College Physics 2e: Thermal Expansion",
+      "url": "https://openstax.org/books/college-physics-2e/pages/13-2-thermal-expansion-of-solids-and-liquids",
+      "status": "fetched",
+      "checked": "Small-temperature-change linear approximation checked 2026-12-10."
+    },
+    {
+      "id": "openstax-rocket",
+      "title": "OpenStax University Physics, Volume 1: Rocket Propulsion",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/9-7-rocket-propulsion",
+      "status": "fetched",
+      "checked": "Concept and model limitations checked 2026-12-10."
+    },
+    {
+      "id": "openstax-spectrum",
+      "title": "OpenStax University Physics, Volume 2: Electromagnetic Spectrum",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/16-5-the-electromagnetic-spectrum",
+      "status": "fetched",
+      "checked": "Concept and model limitations checked 2026-12-10."
+    },
+    {
+      "id": "openstax-radiation-detectors",
+      "title": "OpenStax College Physics 2e: Radiation Detection",
+      "url": "https://openstax.org/books/college-physics-2e/pages/31-2-radiation-detection-and-detectors",
+      "status": "fetched",
+      "checked": "Concept and model limitations checked 2026-12-10."
+    },
+    {
+      "id": "openstax-motion-graphs",
+      "title": "OpenStax Physics: Velocity vs. Time Graphs",
+      "url": "https://openstax.org/books/physics/pages/2-4-velocity-vs-time-graphs",
+      "status": "fetched",
+      "checked": "Relevant explanation checked 2026-12-10."
+    },
+    {
+      "id": "openstax-lens-rays",
+      "title": "OpenStax College Physics: Image Formation by Lenses",
+      "url": "https://openstax.org/books/college-physics/pages/25-6-image-formation-by-lenses",
+      "status": "fetched",
+      "checked": "Relevant explanation checked 2026-12-10."
+    },
+    {
+      "id": "iop-radiation-history",
+      "title": "Journal of Optics: Radiation pressure historical context",
+      "url": "https://iopscience.iop.org/article/10.1088/2040-8986/ade8fb",
+      "status": "fetched",
+      "checked": "Relevant explanation checked 2026-12-10."
+    },
+    {
+      "id": "openstax-binomial",
+      "title": "OpenStax Algebra and Trigonometry: Binomial Theorem",
+      "url": "https://openstax.org/books/algebra-and-trigonometry/pages/13-6-binomial-theorem",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "openstax-cubes",
+      "title": "OpenStax College Algebra: Factoring Polynomials",
+      "url": "https://openstax.org/books/college-algebra/pages/1-5-factoring-polynomials",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "openstax-probability",
+      "title": "OpenStax Statistics: Probability Terminology",
+      "url": "https://openstax.org/books/statistics/pages/3-1-terminology",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "openstax-mean",
+      "title": "OpenStax Contemporary Mathematics: Mean",
+      "url": "https://openstax.org/books/contemporary-mathematics/pages/8-3-mean-median-and-mode",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "libretexts-amgm",
+      "title": "Mathematics LibreTexts: Arithmetic–Geometric Mean Inequality",
+      "url": "https://math.libretexts.org/Bookshelves/Mathematical_Logic_and_Proof/Gentle_Introduction_to_the_Art_of_Mathematics_%28Fields%29/03%3A_Proof_Techniques_I/3.02%3A_More_Direct_Proofs",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "libretexts-absolute",
+      "title": "Mathematics LibreTexts: Absolute Value",
+      "url": "https://math.libretexts.org/Courses/Cosumnes_River_College/Corequisite_Codex/19%3A_Absolute_Value_Functions/19.01%3A_The_Absolute_Value_Function",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "mathworld-triangle-area",
+      "title": "Wolfram MathWorld: Triangle Area",
+      "url": "https://mathworld.wolfram.com/TriangleArea.html",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "mathworld-equilateral",
+      "title": "Wolfram MathWorld: Equilateral Triangle",
+      "url": "https://mathworld.wolfram.com/EquilateralTriangle.html",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "mathworld-right-triangle",
+      "title": "Wolfram MathWorld: Right Triangle",
+      "url": "https://mathworld.wolfram.com/RightTriangle.html",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "amsi-similarity",
+      "title": "Australian Mathematical Sciences Institute: Similarity",
+      "url": "https://amsi.org.au/teacher_modules/Scale_drawings_and_similarity.html",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "euclid-angle-bisector",
+      "title": "Euclid’s Elements: Angle Bisector Theorem",
+      "url": "https://www.euclids-elements.org/elements/books/bookVI/propositions/propVI3/",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "mathworld-median",
+      "title": "Wolfram MathWorld: Triangle Median",
+      "url": "https://mathworld.wolfram.com/TriangleMedian.html",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "mathworld-parallelogram-law",
+      "title": "Wolfram MathWorld: Parallelogram Law",
+      "url": "https://mathworld.wolfram.com/ParallelogramLaw.html",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "cambridge-quadrilateral-area",
+      "title": "University of Cambridge NRICH: Diagonals for Area",
+      "url": "https://nrich.maths.org/problems/diagonals-area",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "mathworld-tangential",
+      "title": "Wolfram MathWorld: Tangential Quadrilateral",
+      "url": "https://mathworld.wolfram.com/TangentialQuadrilateral.html",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "mathworld-regular-polygon",
+      "title": "Wolfram MathWorld: Regular Polygon",
+      "url": "https://mathworld.wolfram.com/RegularPolygon.html",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "mathworld-annulus",
+      "title": "Wolfram MathWorld: Annulus",
+      "url": "https://mathworld.wolfram.com/Annulus.html",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "mathworld-sector",
+      "title": "Wolfram MathWorld: Circular Sector",
+      "url": "https://mathworld.wolfram.com/CircularSector.html",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "mathworld-segment",
+      "title": "Wolfram MathWorld: Circular Segment",
+      "url": "https://mathworld.wolfram.com/CircularSegment.html",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "amsi-circle",
+      "title": "Australian Mathematical Sciences Institute: Circle Geometry",
+      "url": "https://amsi.org.au/teacher_modules/Circle_Geometry.html",
+      "status": "fetched",
+      "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "openstax-pressure-measurement",
+      "title": "OpenStax University Physics, Volume 1: Measuring Pressure",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/14-2-measuring-pressure",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: open manometer and barometer, including positive and negative gauge pressure."
+    },
+    {
+      "id": "iop-stroboscope",
+      "title": "Institute of Physics: Stroboscope introduction",
+      "url": "https://spark.iop.org/stroboscope-introduction",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: stroboscopic illumination and apparently stationary periodic motion."
+    },
+    {
+      "id": "openstax-magnetic-directions",
+      "title": "OpenStax Physics: Magnetic Fields, Field Lines, and Force",
+      "url": "https://openstax.org/books/physics/pages/20-1-magnetic-fields-field-lines-and-force",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: right-hand direction of magnetic force and current-induced field."
+    },
+    {
+      "id": "openstax-stress-strain",
+      "title": "OpenStax College Physics: Elasticity, Stress, and Strain",
+      "url": "https://openstax.org/books/college-physics-ap-courses/pages/5-3-elasticity-stress-and-strain",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: stress–strain slope and limit of proportionality."
+    },
+    {
+      "id": "openstax-trig-difference",
+      "title": "OpenStax Algebra and Trigonometry 2e: Sum and Difference Identities",
+      "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/9-2-sum-and-difference-identities",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: sine difference identity and tangent as sine over cosine imply the cited tangent-difference relation where both cosines are nonzero."
+    },
+    {
+      "id": "openstax-semiconductor-diode",
+      "title": "OpenStax University Physics, Volume 3: Semiconductor Devices",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/9-7-semiconductor-devices",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: forward and reverse bias and the nonlinear diode current–voltage relation."
+    },
+    {
+      "id": "openstax-unit-circle",
+      "title": "OpenStax Algebra and Trigonometry 2e: Unit Circle",
+      "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-3-unit-circle",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: unit-circle sine and cosine, reference angles 120°, 135°, and 150°."
+    },
+    {
+      "id": "openstax-other-trig",
+      "title": "OpenStax Algebra and Trigonometry: Other Trigonometric Functions",
+      "url": "https://openstax.org/books/algebra-and-trigonometry/pages/7-4-the-other-trigonometric-functions",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: tangent and cotangent as ratios, including the 150° example."
+    },
+    {
+      "id": "openstax-stress-plasticity",
+      "title": "OpenStax University Physics, Volume 1: Elasticity and Plasticity",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/12-4-elasticity-and-plasticity",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: linear, elastic and plastic ranges of a stress–strain curve."
+    },
+    {
+      "id": "openstax-water-pressure",
+      "title": "OpenStax College Physics: Variation of Pressure with Depth",
+      "url": "https://openstax.org/books/college-physics/pages/11-4-variation-of-pressure-with-depth-in-a-fluid",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: hydrostatic pressure and water-column equivalent of atmospheric pressure."
+    },
+    {
+      "id": "noaa-psychrometer",
+      "title": "National Weather Service: Dry Bulb and Wet Bulb Temperature",
+      "url": "https://www.weather.gov/source/zhu/ZHU_Training_Page/definitions/dry_wet_bulb_definition/dry_wet_bulb.html",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: evaporation cooling, wet/dry measurements and saturation."
+    },
+    {
+      "id": "openstax-even-functions",
+      "title": "OpenStax Calculus, Volume 1: Functions and Graphs",
+      "url": "https://assets.openstax.org/oscms-prodcms/media/documents/Calculus_Volume_1_-_WEB_68M1Z5W.pdf",
+      "status": "fetched",
+      "checked": "Read 2026-12-10, PDF page 34: even and odd functions require the relation for every domain point."
+    },
+    {
+      "id": "openstax-de-broglie",
+      "title": "OpenStax University Physics, Volume 3: De Broglie’s Matter Waves",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/6-5-de-broglies-matter-waves",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: wavelength and momentum for matter waves, including relativistic momentum."
+    },
+    {
+      "id": "cern-standard-model",
+      "title": "CERN: The Standard Model",
+      "url": "https://home.cern/science/physics/standard-model/",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: quarks, leptons, bosons and the four fundamental interactions."
+    },
+    {
+      "id": "openstax-wave-particle",
+      "title": "OpenStax University Physics, Volume 3: Wave–Particle Duality",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/6-6-wave-particle-duality",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: wave and particle manifestations for matter and radiation."
+    },
+    {
+      "id": "iaea-dosimeter",
+      "title": "IAEA: Workplace Monitoring for Radiation and Contamination",
+      "url": "https://www-pub.iaea.org/MTCD/Publications/PDF/PRTM-1r1_web.pdf",
+      "status": "fetched",
+      "checked": "Read 2026-12-10, PDF p. 14: dosimeters and cumulative exposure."
+    },
+    {
+      "id": "openstax-length-contraction",
+      "title": "OpenStax College Physics 2e: Length Contraction",
+      "url": "https://openstax.org/books/college-physics-2e/pages/28-3-length-contraction",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: proper length, simultaneous measurements and contraction along the motion."
+    },
+    {
+      "id": "openstax-friction",
+      "title": "OpenStax University Physics, Volume 1: Friction",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: static-friction inequality, limiting equality and kinetic friction."
+    },
+    {
+      "id": "openstax-collisions",
+      "title": "OpenStax Physics: Elastic and Inelastic Collisions",
+      "url": "https://openstax.org/books/physics/pages/8-3-elastic-and-inelastic-collisions",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: momentum and kinetic-energy conditions in collisions."
+    },
+    {
+      "id": "openstax-drag",
+      "title": "OpenStax College Physics 2e: Drag Forces",
+      "url": "https://openstax.org/books/college-physics-2e/pages/5-2-drag-forces",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: resistance direction and speed dependence for different flow regimes."
+    },
+    {
+      "id": "nasa-lift",
+      "title": "NASA Glenn Research Center: Lift Equation",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-equation-2/",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: lift depends on geometry, inclination and flow conditions."
+    },
+    {
+      "id": "openstax-phase-diagram",
+      "title": "OpenStax College Physics: Phase Changes",
+      "url": "https://openstax.org/books/college-physics/pages/13-5-phase-changes",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: phase coexistence and triple point."
+    },
+    {
+      "id": "openstax-second-law",
+      "title": "OpenStax University Physics, Volume 2: Statements of the Second Law",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/4-4-statements-of-the-second-law-of-thermodynamics",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: spontaneous heat transfer and work input to refrigerators."
+    },
+    {
+      "id": "openstax-conductor-equilibrium",
+      "title": "OpenStax University Physics, Volume 2: Conductors in Electrostatic Equilibrium",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/6-4-conductors-in-electrostatic-equilibrium",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: charge redistribution and interior field."
+    },
+    {
+      "id": "openstax-dielectric",
+      "title": "OpenStax University Physics, Volume 2: Molecular Model of a Dielectric",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/8-5-molecular-model-of-a-dielectric",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: molecular polarization and electric dipoles."
+    },
+    {
+      "id": "openstax-lenz",
+      "title": "OpenStax University Physics, Volume 2: Lenz’s Law",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/13-2-lenzs-law",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: induced currents oppose changes in magnetic flux."
+    },
+    {
+      "id": "nobel-molecular-beams",
+      "title": "Nobel lecture: Molecular Beams",
+      "url": "https://www.nobelprize.org/uploads/2018/06/stern-lecture.pdf",
+      "status": "fetched",
+      "checked": "Read 2026-12-10, PDF pp. 1–2: molecular beam velocity selection and measurement."
+    },
+    {
+      "id": "openstax-eddy-currents",
+      "title": "OpenStax University Physics, Volume 2: Eddy Currents",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/13-5-eddy-currents",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: induction of eddy currents and magnetic damping."
+    },
+    {
+      "id": "openstax-loop-torque",
+      "title": "OpenStax University Physics, Volume 2: Force and Torque on a Current Loop",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/11-5-force-and-torque-on-a-current-loop",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: magnetic moment and torque of a planar current loop."
+    },
+    {
+      "id": "openstax-solenoid",
+      "title": "OpenStax University Physics, Volume 2: Solenoids and Toroids",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/12-6-solenoids-and-toroids",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: field inside an ideal long solenoid."
+    },
+    {
+      "id": "openstax-heat-pump",
+      "title": "OpenStax College Physics 2e: Heat Pumps and Refrigerators",
+      "url": "https://openstax.org/books/college-physics-2e/pages/15-5-applications-of-thermodynamics-heat-pumps-and-refrigerators",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: work input, transfer from cold reservoir, and heat-pump coefficient of performance."
+    },
+    {
+      "id": "openstax-inertia",
+      "title": "OpenStax Physics: Newton’s First Law of Motion",
+      "url": "https://openstax.org/books/physics/pages/4-2-newtons-first-law-of-motion-inertia",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: inertia, inertial frames and relation to mass."
+    },
+    {
+      "id": "nasa-moon-periods",
+      "title": "NASA Science: Top Moon Questions",
+      "url": "https://science.nasa.gov/moon/top-moon-questions/",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: lunar orbital and phase periods."
+    },
+    {
+      "id": "nasa-earth-motion",
+      "title": "NASA Science: Reference Systems",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter2-1/",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: Earth rotation relative to the Sun and orbital period."
+    },
+    {
+      "id": "openstax-eye",
+      "title": "OpenStax Physics: Lenses and Vision",
+      "url": "https://openstax.org/books/physics/pages/16-3-lenses",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: image formation and optical models of vision correction."
+    },
+    {
+      "id": "openstax-optical-instruments",
+      "title": "OpenStax University Physics, Volume 3: Microscopes and Telescopes",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/2-8-microscopes-and-telescopes",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: objective and eyepiece image formation."
+    },
+    {
+      "id": "nasa-shadow-eclipse",
+      "title": "NASA Science: Why Do Eclipses Happen?",
+      "url": "https://science.nasa.gov/eclipses/geometry/",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: umbra and penumbra in an extended-source eclipse."
+    },
+    {
+      "id": "nasa-radar-ranging",
+      "title": "NASA Science: Spacecraft Science Instruments",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter12-1/",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: reflected-signal round-trip timing and one-way range; school formula also follows from distance = speed × time."
+    },
+    {
+      "id": "openstax-nuclear-forces",
+      "title": "OpenStax University Physics, Volume 3: Properties of Nuclei",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/10-1-properties-of-nuclei",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: short-range nuclear attraction and electrostatic repulsion of protons."
+    }
+  ]
+}

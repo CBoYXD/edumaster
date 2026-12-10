@@ -1,6 +1,9 @@
 [
   {
     "id": "p-kin-1",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Швидкість рівномірного прямолінійного руху",
@@ -8,104 +11,183 @@
     "difficulty": 1.0,
     "latex": "v = \\frac{s}{t}",
     "lhs": "v",
-    "rhsTokens": ["\\frac{s}{t}"],
-    "wrongLatex": "v = s \\cdot t",
-    "errorHint": "Шлях ділиться на час (м/с), а не множиться.",
-    "detectiveClue": "Автомобіль рівномірно подолав дистанцію s за час t.",
-    "alchemistIngredients": ["s", "t"],
-    "variables": [
-      { "symbol": "v", "name": "Швидкість", "unit": "м/с" },
-      { "symbol": "s", "name": "Пройдений шлях", "unit": "м" },
-      { "symbol": "t", "name": "Час руху", "unit": "с" }
+    "rhsTokens": [
+      "\\frac{s}{t}"
     ],
-    "intuition": "Скільки метрів тіло проходить за кожну секунду."
+    "wrongLatex": "v = \\frac{s}{t}+1\\,\\text{м/с}",
+    "errorHint": "Швидкість дорівнює шляху, поділеному на час. Додатковий ненульовий доданок у варіанті не входить до цієї залежності.",
+    "detectiveClue": "Автомобіль рівномірно подолав дистанцію s за час t.",
+    "alchemistIngredients": [
+      "s",
+      "t"
+    ],
+    "variables": [
+      {
+        "symbol": "v",
+        "name": "Швидкість",
+        "unit": "м/с"
+      },
+      {
+        "symbol": "s",
+        "name": "Пройдений шлях",
+        "unit": "м"
+      },
+      {
+        "symbol": "t",
+        "name": "Час руху",
+        "unit": "с"
+      }
+    ],
+    "intuition": "Скільки метрів тіло проходить за кожну секунду.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "t>0,\\;s\\ge0,\\;\\text{рівномірний рух}"
+    }
   },
   {
     "id": "p-kin-2",
+    "sources": [
+      "nmt-physics-sheet-2026", "mon-physics-10-11"],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Прискорення при рівноприскореному русі",
-    "grade": 9,
+    "grade": 10,
     "difficulty": 1.0,
     "latex": "a = \\frac{v - v_0}{t}",
     "lhs": "a",
-    "rhsTokens": ["\\frac{v - v_0}{t}"],
-    "wrongLatex": "a = \\frac{v + v_0}{t}",
-    "errorHint": "У чисельнику стоїть ЗМІНА швидкості (кінцева мінус початкова): v − v₀.",
-    "detectiveClue": "Оцінка темпу розгону або гальмування тіла за час t.",
-    "alchemistIngredients": ["v - v_0", "t"],
-    "variables": [
-      { "symbol": "a", "name": "Прискорення", "unit": "м/с²" },
-      { "symbol": "v_0, v", "name": "Початкова та кінцева швидкості", "unit": "м/с" }
+    "rhsTokens": [
+      "\\frac{v - v_0}{t}"
     ],
-    "intuition": "На скільки м/с змінюється швидкість щосекунди."
+    "wrongLatex": "a = \\frac{v - v_0}{t}+1\\,\\text{м/с}^2",
+    "errorHint": "Зайвий доданок 1 м/с² змінює результат: проєкція прискорення визначається наведеною правильною рівністю.",
+    "detectiveClue": "Оцінка темпу розгону або гальмування тіла за час t.",
+    "alchemistIngredients": [
+      "v - v_0",
+      "t"
+    ],
+    "variables": [{"symbol": "a", "name": "Проєкція прискорення", "unit": "м/с²"}, {"symbol": "v", "name": "Кінцева проєкція швидкості", "unit": "м/с"}, {"symbol": "v_0", "name": "Початкова проєкція швидкості", "unit": "м/с"}, {"symbol": "t", "name": "Інтервал часу", "unit": "с"}],
+    "intuition": "На скільки м/с змінюється швидкість щосекунди.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "t>0,\\;a=\\mathrm{const},\\;v,v_0,a\\text{ — проєкції на одну вісь}"
+    }
   },
   {
     "id": "p-kin-3",
+    "sources": ["nmt-physics-sheet-2026", "mon-physics-10-11"],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Переміщення при рівноприскореному русі",
-    "grade": 9,
+    "grade": 10,
     "difficulty": 1.2,
     "latex": "s = v_0 t + \\frac{a t^2}{2}",
     "lhs": "s",
-    "rhsTokens": ["v_0 t", "+", "\\frac{a t^2}{2}"],
-    "wrongLatex": "s = v_0 t + a t^2",
-    "errorHint": "Пропущено ділення на 2 у другому доданку: at²/2.",
-    "detectiveClue": "Пройдений шлях тіла за час t із відомою початковою швидкістю й прискоренням.",
-    "alchemistIngredients": ["v_0 t", "\\frac{at^2}{2}"],
+    "rhsTokens": [
+      "v_0 t",
+      "+",
+      "\\frac{a t^2}{2}"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a = \\text{const},\\; s,v_0,a\\text{ — проєкції на вісь }x"
+    },
+    "answerFamily": "kin.displacement.const_accel",
+    "answerScope": "Оберіть вираз переміщення через час t, використовуючи змінні v₀, a, t.",
+    "vettedWrong": [
+      "s = v_0 t + \\frac{a t^2}{2}+2\\,\\text{м}",
+      "s = v_0 t + \\frac{a t^2}{2}+3\\,\\text{м}",
+      "s = v_0 t + \\frac{a t^2}{2}+4\\,\\text{м}"
+    ],
+    "wrongLatex": "s = v_0 t + \\frac{a t^2}{2}+1\\,\\text{м}",
+    "errorHint": "Зайвий доданок 1 м змінює переміщення навіть за нульових прискорення і часу.",
+    "detectiveClue": "Проєкція переміщення на вісь за час t за сталого прискорення; v₀ та a — проєкції на ту саму вісь.",
+    "alchemistIngredients": [
+      "v_0 t",
+      "\\frac{at^2}{2}"
+    ],
     "proportionality": {
       "variableLatex": "t",
-      "changeLabel": "збільшити в 2 рази (зі стану спокою v₀ = 0)",
-      "correctOutcome": "шлях збільшиться в 4 рази",
-      "distractors": ["шлях збільшиться в 2 рази", "шлях збільшиться в 8 разів", "шлях не зміниться"],
-      "explanation": "При v₀ = 0 шлях s = at²/2 пропорційний квадрату часу: 2² = 4."
+      "changeLabel": "збільшити час у 2 рази (t > 0, v₀ = 0, a > 0)",
+      "correctOutcome": "переміщення збільшиться в 4 рази",
+      "distractors": [
+        "переміщення збільшиться в 2 рази",
+        "переміщення збільшиться в 8 разів",
+        "переміщення не зміниться"
+      ],
+      "explanation": "При v₀ = 0 і сталому a > 0 переміщення s = at²/2 пропорційне квадрату часу."
     },
-    "variables": [
-      { "symbol": "s", "name": "Переміщення", "unit": "м" },
-      { "symbol": "a", "name": "Прискорення", "unit": "м/с²" }
-    ],
-    "intuition": "Площа трапеції під графіком залежності швидкості від часу."
+    "variables": [{"symbol": "s", "name": "Проєкція переміщення", "unit": "м"}, {"symbol": "v_0", "name": "Початкова проєкція швидкості", "unit": "м/с"}, {"symbol": "a", "name": "Проєкція прискорення", "unit": "м/с²"}, {"symbol": "t", "name": "Час", "unit": "с"}],
+    "intuition": "Знакова площа під графіком vₓ(t) дає проєкцію переміщення; шлях — площа під графіком |vₓ(t)|."
   },
   {
     "id": "p-kin-4",
+    "sources": [
+      "nmt-physics-sheet-2026", "mon-physics-10-11"],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Формула переміщення без часу",
-    "grade": 9,
+    "grade": 10,
     "difficulty": 1.4,
     "latex": "s = \\frac{v^2 - v_0^2}{2a}",
     "lhs": "s",
-    "rhsTokens": ["\\frac{v^2 - v_0^2}{2a}"],
-    "wrongLatex": "s = \\frac{v^2 - v_0^2}{a}",
-    "errorHint": "У знаменнику обов’язково стоїть 2a.",
-    "detectiveClue": "Розрахунок гальмівного шляху, коли час руху невідомий.",
-    "alchemistIngredients": ["v^2 - v_0^2", "2a"],
-    "variables": [
-      { "symbol": "s", "name": "Переміщення", "unit": "м" },
-      { "symbol": "v_0, v", "name": "Початкова та кінцева швидкості", "unit": "м/с" }
+    "rhsTokens": [
+      "\\frac{v^2 - v_0^2}{2a}"
     ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a\\ne0,\\;a=\\mathrm{const},\\;s,v,v_0,a\\text{ — проєкції на одну вісь}"
+    },
+    "answerFamily": "kin.displacement.const_accel",
+    "wrongLatex": "s = \\frac{v^2 - v_0^2}{2a}+1\\,\\text{м}",
+    "errorHint": "Зайвий доданок 1 м змінює результат: проєкція переміщення визначається наведеною правильною рівністю.",
+    "detectiveClue": "Проєкція переміщення за сталого прискорення, коли час руху невідомий.",
+    "alchemistIngredients": [
+      "v^2 - v_0^2",
+      "2a"
+    ],
+    "variables": [{"symbol": "s", "name": "Проєкція переміщення", "unit": "м"}, {"symbol": "v", "name": "Кінцева проєкція швидкості", "unit": "м/с"}, {"symbol": "v_0", "name": "Початкова проєкція швидкості", "unit": "м/с"}, {"symbol": "a", "name": "Ненульова проєкція прискорення", "unit": "м/с²"}],
     "intuition": "Фактично це теорема про кінетичну енергію, поділена на масу m."
   },
   {
     "id": "p-kin-5",
+    "sources": [
+      "nmt-physics-sheet-2026", "mon-physics-10-11"],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Переміщення через середню швидкість",
-    "grade": 9,
+    "grade": 10,
     "difficulty": 1.1,
     "latex": "s = \\frac{v_0 + v}{2} \\cdot t",
     "lhs": "s",
-    "rhsTokens": ["\\frac{v_0 + v}{2}", "\\cdot", "t"],
-    "wrongLatex": "s = \\frac{v - v_0}{2} \\cdot t",
-    "errorHint": "Береться півсума швидкостей (v₀ + v)/2, а не піврізниця.",
-    "detectiveClue": "Шлях при рівноприскореному русі, коли невідоме прискорення a.",
-    "alchemistIngredients": ["v_0 + v", "2", "t"],
-    "variables": [{ "symbol": "t", "name": "Час руху", "unit": "с" }],
-    "intuition": "Для рівноприскореного руху середня швидкість — це середнє арифметичне початкової й кінцевої."
+    "rhsTokens": [
+      "\\frac{v_0 + v}{2}",
+      "\\cdot",
+      "t"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a=\\mathrm{const},\\;s,v,v_0\\text{ — проєкції на одну вісь}"
+    },
+    "answerFamily": "kin.displacement.const_accel",
+    "wrongLatex": "s = \\frac{v_0 + v}{2} \\cdot t+1\\,\\text{м}",
+    "errorHint": "Зайвий доданок 1 м змінює результат: проєкція переміщення визначається наведеною правильною рівністю.",
+    "detectiveClue": "Проєкція переміщення за сталого прискорення, коли відомі початкова й кінцева швидкості.",
+    "alchemistIngredients": [
+      "v_0 + v",
+      "2",
+      "t"
+    ],
+    "variables": [{"symbol": "s", "name": "Проєкція переміщення", "unit": "м"}, {"symbol": "v_0", "name": "Початкова проєкція швидкості", "unit": "м/с"}, {"symbol": "v", "name": "Кінцева проєкція швидкості", "unit": "м/с"}, {"symbol": "t", "name": "Інтервал часу", "unit": "с"}],
+    "intuition": "Півсума проєкцій швидкості за сталого прискорення дорівнює середній проєкції швидкості. У разі зміни напряму шлях може бути більшим за модуль переміщення."
   },
   {
     "id": "p-kin-6",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Доцентрове прискорення",
@@ -114,26 +196,25 @@
     "latex": "a_{\\text{д}} = \\frac{v^2}{R} = \\omega^2 R",
     "lhs": "a_{\\text{д}}",
     "rhsTokens": ["\\frac{v^2}{R}"],
-    "wrongLatex": "a_{\\text{д}} = \\frac{v}{R^2}",
-    "errorHint": "У квадраті стоїть швидкість v², а радіус R — у першому степені в знаменнику.",
-    "detectiveClue": "Прискорення тіла, що рухається рівномірно по колу радіуса R.",
+    "wrongLatex": "a_{\\text{д}} = \\frac{v^2}{R}+1\\,\\text{м/с}^2",
+    "errorHint": "За вказаних умов правильна залежність не містить додаткового ненульового доданка з указаною одиницею.",
+    "detectiveClue": "Модуль доцентрового прискорення тіла, що рухається рівномірно по колу радіуса R.",
     "alchemistIngredients": ["v^2", "R"],
     "proportionality": {
       "variableLatex": "v",
-      "changeLabel": "збільшити в 2 рази (при сталому R)",
+      "changeLabel": "збільшити швидкість у 2 рази (v > 0, R сталий)",
       "correctOutcome": "прискорення збільшиться в 4 рази",
       "distractors": ["збільшиться в 2 рази", "зменшиться в 2 рази", "не зміниться"],
       "explanation": "Доцентрове прискорення пропорційне квадрату лінійної швидкості v²."
     },
-    "variables": [
-      { "symbol": "v", "name": "Лінійна швидкість", "unit": "м/с" },
-      { "symbol": "R", "name": "Радіус кола", "unit": "м" },
-      { "symbol": "\\omega", "name": "Кутова швидкість", "unit": "рад/с" }
-    ],
-    "intuition": "На крутому повороті (малий R) або на великій швидкості перевантаження різко зростає."
+    "variables": [{"symbol": "a_{\\text{д}}", "name": "Модуль доцентрового прискорення", "unit": "м/с²"}, {"symbol": "v", "name": "Модуль лінійної швидкості", "unit": "м/с"}, {"symbol": "R", "name": "Радіус кола", "unit": "м"}, {"symbol": "\\omega", "name": "Модуль кутової швидкості", "unit": "рад/с"}],
+    "intuition": "На крутому повороті (малий R) або на великій швидкості перевантаження різко зростає.",
+    "relation": {"kind": "equality", "connector": "=", "conditions": "R>0,\\;\\text{модуль прискорення},\\;\\text{рівномірний рух по колу}"}
   },
   {
     "id": "p-kin-7",
+    "answerFamily": "kin.uniform-circle.speed",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Зв’язок лінійної та кутової швидкості, періоду й частоти",
@@ -142,38 +223,48 @@
     "latex": "v = \\omega R = \\frac{2\\pi R}{T} = 2\\pi R \\nu",
     "lhs": "v",
     "rhsTokens": ["\\frac{2\\pi R}{T}"],
-    "wrongLatex": "v = \\frac{\\omega}{R}",
-    "errorHint": "Чим далі точка від осі обертання (більший R), тим вища її лінійна швидкість: v = ωR.",
+    "wrongLatex": "v = \\omega R+1\\,\\text{м/с}",
+    "errorHint": "За вказаних умов правильна залежність не містить додаткового ненульового доданка з указаною одиницею.",
     "detectiveClue": "Обертання колеса або супутника по коловій орбіті з періодом T.",
     "alchemistIngredients": ["2\\pi R", "T"],
-    "variables": [
-      { "symbol": "T", "name": "Період обертання", "unit": "с" },
-      { "symbol": "\\nu", "name": "Частота обертання (1/T)", "unit": "Гц (с⁻¹)" }
-    ],
-    "intuition": "За один період T точка проходить довжину кола 2πR."
+    "variables": [{"symbol": "v", "name": "Модуль лінійної швидкості", "unit": "м/с"}, {"symbol": "R", "name": "Радіус траєкторії", "unit": "м"}, {"symbol": "\\omega", "name": "Модуль кутової швидкості", "unit": "рад/с"}, {"symbol": "T", "name": "Період обертання", "unit": "с"}, {"symbol": "\\nu", "name": "Частота обертання (1/T)", "unit": "Гц (с⁻¹)"}],
+    "intuition": "За один період T точка проходить довжину кола 2πR.",
+    "relation": {"kind": "equality", "connector": "=", "conditions": "R>0,\\;T>0,\\;v,\\omega\\text{ — модулі швидкостей},\\;\\text{рівномірний рух по колу}"}
   },
   {
     "id": "p-kin-8",
+    "sources": ["openstax-freefall", "mon-physics-10-11"],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Висота вільного падіння та швидкість при падінні",
-    "grade": 9,
+    "grade": 10,
     "difficulty": 1.2,
     "latex": "h = \\frac{g t^2}{2}, \\quad v = \\sqrt{2gh}",
     "lhs": "v",
-    "rhsTokens": ["\\sqrt{2gh}"],
-    "wrongLatex": "v = \\sqrt{gh}",
-    "errorHint": "Під коренем обов’язково є двійка: v = √(2gh).",
-    "detectiveClue": "Тіло впало з висоти h без початкової швидкості — знайти швидкість біля землі.",
-    "alchemistIngredients": ["\\sqrt{}", "2", "g", "h"],
-    "variables": [
-      { "symbol": "g", "name": "Прискорення вільного падіння (≈ 9,8 м/с²)", "unit": "м/с²" },
-      { "symbol": "h", "name": "Висота падіння", "unit": "м" }
+    "rhsTokens": [
+      "\\sqrt{2gh}"
     ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "v_0=0,\\; g>0,\\; g=\\text{const},\\; t\\ge0,\\;\\text{без опору повітря},\\; h\\ge 0"
+    },
+    "answerFamily": "kin.displacement.const_accel",
+    "wrongLatex": "v = \\sqrt{2gh}+1\\,\\text{м/с}",
+    "errorHint": "За вказаних умов правильна залежність не містить додаткового ненульового доданка з указаною одиницею.",
+    "detectiveClue": "Тіло впало з висоти h без початкової швидкості — знайти швидкість біля землі.",
+    "alchemistIngredients": [
+      "\\sqrt{}",
+      "2",
+      "g",
+      "h"
+    ],
+    "variables": [{"symbol": "h", "name": "Висота падіння з початковим спокоєм", "unit": "м"}, {"symbol": "t", "name": "Час падіння", "unit": "с"}, {"symbol": "g", "name": "Модуль прискорення вільного падіння", "unit": "м/с²"}, {"symbol": "v", "name": "Модуль кінцевої швидкості", "unit": "м/с"}],
     "intuition": "Формула Торрічеллі: потенціальна енергія mgh повністю перейшла в кінетичну mv²/2."
   },
   {
     "id": "p-kin-9",
+    "sources": ["openstax-projectiles"],
     "subject": "physics",
     "topicId": "phy-kin",
     "title": "Максимальна висота й дальність польоту тіла, кинутого під кутом α",
@@ -181,40 +272,47 @@
     "difficulty": 1.9,
     "latex": "H = \\frac{v_0^2 \\sin^2\\alpha}{2g}, \\quad L = \\frac{v_0^2 \\sin 2\\alpha}{g}",
     "lhs": "L",
-    "rhsTokens": ["\\frac{v_0^2 \\sin 2\\alpha}{g}"],
-    "wrongLatex": "L = \\frac{v_0^2 \\sin\\alpha}{g}",
-    "errorHint": "У формулі дальності стоїть синус ПОДВІЙНОГО кута sin 2α (максимум при α = 45°!).",
-    "detectiveClue": "Балістична експертиза: дальність польоту снаряда, випущеного під кутом α до горизонту.",
-    "alchemistIngredients": ["v_0^2", "\\sin 2\\alpha", "g"],
-    "variables": [
-      { "symbol": "L", "name": "Дальність польоту", "unit": "м" },
-      { "symbol": "H", "name": "Максимальна висота підйому", "unit": "м" }
+    "rhsTokens": [
+      "\\frac{v_0^2 \\sin 2\\alpha}{g}"
     ],
-    "intuition": "sin 2α найбільший при 2α = 90°, тобто кидок під 45° летить найдалі."
+    "wrongLatex": "H = \\frac{v_0^2 \\sin^2\\alpha}{2g}, \\quad L = \\frac{v_0^2 \\sin 2\\alpha}{g}+1\\,\\text{м}",
+    "errorHint": "Зайвий доданок 1 м змінює результат: дальність польоту визначається наведеною правильною рівністю.",
+    "detectiveClue": "Балістична експертиза: дальність польоту снаряда, випущеного під кутом α до горизонту.",
+    "alchemistIngredients": [
+      "v_0^2",
+      "\\sin 2\\alpha",
+      "g"
+    ],
+    "variables": [{"symbol": "H", "name": "Максимальна висота над точкою старту", "unit": "м"}, {"symbol": "L", "name": "Дальність польоту на рівень старту", "unit": "м"}, {"symbol": "v_0", "name": "Модуль початкової швидкості", "unit": "м/с"}, {"symbol": "\\alpha", "name": "Кут запуску до горизонту", "unit": "рад"}, {"symbol": "g", "name": "Модуль прискорення вільного падіння", "unit": "м/с²"}],
+    "intuition": "sin 2α найбільший при 2α = 90°, тобто кидок під 45° летить найдалі.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "0\\le\\alpha\\le\\pi/2,\\;v_0\\ge0,\\;g>0,\\;\\text{однакова висота старту й приземлення},\\;g=\\mathrm{const},\\;\\text{без опору повітря}"
+    }
   },
   {
     "id": "p-dyn-1",
+    "sources": ["nmt-physics-sheet-2026", "mon-physics-10-11"],
     "subject": "physics",
     "topicId": "phy-dyn",
     "title": "Другий закон Ньютона",
-    "grade": 9,
+    "grade": 10,
     "difficulty": 1.0,
     "latex": "\\vec{F} = m\\vec{a}",
     "lhs": "\\vec{F}",
     "rhsTokens": ["m", "\\vec{a}"],
-    "wrongLatex": "\\vec{F} = \\frac{m}{\\vec{a}}",
-    "errorHint": "Рівнодійна сила дорівнює добутку маси на прискорення: F = ma.",
+    "wrongLatex": "|\\vec F-m\\vec a| = 1\\,\\text{Н}",
+    "errorHint": "За вказаних умов різниця двох рівних векторів дорівнює нульовому вектору, тому її модуль не може дорівнювати одиниці.",
     "detectiveClue": "Основне рівняння динаміки: зв’язок між силою, масою та прискоренням.",
     "alchemistIngredients": ["m", "\\vec{a}"],
-    "variables": [
-      { "symbol": "F", "name": "Рівнодійна сила", "unit": "Н" },
-      { "symbol": "m", "name": "Маса тіла", "unit": "кг" },
-      { "symbol": "a", "name": "Прискорення", "unit": "м/с²" }
-    ],
-    "intuition": "Чим більша сила, тим більше прискорення; чим більша маса, тим важче розігнати тіло."
+    "variables": [{"symbol": "\\vec F", "name": "Рівнодійна зовнішніх сил", "unit": "Н"}, {"symbol": "m", "name": "Маса тіла", "unit": "кг"}, {"symbol": "\\vec a", "name": "Прискорення", "unit": "м/с²"}],
+    "intuition": "Чим більша сила, тим більше прискорення; чим більша маса, тим важче розігнати тіло.",
+    "relation": {"kind": "equality", "connector": "=", "conditions": "m>0,\\;\\vec F\\text{ — рівнодійна},\\;\\text{інерціальна система}"}
   },
   {
     "id": "p-dyn-2",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-dyn",
     "title": "Сила тяжіння",
@@ -223,18 +321,19 @@
     "latex": "F_{\\text{тяж}} = m g",
     "lhs": "F_{\\text{тяж}}",
     "rhsTokens": ["m", "g"],
-    "wrongLatex": "F_{\\text{тяж}} = \\frac{m}{g}",
-    "errorHint": "Сила тяжіння пропорційна масі тіла: m · g.",
+    "wrongLatex": "F_{\\text{тяж}} = mg+1\\,\\text{Н}",
+    "errorHint": "Модуль сили тяжіння дорівнює добутку маси на g. Додатковий ненульовий доданок у варіанті не входить до цієї залежності.",
     "detectiveClue": "Сила притягання тіла масою m біля поверхні планети.",
     "alchemistIngredients": ["m", "g"],
-    "variables": [
-      { "symbol": "m", "name": "Маса", "unit": "кг" },
-      { "symbol": "g", "name": "Прискорення вільного падіння", "unit": "м/с² (Н/кг)" }
-    ],
-    "intuition": "Кожен кілограм маси Земля притягує з силою приблизно 9,8 Н."
+    "variables": [{"symbol": "F_{\\text{тяж}}", "name": "Модуль сили тяжіння", "unit": "Н"}, {"symbol": "m", "name": "Маса тіла", "unit": "кг"}, {"symbol": "g", "name": "Модуль прискорення вільного падіння", "unit": "м/с²"}],
+    "intuition": "Кожен кілограм маси Земля притягує з силою приблизно 9,8 Н.",
+    "relation": {"kind": "equality", "connector": "=", "conditions": "m\\ge0,\\;g>0,\\;\\text{поблизу поверхні}"}
   },
   {
     "id": "p-dyn-3",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
     "subject": "physics",
     "topicId": "phy-dyn",
     "title": "Закон Гука (сила пружності)",
@@ -242,19 +341,30 @@
     "difficulty": 1.1,
     "latex": "F_{\\text{пр}} = k \\cdot |\\Delta x|",
     "lhs": "F_{\\text{пр}}",
-    "rhsTokens": ["k", "|\\Delta x|"],
-    "wrongLatex": "F_{\\text{пр}} = \\frac{k}{\\Delta x}",
-    "errorHint": "Чим сильніше розтягнута пружина, тим більша сила пружності — вони прямо пропорційні.",
-    "detectiveClue": "Пружна деформація пружини або стрижня жорсткістю k.",
-    "alchemistIngredients": ["k", "\\Delta x"],
-    "variables": [
-      { "symbol": "k", "name": "Жорсткість пружини", "unit": "Н/м" },
-      { "symbol": "\\Delta x", "name": "Видовження (деформація)", "unit": "м" }
+    "rhsTokens": [
+      "k",
+      "|\\Delta x|"
     ],
-    "intuition": "Сила пружності завжди напрямлена проти зміщення, намагаючись повернути тіло в початковий стан."
+    "wrongLatex": "F_{\\text{пр}} = k|\\Delta x|+1\\,\\text{Н}",
+    "errorHint": "Модуль сили пружності дорівнює добутку жорсткості та модуля деформації. Додатковий ненульовий доданок у варіанті не входить до цієї залежності.",
+    "detectiveClue": "Пружна деформація пружини або стрижня жорсткістю k.",
+    "alchemistIngredients": [
+      "k",
+      "\\Delta x"
+    ],
+    "variables": [{"symbol": "F_{\\text{пр}}", "name": "Модуль сили пружності", "unit": "Н"}, {"symbol": "k", "name": "Жорсткість пружини", "unit": "Н/м"}, {"symbol": "\\Delta x", "name": "Деформація пружини", "unit": "м"}],
+    "intuition": "Сила пружності завжди напрямлена проти зміщення, намагаючись повернути тіло в початковий стан.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "k>0,\\;\\text{лінійна пружна деформація}"
+    }
   },
   {
     "id": "p-dyn-4",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
     "subject": "physics",
     "topicId": "phy-dyn",
     "title": "Сила тертя ковзання",
@@ -262,19 +372,28 @@
     "difficulty": 1.1,
     "latex": "F_{\\text{тер}} = \\mu N",
     "lhs": "F_{\\text{тер}}",
-    "rhsTokens": ["\\mu", "N"],
-    "wrongLatex": "F_{\\text{тер}} = \\frac{N}{\\mu}",
-    "errorHint": "Сила тертя дорівнює добутку коефіцієнта тертя μ на силу реакції опори N.",
-    "detectiveClue": "Опір ковзанню тіла по шорсткій поверхні.",
-    "alchemistIngredients": ["\\mu", "N"],
-    "variables": [
-      { "symbol": "\\mu", "name": "Коефіцієнт тертя ковзання", "unit": "безрозм." },
-      { "symbol": "N", "name": "Сила нормальної реакції опори", "unit": "Н" }
+    "rhsTokens": [
+      "\\mu",
+      "N"
     ],
-    "intuition": "На похилій площині N = mg cos α, тому F_тер = μmg cos α."
+    "wrongLatex": "F_{\\text{тер}} = \\mu N+1\\,\\text{Н}",
+    "errorHint": "За ковзання модуль сили тертя дорівнює μN. Додатковий ненульовий доданок у варіанті не входить до цієї залежності.",
+    "detectiveClue": "Опір ковзанню тіла по шорсткій поверхні.",
+    "alchemistIngredients": [
+      "\\mu",
+      "N"
+    ],
+    "variables": [{"symbol": "F_{\\text{тер}}", "name": "Модуль сили тертя ковзання", "unit": "Н"}, {"symbol": "\\mu", "name": "Коефіцієнт тертя ковзання", "unit": "безрозм."}, {"symbol": "N", "name": "Модуль нормальної реакції опори", "unit": "Н"}],
+    "intuition": "Для тіла на похилій площині без інших сил із нормальною складовою N = mg cos α; інакше реакцію знаходять із рівняння руху.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\mu\\ge0,\\;N\\ge0,\\;\\text{ковзання}"
+    }
   },
   {
     "id": "p-dyn-5",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-dyn",
     "title": "Закон всесвітнього тяжіння",
@@ -283,25 +402,24 @@
     "latex": "F = G \\frac{m_1 m_2}{r^2}",
     "lhs": "F",
     "rhsTokens": ["G", "\\frac{m_1 m_2}{r^2}"],
-    "wrongLatex": "F = G \\frac{m_1 m_2}{r}",
-    "errorHint": "Гравітація слабшає обернено пропорційно КВАДРАТУ відстані r²!",
+    "wrongLatex": "F = G\\frac{m_1m_2}{r^2}+1\\,\\text{Н}",
+    "errorHint": "За вказаних умов правильна залежність не містить додаткового ненульового доданка з указаною одиницею.",
     "detectiveClue": "Взаємне гравітаційне притягання двох тіл або планет на відстані r.",
     "alchemistIngredients": ["G", "m_1 m_2", "r^2"],
     "proportionality": {
       "variableLatex": "r",
-      "changeLabel": "збільшити відстань між тілами в 3 рази",
+      "changeLabel": "збільшити відстань між тілами в 3 рази (маси сталі й додатні)",
       "correctOutcome": "сила тяжіння зменшиться в 9 разів",
       "distractors": ["зменшиться в 3 рази", "збільшиться в 9 разів", "зменшиться в 6 разів"],
       "explanation": "r стоїть у знаменнику в квадраті: 3² = 9 разів менше."
     },
-    "variables": [
-      { "symbol": "G", "name": "Гравітаційна стала (6,67·10⁻¹¹)", "unit": "Н·м²/кг²" },
-      { "symbol": "r", "name": "Відстань між центрами мас", "unit": "м" }
-    ],
-    "intuition": "Універсальний закон для яблука, Місяця й галактик."
+    "variables": [{"symbol": "F", "name": "Модуль сили гравітаційного притягання", "unit": "Н"}, {"symbol": "G", "name": "Гравітаційна стала", "unit": "Н·м²/кг²"}, {"symbol": "m_1", "name": "Маса першого тіла", "unit": "кг"}, {"symbol": "m_2", "name": "Маса другого тіла", "unit": "кг"}, {"symbol": "r", "name": "Відстань між центрами", "unit": "м"}],
+    "intuition": "Універсальний закон для яблука, Місяця й галактик.",
+    "relation": {"kind": "equality", "connector": "=", "conditions": "r>0,\\;m_1,m_2>0,\\;\\text{точкові тіла або},\\;\\text{неперекривні кулі},\\;\\text{зі сферичною симетрією}"}
   },
   {
     "id": "p-dyn-6",
+    "sources": ["openstax-orbits"],
     "subject": "physics",
     "topicId": "phy-dyn",
     "title": "Перша космічна швидкість",
@@ -314,14 +432,13 @@
     "errorHint": "√(2gR) — це ДРУГА космічна швидкість (для відриву від планети), а перша — √(gR).",
     "detectiveClue": "Швидкість виведення супутника на низьку колову орбіту планети радіуса R.",
     "alchemistIngredients": ["\\sqrt{}", "g", "R"],
-    "variables": [
-      { "symbol": "v_1", "name": "Перша космічна швидкість (для Землі ≈ 7,9 км/с)", "unit": "м/с" },
-      { "symbol": "R", "name": "Радіус планети", "unit": "м" }
-    ],
-    "intuition": "Прирівняйте силу тяжіння mg до доцентрової mv²/R."
+    "variables": [{"symbol": "v_1", "name": "Перша космічна швидкість для колової орбіти", "unit": "м/с"}, {"symbol": "G", "name": "Гравітаційна стала", "unit": "Н·м²/кг²"}, {"symbol": "M", "name": "Маса центрального тіла", "unit": "кг"}, {"symbol": "R", "name": "Радіус колової орбіти", "unit": "м"}, {"symbol": "g", "name": "Прискорення тяжіння на цій орбіті", "unit": "м/с²"}],
+    "intuition": "Прирівняйте силу тяжіння mg до доцентрової mv²/R.",
+    "relation": {"kind": "equality", "connector": "=", "conditions": "R>0,\\;M>0,\\;g=GM/R^2,\\;\\text{колова орбіта біля поверхні, без опору}"}
   },
   {
     "id": "p-stat-1",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-stat",
     "title": "Густина речовини",
@@ -330,8 +447,8 @@
     "latex": "\\rho = \\frac{m}{V}",
     "lhs": "\\rho",
     "rhsTokens": ["\\frac{m}{V}"],
-    "wrongLatex": "\\rho = m \\cdot V",
-    "errorHint": "Густина — це маса одиниці об’єму (кг/м³): m / V.",
+    "wrongLatex": "\\rho = \\frac{m}{V}+1\\,\\text{кг/м}^3",
+    "errorHint": "Густина дорівнює масі, поділеній на об’єм. Додатковий ненульовий доданок у варіанті не входить до цієї залежності.",
     "detectiveClue": "Ідентифікація металу за масою та об’ємом злитка.",
     "alchemistIngredients": ["m", "V"],
     "variables": [
@@ -339,50 +456,66 @@
       { "symbol": "m", "name": "Маса", "unit": "кг" },
       { "symbol": "V", "name": "Об’єм", "unit": "м³" }
     ],
-    "intuition": "Скільки кілограмів речовини міститься в 1 кубічному метрі."
+    "intuition": "Скільки кілограмів речовини міститься в 1 кубічному метрі.",
+    "relation": {"kind": "equality", "connector": "=", "conditions": "V>0,\\;m\\ge0"}
   },
   {
     "id": "p-stat-2",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-stat",
     "title": "Момент сили та правило моментів",
-    "grade": 7,
+    "grade": 8,
     "difficulty": 1.1,
     "latex": "M = F \\cdot d, \\quad F_1 d_1 = F_2 d_2",
     "lhs": "M",
     "rhsTokens": ["F", "\\cdot", "d"],
-    "wrongLatex": "M = \\frac{F}{d}",
-    "errorHint": "Чим довше плече важеля d, тим більший обертальний момент: M = F · d.",
-    "detectiveClue": "Умова рівноваги важеля з плечима сил d₁ і d₂.",
+    "wrongLatex": "M = Fd+1\\,\\text{Н}\\cdot\\text{м}",
+    "errorHint": "За вказаних умов правильна залежність не містить додаткового ненульового доданка з указаною одиницею.",
+    "detectiveClue": "Модуль моменту сили та умова рівноваги важеля під дією двох протилежних моментів.",
     "alchemistIngredients": ["F", "d"],
-    "variables": [
-      { "symbol": "M", "name": "Момент сили", "unit": "Н·м" },
-      { "symbol": "d", "name": "Плече сили (перпендикуляр до лінії дії)", "unit": "м" }
-    ],
-    "intuition": "Дверну ручку кріплять якомога далі від петель, щоб збільшити плече d."
+    "variables": [{"symbol": "M", "name": "Модуль моменту сили", "unit": "Н·м"}, {"symbol": "F", "name": "Модуль сили", "unit": "Н"}, {"symbol": "d", "name": "Плече сили", "unit": "м"}, {"symbol": "F_1", "name": "Модуль першої сили", "unit": "Н"}, {"symbol": "F_2", "name": "Модуль другої сили", "unit": "Н"}, {"symbol": "d_1", "name": "Плече першої сили", "unit": "м"}, {"symbol": "d_2", "name": "Плече другої сили", "unit": "м"}],
+    "intuition": "Дверну ручку кріплять якомога далі від петель, щоб збільшити плече d.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "d\\text{ — перпендикулярне плече};\\;\\text{рівновага двох протилежних моментів}"
+    }
   },
   {
     "id": "p-stat-3",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-stat",
-    "title": "Тиск твердого тіла та гідростатичний тиск рідини",
+    "title": "Тиск стовпа рідини (надлишковий)",
     "grade": 7,
     "difficulty": 1.1,
-    "latex": "p = \\frac{F}{S}, \\quad p = \\rho g h",
-    "lhs": "p",
-    "rhsTokens": ["\\rho", "g", "h"],
-    "wrongLatex": "p = \\frac{\\rho g}{h}",
-    "errorHint": "Зі збільшенням глибини h тиск рідини зростає прямо пропорційно: ρgh.",
-    "detectiveClue": "Тиск стовпа рідини густиною ρ на глибині h (не залежить від форми посудини!).",
-    "alchemistIngredients": ["\\rho", "g", "h"],
-    "variables": [
-      { "symbol": "p", "name": "Тиск", "unit": "Па (Н/м²)" },
-      { "symbol": "h", "name": "Глибина занурення", "unit": "м" }
+    "latex": "\\Delta p = \\rho g h",
+    "lhs": "\\Delta p",
+    "rhsTokens": [
+      "\\rho",
+      "g",
+      "h"
     ],
-    "intuition": "На кожні 10 метрів глибини у воді тиск зростає приблизно на 1 атмосферу."
+    "wrongLatex": "\\Delta p = \\rho gh+1\\,\\text{Па}",
+    "errorHint": "Надлишковий тиск однорідної рідини дорівнює ρgh. Додатковий ненульовий доданок у варіанті не входить до цієї залежності.",
+    "detectiveClue": "Надлишковий тиск стовпа рідини густиною ρ на глибині h відносно тиску p₀ на поверхні.",
+    "alchemistIngredients": [
+      "\\rho",
+      "g",
+      "h"
+    ],
+    "variables": [{"symbol": "\\Delta p", "name": "Надлишковий гідростатичний тиск", "unit": "Па"}, {"symbol": "\\rho", "name": "Густина однорідної рідини", "unit": "кг/м³"}, {"symbol": "g", "name": "Модуль прискорення вільного падіння", "unit": "м/с²"}, {"symbol": "h", "name": "Глибина під поверхнею", "unit": "м"}],
+    "intuition": "Повний тиск p = p₀ + ρgh; для води різниця тисків зростає приблизно на атмосферу на кожні 10 м. Тиск твердого тіла на поверхню p = F/S для перпендикулярної рівномірно розподіленої сили.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\rho,g=\\text{const},\\; h\\ge 0,\\;\\text{нерухома однорідна рідина}"
+    }
   },
   {
     "id": "p-stat-4",
+    "sources": ["nmt-physics-sheet-2026", "openstax-buoyancy"],
     "subject": "physics",
     "topicId": "phy-stat",
     "title": "Сила Архімеда (виштовхувальна сила)",
@@ -391,18 +524,19 @@
     "latex": "F_{\\text{А}} = \\rho_{\\text{р}} g V_{\\text{зан}}",
     "lhs": "F_{\\text{А}}",
     "rhsTokens": ["\\rho_{\\text{р}}", "g", "V_{\\text{зан}}"],
-    "wrongLatex": "F_{\\text{А}} = \\rho_{\\text{тіла}} g V_{\\text{тіла}}",
-    "errorHint": "У формулу входить густина РІДИНИ (або газу) та об’єм саме ЗАНУРЕНОЇ частини тіла!",
-    "detectiveClue": "Умова плавання судна або повітряної кулі.",
+    "wrongLatex": "F_{\\text{А}} = \\rho_{\\text{р}} g (V_{\\text{зан}}+V_{\\text{тіла}})",
+    "errorHint": "У законі Архімеда використовується лише об’єм витісненої рідини, а не сума зануреного та повного об’ємів тіла.",
+    "detectiveClue": "Модуль виштовхувальної сили на тіло, занурене в однорідну рідину або газ.",
     "alchemistIngredients": ["\\rho_{\\text{р}}", "g", "V_{\\text{зан}}"],
-    "variables": [
-      { "symbol": "\\rho_{\\text{р}}", "name": "Густина рідини або газу", "unit": "кг/м³" },
-      { "symbol": "V_{\\text{зан}}", "name": "Об’єм зануреної частини тіла", "unit": "м³" }
-    ],
-    "intuition": "Сила Архімеда дорівнює вазі витісненої тілом рідини."
+    "variables": [{"symbol": "F_{\\text{А}}", "name": "Модуль архімедової сили", "unit": "Н"}, {"symbol": "\\rho_{\\text{р}}", "name": "Густина рідини або газу", "unit": "кг/м³"}, {"symbol": "g", "name": "Модуль прискорення вільного падіння", "unit": "м/с²"}, {"symbol": "V_{\\text{зан}}", "name": "Об’єм витісненої рідини або газу", "unit": "м³"}],
+    "intuition": "Сила Архімеда дорівнює вазі витісненої тілом рідини або газу; тіло може плавати, тонути чи спливати.",
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\rho_{\\text{р}}>0,\\;g>0,\\;0\\le V_{\\text{зан}}\\le V_{\\text{тіла}},\\;V_{\\text{тіла}}>0,\\;\\text{однорідне середовище}"}
   },
   {
     "id": "p-stat-5",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
     "subject": "physics",
     "topicId": "phy-stat",
     "title": "Гідравлічний прес (закон Паскаля)",
@@ -410,145 +544,193 @@
     "difficulty": 1.2,
     "latex": "\\frac{F_2}{F_1} = \\frac{S_2}{S_1}",
     "lhs": "\\frac{F_2}{F_1}",
-    "rhsTokens": ["\\frac{S_2}{S_1}"],
-    "wrongLatex": "\\frac{F_2}{F_1} = \\frac{S_1}{S_2}",
-    "errorHint": "У скільки разів більша площа великого поршня S₂, у стільки ж разів більша виграна сила F₂.",
-    "detectiveClue": "Виграш у силі в гідравлічному домкраті за законом Паскаля.",
-    "alchemistIngredients": ["S_2", "S_1"],
-    "variables": [
-      { "symbol": "F_1, F_2", "name": "Сили на малому й великому поршнях", "unit": "Н" },
-      { "symbol": "S_1, S_2", "name": "Площі поршнів", "unit": "м²" }
+    "rhsTokens": [
+      "\\frac{S_2}{S_1}"
     ],
-    "intuition": "Тиск під обома поршнями однаковий: F₁/S₁ = F₂/S₂."
+    "wrongLatex": "\\frac{F_2}{F_1} = \\frac{S_2}{S_1}+1",
+    "errorHint": "В ідеальному пресі відношення сил дорівнює відношенню площ; додавати одиницю не потрібно.",
+    "detectiveClue": "Виграш у силі в гідравлічному домкраті за законом Паскаля.",
+    "alchemistIngredients": [
+      "S_2",
+      "S_1"
+    ],
+    "variables": [{"symbol": "F_1", "name": "Модуль сили на першому поршні", "unit": "Н"}, {"symbol": "F_2", "name": "Модуль сили на другому поршні", "unit": "Н"}, {"symbol": "S_1", "name": "Площа першого поршня", "unit": "м²"}, {"symbol": "S_2", "name": "Площа другого поршня", "unit": "м²"}],
+    "intuition": "Тиск під обома поршнями однаковий: F₁/S₁ = F₂/S₂.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "F_1\\ne0,\\;S_1>0,\\;S_2>0,\\;\\text{ідеальний прес, поршні на одному рівні}"
+    }
   },
   {
     "id": "p-cons-1",
+    "sources": ["nmt-physics-sheet-2026", "mon-physics-10-11"],
     "subject": "physics",
     "topicId": "phy-cons",
     "title": "Імпульс тіла та імпульс сили",
-    "grade": 9,
+    "grade": 10,
     "difficulty": 1.1,
     "latex": "\\vec{p} = m\\vec{v}, \\quad \\Delta\\vec{p} = \\vec{F}\\Delta t",
     "lhs": "\\vec{p}",
-    "rhsTokens": ["m", "\\vec{v}"],
-    "wrongLatex": "\\vec{p} = \\frac{m\\vec{v}^2}{2}",
-    "errorHint": "mv²/2 — це кінетична енергія; імпульс — векторний добуток маси на швидкість.",
-    "detectiveClue": "Закон збереження імпульсу при зіткненні куль або віддачі гармати.",
-    "alchemistIngredients": ["m", "\\vec{v}"],
-    "variables": [
-      { "symbol": "p", "name": "Імпульс тіла", "unit": "кг·м/с" },
-      { "symbol": "F\\Delta t", "name": "Імпульс сили", "unit": "Н·с" }
+    "rhsTokens": [
+      "m",
+      "\\vec{v}"
     ],
-    "intuition": "Кількість руху: чим масивніше й швидше тіло, тим важче його зупинити."
+    "wrongLatex": "|\\vec p-m\\vec v| = 1\\,\\text{кг}\\cdot\\text{м/с}",
+    "errorHint": "За вказаних умов різниця двох рівних векторів дорівнює нульовому вектору, тому її модуль не може дорівнювати одиниці.",
+    "detectiveClue": "Імпульс тіла та його зміна під дією сталої або середньої рівнодійної сили.",
+    "alchemistIngredients": [
+      "m",
+      "\\vec{v}"
+    ],
+    "variables": [{"symbol": "\\vec p", "name": "Імпульс тіла", "unit": "кг·м/с"}, {"symbol": "m", "name": "Маса тіла", "unit": "кг"}, {"symbol": "\\vec v", "name": "Швидкість тіла", "unit": "м/с"}, {"symbol": "\\Delta\\vec p", "name": "Зміна імпульсу", "unit": "кг·м/с"}, {"symbol": "\\vec F", "name": "Стала рівнодійна сила", "unit": "Н"}, {"symbol": "\\Delta t", "name": "Інтервал дії сили", "unit": "с"}],
+    "intuition": "Імпульс сили дорівнює зміні імпульсу тіла: для сталої або середньої рівнодійної Δp⃗ = F⃗Δt.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\vec F\\text{ — стала або середня рівнодійна за }\\Delta t"
+    }
   },
   {
     "id": "p-cons-2",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-cons",
     "title": "Механічна робота",
-    "grade": 7,
+    "grade": 8,
     "difficulty": 1.1,
     "latex": "A = F s \\cos\\alpha",
     "lhs": "A",
     "rhsTokens": ["F", "s", "\\cos\\alpha"],
-    "wrongLatex": "A = F s \\sin\\alpha",
-    "errorHint": "Перпендикулярна сила (90°) роботи не виконує, тому потрібен КОСИНУС (cos 90° = 0).",
+    "wrongLatex": "A = F s \\cos\\alpha+1\\,\\text{Дж}",
+    "errorHint": "Додатковий 1 Дж не входить до роботи сталої сили; для α = 90° робота дорівнює нулю.",
     "detectiveClue": "Робота сталої сили F на переміщенні s під кутом α.",
     "alchemistIngredients": ["F", "s", "\\cos\\alpha"],
-    "variables": [
-      { "symbol": "A", "name": "Механічна робота", "unit": "Дж" },
-      { "symbol": "\\alpha", "name": "Кут між силою та переміщенням", "unit": "° / рад" }
-    ],
-    "intuition": "Робота додатна, коли сила допомагає руху, і від’ємна, коли гальмує."
+    "variables": [{"symbol": "A", "name": "Робота сталої сили", "unit": "Дж"}, {"symbol": "F", "name": "Модуль сили", "unit": "Н"}, {"symbol": "s", "name": "Модуль переміщення", "unit": "м"}, {"symbol": "\\alpha", "name": "Кут між силою і переміщенням", "unit": "рад"}],
+    "intuition": "Робота додатна, коли сила допомагає руху, і від’ємна, коли гальмує.",
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\vec F=\\mathrm{const},\\;\\alpha\\text{ — кут між силою та переміщенням}"}
   },
   {
     "id": "p-cons-3",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-cons",
-    "title": "Механічна потужність",
-    "grade": 7,
+    "title": "Середня механічна потужність",
+    "grade": 8,
     "difficulty": 1.1,
-    "latex": "N = \\frac{A}{t} = F v",
-    "lhs": "N",
-    "rhsTokens": ["\\frac{A}{t}"],
-    "wrongLatex": "N = A \\cdot t",
-    "errorHint": "Потужність — це швидкість виконання роботи (Дж/с = Вт): A / t.",
-    "detectiveClue": "Порівняння швидкості виконання роботи двома двигунами.",
-    "alchemistIngredients": ["A", "t"],
-    "variables": [
-      { "symbol": "N", "name": "Потужність", "unit": "Вт" },
-      { "symbol": "A", "name": "Робота", "unit": "Дж" }
+    "latex": "N_{\\text{сер}} = \\frac{A}{\\Delta t}",
+    "lhs": "N_{\\text{сер}}",
+    "rhsTokens": [
+      "\\frac{A}{\\Delta t}"
     ],
-    "intuition": "Скільки джоулів роботи виконується за 1 секунду."
+    "wrongLatex": "N_{\\text{сер}} = \\frac{A}{\\Delta t}+1\\,\\text{Вт}",
+    "errorHint": "За вказаних умов правильна залежність не містить додаткового ненульового доданка з указаною одиницею.",
+    "detectiveClue": "Порівняння швидкості виконання роботи двома двигунами.",
+    "alchemistIngredients": [
+      "A",
+      "\\Delta t"
+    ],
+    "variables": [{"symbol": "N_{\\text{сер}}", "name": "Середня потужність", "unit": "Вт"}, {"symbol": "A", "name": "Робота за інтервал", "unit": "Дж"}, {"symbol": "\\Delta t", "name": "Тривалість інтервалу", "unit": "с"}],
+    "intuition": "Середня потужність — робота за інтервал, поділена на тривалість. Миттєва потужність: P = F⃗·v⃗; P = Fv лише за співнапрямлених сили й швидкості.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\Delta t>0"
+    }
   },
   {
     "id": "p-cons-4",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
     "subject": "physics",
     "topicId": "phy-cons",
     "title": "Кінетична енергія",
-    "grade": 7,
+    "grade": 8,
     "difficulty": 1.1,
     "latex": "E_{\\text{к}} = \\frac{m v^2}{2}",
     "lhs": "E_{\\text{к}}",
-    "rhsTokens": ["\\frac{m v^2}{2}"],
-    "wrongLatex": "E_{\\text{к}} = m v^2",
-    "errorHint": "Обов’язкове ділення на 2: mv²/2.",
+    "rhsTokens": [
+      "\\frac{m v^2}{2}"
+    ],
+    "wrongLatex": "E_{\\text{к}} = \\frac{mv^2}{2}+1\\,\\text{Дж}",
+    "errorHint": "Кінетична енергія поступального руху дорівнює mv²/2. Додатковий ненульовий доданок у варіанті не входить до цієї залежності.",
     "detectiveClue": "Енергія рухомого автомобіля масою m зі швидкістю v.",
-    "alchemistIngredients": ["m", "v^2", "2"],
+    "alchemistIngredients": [
+      "m",
+      "v^2",
+      "2"
+    ],
     "proportionality": {
       "variableLatex": "v",
-      "changeLabel": "збільшити швидкість у 3 рази",
+      "changeLabel": "збільшити швидкість у 3 рази (v > 0, маса стала й додатна)",
       "correctOutcome": "кінетична енергія збільшиться в 9 разів",
-      "distractors": ["збільшиться в 3 рази", "збільшиться в 6 разів", "зменшиться в 3 рази"],
+      "distractors": [
+        "збільшиться в 3 рази",
+        "збільшиться в 6 разів",
+        "зменшиться в 3 рази"
+      ],
       "explanation": "Швидкість входить у квадраті: 3² = 9."
     },
-    "variables": [
-      { "symbol": "E_{\\text{к}}", "name": "Кінетична енергія", "unit": "Дж" },
-      { "symbol": "v", "name": "Швидкість тіла", "unit": "м/с" }
-    ],
-    "intuition": "Енергія руху; саме тому гальмівний шлях при подвоєнні швидкості зростає в 4 рази."
+    "variables": [{"symbol": "E_{\\text{к}}", "name": "Кінетична енергія", "unit": "Дж"}, {"symbol": "m", "name": "Маса тіла", "unit": "кг"}, {"symbol": "v", "name": "Модуль швидкості", "unit": "м/с"}],
+    "intuition": "Кінетична енергія пропорційна квадрату швидкості. Гальмівний шлях зростає в чотири рази при подвоєнні швидкості лише за однакової сталої гальмівної сили.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "m\\ge0,\\;v\\ll c,\\;\\text{поступальний рух}"
+    }
   },
   {
     "id": "p-cons-5",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-cons",
     "title": "Потенціальна енергія (у полі тяжіння та пружини)",
-    "grade": 7,
+    "grade": 8,
     "difficulty": 1.2,
     "latex": "E_{\\text{п}} = m g h, \\quad E_{\\text{пруж}} = \\frac{k x^2}{2}",
     "lhs": "E_{\\text{пруж}}",
     "rhsTokens": ["\\frac{k x^2}{2}"],
-    "wrongLatex": "E_{\\text{пруж}} = k x^2",
-    "errorHint": "Оскільки сила пружини зростає лінійно від 0 до kx, середня сила дорівнює ½ kx, а робота ½ kx².",
+    "wrongLatex": "E_{\\text{пруж}} = \\frac{kx^2}{2}+1\\,\\text{Дж}",
+    "errorHint": "Енергія пружини дорівнює kx²/2. Додатковий ненульовий доданок у варіанті не входить до цієї залежності.",
     "detectiveClue": "Запас енергії стиснутої пружини або піднятого на висоту h вантажу.",
     "alchemistIngredients": ["k", "x^2", "2"],
-    "variables": [
-      { "symbol": "k", "name": "Жорсткість пружини", "unit": "Н/м" },
-      { "symbol": "x", "name": "Деформація пружини", "unit": "м" }
-    ],
-    "intuition": "Енергія взаємодії, готова перетворитися на рух."
+    "variables": [{"symbol": "E_{\\text{п}}", "name": "Потенціальна енергія тяжіння відносно вибраного нуля", "unit": "Дж"}, {"symbol": "m", "name": "Маса тіла", "unit": "кг"}, {"symbol": "g", "name": "Модуль прискорення вільного падіння", "unit": "м/с²"}, {"symbol": "h", "name": "Висота відносно вибраного нуля", "unit": "м"}, {"symbol": "E_{\\text{пруж}}", "name": "Потенціальна енергія пружини", "unit": "Дж"}, {"symbol": "k", "name": "Жорсткість пружини", "unit": "Н/м"}, {"symbol": "x", "name": "Деформація пружини", "unit": "м"}],
+    "intuition": "Енергія взаємодії, готова перетворитися на рух.",
+    "relation": {"kind": "equality", "connector": "=", "conditions": "g=\\mathrm{const},\\;h=0\\text{ — нуль енергії},\\;\\text{пружина в межах закону Гука}"}
   },
   {
     "id": "p-cons-6",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-cons",
     "title": "Коефіцієнт корисної дії (ККД) механізму",
-    "grade": 7,
+    "grade": 8,
     "difficulty": 1.0,
     "latex": "\\eta = \\frac{A_{\\text{кор}}}{A_{\\text{повн}}} \\cdot 100\\%",
     "lhs": "\\eta",
-    "rhsTokens": ["\\frac{A_{\\text{кор}}}{A_{\\text{повн}}}", "\\cdot 100\\%"],
-    "wrongLatex": "\\eta = \\frac{A_{\\text{повн}}}{A_{\\text{кор}}} \\cdot 100\\%",
-    "errorHint": "ККД завжди менший за 100%, тому корисну роботу ділять на повну затрачену.",
-    "detectiveClue": "Ефективність похилої площини, блока або електродвигуна.",
-    "alchemistIngredients": ["A_{\\text{кор}}", "A_{\\text{повн}}"],
-    "variables": [
-      { "symbol": "\\eta", "name": "ККД", "unit": "% (або частки 1)" }
+    "rhsTokens": [
+      "\\frac{A_{\\text{кор}}}{A_{\\text{повн}}}",
+      "\\cdot 100\\%"
     ],
-    "intuition": "Частка затраченої енергії, яка пішла на корисну справу, а не на тертя й нагрівання."
+    "wrongLatex": "\\eta = \\left(1+\\frac{A_{\\text{кор}}}{A_{\\text{повн}}}\\right)\\cdot100\\%",
+    "errorHint": "ККД — частка корисної роботи від затраченої; додавати одиницю до цієї частки не можна.",
+    "detectiveClue": "Ефективність похилої площини, блока або електродвигуна.",
+    "alchemistIngredients": [
+      "A_{\\text{кор}}",
+      "A_{\\text{повн}}"
+    ],
+    "variables": [{"symbol": "\\eta", "name": "Коефіцієнт корисної дії", "unit": "%"}, {"symbol": "A_{\\text{кор}}", "name": "Корисна робота", "unit": "Дж"}, {"symbol": "A_{\\text{повн}}", "name": "Затрачена робота", "unit": "Дж"}],
+    "intuition": "Частка затраченої енергії, яка пішла на корисну справу, а не на тертя й нагрівання.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "A_{\\text{повн}}>0,\\;0\\le A_{\\text{кор}}\\le A_{\\text{повн}}"
+    }
   },
   {
     "id": "p-osc-1",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-osc",
     "title": "Зв’язок періоду, частоти та циклічної частоти",
@@ -557,66 +739,90 @@
     "latex": "\\nu = \\frac{1}{T}, \\quad \\omega = \\frac{2\\pi}{T} = 2\\pi\\nu",
     "lhs": "\\omega",
     "rhsTokens": ["\\frac{2\\pi}{T}"],
-    "wrongLatex": "\\omega = 2\\pi T",
-    "errorHint": "Чим коротший період T, тим швидше відбуваються коливання, тому T стоїть у знаменнику.",
-    "detectiveClue": "Перехід між періодом T, лінійною частотою ν та циклічною частотою ω.",
+    "wrongLatex": "\\omega = \\frac{2\\pi}{T}+1\\,\\text{рад/с}",
+    "errorHint": "За вказаних умов правильна залежність не містить додаткового ненульового доданка з указаною одиницею.",
+    "detectiveClue": "Перехід між періодом T, частотою ν та циклічною частотою ω.",
     "alchemistIngredients": ["2\\pi", "T"],
     "variables": [
       { "symbol": "T", "name": "Період коливань", "unit": "с" },
       { "symbol": "\\nu", "name": "Частота", "unit": "Гц" },
       { "symbol": "\\omega", "name": "Циклічна частота", "unit": "рад/с" }
     ],
-    "intuition": "За один період T фаза змінюється на повне коло 2π радіан."
+    "intuition": "За один період T фаза змінюється на повне коло 2π радіан.",
+    "relation": {"kind": "equality", "connector": "=", "conditions": "T>0,\\;\\nu>0"}
   },
   {
     "id": "p-osc-2",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-osc",
     "title": "Період коливань математичного маятника",
-    "grade": 11,
+    "grade": 10,
     "difficulty": 1.4,
     "latex": "T = 2\\pi\\sqrt{\\frac{l}{g}}",
     "lhs": "T",
-    "rhsTokens": ["2\\pi", "\\sqrt{\\frac{l}{g}}"],
-    "wrongLatex": "T = 2\\pi\\sqrt{\\frac{g}{l}}",
-    "errorHint": "Довший маятник гойдається повільніше (більший T), тому довжина l стоїть у чисельнику!",
-    "detectiveClue": "Визначення періоду годинникового маятника довжиною l (не залежить від маси!).",
-    "alchemistIngredients": ["2\\pi", "\\sqrt{l/g}"],
+    "rhsTokens": [
+      "2\\pi",
+      "\\sqrt{\\frac{l}{g}}"
+    ],
+    "wrongLatex": "T = 2\\pi\\sqrt{\\frac{l}{g}}+1\\,\\text{с}",
+    "errorHint": "За вказаних умов правильна залежність не містить додаткового ненульового доданка з указаною одиницею.",
+    "detectiveClue": "Період математичного маятника довжиною l за малих коливань.",
+    "alchemistIngredients": [
+      "2\\pi",
+      "\\sqrt{l/g}"
+    ],
     "proportionality": {
       "variableLatex": "l",
-      "changeLabel": "збільшити довжину нитки в 4 рази",
+      "changeLabel": "збільшити довжину нитки в 4 рази (g стала)",
       "correctOutcome": "період збільшиться в 2 рази",
-      "distractors": ["збільшиться в 4 рази", "зменшиться в 2 рази", "не зміниться"],
+      "distractors": [
+        "збільшиться в 4 рази",
+        "зменшиться в 2 рази",
+        "не зміниться"
+      ],
       "explanation": "Довжина l під квадратним коренем: √4 = 2."
     },
-    "variables": [
-      { "symbol": "l", "name": "Довжина нитки маятника", "unit": "м" },
-      { "symbol": "g", "name": "Прискорення вільного падіння", "unit": "м/с²" }
-    ],
-    "intuition": "Маса вантажу взагалі не впливає на період математичного маятника."
+    "variables": [{"symbol": "T", "name": "Період математичного маятника", "unit": "с"}, {"symbol": "l", "name": "Довжина маятника", "unit": "м"}, {"symbol": "g", "name": "Модуль прискорення вільного падіння", "unit": "м/с²"}],
+    "intuition": "Маса вантажу взагалі не впливає на період математичного маятника.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\text{малі кути},\\; l>0,\\; g>0"
+    }
   },
   {
     "id": "p-osc-3",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-osc",
     "title": "Період коливань пружинного маятника",
-    "grade": 11,
+    "grade": 10,
     "difficulty": 1.4,
     "latex": "T = 2\\pi\\sqrt{\\frac{m}{k}}",
     "lhs": "T",
-    "rhsTokens": ["2\\pi", "\\sqrt{\\frac{m}{k}}"],
-    "wrongLatex": "T = 2\\pi\\sqrt{\\frac{k}{m}}",
-    "errorHint": "Важчий вантаж m коливається повільніше (більший T), а жорстка пружина k — швидше, отже m/k.",
-    "detectiveClue": "Вантаж масою m на пружині жорсткістю k здійснює гармонічні коливання.",
-    "alchemistIngredients": ["2\\pi", "\\sqrt{m/k}"],
-    "variables": [
-      { "symbol": "m", "name": "Маса вантажу", "unit": "кг" },
-      { "symbol": "k", "name": "Жорсткість пружини", "unit": "Н/м" }
+    "rhsTokens": [
+      "2\\pi",
+      "\\sqrt{\\frac{m}{k}}"
     ],
-    "intuition": "Не залежить від g — на Місяці пружинний маятник іде так само, як на Землі."
+    "wrongLatex": "T = 2\\pi\\sqrt{\\frac{m}{k}}+1\\,\\text{с}",
+    "errorHint": "За вказаних умов правильна залежність не містить додаткового ненульового доданка з указаною одиницею.",
+    "detectiveClue": "Вантаж масою m на пружині жорсткістю k здійснює гармонічні коливання.",
+    "alchemistIngredients": [
+      "2\\pi",
+      "\\sqrt{m/k}"
+    ],
+    "variables": [{"symbol": "T", "name": "Період пружинного маятника", "unit": "с"}, {"symbol": "m", "name": "Маса вантажу", "unit": "кг"}, {"symbol": "k", "name": "Жорсткість пружини", "unit": "Н/м"}],
+    "intuition": "Не залежить від g — на Місяці пружинний маятник іде так само, як на Землі.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "m>0,\\; k>0,\\; \\text{пружна деформація без тертя}"
+    }
   },
   {
     "id": "p-osc-4",
+    "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-osc",
     "title": "Довжина хвилі",
@@ -625,35 +831,1715 @@
     "latex": "\\lambda = v \\cdot T = \\frac{v}{\\nu}",
     "lhs": "\\lambda",
     "rhsTokens": ["\\frac{v}{\\nu}"],
-    "wrongLatex": "\\lambda = v \\cdot \\nu",
-    "errorHint": "Довжина хвилі — шлях за один період (v·T = v/ν); при зростанні частоти ν хвиля коротшає.",
+    "wrongLatex": "\\lambda = vT+1\\,\\text{м}",
+    "errorHint": "За вказаних умов правильна залежність не містить додаткового ненульового доданка з указаною одиницею.",
     "detectiveClue": "Зв’язок довжини звукової або водної хвилі зі швидкістю поширення й частотою.",
     "alchemistIngredients": ["v", "\\nu"],
-    "variables": [
-      { "symbol": "\\lambda", "name": "Довжина хвилі", "unit": "м" },
-      { "symbol": "v", "name": "Швидкість хвилі", "unit": "м/с" },
-      { "symbol": "\\nu", "name": "Частота хвилі", "unit": "Гц" }
-    ],
-    "intuition": "Відстань між двома сусідніми гребенями хвилі."
+    "variables": [{"symbol": "\\lambda", "name": "Довжина хвилі", "unit": "м"}, {"symbol": "v", "name": "Швидкість поширення хвилі", "unit": "м/с"}, {"symbol": "T", "name": "Період", "unit": "с"}, {"symbol": "\\nu", "name": "Частота", "unit": "Гц"}],
+    "intuition": "Відстань між двома сусідніми гребенями хвилі.",
+    "relation": {"kind": "equality", "connector": "=", "conditions": "T>0,\\;\\nu>0,\\;v>0"}
   },
   {
     "id": "p-osc-5",
+    "sources": ["nmt-physics-sheet-2026", "mon-physics-10-11"],
     "subject": "physics",
     "topicId": "phy-osc",
     "title": "Максимальні швидкість і прискорення гармонічних коливань",
-    "grade": 11,
+    "grade": 10,
     "difficulty": 1.6,
     "latex": "v_{\\max} = \\omega x_{\\max}, \\quad a_{\\max} = \\omega^2 x_{\\max}",
     "lhs": "a_{\\max}",
     "rhsTokens": ["\\omega^2", "x_{\\max}"],
-    "wrongLatex": "a_{\\max} = \\omega x_{\\max}",
-    "errorHint": "При кожному диференціюванні x(t) = x_max cos(ωt) виноситься множник ω: швидкість дає ω, прискорення — ω².",
+    "wrongLatex": "a_{\\max} = \\omega^2x_{\\max}+1\\,\\text{м/с}^2",
+    "errorHint": "За вказаних умов правильна залежність не містить додаткового ненульового доданка з указаною одиницею.",
     "detectiveClue": "Амплітудні значення швидкості й прискорення при гармонічних коливаннях.",
     "alchemistIngredients": ["\\omega^2", "x_{\\max}"],
-    "variables": [
-      { "symbol": "x_{\\max}", "name": "Амплітуда коливань", "unit": "м" },
-      { "symbol": "\\omega", "name": "Циклічна частота", "unit": "рад/с" }
+    "variables": [{"symbol": "v_{\\max}", "name": "Максимальний модуль швидкості", "unit": "м/с"}, {"symbol": "a_{\\max}", "name": "Максимальний модуль прискорення", "unit": "м/с²"}, {"symbol": "\\omega", "name": "Циклічна частота", "unit": "рад/с"}, {"symbol": "x_{\\max}", "name": "Амплітуда зміщення", "unit": "м"}],
+    "intuition": "Максимум швидкості в положенні рівноваги, максимум прискорення — у крайніх точках.",
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\omega>0,\\;x_{\\max}\\ge0,\\;\\text{гармонічні коливання}"}
+  },
+  {
+    "id": "p-kin-10",
+    "subject": "physics",
+    "topicId": "phy-kin",
+    "title": "Середня шляхова швидкість",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "v_{\\text{сер}} = \\frac{\\sum_i s_i}{\\sum_i t_i}",
+    "lhs": "v_{\\text{сер}}",
+    "rhsTokens": [
+      "\\frac{\\sum_i s_i}{\\sum_i t_i}"
     ],
-    "intuition": "Максимум швидкості в положенні рівноваги, максимум прискорення — у крайніх точках."
+    "wrongLatex": "v_{\\text{сер}} = \\frac{\\sum_i s_i}{\\sum_i t_i}+1\\,\\text{м/с}",
+    "errorHint": "За вказаних умов цей варіант помилково відрізняється на ненульову одиницю від відповідної фізичної залежності.",
+    "detectiveClue": "Середня шляхова швидкість. Повний шлях поділи на повний час; це не середнє швидкостей без урахування часу.",
+    "alchemistIngredients": [
+      "\\frac{\\sum_i s_i}{\\sum_i t_i}"
+    ],
+    "variables": [{"symbol": "v_{\\text{сер}}", "name": "Середня шляхова швидкість", "unit": "м/с"}, {"symbol": "s_i", "name": "Шлях на i-й ділянці", "unit": "м"}, {"symbol": "t_i", "name": "Час на i-й ділянці", "unit": "с"}],
+    "intuition": "Повний шлях поділи на повний час; це не середнє швидкостей без урахування часу.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\sum_i t_i>0,\\quad s_i\\ge 0"
+    }
+  },
+  {
+    "id": "p-kin-11",
+    "subject": "physics",
+    "topicId": "phy-kin",
+    "title": "Координата рівномірного руху",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "x = x_0+v_x t",
+    "lhs": "x",
+    "rhsTokens": [
+      "x_0+v_x t"
+    ],
+    "wrongLatex": "x = x_0+v_x t+1\\,\\text{м}",
+    "errorHint": "За вказаних умов цей варіант помилково відрізняється на ненульову одиницю від відповідної фізичної залежності.",
+    "detectiveClue": "Координата рівномірного руху. Проєкція швидкості може бути від’ємною; за нульової швидкості координата не змінюється.",
+    "alchemistIngredients": [
+      "x_0+v_x t"
+    ],
+    "variables": [{"symbol": "x", "name": "Координата в момент t", "unit": "м"}, {"symbol": "x_0", "name": "Початкова координата", "unit": "м"}, {"symbol": "v_x", "name": "Стала проєкція швидкості", "unit": "м/с"}, {"symbol": "t", "name": "Час від початку відліку", "unit": "с"}],
+    "intuition": "Проєкція швидкості може бути від’ємною; за нульової швидкості координата не змінюється.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "v_x=\\text{const},\\quad t\\ge 0"
+    }
+  },
+  {
+    "id": "p-kin-12",
+    "subject": "physics",
+    "topicId": "phy-kin",
+    "title": "Проєкція швидкості при сталому прискоренні",
+    "grade": 10,
+    "difficulty": 1.0,
+    "latex": "v_x = v_{0x}+a_x t",
+    "lhs": "v_x",
+    "rhsTokens": [
+      "v_{0x}+a_x t"
+    ],
+    "wrongLatex": "v_x = v_{0x}+a_x t+1\\,\\text{м/с}",
+    "errorHint": "Зайвий доданок 1 м/с змінює результат: проєкція швидкості визначається наведеною правильною рівністю.",
+    "detectiveClue": "Проєкція швидкості при сталому прискоренні. Доданок aₓt має одиниці швидкості; при гальмуванні його знак протилежний початковій швидкості.",
+    "alchemistIngredients": [
+      "v_{0x}+a_x t"
+    ],
+    "variables": [{"symbol": "v_x", "name": "Проєкція швидкості в момент t", "unit": "м/с"}, {"symbol": "v_{0x}", "name": "Початкова проєкція швидкості", "unit": "м/с"}, {"symbol": "a_x", "name": "Стала проєкція прискорення", "unit": "м/с²"}, {"symbol": "t", "name": "Час від початку відліку", "unit": "с"}],
+    "intuition": "Доданок aₓt має одиниці швидкості; при гальмуванні його знак протилежний початковій швидкості.",
+    "sources": [
+      "nmt-physics-sheet-2026", "mon-physics-10-11"],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a_x=\\text{const},\\quad t\\ge 0"
+    }
+  },
+  {
+    "id": "p-kin-13",
+    "subject": "physics",
+    "topicId": "phy-kin",
+    "title": "Координата при сталому прискоренні",
+    "grade": 10,
+    "difficulty": 1.0,
+    "latex": "x = x_0+v_{0x}t+\\frac{a_x t^2}{2}",
+    "lhs": "x",
+    "rhsTokens": [
+      "x_0+v_{0x}t+\\frac{a_x t^2}{2}"
+    ],
+    "wrongLatex": "x = x_0+v_{0x}t+\\frac{a_x t^2}{2}+1\\,\\text{м}",
+    "errorHint": "Зайвий доданок 1 м змінює результат: координата визначається наведеною правильною рівністю.",
+    "detectiveClue": "Координата при сталому прискоренні. Координата дорівнює початковій координаті плюс знакова проєкція переміщення.",
+    "alchemistIngredients": [
+      "x_0+v_{0x}t+\\frac{a_x t^2}{2}"
+    ],
+    "variables": [{"symbol": "x", "name": "Координата в момент t", "unit": "м"}, {"symbol": "x_0", "name": "Початкова координата", "unit": "м"}, {"symbol": "v_{0x}", "name": "Початкова проєкція швидкості", "unit": "м/с"}, {"symbol": "a_x", "name": "Стала проєкція прискорення", "unit": "м/с²"}, {"symbol": "t", "name": "Час від початку відліку", "unit": "с"}],
+    "intuition": "Координата дорівнює початковій координаті плюс знакова проєкція переміщення.",
+    "sources": [
+      "nmt-physics-sheet-2026", "mon-physics-10-11"],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a_x=\\text{const},\\quad t\\ge 0"
+    }
+  },
+  {
+    "id": "p-kin-14",
+    "subject": "physics",
+    "topicId": "phy-kin",
+    "title": "Період за числом обертів",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "T = \\frac{t}{N}",
+    "lhs": "T",
+    "rhsTokens": [
+      "\\frac{t}{N}"
+    ],
+    "wrongLatex": "T = \\frac{t}{N}+1\\,\\text{с}",
+    "errorHint": "За вказаних умов цей варіант помилково відрізняється на ненульову одиницю від відповідної фізичної залежності.",
+    "detectiveClue": "Період за числом обертів. Період — час одного оберту або циклу; N повних циклів тривають час t.",
+    "alchemistIngredients": [
+      "\\frac{t}{N}"
+    ],
+    "variables": [{"symbol": "T", "name": "Період", "unit": "с"}, {"symbol": "t", "name": "Час N повних циклів", "unit": "с"}, {"symbol": "N", "name": "Кількість повних циклів", "unit": "безрозм."}],
+    "intuition": "Період — час одного оберту або циклу; N повних циклів тривають час t.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "t>0,\\quad N>0"
+    }
+  },
+  {
+    "id": "p-kin-15",
+    "subject": "physics",
+    "topicId": "phy-kin",
+    "title": "Частота за числом обертів",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "\\nu = \\frac{N}{t}",
+    "lhs": "\\nu",
+    "rhsTokens": [
+      "\\frac{N}{t}"
+    ],
+    "wrongLatex": "\\nu = \\frac{N}{t}+1\\,\\text{Гц}",
+    "errorHint": "За вказаних умов цей варіант помилково відрізняється на ненульову одиницю від відповідної фізичної залежності.",
+    "detectiveClue": "Частота за числом обертів. Частота — кількість повних циклів за одиницю часу, у герцах.",
+    "alchemistIngredients": [
+      "\\frac{N}{t}"
+    ],
+    "variables": [{"symbol": "\\nu", "name": "Частота", "unit": "Гц"}, {"symbol": "N", "name": "Кількість повних циклів", "unit": "безрозм."}, {"symbol": "t", "name": "Час N повних циклів", "unit": "с"}],
+    "intuition": "Частота — кількість повних циклів за одиницю часу, у герцах.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "t>0,\\quad N>0"
+    }
+  },
+  {
+    "id": "p-kin-16",
+    "subject": "physics",
+    "topicId": "phy-kin",
+    "title": "Середня кутова швидкість",
+    "grade": 10,
+    "difficulty": 1.0,
+    "latex": "\\overline{\\omega} = \\frac{\\Delta\\varphi}{\\Delta t}",
+    "lhs": "\\overline{\\omega}",
+    "rhsTokens": [
+      "\\frac{\\Delta\\varphi}{\\Delta t}"
+    ],
+    "wrongLatex": "\\overline{\\omega} = \\frac{\\Delta\\varphi}{\\Delta t}+1\\,\\text{рад/с}",
+    "errorHint": "За вказаних умов цей варіант помилково відрізняється на ненульову одиницю від відповідної фізичної залежності.",
+    "detectiveClue": "Середня кутова швидкість. Кутове переміщення в радіанах поділи на інтервал часу; знак відповідає напряму відліку.",
+    "alchemistIngredients": [
+      "\\frac{\\Delta\\varphi}{\\Delta t}"
+    ],
+    "variables": [{"symbol": "\\overline{\\omega}", "name": "Середня проєкція кутової швидкості", "unit": "рад/с"}, {"symbol": "\\Delta\\varphi", "name": "Зміна кута", "unit": "рад"}, {"symbol": "\\Delta t", "name": "Інтервал часу", "unit": "с"}],
+    "intuition": "Кутове переміщення в радіанах поділи на інтервал часу; знак відповідає напряму відліку.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\Delta t>0"
+    }
+  },
+  {
+    "id": "p-kin-17",
+    "subject": "physics",
+    "topicId": "phy-kin",
+    "title": "Горизонтальна проєкція вектора",
+    "grade": 10,
+    "difficulty": 1.0,
+    "latex": "a_x = a\\cos\\alpha",
+    "lhs": "a_x",
+    "rhsTokens": [
+      "a\\cos\\alpha"
+    ],
+    "wrongLatex": "a_x = a\\cos\\alpha+1\\,\\text{м/с}^2",
+    "errorHint": "Зайвий доданок 1 м/с² змінює результат: проєкція прискорення визначається наведеною правильною рівністю.",
+    "detectiveClue": "Горизонтальна проєкція вектора. Кут α відлічується від додатного напряму осі x до вектора; формула зберігає знак проєкції.",
+    "alchemistIngredients": [
+      "a\\cos\\alpha"
+    ],
+    "variables": [{"symbol": "a_x", "name": "Проєкція прискорення на вісь x", "unit": "м/с²"}, {"symbol": "a", "name": "Модуль прискорення", "unit": "м/с²"}, {"symbol": "\\alpha", "name": "Кут прискорення від додатного напряму осі x", "unit": "рад"}],
+    "intuition": "Кут α відлічується від додатного напряму осі x до вектора; формула зберігає знак проєкції.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a\\ge 0"
+    }
+  },
+  {
+    "id": "p-kin-18",
+    "subject": "physics",
+    "topicId": "phy-kin",
+    "title": "Вертикальна проєкція вектора",
+    "grade": 10,
+    "difficulty": 1.0,
+    "latex": "a_y = a\\sin\\alpha",
+    "lhs": "a_y",
+    "rhsTokens": [
+      "a\\sin\\alpha"
+    ],
+    "wrongLatex": "a_y = a\\sin\\alpha+1\\,\\text{м/с}^2",
+    "errorHint": "Зайвий доданок 1 м/с² змінює результат: проєкція прискорення визначається наведеною правильною рівністю.",
+    "detectiveClue": "Вертикальна проєкція вектора. Кут α відлічується від додатного напряму осі x до вектора; формула зберігає знак проєкції.",
+    "alchemistIngredients": [
+      "a\\sin\\alpha"
+    ],
+    "variables": [{"symbol": "a_y", "name": "Проєкція прискорення на вісь y", "unit": "м/с²"}, {"symbol": "a", "name": "Модуль прискорення", "unit": "м/с²"}, {"symbol": "\\alpha", "name": "Кут прискорення від додатного напряму осі x", "unit": "рад"}],
+    "intuition": "Кут α відлічується від додатного напряму осі x до вектора; формула зберігає знак проєкції.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a\\ge 0"
+    }
+  },
+  {
+    "id": "p-dyn-7",
+    "subject": "physics",
+    "topicId": "phy-dyn",
+    "title": "Рівнодійна сил",
+    "grade": 10,
+    "difficulty": 1.0,
+    "latex": "\\vec F = \\sum_i\\vec F_i",
+    "lhs": "\\vec F",
+    "rhsTokens": [
+      "\\sum_i\\vec F_i"
+    ],
+    "wrongLatex": "|\\vec F-\\sum_i\\vec F_i| = 1\\,\\text{Н}",
+    "errorHint": "За вказаних умов різниця двох рівних векторів дорівнює нульовому вектору, тому її модуль не може дорівнювати одиниці.",
+    "detectiveClue": "Рівнодійна сил. Сили додаються як вектори; дві рівні протилежні сили дають нульову рівнодійну.",
+    "alchemistIngredients": [
+      "\\sum_i\\vec F_i"
+    ],
+    "variables": [
+      {
+        "symbol": "\\vec F",
+        "name": "Рівнодійна сил",
+        "unit": "Н"
+      },
+      {
+        "symbol": "\\vec F_i",
+        "name": "i-та сила, прикладена до тіла",
+        "unit": "Н"
+      }
+    ],
+    "intuition": "Сили додаються як вектори; дві рівні протилежні сили дають нульову рівнодійну.",
+    "sources": [
+      "nmt-physics-sheet-2026",
+      "mon-physics-10-11"
+    ],
+    "answerFamily": "force-resultant"
+  },
+  {
+    "id": "p-dyn-8",
+    "subject": "physics",
+    "topicId": "phy-dyn",
+    "title": "Третій закон Ньютона",
+    "grade": 10,
+    "difficulty": 1.0,
+    "latex": "\\vec F_{12} = -\\vec F_{21}",
+    "lhs": "\\vec F_{12}",
+    "rhsTokens": [
+      "-\\vec F_{21}"
+    ],
+    "wrongLatex": "|\\vec F_{12}+\\vec F_{21}| = 1\\,\\text{Н}",
+    "errorHint": "За вказаних умов цей варіант помилково відрізняється на ненульову одиницю від відповідної фізичної залежності.",
+    "detectiveClue": "Третій закон Ньютона. Сили взаємодії діють на різні тіла, однакові за модулем і протилежні за напрямом.",
+    "alchemistIngredients": [
+      "-\\vec F_{21}"
+    ],
+    "variables": [{"symbol": "\\vec F_{12}", "name": "Сила дії першого тіла на друге", "unit": "Н"}, {"symbol": "\\vec F_{21}", "name": "Сила дії другого тіла на перше", "unit": "Н"}],
+    "intuition": "Сили взаємодії діють на різні тіла, однакові за модулем і протилежні за напрямом.",
+    "sources": [
+      "nmt-physics-sheet-2026", "mon-physics-10-11"]
+  },
+  {
+    "id": "p-stat-6",
+    "subject": "physics",
+    "topicId": "phy-stat",
+    "title": "Рівновага сил",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "\\sum_i\\vec F_i = \\vec 0",
+    "lhs": "\\sum_i\\vec F_i",
+    "rhsTokens": [
+      "\\vec 0"
+    ],
+    "wrongLatex": "|\\sum_i\\vec F_i| = 1\\,\\text{Н}",
+    "errorHint": "За вказаних умов цей варіант помилково відрізняється на ненульову одиницю від відповідної фізичної залежності.",
+    "detectiveClue": "Рівновага сил. Для рівноваги тіла рівнодійна сил дорівнює нулю; для твердого тіла потрібна також рівновага моментів.",
+    "alchemistIngredients": [
+      "\\vec 0"
+    ],
+    "variables": [{"symbol": "\\vec F_i", "name": "i-та сила, прикладена до тіла", "unit": "Н"}],
+    "intuition": "Для рівноваги тіла рівнодійна сил дорівнює нулю; для твердого тіла потрібна також рівновага моментів.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ]
+  },
+  {
+    "id": "p-stat-7",
+    "subject": "physics",
+    "topicId": "phy-stat",
+    "title": "Рівновага моментів",
+    "grade": 8,
+    "difficulty": 1.0,
+    "latex": "\\sum_i M_i = 0",
+    "lhs": "\\sum_i M_i",
+    "rhsTokens": [
+      "0"
+    ],
+    "wrongLatex": "\\sum_i M_i = 1\\,\\text{Н}\\cdot\\text{м}",
+    "errorHint": "За вказаних умов цей варіант помилково відрізняється на ненульову одиницю від відповідної фізичної залежності.",
+    "detectiveClue": "Рівновага моментів. Алгебраїчна сума моментів відносно вибраної осі дорівнює нулю; напрями обертання мають протилежні знаки.",
+    "alchemistIngredients": [
+      "0"
+    ],
+    "variables": [{"symbol": "M_i", "name": "Алгебраїчний момент i-ї сили відносно обраної осі", "unit": "Н·м"}],
+    "intuition": "Алгебраїчна сума моментів відносно вибраної осі дорівнює нулю; напрями обертання мають протилежні знаки.",
+    "sources": [
+      "nmt-physics-sheet-2026", "mon-physics-7-9"]
+  },
+  {
+    "id": "p-stat-8",
+    "subject": "physics",
+    "topicId": "phy-stat",
+    "title": "Тиск на площину",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "p = \\frac{F_\\perp}{S}",
+    "lhs": "p",
+    "rhsTokens": [
+      "\\frac{F_\\perp}{S}"
+    ],
+    "wrongLatex": "p = \\frac{F_\\perp}{S}+1\\,\\text{Па}",
+    "errorHint": "За вказаних умов цей варіант помилково відрізняється на ненульову одиницю від відповідної фізичної залежності.",
+    "detectiveClue": "Тиск на площину. Тиск — модуль нормальної сили на одиницю площі, у паскалях.",
+    "alchemistIngredients": [
+      "\\frac{F_\\perp}{S}"
+    ],
+    "variables": [{"symbol": "p", "name": "Тиск", "unit": "Па"}, {"symbol": "F_\\perp", "name": "Модуль нормальної складової сили тиску", "unit": "Н"}, {"symbol": "S", "name": "Площа поверхні", "unit": "м²"}],
+    "intuition": "Тиск — модуль нормальної сили на одиницю площі, у паскалях.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "S>0"
+    }
+  },
+  {
+    "id": "p-cons-7",
+    "subject": "physics",
+    "topicId": "phy-cons",
+    "title": "Повна механічна енергія",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "E = E_{\\text{к}}+E_{\\text{п}}",
+    "lhs": "E",
+    "rhsTokens": [
+      "E_{\\text{к}}+E_{\\text{п}}"
+    ],
+    "wrongLatex": "E = E_{\\text{к}}+E_{\\text{п}}+1\\,\\text{Дж}",
+    "errorHint": "За вказаних умов цей варіант помилково відрізняється на ненульову одиницю від відповідної фізичної залежності.",
+    "detectiveClue": "Повна механічна енергія. Механічна енергія є сумою кінетичної та потенціальної енергій.",
+    "alchemistIngredients": [
+      "E_{\\text{к}}+E_{\\text{п}}"
+    ],
+    "variables": [{"symbol": "E", "name": "Повна механічна енергія", "unit": "Дж"}, {"symbol": "E_{\\text{к}}", "name": "Кінетична енергія", "unit": "Дж"}, {"symbol": "E_{\\text{п}}", "name": "Потенціальна енергія", "unit": "Дж"}],
+    "intuition": "Механічна енергія є сумою кінетичної та потенціальної енергій.",
+    "sources": [
+      "nmt-physics-sheet-2026", "mon-physics-7-9"]
+  },
+  {
+    "id": "p-cons-8",
+    "subject": "physics",
+    "topicId": "phy-cons",
+    "title": "Теорема про кінетичну енергію",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "A_{\\text{рівн}} = \\Delta E_{\\text{к}}",
+    "lhs": "A_{\\text{рівн}}",
+    "rhsTokens": [
+      "\\Delta E_{\\text{к}}"
+    ],
+    "wrongLatex": "A_{\\text{рівн}} = \\Delta E_{\\text{к}}+1\\,\\text{Дж}",
+    "errorHint": "Зайвий доданок 1 Дж змінює результат: робота рівнодійної визначається наведеною правильною рівністю.",
+    "detectiveClue": "Теорема про кінетичну енергію. Робота рівнодійної всіх сил дорівнює зміні кінетичної енергії; при гальмуванні вона від’ємна.",
+    "alchemistIngredients": [
+      "\\Delta E_{\\text{к}}"
+    ],
+    "variables": [{"symbol": "A_{\\text{рівн}}", "name": "Робота рівнодійної сили", "unit": "Дж"}, {"symbol": "\\Delta E_{\\text{к}}", "name": "Зміна кінетичної енергії", "unit": "Дж"}],
+    "intuition": "Робота рівнодійної всіх сил дорівнює зміні кінетичної енергії; при гальмуванні вона від’ємна.",
+    "sources": [
+      "nmt-physics-sheet-2026", "mon-physics-10-11"]
+  },
+  {
+    "id": "p-cons-9",
+    "answerFamily": "momentum.conservation",
+    "subject": "physics",
+    "topicId": "phy-cons",
+    "title": "Закон збереження імпульсу",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\sum_i\\vec p_{i,\\text{до}} = \\sum_i\\vec p_{i,\\text{після}}",
+    "lhs": "\\sum_i\\vec p_{i,\\text{до}}",
+    "rhsTokens": [
+      "\\sum_i\\vec p_{i,\\text{після}}"
+    ],
+    "wrongLatex": "|\\sum_i\\vec p_{i,\\text{до}}-\\sum_i\\vec p_{i,\\text{після}}| = 1\\,\\text{кг}\\cdot\\text{м/с}",
+    "errorHint": "За вказаних умов цей варіант помилково відрізняється на ненульову одиницю від відповідної фізичної залежності.",
+    "detectiveClue": "Закон збереження імпульсу. Векторний сумарний імпульс замкненої системи зберігається, зокрема при непружному зіткненні.",
+    "alchemistIngredients": [
+      "\\sum_i\\vec p_{i,\\text{після}}"
+    ],
+    "variables": [{"symbol": "\\vec p_{i,\\text{до}}", "name": "Імпульс i-го тіла до взаємодії", "unit": "кг·м/с"}, {"symbol": "\\vec p_{i,\\text{після}}", "name": "Імпульс i-го тіла після взаємодії", "unit": "кг·м/с"}],
+    "intuition": "Векторний сумарний імпульс замкненої системи зберігається, зокрема при непружному зіткненні.",
+    "sources": [
+      "nmt-physics-sheet-2026", "mon-physics-10-11"],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\vec F_{\\text{зовн}}=\\vec 0"
+    }
+  },
+  {
+    "id": "p-cons-10",
+    "subject": "physics",
+    "topicId": "phy-cons",
+    "title": "Миттєва потужність сили",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "P = \\vec F\\cdot\\vec v",
+    "lhs": "P",
+    "rhsTokens": [
+      "\\vec F\\cdot\\vec v"
+    ],
+    "wrongLatex": "P = \\vec F\\cdot\\vec v+1\\,\\text{Вт}",
+    "errorHint": "За вказаних умов цей варіант помилково відрізняється на ненульову одиницю від відповідної фізичної залежності.",
+    "detectiveClue": "Миттєва потужність сили. Скалярний добуток враховує кут між силою та швидкістю; потужність може бути від’ємною.",
+    "alchemistIngredients": [
+      "\\vec F\\cdot\\vec v"
+    ],
+    "variables": [{"symbol": "P", "name": "Миттєва потужність сили", "unit": "Вт"}, {"symbol": "\\vec F", "name": "Сила", "unit": "Н"}, {"symbol": "\\vec v", "name": "Миттєва швидкість точки прикладання сили", "unit": "м/с"}],
+    "intuition": "Скалярний добуток враховує кут між силою та швидкістю; потужність може бути від’ємною.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ]
+  },
+  {
+    "id": "p-osc-6",
+    "subject": "physics",
+    "topicId": "phy-osc",
+    "title": "Гармонічне коливання",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "x = A\\cos(\\omega t+\\varphi_0)",
+    "lhs": "x",
+    "rhsTokens": [
+      "A\\cos(\\omega t+\\varphi_0)"
+    ],
+    "wrongLatex": "x = A\\cos(\\omega t+\\varphi_0)+1\\,\\text{м}",
+    "errorHint": "За вказаних умов цей варіант помилково відрізняється на ненульову одиницю від відповідної фізичної залежності.",
+    "detectiveClue": "Гармонічне коливання. Фаза коливання дорівнює ωt+φ₀; при нульовій амплітуді зміщення дорівнює нулю.",
+    "alchemistIngredients": [
+      "A\\cos(\\omega t+\\varphi_0)"
+    ],
+    "variables": [{"symbol": "x", "name": "Зміщення від положення рівноваги", "unit": "м"}, {"symbol": "A", "name": "Амплітуда", "unit": "м"}, {"symbol": "\\omega", "name": "Циклічна частота", "unit": "рад/с"}, {"symbol": "t", "name": "Час", "unit": "с"}, {"symbol": "\\varphi_0", "name": "Початкова фаза", "unit": "рад"}],
+    "intuition": "Фаза коливання дорівнює ωt+φ₀; при нульовій амплітуді зміщення дорівнює нулю.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "A\\ge 0,\\quad\\omega>0"
+    }
+  },
+  {
+    "id": "p-osc-7",
+    "subject": "physics",
+    "topicId": "phy-osc",
+    "title": "Прискорення гармонічного коливання",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "a = -\\omega^2 x",
+    "lhs": "a",
+    "rhsTokens": [
+      "-\\omega^2 x"
+    ],
+    "wrongLatex": "a = -\\omega^2 x+1\\,\\text{м/с}^2",
+    "errorHint": "Зайвий доданок 1 м/с² змінює результат: проєкція прискорення визначається наведеною правильною рівністю.",
+    "detectiveClue": "Прискорення гармонічного коливання. Прискорення напрямлене до положення рівноваги і дорівнює нулю при x=0.",
+    "alchemistIngredients": [
+      "-\\omega^2 x"
+    ],
+    "variables": [{"symbol": "a", "name": "Проєкція прискорення", "unit": "м/с²"}, {"symbol": "\\omega", "name": "Циклічна частота", "unit": "рад/с"}, {"symbol": "x", "name": "Зміщення від рівноваги", "unit": "м"}],
+    "intuition": "Прискорення напрямлене до положення рівноваги і дорівнює нулю при x=0.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\omega>0"
+    }
+  },
+  {
+    "id": "p-stat-9",
+    "subject": "physics",
+    "topicId": "phy-stat",
+    "title": "Абсолютний тиск у рідині",
+    "grade": 7,
+    "difficulty": 1.1,
+    "latex": "p = p_0+\\rho gh",
+    "lhs": "p",
+    "rhsTokens": [
+      "p_0+\\rho gh"
+    ],
+    "wrongLatex": "p = p_0+\\rho gh+1\\,\\text{Па}",
+    "errorHint": "За вказаних умов цей варіант помилково відрізняється на ненульову одиницю від відповідної фізичної залежності.",
+    "detectiveClue": "Абсолютний тиск у рідині. Повний тиск дорівнює тиску на поверхні p₀ плюс гідростатичний приріст; при h=0 тиск дорівнює p₀.",
+    "alchemistIngredients": [
+      "p_0+\\rho gh"
+    ],
+    "variables": [{"symbol": "p", "name": "Абсолютний тиск на глибині", "unit": "Па"}, {"symbol": "p_0", "name": "Тиск на поверхні рідини", "unit": "Па"}, {"symbol": "\\rho", "name": "Густина рідини", "unit": "кг/м³"}, {"symbol": "g", "name": "Модуль прискорення вільного падіння", "unit": "м/с²"}, {"symbol": "h", "name": "Глибина", "unit": "м"}],
+    "intuition": "Повний тиск дорівнює тиску на поверхні p₀ плюс гідростатичний приріст; при h=0 тиск дорівнює p₀.",
+    "sources": [
+      "openstax-hydrostatic"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "h\\ge0,\\quad \\rho,g=\\mathrm{const}"
+    }
+  },
+  {
+    "id": "p-dyn-9",
+    "subject": "physics",
+    "topicId": "phy-dyn",
+    "title": "Гравітаційне прискорення",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "g = \\frac{GM}{r^2}",
+    "lhs": "g",
+    "rhsTokens": [
+      "\\frac{GM}{r^2}"
+    ],
+    "wrongLatex": "g = \\frac{GM}{r^2}+1\\,\\text{м/с}^2",
+    "errorHint": "За вказаних умов цей варіант помилково відрізняється на ненульову одиницю від відповідної фізичної залежності.",
+    "detectiveClue": "Гравітаційне прискорення. r — відстань від центра сферично-симетричного тіла; поза ним прискорення обернено пропорційне квадрату відстані.",
+    "alchemistIngredients": [
+      "\\frac{GM}{r^2}"
+    ],
+    "variables": [{"symbol": "g", "name": "Модуль гравітаційного прискорення", "unit": "м/с²"}, {"symbol": "G", "name": "Гравітаційна стала", "unit": "Н·м²/кг²"}, {"symbol": "M", "name": "Маса сферичного тіла", "unit": "кг"}, {"symbol": "r", "name": "Відстань до його центра", "unit": "м"}],
+    "intuition": "r — відстань від центра сферично-симетричного тіла; поза ним прискорення обернено пропорційне квадрату відстані.",
+    "sources": [
+      "openstax-gravity"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "r>0,\\quad \\text{поза сферичним тілом}"
+    }
+  },
+  {
+    "id": "p-cons-11",
+    "subject": "physics",
+    "topicId": "phy-cons",
+    "title": "Імпульс тіла вздовж прямої",
+    "grade": 7,
+    "difficulty": 1.1,
+    "latex": "p_x = mv_x",
+    "lhs": "p_x",
+    "rhsTokens": [
+      "mv_x"
+    ],
+    "wrongLatex": "p_x = mv_x+1\\,\\text{кг}\\cdot\\text{м/с}",
+    "errorHint": "За вказаних умов цей варіант помилково відрізняється на ненульову одиницю від відповідної фізичної залежності.",
+    "detectiveClue": "Імпульс тіла вздовж прямої. Проєкція імпульсу дорівнює добутку маси на проєкцію швидкості; вона може бути від’ємною.",
+    "alchemistIngredients": [
+      "mv_x"
+    ],
+    "variables": [{"symbol": "p_x", "name": "Проєкція імпульсу", "unit": "кг·м/с"}, {"symbol": "m", "name": "Маса тіла", "unit": "кг"}, {"symbol": "v_x", "name": "Проєкція швидкості", "unit": "м/с"}],
+    "intuition": "Проєкція імпульсу дорівнює добутку маси на проєкцію швидкості; вона може бути від’ємною.",
+    "sources": [
+      "mon-physics-7-9",
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "m>0"
+    }
+  },
+  {
+    "id": "p-cons-12",
+    "subject": "physics",
+    "topicId": "phy-cons",
+    "title": "Збереження імпульсу вздовж прямої",
+    "grade": 7,
+    "difficulty": 1.1,
+    "latex": "\\sum_i p_{ix,\\text{до}} = \\sum_i p_{ix,\\text{після}}",
+    "lhs": "\\sum_i p_{ix,\\text{до}}",
+    "rhsTokens": [
+      "\\sum_i p_{ix,\\text{після}}"
+    ],
+    "wrongLatex": "\\sum_i p_{ix,\\text{до}} = \\sum_i p_{ix,\\text{після}}+1\\,\\text{кг}\\cdot\\text{м/с}",
+    "errorHint": "Зайвий доданок 1 кг·м/с змінює результат: проєкція імпульсу визначається наведеною правильною рівністю.",
+    "detectiveClue": "Збереження імпульсу вздовж прямої. В ізольованій системі алгебраїчна сума проєкцій імпульсів до та після взаємодії однакова; вона не обов’язково дорівнює нулю.",
+    "alchemistIngredients": [
+      "\\sum_i p_{ix,\\text{після}}"
+    ],
+    "variables": [{"symbol": "p_{ix,\\text{до}}", "name": "Проєкція імпульсу i-го тіла до взаємодії", "unit": "кг·м/с"}, {"symbol": "p_{ix,\\text{після}}", "name": "Проєкція імпульсу i-го тіла після взаємодії", "unit": "кг·м/с"}],
+    "intuition": "В ізольованій системі алгебраїчна сума проєкцій імпульсів до та після взаємодії однакова; вона не обов’язково дорівнює нулю.",
+    "sources": [
+      "mon-physics-7-9",
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\text{замкнена система; одна вісь}"
+    },
+    "answerFamily": "momentum.conservation"
+  },
+  {
+    "id": "p-meas-1",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Ціна поділки шкали",
+    "grade": 7,
+    "difficulty": 1.1,
+    "latex": "c = \\frac{x_2-x_1}{n}",
+    "lhs": "c",
+    "rhsTokens": [
+      "\\frac{x_2-x_1}{n}"
+    ],
+    "wrongLatex": "c = 2\\frac{x_2-x_1}{n}",
+    "errorHint": "Ціна поділки дорівнює різниці значень, поділеній на кількість проміжків; зайвий множник 2 подвоює результат.",
+    "detectiveClue": "Ціна поділки шкали. Оберіть дві підписані позначки та поділіть різницю значень на кількість однакових проміжків між ними, а не на кількість рисок.",
+    "alchemistIngredients": [
+      "\\frac{x_2-x_1}{n}"
+    ],
+    "variables": [{"symbol": "c", "name": "Ціна поділки шкали", "unit": "одиниця величини"}, {"symbol": "x_1", "name": "Значення першої позначки", "unit": "одиниця величини"}, {"symbol": "x_2", "name": "Значення другої позначки", "unit": "одиниця величини"}, {"symbol": "n", "name": "Кількість проміжків між позначками", "unit": "безрозм."}],
+    "intuition": "Оберіть дві підписані позначки та поділіть різницю значень на кількість однакових проміжків між ними, а не на кількість рисок.",
+    "sources": [
+      "mon-physics-7-9"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "x_2>x_1,\\quad n\\in\\mathbb N,\\quad n>0"
+    }
+  },
+  {
+    "id": "p-meas-2",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Абсолютна похибка щодо відомого значення",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\Delta x = |x_{\\text{вим}}-x_{\\text{іст}}|",
+    "lhs": "\\Delta x",
+    "rhsTokens": [
+      "|x_{\\text{вим}}-x_{\\text{іст}}|"
+    ],
+    "wrongLatex": "\\Delta x = |x_{\\text{вим}}-x_{\\text{іст}}|+1\\,\\text{од. вим.}",
+    "errorHint": "Абсолютна похибка — модуль різниці виміряного та істинного значень; зайва одиниця вимірювання змінює результат. Якщо істинне значення невідоме, її точно визначити неможливо; застосовують оцінку невизначеності.",
+    "detectiveClue": "Абсолютна похибка щодо відомого значення. Абсолютна похибка — модуль різниці виміряного та істинного значень. Якщо істинне значення невідоме, її точно визначити неможливо; застосовують оцінку невизначеності.",
+    "alchemistIngredients": [
+      "|x_{\\text{вим}}-x_{\\text{іст}}|"
+    ],
+    "variables": [{"symbol": "\\Delta x", "name": "Модуль абсолютної похибки", "unit": "одиниця величини"}, {"symbol": "x_{\\text{вим}}", "name": "Виміряне значення", "unit": "одиниця величини"}, {"symbol": "x_{\\text{іст}}", "name": "Істинне значення", "unit": "одиниця величини"}],
+    "intuition": "Абсолютна похибка — модуль різниці виміряного та істинного значень. Якщо істинне значення невідоме, її точно визначити неможливо; застосовують оцінку невизначеності.",
+    "sources": [
+      "openstax-absolute-error",
+      "mon-physics-10-11"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\text{істинне значення відоме}"
+    }
+  },
+  {
+    "id": "p-meas-3",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Відносна невизначеність у відсотках",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\varepsilon = \\frac{\\Delta x}{|x|}\\cdot100\\%",
+    "lhs": "\\varepsilon",
+    "rhsTokens": [
+      "\\frac{\\Delta x}{|x|}\\cdot100\\%"
+    ],
+    "wrongLatex": "\\varepsilon = \\frac{\\Delta x}{|x|}\\cdot100\\%+1\\%",
+    "errorHint": "Відносна невизначеність — невід’ємна абсолютна невизначеність, поділена на модуль виміряного значення; зайвий відсотковий пункт змінює результат. При нульовому опорному значенні відношення не визначене.",
+    "detectiveClue": "Відносна невизначеність у відсотках. Відносна невизначеність — додатна абсолютна невизначеність, поділена на модуль виміряного значення; при нульовому значенні це відношення не визначене.",
+    "alchemistIngredients": [
+      "\\frac{\\Delta x}{|x|}\\cdot100\\%"
+    ],
+    "variables": [{"symbol": "\\varepsilon", "name": "Відносна похибка", "unit": "%"}, {"symbol": "\\Delta x", "name": "Модуль абсолютної похибки", "unit": "одиниця величини"}, {"symbol": "x", "name": "Ненульове опорне значення", "unit": "одиниця величини"}],
+    "intuition": "Відносна невизначеність — додатна абсолютна невизначеність, поділена на модуль виміряного значення; при нульовому значенні це відношення не визначене.",
+    "sources": [
+      "openstax-uncertainty",
+      "mon-physics-10-11"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "x\\ne0,\\quad\\Delta x\\ge0"
+    }
+  },
+  {
+    "id": "p-stat-10",
+    "subject": "physics",
+    "topicId": "phy-stat",
+    "title": "Рівновага тіла, що плаває",
+    "grade": 7,
+    "difficulty": 1.1,
+    "latex": "F_{\\text{А}} = mg",
+    "lhs": "F_{\\text{А}}",
+    "rhsTokens": [
+      "mg"
+    ],
+    "wrongLatex": "F_{\\text{А}} = mg+1\\,\\text{Н}",
+    "errorHint": "За вказаних умов цей варіант помилково відрізняється на ненульову одиницю від відповідної фізичної залежності.",
+    "detectiveClue": "Рівновага тіла, що плаває. Тіло плаває в рівновазі, коли виштовхувальна сила дорівнює силі тяжіння; додаткові вертикальні сили відсутні.",
+    "alchemistIngredients": [
+      "mg"
+    ],
+    "variables": [{"symbol": "F_{\\text{А}}", "name": "Модуль архімедової сили", "unit": "Н"}, {"symbol": "m", "name": "Маса тіла", "unit": "кг"}, {"symbol": "g", "name": "Модуль прискорення вільного падіння", "unit": "м/с²"}],
+    "intuition": "Тіло плаває в рівновазі, коли виштовхувальна сила дорівнює силі тяжіння; додаткові вертикальні сили відсутні.",
+    "sources": [
+      "openstax-buoyancy"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "m>0,\\quad g>0,\\quad \\text{рівновага}"
+    }
+  },
+  {
+    "id": "p-meas-4",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Кілометр у метрах",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{км} = 10^3\\,\\text{м}",
+    "lhs": "1\\,\\text{км}",
+    "rhsTokens": [
+      "10^3\\,\\text{м}"
+    ],
+    "wrongLatex": "1\\,\\text{км} = 10^{-3}\\,\\text{м}",
+    "errorHint": "Префікс кіло означає множник 10³: 1 км = 1000 м.",
+    "detectiveClue": "Кілометр у метрах",
+    "alchemistIngredients": [
+      "10^3\\,\\text{м}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{км}",
+        "name": "Кілометр у метрах",
+        "unit": "СІ"
+      }
+    ],
+    "intuition": "Префікс кіло означає множник 10³: 1 км = 1000 м.",
+    "sources": [
+      "nmt-physics-sheet-2026",
+      "mon-physics-7-9"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-5",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Міліметр у метрах",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{мм} = 10^{-3}\\,\\text{м}",
+    "lhs": "1\\,\\text{мм}",
+    "rhsTokens": [
+      "10^{-3}\\,\\text{м}"
+    ],
+    "wrongLatex": "1\\,\\text{мм} = 10^3\\,\\text{м}",
+    "errorHint": "Префікс мілі означає множник 10⁻³: 1 мм = 0,001 м.",
+    "detectiveClue": "Міліметр у метрах",
+    "alchemistIngredients": [
+      "10^{-3}\\,\\text{м}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{мм}",
+        "name": "Міліметр у метрах",
+        "unit": "СІ"
+      }
+    ],
+    "intuition": "Префікс мілі означає множник 10⁻³: 1 мм = 0,001 м.",
+    "sources": [
+      "nmt-physics-sheet-2026",
+      "mon-physics-7-9"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-6",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Квадратний сантиметр у квадратних метрах",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{см}^2 = 10^{-4}\\,\\text{м}^2",
+    "lhs": "1\\,\\text{см}^2",
+    "rhsTokens": [
+      "10^{-4}\\,\\text{м}^2"
+    ],
+    "wrongLatex": "1\\,\\text{см}^2 = 10^{-2}\\,\\text{м}^2",
+    "errorHint": "Оскільки 1 см = 10⁻² м, піднесення обох частин до квадрата дає 1 см² = 10⁻⁴ м².",
+    "detectiveClue": "Квадратний сантиметр у квадратних метрах",
+    "alchemistIngredients": [
+      "10^{-4}\\,\\text{м}^2"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{см}^2",
+        "name": "Квадратний сантиметр у квадратних метрах",
+        "unit": "СІ"
+      }
+    ],
+    "intuition": "Оскільки 1 см = 10⁻² м, піднесення обох частин до квадрата дає 1 см² = 10⁻⁴ м².",
+    "sources": [
+      "nmt-physics-sheet-2026",
+      "mon-physics-7-9"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-7",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Мікросекунда в секундах",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{мкс} = 10^{-6}\\,\\text{с}",
+    "lhs": "1\\,\\text{мкс}",
+    "rhsTokens": [
+      "10^{-6}\\,\\text{с}"
+    ],
+    "wrongLatex": "1\\,\\text{мкс} = 10^6\\,\\text{с}",
+    "errorHint": "Префікс мікро означає множник 10⁻⁶: 1 мкс = 0,000001 с.",
+    "detectiveClue": "Мікросекунда в секундах",
+    "alchemistIngredients": [
+      "10^{-6}\\,\\text{с}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{мкс}",
+        "name": "Мікросекунда в секундах",
+        "unit": "СІ"
+      }
+    ],
+    "intuition": "Префікс мікро означає множник 10⁻⁶: 1 мкс = 0,000001 с.",
+    "sources": [
+      "nmt-physics-sheet-2026",
+      "mon-physics-7-9"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-stat-11",
+    "subject": "physics",
+    "topicId": "phy-stat",
+    "title": "Ідеальна похила площина: робота",
+    "grade": 8,
+    "difficulty": 1.3,
+    "latex": "F\\ell = mgh",
+    "lhs": "F\\ell",
+    "rhsTokens": [
+      "mgh"
+    ],
+    "wrongLatex": "F\\ell = mgh+mg\\ell",
+    "errorHint": "В ідеальному механізмі робота прикладеної сили Fℓ дорівнює приросту потенціальної енергії mgh.",
+    "detectiveClue": "Тіло рівномірно підіймають без тертя вздовж похилої площини довжиною ℓ на висоту h; сила напрямлена вздовж площини.",
+    "alchemistIngredients": [
+      "mgh"
+    ],
+    "variables": [
+      {
+        "symbol": "F",
+        "name": "Прикладена сила",
+        "unit": "Н"
+      },
+      {
+        "symbol": "\\ell",
+        "name": "Довжина площини",
+        "unit": "м"
+      },
+      {
+        "symbol": "h",
+        "name": "Висота підйому",
+        "unit": "м"
+      },
+      {
+        "symbol": "m",
+        "name": "Маса тіла",
+        "unit": "кг"
+      }
+    ],
+    "intuition": "Виграш у силі супроводжується відповідним збільшенням шляху; робота в ідеальному механізмі не виграється.",
+    "sources": [
+      "mon-physics-7-9",
+      "openstax-simple-machines"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "m>0,\\;g>0,\\;\\ell>0,\\;0\\le h\\le\\ell;\\;\\text{без тертя},\\;\\text{рівномірний рух},\\;\\text{сила вздовж площини}"
+    },
+    "answerFamily": "mechanics.incline.ideal"
+  },
+  {
+    "id": "p-stat-12",
+    "subject": "physics",
+    "topicId": "phy-stat",
+    "title": "Сила на ідеальній похилій площині",
+    "grade": 10,
+    "difficulty": 1.4,
+    "latex": "F = mg\\sin\\alpha",
+    "lhs": "F",
+    "rhsTokens": [
+      "mg\\sin\\alpha"
+    ],
+    "wrongLatex": "F = mg(1+\\sin\\alpha)",
+    "errorHint": "Уздовж площини прикладена сила врівноважує лише проєкцію сили тяжіння mg sin α; додавати ще mg не потрібно.",
+    "detectiveClue": "Яка сила паралельно площині потрібна для рівномірного підйому тіла без тертя, якщо кут площини з горизонтом α?",
+    "alchemistIngredients": [
+      "mg\\sin\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "F",
+        "name": "Прикладена сила вздовж площини",
+        "unit": "Н"
+      },
+      {
+        "symbol": "m",
+        "name": "Маса тіла",
+        "unit": "кг"
+      },
+      {
+        "symbol": "\\alpha",
+        "name": "Кут площини з горизонтом",
+        "unit": "рад або °"
+      }
+    ],
+    "intuition": "Сила тяжіння має проєкцію mg sin α уздовж площини; нормальну складову врівноважує реакція опори.",
+    "sources": [
+      "mon-physics-10-11",
+      "openstax-inclined-plane"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "m>0,\\;g>0,\\;0\\le\\alpha\\le\\pi/2;\\;\\text{без тертя},\\;\\text{рівномірний рух},\\;\\text{сила вздовж площини}"
+    },
+    "answerFamily": "mechanics.incline.ideal"
+  },
+  {
+    "id": "p-meas-8",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Петават в одиницях СІ",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{ПВт} = 10^{15}\\,\\text{Вт}",
+    "lhs": "1\\,\\text{ПВт}",
+    "rhsTokens": [
+      "10^{15}\\,\\text{Вт}"
+    ],
+    "wrongLatex": "1\\,\\text{ПВт} = 10^{16}\\,\\text{Вт}",
+    "errorHint": "Префікс у скороченні ПВт означає множник 10 у степені 15.",
+    "detectiveClue": "Переведіть 1 ПВт в одиницю Вт.",
+    "alchemistIngredients": [
+      "10^{15}\\,\\text{Вт}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{ПВт}",
+        "name": "Петават",
+        "unit": "ПВт"
+      }
+    ],
+    "intuition": "1 ПВт дорівнює 10 у степені 15 одиниць Вт.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-9",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Терават в одиницях СІ",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{ТВт} = 10^{12}\\,\\text{Вт}",
+    "lhs": "1\\,\\text{ТВт}",
+    "rhsTokens": [
+      "10^{12}\\,\\text{Вт}"
+    ],
+    "wrongLatex": "1\\,\\text{ТВт} = 10^{13}\\,\\text{Вт}",
+    "errorHint": "Префікс у скороченні ТВт означає множник 10 у степені 12.",
+    "detectiveClue": "Переведіть 1 ТВт в одиницю Вт.",
+    "alchemistIngredients": [
+      "10^{12}\\,\\text{Вт}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{ТВт}",
+        "name": "Терават",
+        "unit": "ТВт"
+      }
+    ],
+    "intuition": "1 ТВт дорівнює 10 у степені 12 одиниць Вт.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-10",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Гігагерц в одиницях СІ",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{ГГц} = 10^{9}\\,\\text{Гц}",
+    "lhs": "1\\,\\text{ГГц}",
+    "rhsTokens": [
+      "10^{9}\\,\\text{Гц}"
+    ],
+    "wrongLatex": "1\\,\\text{ГГц} = 10^{10}\\,\\text{Гц}",
+    "errorHint": "Префікс у скороченні ГГц означає множник 10 у степені 9.",
+    "detectiveClue": "Переведіть 1 ГГц в одиницю Гц.",
+    "alchemistIngredients": [
+      "10^{9}\\,\\text{Гц}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{ГГц}",
+        "name": "Гігагерц",
+        "unit": "ГГц"
+      }
+    ],
+    "intuition": "1 ГГц дорівнює 10 у степені 9 одиниць Гц.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-11",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Мегагерц в одиницях СІ",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{МГц} = 10^{6}\\,\\text{Гц}",
+    "lhs": "1\\,\\text{МГц}",
+    "rhsTokens": [
+      "10^{6}\\,\\text{Гц}"
+    ],
+    "wrongLatex": "1\\,\\text{МГц} = 10^{7}\\,\\text{Гц}",
+    "errorHint": "Префікс у скороченні МГц означає множник 10 у степені 6.",
+    "detectiveClue": "Переведіть 1 МГц в одиницю Гц.",
+    "alchemistIngredients": [
+      "10^{6}\\,\\text{Гц}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{МГц}",
+        "name": "Мегагерц",
+        "unit": "МГц"
+      }
+    ],
+    "intuition": "1 МГц дорівнює 10 у степені 6 одиниць Гц.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-12",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Гектопаскаль в одиницях СІ",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{гПа} = 10^{2}\\,\\text{Па}",
+    "lhs": "1\\,\\text{гПа}",
+    "rhsTokens": [
+      "10^{2}\\,\\text{Па}"
+    ],
+    "wrongLatex": "1\\,\\text{гПа} = 10^{3}\\,\\text{Па}",
+    "errorHint": "Префікс у скороченні гПа означає множник 10 у степені 2.",
+    "detectiveClue": "Переведіть 1 гПа в одиницю Па.",
+    "alchemistIngredients": [
+      "10^{2}\\,\\text{Па}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{гПа}",
+        "name": "Гектопаскаль",
+        "unit": "гПа"
+      }
+    ],
+    "intuition": "1 гПа дорівнює 10 у степені 2 одиниць Па.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-13",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Декаметр в одиницях СІ",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{дам} = 10^{1}\\,\\text{м}",
+    "lhs": "1\\,\\text{дам}",
+    "rhsTokens": [
+      "10^{1}\\,\\text{м}"
+    ],
+    "wrongLatex": "1\\,\\text{дам} = 10^{2}\\,\\text{м}",
+    "errorHint": "Префікс у скороченні дам означає множник 10 у степені 1.",
+    "detectiveClue": "Переведіть 1 дам в одиницю м.",
+    "alchemistIngredients": [
+      "10^{1}\\,\\text{м}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{дам}",
+        "name": "Декаметр",
+        "unit": "дам"
+      }
+    ],
+    "intuition": "1 дам дорівнює 10 у степені 1 одиниць м.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-14",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Дециметр в одиницях СІ",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{дм} = 10^{-1}\\,\\text{м}",
+    "lhs": "1\\,\\text{дм}",
+    "rhsTokens": [
+      "10^{-1}\\,\\text{м}"
+    ],
+    "wrongLatex": "1\\,\\text{дм} = 10^{0}\\,\\text{м}",
+    "errorHint": "Префікс у скороченні дм означає множник 10 у степені -1.",
+    "detectiveClue": "Переведіть 1 дм в одиницю м.",
+    "alchemistIngredients": [
+      "10^{-1}\\,\\text{м}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{дм}",
+        "name": "Дециметр",
+        "unit": "дм"
+      }
+    ],
+    "intuition": "1 дм дорівнює 10 у степені -1 одиниць м.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-15",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Сантиметр в одиницях СІ",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{см} = 10^{-2}\\,\\text{м}",
+    "lhs": "1\\,\\text{см}",
+    "rhsTokens": [
+      "10^{-2}\\,\\text{м}"
+    ],
+    "wrongLatex": "1\\,\\text{см} = 10^{-1}\\,\\text{м}",
+    "errorHint": "Префікс у скороченні см означає множник 10 у степені -2.",
+    "detectiveClue": "Переведіть 1 см в одиницю м.",
+    "alchemistIngredients": [
+      "10^{-2}\\,\\text{м}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{см}",
+        "name": "Сантиметр",
+        "unit": "см"
+      }
+    ],
+    "intuition": "1 см дорівнює 10 у степені -2 одиниць м.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-16",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Нанометр в одиницях СІ",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{нм} = 10^{-9}\\,\\text{м}",
+    "lhs": "1\\,\\text{нм}",
+    "rhsTokens": [
+      "10^{-9}\\,\\text{м}"
+    ],
+    "wrongLatex": "1\\,\\text{нм} = 10^{-8}\\,\\text{м}",
+    "errorHint": "Префікс у скороченні нм означає множник 10 у степені -9.",
+    "detectiveClue": "Переведіть 1 нм в одиницю м.",
+    "alchemistIngredients": [
+      "10^{-9}\\,\\text{м}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{нм}",
+        "name": "Нанометр",
+        "unit": "нм"
+      }
+    ],
+    "intuition": "1 нм дорівнює 10 у степені -9 одиниць м.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-17",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Пікофарад в одиницях СІ",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{пФ} = 10^{-12}\\,\\text{Ф}",
+    "lhs": "1\\,\\text{пФ}",
+    "rhsTokens": [
+      "10^{-12}\\,\\text{Ф}"
+    ],
+    "wrongLatex": "1\\,\\text{пФ} = 10^{-11}\\,\\text{Ф}",
+    "errorHint": "Префікс у скороченні пФ означає множник 10 у степені -12.",
+    "detectiveClue": "Переведіть 1 пФ в одиницю Ф.",
+    "alchemistIngredients": [
+      "10^{-12}\\,\\text{Ф}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{пФ}",
+        "name": "Пікофарад",
+        "unit": "пФ"
+      }
+    ],
+    "intuition": "1 пФ дорівнює 10 у степені -12 одиниць Ф.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-18",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Фемтосекунда в одиницях СІ",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{фс} = 10^{-15}\\,\\text{с}",
+    "lhs": "1\\,\\text{фс}",
+    "rhsTokens": [
+      "10^{-15}\\,\\text{с}"
+    ],
+    "wrongLatex": "1\\,\\text{фс} = 10^{-14}\\,\\text{с}",
+    "errorHint": "Префікс у скороченні фс означає множник 10 у степені -15.",
+    "detectiveClue": "Переведіть 1 фс в одиницю с.",
+    "alchemistIngredients": [
+      "10^{-15}\\,\\text{с}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{фс}",
+        "name": "Фемтосекунда",
+        "unit": "фс"
+      }
+    ],
+    "intuition": "1 фс дорівнює 10 у степені -15 одиниць с.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-kin-19",
+    "subject": "physics",
+    "topicId": "phy-kin",
+    "title": "Швидкість рівномірного руху по колу",
+    "grade": 7,
+    "difficulty": 1.1,
+    "latex": "v = \\frac{2\\pi R}{T}",
+    "lhs": "v",
+    "rhsTokens": [
+      "\\frac{2\\pi R}{T}"
+    ],
+    "wrongLatex": "v = \\frac{2\\pi R}{T}+1\\,\\text{м/с}",
+    "errorHint": "За один період проходиться довжина кола; зайвий доданок 1 м/с змінює швидкість.",
+    "detectiveClue": "Знайдіть модуль швидкості тіла, що рівномірно проходить коло радіуса R за період T.",
+    "alchemistIngredients": [
+      "\\frac{2\\pi R}{T}"
+    ],
+    "variables": [
+      {
+        "symbol": "v",
+        "name": "Модуль швидкості",
+        "unit": "м/с"
+      },
+      {
+        "symbol": "R",
+        "name": "Радіус кола",
+        "unit": "м"
+      },
+      {
+        "symbol": "T",
+        "name": "Період обертання",
+        "unit": "с"
+      }
+    ],
+    "intuition": "Шлях за один оберт дорівнює 2πR, а час цього оберту — T. Наприклад, R = 1 м і T = 2 с дають v = π м/с.",
+    "sources": [
+      "mon-physics-7-9",
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "R>0,\\;T>0,\\;\\text{рівномірний рух по колу}"
+    },
+    "answerFamily": "kin.uniform-circle.speed"
+  },
+  {
+    "id": "p-dyn-10",
+    "subject": "physics",
+    "topicId": "phy-dyn",
+    "title": "Друга космічна швидкість",
+    "grade": 10,
+    "difficulty": 1.6,
+    "latex": "v_2 = \\sqrt{\\frac{2GM}{R}} = \\sqrt{2gR}",
+    "lhs": "v_2",
+    "rhsTokens": [
+      "\\sqrt{2gR}"
+    ],
+    "wrongLatex": "v_2 = \\sqrt{gR}",
+    "errorHint": "√(gR) — швидкість колової орбіти на тій самій відстані; швидкість звільнення більша у √2 разів.",
+    "detectiveClue": "Мінімальна швидкість виходу з гравітаційного поля ізольованого сферичного тіла без опору.",
+    "alchemistIngredients": [
+      "\\sqrt{2gR}"
+    ],
+    "variables": [
+      {
+        "symbol": "v_2",
+        "name": "Друга космічна швидкість",
+        "unit": "м/с"
+      },
+      {
+        "symbol": "G",
+        "name": "Гравітаційна стала",
+        "unit": "Н·м²/кг²"
+      },
+      {
+        "symbol": "M",
+        "name": "Маса центрального тіла",
+        "unit": "кг"
+      },
+      {
+        "symbol": "R",
+        "name": "Відстань від центра до точки старту",
+        "unit": "м"
+      },
+      {
+        "symbol": "g",
+        "name": "Модуль прискорення тяжіння в точці старту",
+        "unit": "м/с²"
+      }
+    ],
+    "intuition": "На межі звільнення повна механічна енергія дорівнює нулю: mv₂²/2 − GMm/R = 0. Для Землі поблизу поверхні отримують приблизно 11,2 км/с без урахування атмосфери й обертання.",
+    "sources": [
+      "mon-physics-10-11",
+      "openstax-orbits"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "R>0,\\;M>0,\\;g=GM/R^2,\\;\\text{на поверхні чи поза тілом},\\;\\text{сферична симетрія},\\;\\text{без опору і сторонніх полів}"
+    }
+  },
+  {
+    "id": "p-dyn-11",
+    "subject": "physics",
+    "topicId": "phy-dyn",
+    "title": "Межа сили тертя спокою",
+    "grade": 10,
+    "difficulty": 1.4,
+    "latex": "F_{\\text{сп}} \\le \\mu_{\\text{с}}N",
+    "lhs": "F_{\\text{сп}}",
+    "rhsTokens": [
+      "\\mu_{\\text{с}}N"
+    ],
+    "wrongLatex": "F_{\\text{сп}} > \\mu_{\\text{с}}N",
+    "errorHint": "Сила тертя спокою пристосовується до дії інших сил від нуля до граничного значення μсN; перевищити його в цій моделі вона не може.",
+    "detectiveClue": "Модуль сили тертя спокою до початку ковзання.",
+    "alchemistIngredients": [
+      "\\mu_{\\text{с}}N"
+    ],
+    "variables": [
+      {
+        "symbol": "F_{\\text{сп}}",
+        "name": "Модуль сили тертя спокою",
+        "unit": "Н"
+      },
+      {
+        "symbol": "\\mu_{\\text{с}}",
+        "name": "Коефіцієнт тертя спокою",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "N",
+        "name": "Модуль нормальної реакції опори",
+        "unit": "Н"
+      }
+    ],
+    "intuition": "Якщо вздовж поверхні немає інших сил, тертя спокою може дорівнювати нулю. Рівність Fсп = μсN настає на межі ковзання, а не в кожному стані спокою.",
+    "sources": [
+      "mon-physics-10-11",
+      "openstax-friction"
+    ],
+    "relation": {
+      "kind": "inequality",
+      "connector": "\\le",
+      "conditions": "F_{\\text{сп}}\\ge0,\\;\\mu_{\\text{с}}\\ge0,\\;N\\ge0,\\;\\text{модель сухого тертя}"
+    }
+  },
+  {
+    "id": "p-dyn-12",
+    "subject": "physics",
+    "topicId": "phy-dyn",
+    "title": "Вага тіла без вертикального прискорення",
+    "grade": 7,
+    "difficulty": 1.2,
+    "latex": "P = mg",
+    "lhs": "P",
+    "rhsTokens": [
+      "m",
+      "g"
+    ],
+    "wrongLatex": "P = mg+1\\,\\text{Н}",
+    "errorHint": "За зазначених умов модуль ваги дорівнює mg; додатковий 1 Н не входить до формули.",
+    "detectiveClue": "Модуль ваги тіла на горизонтальній опорі без вертикального прискорення.",
+    "alchemistIngredients": [
+      "m",
+      "g"
+    ],
+    "variables": [
+      {
+        "symbol": "P",
+        "name": "Модуль сили, з якою тіло діє на опору",
+        "unit": "Н"
+      },
+      {
+        "symbol": "m",
+        "name": "Маса тіла",
+        "unit": "кг"
+      },
+      {
+        "symbol": "g",
+        "name": "Модуль прискорення вільного падіння",
+        "unit": "м/с²"
+      }
+    ],
+    "intuition": "Вага — сила дії тіла на опору. За відсутності інших вертикальних сил та вертикального прискорення її модуль дорівнює mg; сила тяжіння прикладена до самого тіла.",
+    "sources": [
+      "mon-physics-7-9",
+      "openstax-elevator"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "m>0,\\;g>0,\\;a_y=0,\\;\\text{горизонтальна опора},\\;\\text{інші вертикальні сили відсутні}"
+    },
+    "answerFamily": "apparent-weight"
+  },
+  {
+    "id": "p-dyn-13",
+    "subject": "physics",
+    "topicId": "phy-dyn",
+    "title": "Рівнодійна співнапрямлених сил",
+    "grade": 7,
+    "difficulty": 1.1,
+    "latex": "F_{\\text{рез}} = F_1+F_2",
+    "lhs": "F_{\\text{рез}}",
+    "rhsTokens": [
+      "F_1+F_2"
+    ],
+    "wrongLatex": "F_{\\text{рез}} = F_1+F_2+1\\,\\text{Н}",
+    "errorHint": "Для вказаних напрямів сил рівнодійну визначає наведена формула; додатковий 1 Н зайвий.",
+    "detectiveClue": "Дві сили напрямлені вздовж однієї прямої в один бік.",
+    "alchemistIngredients": [
+      "F_1+F_2"
+    ],
+    "variables": [
+      {
+        "symbol": "F_{\\text{рез}}",
+        "name": "Модуль рівнодійної",
+        "unit": "Н"
+      },
+      {
+        "symbol": "F_1,F_2",
+        "name": "Модулі сил, прикладених до одного тіла",
+        "unit": "Н"
+      }
+    ],
+    "intuition": "Дві сили напрямлені вздовж однієї прямої в один бік. Сили 3 Н і 2 Н дають рівнодійну 5 Н у тому самому напрямі.",
+    "sources": [
+      "mon-physics-7-9",
+      "nmt-physics-syllabus"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "F_1,F_2\\ge0,\\;\\text{сили діють на одне тіло в одному напрямі}"
+    },
+    "answerFamily": "force-resultant"
+  },
+  {
+    "id": "p-dyn-14",
+    "subject": "physics",
+    "topicId": "phy-dyn",
+    "title": "Рівнодійна протилежних сил",
+    "grade": 7,
+    "difficulty": 1.1,
+    "latex": "F_{\\text{рез}} = F_1-F_2",
+    "lhs": "F_{\\text{рез}}",
+    "rhsTokens": [
+      "F_1-F_2"
+    ],
+    "wrongLatex": "F_{\\text{рез}} = F_1-F_2+1\\,\\text{Н}",
+    "errorHint": "Для вказаних напрямів сил рівнодійну визначає наведена формула; додатковий 1 Н зайвий.",
+    "detectiveClue": "Дві сили діють уздовж однієї прямої у протилежних напрямах; перша не менша за другу.",
+    "alchemistIngredients": [
+      "F_1-F_2"
+    ],
+    "variables": [
+      {
+        "symbol": "F_{\\text{рез}}",
+        "name": "Модуль рівнодійної",
+        "unit": "Н"
+      },
+      {
+        "symbol": "F_1,F_2",
+        "name": "Модулі сил, прикладених до одного тіла",
+        "unit": "Н"
+      }
+    ],
+    "intuition": "Дві сили діють уздовж однієї прямої у протилежних напрямах; перша не менша за другу. Сили 3 Н і 2 Н дають 1 Н у напрямі більшої сили; рівні протилежні сили дають нуль.",
+    "sources": [
+      "mon-physics-7-9",
+      "nmt-physics-syllabus"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "F_1\\ge F_2\\ge0,\\;\\text{сили діють на одне тіло в протилежних напрямах}"
+    },
+    "answerFamily": "force-resultant"
   }
 ]

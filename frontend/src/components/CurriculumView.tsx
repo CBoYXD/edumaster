@@ -14,11 +14,14 @@ import {
 } from 'lucide-react';
 import { TOPICS, ALL_TOPIC_IDS } from '../data/topics';
 import { ALL_FORMULAS } from '../data/formulas';
+import sources from '../data/formulas/sources.json';
+import physicsConcepts from '../data/formulas/physics-concepts.json';
 import type { FormulaItem, SessionType, SrsMap, Subject, WorldMode } from '../types/curriculum';
 import { getTopicMastery } from '../engine/srs';
 import { MasteryMeter } from './MasteryMeter';
-import { FitFormula } from './FitFormula';
-import { MathFormula } from './MathFormula';
+import { FitFormula, fitInlineSegments } from './FitFormula';
+import { MathConditions, MathFormula } from './MathFormula';
+import { referenceFormulaLayout } from './referenceFormulaLayout';
 import { Modal } from './Modal';
 
 function pluralFormulas(n: number): string {
@@ -28,6 +31,143 @@ function pluralFormulas(n: number): string {
   if (last === 1) return 'формула';
   if (last >= 2 && last <= 4) return 'формули';
   return 'формул';
+}
+
+function FormulaConditions({ formula }: { formula: FormulaItem }) {
+  if (!formula.relation?.conditions) return null;
+  return (
+    <div key={formula.id} ref={fitInlineSegments} className="my-2 text-xs text-stone-600">
+      Умови: <MathConditions latex={formula.relation.conditions} />
+    </div>
+  );
+}
+
+function FormulaSources({ formula }: { formula: Pick<FormulaItem, 'sources'> }) {
+  const references = (formula.sources ?? [])
+    .map((id) => sources.sources.find((source) => source.id === id))
+    .filter((source) => source !== undefined);
+  if (!references.length) return null;
+  return (
+    <div className="mt-2 text-xs text-stone-600">
+      Джерела:{' '}
+      {references.map((source, index) => (
+        <React.Fragment key={source.id}>
+          {index > 0 && ', '}
+          {source.url ? (
+            <a className="underline" href={source.url} target="_blank" rel="noreferrer">
+              {source.title}
+              {source.status === 'unverified' && ' (не перевірено)'}
+              {source.status === 'partial' && ' (частково перевірено)'}
+            </a>
+          ) : (
+            <span>{source.title}</span>
+          )}
+        </React.Fragment>
+      ))}
+    </div>
+  );
+}
+
+function LensSignDiagram() {
+  return (
+    <figure className="my-3">
+      <svg viewBox="0 0 300 120" role="img" aria-label="Предмет і два альтернативні положення зображення відносно тонкої лінзи" className="h-auto w-full">
+        <line x1="10" y1="65" x2="290" y2="65" stroke="currentColor" />
+        <line x1="150" y1="15" x2="150" y2="110" stroke="currentColor" strokeWidth="2" />
+        <line x1="45" y1="65" x2="45" y2="30" stroke="currentColor" strokeWidth="2" />
+        <path d="M40 37 L45 30 L50 37" fill="none" stroke="currentColor" strokeWidth="2" />
+        <line x1="100" y1="65" x2="100" y2="37" stroke="currentColor" strokeWidth="2" strokeDasharray="4 3" />
+        <path d="M95 44 L100 37 L105 44" fill="none" stroke="currentColor" strokeWidth="2" />
+        <line x1="245" y1="65" x2="245" y2="100" stroke="currentColor" strokeWidth="2" />
+        <path d="M240 93 L245 100 L250 93" fill="none" stroke="currentColor" strokeWidth="2" />
+        <text x="40" y="20" fontSize="14">1</text>
+        <text x="95" y="27" fontSize="14">2</text>
+        <text x="155" y="23" fontSize="14">3</text>
+        <text x="240" y="55" fontSize="14">4</text>
+      </svg>
+      <figcaption className="text-xs leading-relaxed text-stone-700">
+        1 — предмет (d &gt; 0); 2 — уявне зображення (f &lt; 0); 3 — лінза; 4 — дійсне зображення (f &gt; 0). Зображення 2 і 4 — альтернативні випадки.
+      </figcaption>
+    </figure>
+  );
+}
+
+export function MotionGraphExample() {
+  return (
+    <figure className="my-3">
+      <svg viewBox="0 0 300 180" role="img" aria-label="Графік швидкості: від 2 до 6 метрів за секунду за 2 секунди" className="h-auto w-full">
+        <path d="M45 150 H270 M45 150 V25" fill="none" stroke="currentColor" />
+        <path d="M45 150 L45 115 L250 45 L250 150 Z" fill="#d1fae5" />
+        <path d="M45 115 L250 45" fill="none" stroke="#047857" strokeWidth="3" />
+        <path d="M45 115 H250 M45 45 H250 M250 45 V150" fill="none" stroke="#78716c" strokeDasharray="4 4" />
+        <circle cx="45" cy="115" r="3" fill="#047857" />
+        <circle cx="250" cy="45" r="3" fill="#047857" />
+        <text x="14" y="119" fontSize="12">2</text><text x="14" y="49" fontSize="12">6</text>
+        <text x="42" y="166" fontSize="12">0</text><text x="246" y="166" fontSize="12">2</text>
+        <text x="45" y="16" fontSize="12">v, м/с</text><text x="255" y="176" fontSize="12">t, с</text>
+      </svg>
+      <figcaption className="text-xs leading-relaxed text-stone-700">Площа зафарбованої трапеції — переміщення; нахил прямої — прискорення.</figcaption>
+    </figure>
+  );
+}
+
+export function GasGraphExample() {
+  const points = Array.from({ length: 17 }, (_, i) => {
+    const x = 112.5 + i * 9;
+    return `${x},${150 - 5400 / (x - 45)}`;
+  }).join(' ');
+  return (
+    <figure className="my-3">
+      <svg viewBox="0 0 300 180" role="img" aria-label="Ізотерма ідеального газу: 200 кілопаскалів при 0,5 літра і 100 кілопаскалів при 1 літрі" className="h-auto w-full">
+        <path d="M45 150 H270 M45 150 V25" fill="none" stroke="currentColor" />
+        <polyline points={points} fill="none" stroke="#047857" strokeWidth="3" />
+        <path d="M45 70 H112.5 V150 M45 110 H180 V150" fill="none" stroke="#78716c" strokeDasharray="4 4" />
+        <circle cx="112.5" cy="70" r="3" fill="#047857" /><circle cx="180" cy="110" r="3" fill="#047857" />
+        <text x="9" y="74" fontSize="12">200</text><text x="9" y="114" fontSize="12">100</text>
+        <text x="102" y="166" fontSize="12">0,5</text><text x="177" y="166" fontSize="12">1</text>
+        <text x="45" y="16" fontSize="12">p, кПа</text><text x="250" y="176" fontSize="12">V, л</text>
+      </svg>
+      <figcaption className="text-xs leading-relaxed text-stone-700">На обох позначених точках pV = 100 кПа·л; температура і кількість газу сталі.</figcaption>
+    </figure>
+  );
+}
+
+export function LensRayExample() {
+  return (
+    <figure className="my-3">
+      <svg viewBox="0 0 300 150" role="img" aria-label="Збиральна лінза: промені від предмета на відстані 30 сантиметрів перетинаються на відстані 15 сантиметрів" className="h-auto w-full">
+        <line x1="10" y1="75" x2="290" y2="75" stroke="currentColor" />
+        <line x1="150" y1="10" x2="150" y2="140" stroke="currentColor" strokeWidth="2" />
+        <path d="M60 75 V35 M55 42 L60 35 L65 42" fill="none" stroke="currentColor" strokeWidth="2" />
+        <path d="M195 75 V95 M190 88 L195 95 L200 88" fill="none" stroke="currentColor" strokeWidth="2" />
+        <path d="M60 35 H150 L210 115 M60 35 L210 101.67" fill="none" stroke="#047857" strokeWidth="2" />
+        <circle cx="120" cy="75" r="3" fill="currentColor" /><circle cx="180" cy="75" r="3" fill="currentColor" />
+        <text x="113" y="94" fontSize="12">F</text><text x="176" y="66" fontSize="12">F</text>
+      </svg>
+      <figcaption className="text-xs leading-relaxed text-stone-700">Предмет ліворуч на 30 см; F = 10 см. Промені перетинаються на 15 см праворуч: зображення дійсне та перевернуте.</figcaption>
+    </figure>
+  );
+}
+
+export function searchFormulas(
+  formulas: FormulaItem[],
+  query: string,
+  subject: 'all' | Subject,
+  grade: number | 'all',
+): FormulaItem[] {
+  const q = query.trim().toLowerCase();
+  return formulas.filter((f) => {
+    if (subject !== 'all' && f.subject !== subject) return false;
+    if (grade !== 'all' && f.grade !== grade) return false;
+    return (
+      f.title.toLowerCase().includes(q) ||
+      f.topicTitle.toLowerCase().includes(q) ||
+      f.intuition.toLowerCase().includes(q) ||
+      f.variables.some(
+        (v) => v.name.toLowerCase().includes(q) || v.symbol.toLowerCase().includes(q),
+      )
+    );
+  });
 }
 
 interface CurriculumViewProps {
@@ -40,7 +180,7 @@ interface CurriculumViewProps {
 }
 
 const PRESETS: Array<{ label: string; topicIds: string[] }> = [
-  { label: 'Повний курс (280)', topicIds: [] },
+  { label: `Повний курс (${ALL_FORMULAS.length})`, topicIds: [] },
   {
     label: 'Уся математика',
     topicIds: TOPICS.filter((t) => t.subject === 'math').map((t) => t.id),
@@ -59,11 +199,30 @@ const PRESETS: Array<{ label: string; topicIds: string[] }> = [
   },
   {
     label: 'Планіметрія + Стереометрія',
-    topicIds: ['geo-tri', 'geo-quad', 'geo-circ', 'geo-vec', 'geo-stereo-poly', 'geo-stereo-round'],
+    topicIds: [
+      'geo-angles',
+      'geo-tri',
+      'geo-quad',
+      'geo-circ',
+      'geo-transf',
+      'geo-vec',
+      'geo-space',
+      'geo-stereo-poly',
+      'geo-stereo-round',
+    ],
   },
   {
     label: 'Алгебра 7–9 кл.',
-    topicIds: ['alg-fsu', 'alg-powers', 'alg-quad', 'alg-prog'],
+    topicIds: [
+      'alg-num',
+      'alg-fsu',
+      'alg-powers',
+      'alg-linear',
+      'alg-quad',
+      'alg-rat',
+      'alg-func',
+      'alg-prog',
+    ],
   },
 ];
 
@@ -80,6 +239,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
   const [openTopicId, setOpenTopicId] = useState<string | null>(null);
   const [flashcardIndex, setFlashcardIndex] = useState<number | null>(null);
   const [flashcardFlipped, setFlashcardFlipped] = useState(false);
+  const [conceptsOpen, setConceptsOpen] = useState(false);
 
   const selectedSet = useMemo(() => new Set(selectedTopicIds), [selectedTopicIds]);
 
@@ -95,16 +255,8 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
   const searchResults = useMemo(() => {
     const q = search.trim().toLowerCase();
     if (!q) return null;
-    return ALL_FORMULAS.filter(
-      (f) =>
-        f.title.toLowerCase().includes(q) ||
-        f.topicTitle.toLowerCase().includes(q) ||
-        f.intuition.toLowerCase().includes(q) ||
-        f.variables.some(
-          (v) => v.name.toLowerCase().includes(q) || v.symbol.toLowerCase().includes(q),
-        ),
-    );
-  }, [search]);
+    return searchFormulas(ALL_FORMULAS, q, subjectFilter, gradeFilter);
+  }, [search, subjectFilter, gradeFilter]);
 
   const filteredTopics = useMemo(() => {
     return TOPICS.filter((t) => {
@@ -145,6 +297,10 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
   }, [openTopicId, formulasByTopic, gradeFilter]);
 
   const openTopic = openTopicId ? TOPICS.find((t) => t.id === openTopicId) : null;
+  const openConcepts = physicsConcepts.filter(
+    (concept) => concept.topicId === openTopicId &&
+      (gradeFilter === 'all' || concept.grades.includes(gradeFilter)),
+  );
 
   const activeSelectionCount =
     selectedTopicIds.length === 0
@@ -299,9 +455,11 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                       <span className="font-mono text-xs font-bold">{mastery}%</span>
                     </div>
                     <div className="ui-formula ui-formula-wrap my-3 px-3 py-3 text-center text-lg">
-                      <FitFormula latex={f.latex} displayMode />
+                      <FitFormula latex={f.latex} visualLatex={referenceFormulaLayout(f)} displayMode />
                     </div>
+                    <FormulaConditions formula={f} />
                     <p className="text-[13px] leading-relaxed text-ink-2">{f.intuition}</p>
+                    <FormulaSources formula={f} />
                     <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 border-t border-hair pt-2 text-xs text-ink-2">
                       {f.variables.map((v, idx) => (
                         <span key={idx} className="inline-flex items-baseline gap-1">
@@ -395,6 +553,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                               setOpenTopicId(topic.id);
                               setFlashcardIndex(null);
                               setFlashcardFlipped(false);
+                              setConceptsOpen(false);
                             }}
                             className="ui-link"
                           >
@@ -449,8 +608,8 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                aria-pressed={flashcardIndex === null}
-                onClick={() => setFlashcardIndex(null)}
+                aria-pressed={flashcardIndex === null && !conceptsOpen}
+                onClick={() => { setFlashcardIndex(null); setConceptsOpen(false); }}
                 className="ui-choice"
               >
                 Усі формули ({openTopicFormulas.length})
@@ -461,12 +620,18 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                 onClick={() => {
                   setFlashcardIndex(0);
                   setFlashcardFlipped(false);
+                  setConceptsOpen(false);
                 }}
                 className="ui-choice"
               >
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 Флешкартки SRS
               </button>
+              {openConcepts.length > 0 && (
+                <button type="button" aria-pressed={conceptsOpen} className="ui-choice" onClick={() => { setFlashcardIndex(null); setConceptsOpen(true); }}>
+                  Пояснення ({openConcepts.length})
+                </button>
+              )}
             </div>
             <button
               type="button"
@@ -482,7 +647,21 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
           </div>
 
           <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
-            {flashcardIndex !== null && openTopicFormulas[flashcardIndex] ? (
+            {conceptsOpen ? (
+              <div className="space-y-4">
+                {openConcepts.map((concept) => (
+                  <article key={concept.id} className="ui-card p-4">
+                    <h3 className="text-sm font-bold">{concept.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed">{concept.body}</p>
+                    {'diagram' in concept && concept.diagram === 'lens-signs' && <LensSignDiagram />}
+                    {'diagram' in concept && concept.diagram === 'motion-graph' && <MotionGraphExample />}
+                    {'diagram' in concept && concept.diagram === 'gas-graph' && <GasGraphExample />}
+                    {'diagram' in concept && concept.diagram === 'lens-ray-example' && <LensRayExample />}
+                    <FormulaSources formula={concept} />
+                  </article>
+                ))}
+              </div>
+            ) : flashcardIndex !== null && openTopicFormulas[flashcardIndex] ? (
               /* Interactive Flashcard Mode */
               (() => {
                 const card = openTopicFormulas[flashcardIndex];
@@ -505,6 +684,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                           <span className="ui-label">Згадайте формулу</span>
                           <h3 className="ui-heading mt-3 text-2xl">{card.title}</h3>
                           <p className="mt-3 text-sm text-ink-2">{card.detectiveClue}</p>
+                          <FormulaConditions formula={card} />
                           <span className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-bold text-accent">
                             <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
                             Натисніть, щоб перевернути картку
@@ -514,8 +694,9 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                         <>
                           <span className="ui-label normal-case">{card.title}</span>
                           <div className="ui-formula ui-formula-wrap my-4 w-full px-3 py-3 text-xl sm:text-2xl">
-                            <FitFormula latex={card.latex} displayMode />
+                            <FitFormula latex={card.latex} visualLatex={referenceFormulaLayout(card)} displayMode />
                           </div>
+                          <FormulaConditions formula={card} />
                           <p className="text-sm leading-relaxed">{card.intuition}</p>
                           <div className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-ink-2">
                             {card.variables.map((v, i) => (
@@ -533,6 +714,8 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                         </>
                       )}
                     </button>
+
+                    {flashcardFlipped && <FormulaSources formula={card} />}
 
                     <div className="mt-4 grid grid-cols-2 gap-3">
                       <button
@@ -580,11 +763,13 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                         <span className="font-mono text-xs font-bold">{mastery}%</span>
                       </div>
 
-                      <div className="ui-formula ui-formula-wrap my-3 px-3 py-3 text-center text-base">
-                        <FitFormula latex={f.latex} displayMode />
+                      <div className="ui-formula ui-formula-wrap my-3 px-3 py-3 text-center text-lg">
+                        <FitFormula latex={f.latex} visualLatex={referenceFormulaLayout(f)} displayMode />
                       </div>
 
+                      <FormulaConditions formula={f} />
                       <p className="text-[13px] leading-relaxed text-ink-2">{f.intuition}</p>
+                      <FormulaSources formula={f} />
 
                       <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 border-t border-hair pt-2 text-xs text-ink-2">
                         {f.variables.map((v, i) => (

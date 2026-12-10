@@ -1,6 +1,7 @@
 [
   {
     "id": "m-tri-1",
+    "sources": ["nmt-ref-sheet", "mon-geo-7-9"],
     "subject": "math",
     "topicId": "geo-tri",
     "title": "Периметр і півпериметр трикутника",
@@ -22,6 +23,8 @@
   },
   {
     "id": "m-tri-2",
+    "sources": ["nmt-ref-sheet", "mon-geo-7-9"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{прямокутний трикутник},\\; c \\text{ — гіпотенуза}"},
     "subject": "math",
     "topicId": "geo-tri",
     "title": "Теорема Піфагора",
@@ -42,6 +45,7 @@
   },
   {
     "id": "m-tri-3",
+    "sources": ["nmt-ref-sheet", "mon-geo-7-9"],
     "subject": "math",
     "topicId": "geo-tri",
     "title": "Площа трикутника через основу й висоту",
@@ -69,6 +73,8 @@
   },
   {
     "id": "m-tri-4",
+    "sources": ["nmt-ref-sheet", "mon-geo-7-9"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "a, b \\text{ — катети прямокутного трикутника}"},
     "subject": "math",
     "topicId": "geo-tri",
     "title": "Площа прямокутного трикутника",
@@ -88,6 +94,10 @@
   },
   {
     "id": "m-tri-5",
+    "sources": [
+      "nmt-ref-sheet",
+      "mon-geo-7-9"
+    ],
     "subject": "math",
     "topicId": "geo-tri",
     "title": "Площа трикутника через дві сторони та кут між ними",
@@ -95,23 +105,47 @@
     "difficulty": 1.2,
     "latex": "S = \\frac{1}{2} a b \\sin\\gamma",
     "lhs": "S",
-    "rhsTokens": ["\\frac{1}{2}", "a", "b", "\\sin\\gamma"],
-    "wrongLatex": "S = \\frac{1}{2} a b \\cos\\gamma",
-    "errorHint": "Висота виражається через синус кута γ (h = b sin γ), а не косинус.",
-    "detectiveClue": "Відомі дві сторони трикутника та кут строго між ними.",
-    "alchemistIngredients": ["\\frac{1}{2}", "a", "b", "\\sin\\gamma"],
-    "variables": [
-      { "symbol": "a, b", "name": "Дві сторони", "unit": "м" },
-      { "symbol": "\\gamma", "name": "Кут між сторонами a і b", "unit": "° / рад" }
+    "rhsTokens": [
+      "\\frac{1}{2}",
+      "a",
+      "b",
+      "\\sin\\gamma"
     ],
-    "intuition": "Підставте висоту h = b · sin γ у базову формулу S = ½ · a · h."
+    "wrongLatex": "S = \\frac{1}{2}ab\\sin\\gamma+ab",
+    "errorHint": "Площа дорівнює половині добутку двох сторін на синус кута між ними; доданок ab зайвий.",
+    "detectiveClue": "Відомі дві сторони трикутника та кут строго між ними.",
+    "alchemistIngredients": [
+      "\\frac{1}{2}",
+      "a",
+      "b",
+      "\\sin\\gamma"
+    ],
+    "variables": [
+      {
+        "symbol": "a, b",
+        "name": "Дві сторони",
+        "unit": "м"
+      },
+      {
+        "symbol": "\\gamma",
+        "name": "Кут між сторонами a і b",
+        "unit": "° / рад"
+      }
+    ],
+    "intuition": "Підставте висоту h = b · sin γ у базову формулу S = ½ · a · h.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a>0,\\;b>0,\\;0<\\gamma<\\pi"
+    }
   },
   {
     "id": "m-tri-6",
+    "sources": ["nmt-ref-sheet", "mon-geo-7-9"],
     "subject": "math",
     "topicId": "geo-tri",
     "title": "Формула Герона",
-    "grade": 8,
+    "grade": 9,
     "difficulty": 1.5,
     "latex": "S = \\sqrt{p(p - a)(p - b)(p - c)}",
     "lhs": "S",
@@ -128,10 +162,11 @@
   },
   {
     "id": "m-tri-7",
+    "sources": ["mon-geo-7-9", "derived", "mathworld-triangle-area"],
     "subject": "math",
     "topicId": "geo-tri",
     "title": "Площа трикутника через радіус вписаного кола",
-    "grade": 8,
+    "grade": 9,
     "difficulty": 1.3,
     "latex": "S = p \\cdot r",
     "lhs": "S",
@@ -148,6 +183,7 @@
   },
   {
     "id": "m-tri-8",
+    "sources": ["mon-geo-7-9", "derived", "mathworld-triangle-area"],
     "subject": "math",
     "topicId": "geo-tri",
     "title": "Площа трикутника через радіус описаного кола",
@@ -168,6 +204,8 @@
   },
   {
     "id": "m-tri-9",
+    "sources": ["mon-geo-7-9", "derived", "mathworld-equilateral"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{правильний трикутник зі стороною } a"},
     "subject": "math",
     "topicId": "geo-tri",
     "title": "Площа й висота рівностороннього трикутника",
@@ -185,6 +223,8 @@
   },
   {
     "id": "m-tri-10",
+    "sources": ["mon-geo-7-9", "derived", "mathworld-equilateral"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{правильний трикутник зі стороною } a"},
     "subject": "math",
     "topicId": "geo-tri",
     "title": "Радіуси описаного й вписаного кіл правильного трикутника",
@@ -205,6 +245,9 @@
   },
   {
     "id": "m-tri-11",
+    "answerFamily": "geometry.right_triangle.hypotenuse_halves",
+    "sources": ["mon-geo-7-9", "derived", "mathworld-right-triangle"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{прямокутний трикутник},\\; c \\text{ — гіпотенуза}"},
     "subject": "math",
     "topicId": "geo-tri",
     "title": "Радіуси описаного й вписаного кіл прямокутного трикутника",
@@ -225,6 +268,10 @@
   },
   {
     "id": "m-tri-12",
+    "sources": [
+      "nmt-ref-sheet",
+      "mon-geo-7-9"
+    ],
     "subject": "math",
     "topicId": "geo-tri",
     "title": "Теорема косинусів",
@@ -232,19 +279,41 @@
     "difficulty": 1.4,
     "latex": "c^2 = a^2 + b^2 - 2ab\\cos\\gamma",
     "lhs": "c^2",
-    "rhsTokens": ["a^2 + b^2", "-", "2ab\\cos\\gamma"],
-    "wrongLatex": "c^2 = a^2 + b^2 + 2ab\\cos\\gamma",
-    "errorHint": "Перед 2ab cos γ стоїть мінус (для гострого кута третя сторона коротша за гіпотенузу).",
-    "detectiveClue": "Узагальнення теореми Піфагора для довільного трикутника.",
-    "alchemistIngredients": ["a^2 + b^2", "-2ab", "\\cos\\gamma"],
-    "variables": [
-      { "symbol": "c", "name": "Сторона навпроти кута γ", "unit": "м" },
-      { "symbol": "\\gamma", "name": "Кут між сторонами a і b", "unit": "° / рад" }
+    "rhsTokens": [
+      "a^2 + b^2",
+      "-",
+      "2ab\\cos\\gamma"
     ],
-    "intuition": "При γ = 90° косинус дорівнює нулю і залишається теорема Піфагора."
+    "wrongLatex": "c^2 = a^2+b^2-2ab\\cos\\gamma+ab",
+    "errorHint": "За теоремою косинусів додаткового доданка ab немає.",
+    "detectiveClue": "Узагальнення теореми Піфагора для довільного трикутника.",
+    "alchemistIngredients": [
+      "a^2 + b^2",
+      "-2ab",
+      "\\cos\\gamma"
+    ],
+    "variables": [
+      {
+        "symbol": "c",
+        "name": "Сторона навпроти кута γ",
+        "unit": "м"
+      },
+      {
+        "symbol": "\\gamma",
+        "name": "Кут між сторонами a і b",
+        "unit": "° / рад"
+      }
+    ],
+    "intuition": "При γ = 90° косинус дорівнює нулю і залишається теорема Піфагора.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a>0,\\;b>0,\\;0<\\gamma<\\pi"
+    }
   },
   {
     "id": "m-tri-13",
+    "sources": ["nmt-ref-sheet", "mon-geo-7-9"],
     "subject": "math",
     "topicId": "geo-tri",
     "title": "Розширена теорема синусів",
@@ -266,6 +335,8 @@
   },
   {
     "id": "m-tri-14",
+    "sources": ["mon-geo-7-9", "derived", "amsi-similarity"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{прямокутний трикутник},\\; h_c \\text{ — висота до гіпотенузи}"},
     "subject": "math",
     "topicId": "geo-tri",
     "title": "Метричні співвідношення в прямокутному трикутнику",
@@ -286,6 +357,8 @@
   },
   {
     "id": "m-tri-15",
+    "sources": ["mon-geo-7-9", "derived", "euclid-angle-bisector"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "a_1 \\text{ — відрізок біля сторони } a,\\; b_1 \\text{ — біля сторони } b"},
     "subject": "math",
     "topicId": "geo-tri",
     "title": "Властивість бісектриси трикутника",
@@ -306,6 +379,7 @@
   },
   {
     "id": "m-tri-16",
+    "sources": ["mon-geo-7-9", "derived", "mathworld-median"],
     "subject": "math",
     "topicId": "geo-tri",
     "title": "Довжина медіани трикутника",
@@ -325,32 +399,56 @@
   },
   {
     "id": "m-tri-17",
+    "sources": [
+      "mon-geo-7-9",
+      "derived",
+      "amsi-similarity"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "k>0,\\;\\text{подібні фігури, коефіцієнт }k"
+    },
     "subject": "math",
     "topicId": "geo-tri",
     "title": "Відношення периметрів і площ подібних фігур",
-    "grade": 8,
+    "grade": 9,
     "difficulty": 1.2,
     "latex": "\\frac{P_1}{P_2} = k, \\quad \\frac{S_1}{S_2} = k^2",
     "lhs": "\\frac{S_1}{S_2}",
-    "rhsTokens": ["k^2"],
-    "wrongLatex": "\\frac{S_1}{S_2} = k",
-    "errorHint": "Площі подібних фігур відносяться як КВАДРАТ коефіцієнта подібності k²!",
+    "rhsTokens": [
+      "k^2"
+    ],
+    "wrongLatex": "\\frac{S_1}{S_2} = k^2+k",
+    "errorHint": "Відношення площ дорівнює k²; додаткове k додатне.",
     "detectiveClue": "Як зміниться площа трикутника, якщо всі його сторони збільшити у k разів?",
-    "alchemistIngredients": ["k^2"],
+    "alchemistIngredients": [
+      "k^2"
+    ],
     "proportionality": {
       "variableLatex": "k",
       "changeLabel": "збільшити всі сторони в 3 рази",
       "correctOutcome": "площа збільшиться в 9 разів",
-      "distractors": ["площа збільшиться в 3 рази", "площа збільшиться в 6 разів", "площа збільшиться в 27 разів"],
+      "distractors": [
+        "площа збільшиться в 3 рази",
+        "площа збільшиться в 6 разів",
+        "площа збільшиться в 27 разів"
+      ],
       "explanation": "Площа масштабується як k²: 3² = 9."
     },
     "variables": [
-      { "symbol": "k", "name": "Коефіцієнт подібності", "unit": "безрозм." }
+      {
+        "symbol": "k",
+        "name": "Коефіцієнт подібності",
+        "unit": "безрозм."
+      }
     ],
     "intuition": "Лінійні розміри (периметр, висота, медіана) ростуть у k разів, площі — у k² разів."
   },
   {
     "id": "m-quad-g1",
+    "sources": ["mon-geo-7-9", "derived", "nmt-ref-sheet"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{прямокутник зі сторонами } a, b"},
     "subject": "math",
     "topicId": "geo-quad",
     "title": "Периметр і площа прямокутника",
@@ -370,6 +468,8 @@
   },
   {
     "id": "m-quad-g2",
+    "sources": ["mon-geo-7-9", "derived", "mathworld-regular-polygon", "nmt-ref-sheet"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{квадрат зі стороною } a"},
     "subject": "math",
     "topicId": "geo-quad",
     "title": "Периметр, діагональ і площа квадрата",
@@ -390,6 +490,8 @@
   },
   {
     "id": "m-quad-g3",
+    "sources": ["nmt-ref-sheet", "mon-geo-7-9"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{паралелограм},\\; \\alpha \\text{ — кут між сторонами } a, b"},
     "subject": "math",
     "topicId": "geo-quad",
     "title": "Площа паралелограма (через висоту та через кут)",
@@ -410,6 +512,8 @@
   },
   {
     "id": "m-quad-g4",
+    "sources": ["mon-geo-7-9", "derived", "mathworld-parallelogram-law"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{паралелограм}"},
     "subject": "math",
     "topicId": "geo-quad",
     "title": "Зв’язок діагоналей і сторін паралелограма",
@@ -430,6 +534,8 @@
   },
   {
     "id": "m-quad-g5",
+    "sources": ["nmt-ref-sheet", "mon-geo-7-9"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{ромб зі стороною } a,\\; \\alpha \\text{ — кут ромба}"},
     "subject": "math",
     "topicId": "geo-quad",
     "title": "Периметр і площа ромба",
@@ -450,6 +556,8 @@
   },
   {
     "id": "m-quad-g6",
+    "sources": ["nmt-ref-sheet", "mon-geo-7-9"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{трапеція з основами } a, b \\text{ і висотою } h"},
     "subject": "math",
     "topicId": "geo-quad",
     "title": "Середня лінія та площа трапеції",
@@ -471,6 +579,8 @@
   },
   {
     "id": "m-quad-g7",
+    "sources": ["mon-geo-7-9", "derived", "cambridge-quadrilateral-area"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{опуклий чотирикутник},\\; \\varphi \\text{ — кут між діагоналями}"},
     "subject": "math",
     "topicId": "geo-quad",
     "title": "Площа довільного опуклого чотирикутника",
@@ -491,25 +601,48 @@
   },
   {
     "id": "m-quad-g8",
+    "sources": [
+      "mon-geo-7-9",
+      "derived",
+      "mathworld-tangential"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a,b,c,d>0,\\;\\text{чотирикутник описаний навколо кола}"
+    },
     "subject": "math",
     "topicId": "geo-quad",
-    "title": "Властивості вписаного й описаного чотирикутників",
+    "title": "Описаний чотирикутник",
     "grade": 8,
     "difficulty": 1.3,
-    "latex": "\\angle A + \\angle C = 180^\\circ, \\quad a + c = b + d",
+    "latex": "a + c = b + d",
     "lhs": "a + c",
-    "rhsTokens": ["b", "+", "d"],
-    "wrongLatex": "a \\cdot c = b \\cdot d",
-    "errorHint": "У чотирикутник можна вписати коло тоді й лише тоді, коли рівні СУМИ протилежних сторін: a + c = b + d.",
-    "detectiveClue": "Критерій існування вписаного й описаного кіл для чотирикутника.",
-    "alchemistIngredients": ["a + c", "b + d"],
-    "variables": [
-      { "symbol": "a, c; b, d", "name": "Пари протилежних сторін", "unit": "м" }
+    "rhsTokens": [
+      "b",
+      "+",
+      "d"
     ],
-    "intuition": "Вписаний у коло → суми протилежних кутів 180°; описаний навколо кола → суми протилежних сторін рівні."
+    "wrongLatex": "a+c = b+d+a",
+    "errorHint": "Для описаного чотирикутника суми протилежних сторін рівні; додатковий додатний доданок a зайвий.",
+    "detectiveClue": "Критерій існування вписаного й описаного кіл для чотирикутника.",
+    "alchemistIngredients": [
+      "a + c",
+      "b + d"
+    ],
+    "variables": [
+      {
+        "symbol": "a, c; b, d",
+        "name": "Пари протилежних сторін",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Описаний навколо кола чотирикутник: суми протилежних сторін рівні. Вписаність і рівність A + C = 180° — окрема картка m-quad-g12."
   },
   {
     "id": "m-quad-g9",
+    "sources": ["mon-geo-7-9", "derived", "mathworld-regular-polygon"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{опуклий }n\\text{-кутник},\\;n\\in\\mathbb{N},\\;n\\ge3"},
     "subject": "math",
     "topicId": "geo-quad",
     "title": "Сума внутрішніх кутів і число діагоналей n-кутника",
@@ -527,6 +660,8 @@
   },
   {
     "id": "m-quad-g10",
+    "sources": ["mon-geo-7-9", "derived", "mathworld-regular-polygon"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{правильний }n\\text{-кутник},\\;n\\in\\mathbb{N},\\;n\\ge3,\\;R>0"},
     "subject": "math",
     "topicId": "geo-quad",
     "title": "Внутрішній кут і сторона правильного n-кутника",
@@ -535,8 +670,8 @@
     "latex": "\\alpha_n = \\frac{180^\\circ(n - 2)}{n}, \\quad a_n = 2R\\sin\\frac{180^\\circ}{n}",
     "lhs": "a_n",
     "rhsTokens": ["2R", "\\sin\\frac{180^\\circ}{n}"],
-    "wrongLatex": "a_n = 2R\\cos\\frac{180^\\circ}{n}",
-    "errorHint": "Половина сторони a_n/2 лежить навпроти половини центрального кута 180°/n, тому використовується синус.",
+    "wrongLatex": "a_n = 2R\\sin\\frac{180^\\circ}{n}+R",
+    "errorHint": "Сторона дорівнює 2R sin(180°/n); додатковий радіус не додається.",
     "detectiveClue": "Зв’язок сторони правильного многокутника з радіусом описаного кола R.",
     "alchemistIngredients": ["2R", "\\sin(180^\\circ/n)"],
     "variables": [
@@ -547,6 +682,8 @@
   },
   {
     "id": "m-quad-g11",
+    "sources": ["mon-geo-7-9", "derived", "mathworld-regular-polygon"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{правильний шестикутник},\\;a>0"},
     "subject": "math",
     "topicId": "geo-quad",
     "title": "Площа й радіуси правильного шестикутника",
@@ -564,6 +701,7 @@
   },
   {
     "id": "m-circ-1",
+    "sources": ["nmt-ref-sheet", "mon-geo-7-9"],
     "subject": "math",
     "topicId": "geo-circ",
     "title": "Довжина кола",
@@ -585,6 +723,7 @@
   },
   {
     "id": "m-circ-2",
+    "sources": ["nmt-ref-sheet", "mon-geo-7-9"],
     "subject": "math",
     "topicId": "geo-circ",
     "title": "Площа круга",
@@ -612,6 +751,8 @@
   },
   {
     "id": "m-circ-3",
+    "sources": ["mon-geo-7-9", "derived", "mathworld-annulus"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "0\\le r<R"},
     "subject": "math",
     "topicId": "geo-circ",
     "title": "Площа кругового кільця",
@@ -620,8 +761,8 @@
     "latex": "S = \\pi(R^2 - r^2)",
     "lhs": "S",
     "rhsTokens": ["\\pi", "(R^2 - r^2)"],
-    "wrongLatex": "S = \\pi(R - r)^2",
-    "errorHint": "Віднімаються площі кругів πR² − πr², тобто різниця квадратів (R² − r²), а не квадрат різниці.",
+    "wrongLatex": "S = \\pi(R^2-r^2)+\\pi R^2",
+    "errorHint": "Площа кільця — різниця площ πR²−πr²; ще одну площу зовнішнього круга не додають.",
     "detectiveClue": "Площа між двома концентричними колами з радіусами R та r.",
     "alchemistIngredients": ["\\pi", "R^2 - r^2"],
     "variables": [
@@ -631,6 +772,7 @@
   },
   {
     "id": "m-circ-4",
+    "sources": ["mon-geo-7-9", "derived", "mathworld-sector"],
     "subject": "math",
     "topicId": "geo-circ",
     "title": "Довжина дуги кола (у градусах і радіанах)",
@@ -639,18 +781,20 @@
     "latex": "l = \\frac{\\pi R \\alpha^\\circ}{180^\\circ} = R \\cdot \\alpha_{\\text{рад}}",
     "lhs": "l",
     "rhsTokens": ["\\frac{\\pi R \\alpha^\\circ}{180^\\circ}"],
-    "wrongLatex": "l = \\frac{\\pi R \\alpha^\\circ}{360^\\circ}",
-    "errorHint": "2πR · α°/360° скорочується на 2, тому в знаменнику 180°, а не 360°.",
+    "wrongLatex": "l = R\\alpha_{\\text{рад}}+R",
+    "errorHint": "Довжина дуги l = Rα у радіанах; додатковий радіус не додають. За нульового кута довжина дуги нульова.",
     "detectiveClue": "Довжина дуги, що відповідає центральному куту α.",
     "alchemistIngredients": ["\\pi R", "\\alpha^\\circ", "180^\\circ"],
     "variables": [
       { "symbol": "l", "name": "Довжина дуги", "unit": "м" },
       { "symbol": "\\alpha", "name": "Центральний кут", "unit": "° / рад" }
     ],
-    "intuition": "У радіанах формула максимально проста: l = R · α."
+    "intuition": "У радіанах формула максимально проста: l = R · α.",
+    "relation": {"kind": "equality", "connector": "=", "conditions": "R>0,\\;0\\le\\alpha_{\\text{рад}}\\le2\\pi,\\;\\alpha^\\circ\\text{ і }\\alpha_{\\text{рад}}\\text{ — той самий кут}"}
   },
   {
     "id": "m-circ-5",
+    "sources": ["mon-geo-7-9", "derived", "mathworld-sector"],
     "subject": "math",
     "topicId": "geo-circ",
     "title": "Площа кругового сектора",
@@ -659,18 +803,21 @@
     "latex": "S_{\\text{сект}} = \\frac{\\pi R^2 \\alpha^\\circ}{360^\\circ} = \\frac{1}{2} R^2 \\alpha_{\\text{рад}}",
     "lhs": "S_{\\text{сект}}",
     "rhsTokens": ["\\frac{\\pi R^2 \\alpha^\\circ}{360^\\circ}"],
-    "wrongLatex": "S_{\\text{сект}} = \\frac{\\pi R^2 \\alpha^\\circ}{180^\\circ}",
-    "errorHint": "Частка від повного круга 360°, тому в знаменнику саме 360° (у радіанах — ½ R²α).",
+    "wrongLatex": "S_{\\text{сект}} = \\frac{1}{2}R^2\\alpha_{\\text{рад}}+R^2",
+    "errorHint": "Площа сектора дорівнює ½R²α у радіанах; додатковий R² не додають. За нульового кута площа нульова.",
     "detectiveClue": "Площа «шматочка піци» з радіусом R і центральним кутом α.",
     "alchemistIngredients": ["\\pi R^2", "\\alpha^\\circ", "360^\\circ"],
     "variables": [
       { "symbol": "R", "name": "Радіус круга", "unit": "м" },
       { "symbol": "\\alpha", "name": "Центральний кут", "unit": "° / рад" }
     ],
-    "intuition": "Також зручно рахувати як ½ · l · R (аналогія з трикутником)."
+    "intuition": "Також зручно рахувати як ½ · l · R (аналогія з трикутником).",
+    "relation": {"kind": "equality", "connector": "=", "conditions": "R>0,\\;0\\le\\alpha_{\\text{рад}}\\le2\\pi,\\;\\alpha^\\circ\\text{ і }\\alpha_{\\text{рад}}\\text{ — той самий кут}"}
   },
   {
     "id": "m-circ-6",
+    "sources": ["mon-geo-7-9", "derived", "mathworld-segment"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "R>0,\\;0\\le\\alpha\\le\\pi,\\;\\alpha\\text{ — кут у радіанах}"},
     "subject": "math",
     "topicId": "geo-circ",
     "title": "Площа кругового сегмента",
@@ -679,8 +826,8 @@
     "latex": "S_{\\text{сегм}} = \\frac{1}{2} R^2 (\\alpha_{\\text{рад}} - \\sin\\alpha)",
     "lhs": "S_{\\text{сегм}}",
     "rhsTokens": ["\\frac{1}{2} R^2", "(\\alpha_{\\text{рад}} - \\sin\\alpha)"],
-    "wrongLatex": "S_{\\text{сегм}} = \\frac{1}{2} R^2 (\\alpha_{\\text{рад}} + \\sin\\alpha)",
-    "errorHint": "Від площі сектора (½ R²α) ВІДНІМАЄТЬСЯ площа трикутника (½ R² sin α).",
+    "wrongLatex": "S_{\\text{сегм}} = \\frac{1}{2} R^2 (\\alpha_{\\text{рад}} - \\sin\\alpha)+R^2",
+    "errorHint": "Площа сегмента дорівнює ½R²(α−sin α), без додаткового R²; α беруть у радіанах.",
     "detectiveClue": "Площа частини круга, відтятої хордою при центральному куті α ≤ π.",
     "alchemistIngredients": ["\\frac{1}{2} R^2", "\\alpha - \\sin\\alpha"],
     "variables": [
@@ -691,6 +838,8 @@
   },
   {
     "id": "m-circ-7",
+    "sources": ["mon-geo-7-9", "derived", "amsi-circle"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\beta\\text{ — вписаний кут або кут дотичної й хорди},\\;\\smile AB\\text{ — міра відповідної дуги}"},
     "subject": "math",
     "topicId": "geo-circ",
     "title": "Вписаний кут і кут між дотичною та хордою",
@@ -711,6 +860,8 @@
   },
   {
     "id": "m-circ-8",
+    "sources": ["mon-geo-7-9", "derived", "amsi-circle"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{хорди }AB\\text{ і }CD\\text{ перетинаються в точці }E;\\;E\\text{ всередині кола}"},
     "subject": "math",
     "topicId": "geo-circ",
     "title": "Теорема про перетинні хорди",
@@ -731,6 +882,8 @@
   },
   {
     "id": "m-circ-9",
+    "sources": ["mon-geo-7-9", "derived", "amsi-circle"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "AK \\text{ — дотична},\\; B \\text{ — ближча до } A \\text{ точка перетину січної}"},
     "subject": "math",
     "topicId": "geo-circ",
     "title": "Теорема про дотичну і січну",
@@ -749,5 +902,703 @@
       { "symbol": "AC", "name": "Уся січна цілком", "unit": "м" }
     ],
     "intuition": "Квадрат дотичної дорівнює добутку всієї січної на її зовнішню частину."
+  },
+  {
+    "id": "m-ang-1",
+    "subject": "math",
+    "topicId": "geo-angles",
+    "title": "Суміжні кути",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "\\alpha + \\beta = 180^\\circ",
+    "lhs": "\\alpha + \\beta",
+    "rhsTokens": ["180^\\circ"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\alpha, \\beta \\text{ — суміжні кути}"},
+    "wrongLatex": "\\alpha + \\beta = 90^\\circ",
+    "errorHint": "Суміжні кути разом утворюють розгорнутий кут, тому їх сума 180°, а не 90°.",
+    "detectiveClue": "Сума суміжних кутів.",
+    "alchemistIngredients": ["180^\\circ"],
+    "variables": [
+      {"symbol": "α, β", "name": "Суміжні кути", "unit": "безрозм."}
+    ],
+    "intuition": "Два суміжні кути мають спільну сторону, а дві інші сторони лежать на одній прямій.",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-ang-2",
+    "subject": "math",
+    "topicId": "geo-angles",
+    "title": "Доповняльні кути",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "\\alpha + \\beta = 90^\\circ",
+    "lhs": "\\alpha + \\beta",
+    "rhsTokens": ["90^\\circ"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\alpha, \\beta \\text{ — доповняльні кути}"},
+    "wrongLatex": "\\alpha + \\beta = 180^\\circ",
+    "errorHint": "Доповняльні кути дають прямий кут у сумі, а не розгорнутий.",
+    "detectiveClue": "Сума доповняльних кутів.",
+    "alchemistIngredients": ["90^\\circ"],
+    "variables": [
+      {"symbol": "α, β", "name": "Доповняльні кути", "unit": "безрозм."}
+    ],
+    "intuition": "Гострий кут прямокутного трикутника доповнює другий гострий кут до 90°.",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-ang-3",
+    "subject": "math",
+    "topicId": "geo-angles",
+    "title": "Вертикальні кути",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "\\angle 1 = \\angle 3",
+    "lhs": "\\angle 1",
+    "rhsTokens": ["\\angle 3"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\angle 1, \\angle 3 \\text{ — вертикальні}"},
+    "wrongLatex": "\\angle 1 = 180^\\circ - \\angle 3",
+    "errorHint": "Вертикальні кути рівні; різниця 180° — для суміжних кутів, а не вертикальних.",
+    "detectiveClue": "Рівність вертикальних кутів.",
+    "alchemistIngredients": ["\\angle 3"],
+    "variables": [
+      {"symbol": "∠1, ∠3", "name": "Вертикальні кути", "unit": "безрозм."}
+    ],
+    "intuition": "Кути ∠1 і ∠3 лежать навпроти один одного в точці перетину прямих, тож вони рівні.",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-ang-4",
+    "subject": "math",
+    "topicId": "geo-angles",
+    "title": "Сума кутів трикутника",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "\\alpha + \\beta + \\gamma = 180^\\circ",
+    "lhs": "\\alpha + \\beta + \\gamma",
+    "rhsTokens": ["180^\\circ"],
+    "wrongLatex": "\\alpha + \\beta + \\gamma = 360^\\circ",
+    "errorHint": "Сума трьох кутів трикутника — 180°; 360° дає сума кутів чотирикутника.",
+    "detectiveClue": "Сума кутів довільного трикутника.",
+    "alchemistIngredients": ["180^\\circ"],
+    "variables": [
+      {"symbol": "α, β, γ", "name": "Кути трикутника", "unit": "безрозм."}
+    ],
+    "intuition": "Через вершину проводять пряму, паралельну протилежній стороні; накреслені кути збирають розгорнутий кут.",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-ang-5",
+    "subject": "math",
+    "topicId": "geo-angles",
+    "title": "Зовнішній кут трикутника",
+    "grade": 7,
+    "difficulty": 1.2,
+    "latex": "\\varphi_C = \\alpha + \\beta",
+    "lhs": "\\varphi_C",
+    "rhsTokens": ["\\alpha + \\beta"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\varphi_C \\text{ — зовнішній кут при вершині } C"},
+    "wrongLatex": "\\varphi_C = \\alpha + \\gamma",
+    "errorHint": "Зовнішній кут дорівнює сумі двох внутрішніх кутів, не суміжних із ним, а не сусіднього з ним.",
+    "detectiveClue": "Зовнішній кут трикутника і його віддалені внутрішні кути.",
+    "alchemistIngredients": ["\\alpha + \\beta"],
+    "variables": [
+      {"symbol": "φ_C", "name": "Зовнішній кут при вершині C", "unit": "безрозм."},
+      {"symbol": "α, β", "name": "Віддалені внутрішні кути", "unit": "безрозм."}
+    ],
+    "intuition": "φ_C = 180° − γ = α + β, бо α + β + γ = 180°.",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-ang-6",
+    "subject": "math",
+    "topicId": "geo-angles",
+    "title": "Відповідні кути при паралельних прямих",
+    "grade": 7,
+    "difficulty": 1.2,
+    "latex": "a \\parallel b \\Rightarrow \\angle 1 = \\angle 5",
+    "lhs": "a \\parallel b",
+    "rhsTokens": ["\\angle 1 = \\angle 5"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "a \\parallel b \\Rightarrow \\angle 1 + \\angle 5 = 180^\\circ",
+    "errorHint": "Відповідні кути рівні; сума 180° стосується внутрішніх односторонніх кутів.",
+    "detectiveClue": "Відповідні кути при січній до двох паралельних прямих.",
+    "alchemistIngredients": ["\\angle 1 = \\angle 5"],
+    "variables": [
+      {"symbol": "a, b", "name": "Паралельні прямі", "unit": "безрозм."},
+      {"symbol": "∠1, ∠5", "name": "Відповідні кути при січній", "unit": "безрозм."}
+    ],
+    "intuition": "Паралельний перенос першої прямої на другу суміщає відповідні кути.",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-ang-7",
+    "subject": "math",
+    "topicId": "geo-angles",
+    "title": "Внутрішні різносторонні кути",
+    "grade": 7,
+    "difficulty": 1.3,
+    "latex": "a \\parallel b \\Rightarrow \\alpha = \\beta",
+    "lhs": "a \\parallel b",
+    "rhsTokens": ["\\alpha = \\beta"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow", "conditions": "\\alpha, \\beta \\text{ — внутрішні різносторонні}"},
+    "wrongLatex": "a \\parallel b \\Rightarrow \\alpha + \\beta = 180^\\circ",
+    "errorHint": "Різносторонні кути рівні; сума 180° — для внутрішніх односторонніх.",
+    "detectiveClue": "Внутрішні різносторонні кути при січній до паралельних прямих.",
+    "alchemistIngredients": ["\\alpha = \\beta"],
+    "variables": [
+      {"symbol": "a, b", "name": "Паралельні прямі", "unit": "безрозм."},
+      {"symbol": "α, β", "name": "Внутрішні різносторонні кути", "unit": "безрозм."}
+    ],
+    "intuition": "Кути лежать з різних боків від січної всередині смуги між прямими, тож рівні.",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-ang-8",
+    "subject": "math",
+    "topicId": "geo-angles",
+    "title": "Внутрішні односторонні кути",
+    "grade": 7,
+    "difficulty": 1.3,
+    "latex": "a \\parallel b \\Rightarrow \\alpha + \\beta = 180^\\circ",
+    "lhs": "a \\parallel b",
+    "rhsTokens": ["\\alpha + \\beta = 180^\\circ"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow", "conditions": "\\alpha, \\beta \\text{ — внутрішні односторонні}"},
+    "wrongLatex": "a \\parallel b \\Rightarrow \\alpha = \\beta",
+    "errorHint": "Внутрішні односторонні кути в сумі дають 180°; рівність — для різносторонніх.",
+    "detectiveClue": "Внутрішні односторонні кути при січній до паралельних прямих.",
+    "alchemistIngredients": ["\\alpha + \\beta = 180^\\circ"],
+    "variables": [
+      {"symbol": "a, b", "name": "Паралельні прямі", "unit": "безрозм."},
+      {"symbol": "α, β", "name": "Внутрішні односторонні кути", "unit": "безрозм."}
+    ],
+    "intuition": "Кути лежать з одного боку від січної, тож разом утворюють розгорнутий кут.",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-tri-18",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Нерівність трикутника",
+    "grade": 7,
+    "difficulty": 1.2,
+    "latex": "c < a + b",
+    "lhs": "c",
+    "rhsTokens": ["a + b"],
+    "relation": {"kind": "inequality", "connector": "<", "conditions": "a, b, c \\text{ — сторони трикутника}"},
+    "wrongLatex": "c > a + b",
+    "errorHint": "Кожна сторона менша за суму двох інших; сторона, що дорівнює сумі, дає вироджений трикутник.",
+    "detectiveClue": "Нерівність трикутника для трьох сторін.",
+    "alchemistIngredients": ["a + b"],
+    "variables": [
+      {"symbol": "a, b, c", "name": "Сторони трикутника", "unit": "безрозм."}
+    ],
+    "intuition": "Найкоротший шлях між двома точками — відрізок, а не ламана через третю точку.",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-tri-19",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Рівність трикутників за трьома сторонами",
+    "grade": 7,
+    "difficulty": 1.2,
+    "latex": "a = a_1,\\; b = b_1,\\; c = c_1 \\Rightarrow \\triangle ABC \\cong \\triangle A_1B_1C_1",
+    "lhs": "a = a_1,\\; b = b_1,\\; c = c_1",
+    "rhsTokens": ["\\triangle ABC \\cong \\triangle A_1B_1C_1"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "a = a_1,\\; b = b_1,\\; \\alpha = \\alpha_1 \\Rightarrow \\triangle ABC \\cong \\triangle A_1B_1C_1",
+    "errorHint": "Рівність трьох сторін однозначно визначає трикутник з точністю до переміщення.",
+    "detectiveClue": "Перша ознака рівності трикутників.",
+    "alchemistIngredients": ["\\triangle ABC \\cong \\triangle A_1B_1C_1"],
+    "variables": [
+      {"symbol": "a, b, c", "name": "Сторони першого трикутника", "unit": "безрозм."},
+      {"symbol": "a_1, b_1, c_1", "name": "Сторони другого трикутника", "unit": "безрозм."}
+    ],
+    "intuition": "Три сторони фіксують трикутник: за ними однозначно будується кожна вершина.",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-tri-20",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Рівність трикутників за двома сторонами і кутом між ними",
+    "grade": 7,
+    "difficulty": 1.2,
+    "latex": "b = b_1,\\; c = c_1,\\; \\alpha = \\alpha_1 \\Rightarrow \\triangle ABC \\cong \\triangle A_1B_1C_1",
+    "lhs": "b = b_1,\\; c = c_1,\\; \\alpha = \\alpha_1",
+    "rhsTokens": ["\\triangle ABC \\cong \\triangle A_1B_1C_1"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "b = b_1,\\; c = c_1,\\; \\beta = \\beta_1 \\Rightarrow \\triangle ABC \\cong \\triangle A_1B_1C_1",
+    "errorHint": "Кут має бути між двома заданими сторонами; кут β не лежить між b і c.",
+    "detectiveClue": "Друга ознака рівності трикутників.",
+    "alchemistIngredients": ["\\triangle ABC \\cong \\triangle A_1B_1C_1"],
+    "variables": [
+      {"symbol": "b, c, α", "name": "Дві сторони і кут між ними", "unit": "безрозм."}
+    ],
+    "intuition": "Кут α між сторонами b і c однозначно визначає третю сторону і решту кутів.",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-tri-21",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Рівність трикутників за стороною і двома прилеглими кутами",
+    "grade": 7,
+    "difficulty": 1.2,
+    "latex": "c = c_1,\\; \\alpha = \\alpha_1,\\; \\beta = \\beta_1 \\Rightarrow \\triangle ABC \\cong \\triangle A_1B_1C_1",
+    "lhs": "c = c_1,\\; \\alpha = \\alpha_1,\\; \\beta = \\beta_1",
+    "rhsTokens": ["\\triangle ABC \\cong \\triangle A_1B_1C_1"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "\\alpha = \\alpha_1,\\; \\beta = \\beta_1 \\Rightarrow \\triangle ABC \\cong \\triangle A_1B_1C_1",
+    "errorHint": "Два кути без сторони не визначають розмір трикутника: потрібна хоча б одна сторона.",
+    "detectiveClue": "Третя ознака рівності трикутників.",
+    "alchemistIngredients": ["\\triangle ABC \\cong \\triangle A_1B_1C_1"],
+    "variables": [
+      {"symbol": "c, α, β", "name": "Сторона і два прилеглі кути", "unit": "безрозм."}
+    ],
+    "intuition": "Сторона c разом з прилеглими кутами α і β однозначно задають трикутник.",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-tri-22",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Подібність за двома кутами",
+    "grade": 8,
+    "difficulty": 1.2,
+    "latex": "\\alpha = \\alpha_1,\\; \\beta = \\beta_1 \\Rightarrow \\triangle ABC \\sim \\triangle A_1B_1C_1",
+    "lhs": "\\alpha = \\alpha_1,\\; \\beta = \\beta_1",
+    "rhsTokens": ["\\triangle ABC \\sim \\triangle A_1B_1C_1"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "\\alpha = \\alpha_1 \\Rightarrow \\triangle ABC \\sim \\triangle A_1B_1C_1",
+    "errorHint": "Одного спільного кута недостатньо: потрібні два рівні кути.",
+    "detectiveClue": "Ознака подібності трикутників за двома кутами.",
+    "alchemistIngredients": ["\\triangle ABC \\sim \\triangle A_1B_1C_1"],
+    "variables": [
+      {"symbol": "α, β", "name": "Два рівні кути", "unit": "безрозм."}
+    ],
+    "intuition": "Третій кут визначається з суми 180°, тож два кути задають форму трикутника.",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-tri-23",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Подібність за трьома пропорційними сторонами",
+    "grade": 8,
+    "difficulty": 1.3,
+    "latex": "\\frac{a}{a_1} = \\frac{b}{b_1} = \\frac{c}{c_1} \\Rightarrow \\triangle ABC \\sim \\triangle A_1B_1C_1",
+    "lhs": "\\frac{a}{a_1} = \\frac{b}{b_1} = \\frac{c}{c_1}",
+    "rhsTokens": ["\\triangle ABC \\sim \\triangle A_1B_1C_1"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "\\frac{a}{a_1} = \\frac{b}{b_1} = \\frac{c}{c_1} \\Rightarrow \\triangle ABC \\cong \\triangle A_1B_1C_1",
+    "errorHint": "Пропорційність сторін дає подібність, а не рівність: рівність вимагає коефіцієнта 1.",
+    "detectiveClue": "Ознака подібності трикутників за трьома сторонами.",
+    "alchemistIngredients": ["\\triangle ABC \\sim \\triangle A_1B_1C_1"],
+    "variables": [
+      {"symbol": "a, b, c", "name": "Сторони першого трикутника", "unit": "безрозм."},
+      {"symbol": "a_1, b_1, c_1", "name": "Сторони другого трикутника", "unit": "безрозм."}
+    ],
+    "intuition": "Сторони однакового трикутника, помножені на k, дають пропорційні відношення.",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-tri-24",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Рівнобедрений трикутник: кути при основі",
+    "grade": 7,
+    "difficulty": 1.1,
+    "latex": "CA = CB \\Rightarrow \\angle A = \\angle B",
+    "lhs": "CA = CB",
+    "rhsTokens": ["\\angle A = \\angle B"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "CA = CB \\Rightarrow \\angle A = \\angle C",
+    "errorHint": "Рівні кути лежать при основі AB, тобто проти рівних сторін; кут при вершині C інший.",
+    "detectiveClue": "Властивість кутів при основі рівнобедреного трикутника.",
+    "alchemistIngredients": ["\\angle A = \\angle B"],
+    "variables": [
+      {"symbol": "CA, CB", "name": "Бічні сторони", "unit": "безрозм."},
+      {"symbol": "∠A, ∠B", "name": "Кути при основі", "unit": "безрозм."}
+    ],
+    "intuition": "Симетрія відносно висоти з вершини C суміщає вершини A і B.",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-tri-25",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Рівнобедрений трикутник: висота, медіана і бісектриса",
+    "grade": 7,
+    "difficulty": 1.2,
+    "latex": "CA = CB \\Rightarrow h_C = m_C = l_C",
+    "lhs": "CA = CB",
+    "rhsTokens": ["h_C = m_C = l_C"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "CA = CB \\Rightarrow h_C = m_C \\ne l_C",
+    "errorHint": "У рівнобедреному трикутнику висота, медіана і бісектриса, проведені до основи, збігаються.",
+    "detectiveClue": "Збіг висоти, медіани і бісектриси до основи.",
+    "alchemistIngredients": ["h_C = m_C = l_C"],
+    "variables": [
+      {"symbol": "h_C, m_C, l_C", "name": "Висота, медіана, бісектриса з вершини C", "unit": "безрозм."}
+    ],
+    "intuition": "Вісь симетрії трикутника проходить через вершину C і середину основи.",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-tri-26",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Теорема Фалеса: пропорційні відрізки",
+    "grade": 8,
+    "difficulty": 1.4,
+    "latex": "MN \\parallel AB \\Rightarrow \\frac{CM}{MA} = \\frac{CN}{NB}",
+    "lhs": "MN \\parallel AB",
+    "rhsTokens": ["\\frac{CM}{MA} = \\frac{CN}{NB}"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "MN \\parallel AB \\Rightarrow \\frac{CM}{CA} = \\frac{CN}{NB}",
+    "errorHint": "Пропорційність стосується відрізків, відсічених на сторонах, а не відношень до всієї сторони.",
+    "detectiveClue": "Паралельна пряма ділить сторони пропорційно.",
+    "alchemistIngredients": ["\\frac{CM}{MA} = \\frac{CN}{NB}"],
+    "variables": [
+      {"symbol": "M, N", "name": "Точки на сторонах CA і CB", "unit": "безрозм."},
+      {"symbol": "MN, AB", "name": "Паралельні відрізки", "unit": "безрозм."}
+    ],
+    "intuition": "Відрізки CM і MA, CN і NB відсікаються паралельною прямою в одному відношенні.",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-tri-27",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Синус гострого кута прямокутного трикутника",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "\\sin\\alpha = \\frac{a}{c}",
+    "lhs": "\\sin\\alpha",
+    "rhsTokens": ["\\frac{a}{c}"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\alpha\\text{ — проти }a,\\;c\\text{ — гіпотенуза}"},
+    "wrongLatex": "\\sin\\alpha = \\frac{a}{c}+1",
+    "errorHint": "Синус — відношення протилежного катета до гіпотенузи; одиницю додавати не потрібно.",
+    "detectiveClue": "Синус кута в прямокутному трикутнику.",
+    "alchemistIngredients": ["\\frac{a}{c}"],
+    "variables": [
+      {"symbol": "α", "name": "Гострий кут", "unit": "безрозм."},
+      {"symbol": "a", "name": "Катет, протилежний α", "unit": "безрозм."},
+      {"symbol": "c", "name": "Гіпотенуза", "unit": "безрозм."}
+    ],
+    "intuition": "a — катет, протилежний α; c — гіпотенуза.",
+    "sources": ["nmt-ref-sheet", "nmt-scope-2026", "mon-geo-7-9"]
+  },
+  {
+    "id": "m-tri-28",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Косинус гострого кута прямокутного трикутника",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "\\cos\\alpha = \\frac{b}{c}",
+    "lhs": "\\cos\\alpha",
+    "rhsTokens": ["\\frac{b}{c}"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\alpha\\text{ — проти }a,\\;c\\text{ — гіпотенуза}"},
+    "wrongLatex": "\\cos\\alpha = \\frac{b}{c}+1",
+    "errorHint": "Косинус — відношення прилеглого катета до гіпотенузи; одиницю додавати не потрібно.",
+    "detectiveClue": "Косинус кута в прямокутному трикутнику.",
+    "alchemistIngredients": ["\\frac{b}{c}"],
+    "variables": [
+      {"symbol": "α", "name": "Гострий кут", "unit": "безрозм."},
+      {"symbol": "b", "name": "Катет, прилеглий до α", "unit": "безрозм."},
+      {"symbol": "c", "name": "Гіпотенуза", "unit": "безрозм."}
+    ],
+    "intuition": "b — катет, прилеглий до α; c — гіпотенуза.",
+    "sources": ["nmt-ref-sheet", "nmt-scope-2026", "mon-geo-7-9"]
+  },
+  {
+    "id": "m-tri-29",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Тангенс гострого кута прямокутного трикутника",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "\\tan\\alpha = \\frac{a}{b}",
+    "lhs": "\\tan\\alpha",
+    "rhsTokens": ["\\frac{a}{b}"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\alpha\\text{ — проти }a,\\;c\\text{ — гіпотенуза}"},
+    "wrongLatex": "\\tan\\alpha = \\frac{a}{b}+1",
+    "errorHint": "Тангенс — відношення протилежного катета до прилеглого; одиницю додавати не потрібно.",
+    "detectiveClue": "Тангенс кута в прямокутному трикутнику.",
+    "alchemistIngredients": ["\\frac{a}{b}"],
+    "variables": [
+      {"symbol": "α", "name": "Гострий кут", "unit": "безрозм."},
+      {"symbol": "a", "name": "Катет, протилежний α", "unit": "безрозм."},
+      {"symbol": "b", "name": "Катет, прилеглий до α", "unit": "безрозм."}
+    ],
+    "intuition": "a — протилежний катет, b — прилеглий: tg α = sin α / cos α.",
+    "sources": ["nmt-ref-sheet", "nmt-scope-2026", "mon-geo-7-9"]
+  },
+  {
+    "id": "m-tri-30",
+    "answerFamily": "geometry.right_triangle.hypotenuse_halves",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Медіана до гіпотенузи",
+    "grade": 8,
+    "difficulty": 1.2,
+    "latex": "m_c = \\frac{c}{2}",
+    "lhs": "m_c",
+    "rhsTokens": ["\\frac{c}{2}"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{прямокутний трикутник},\\; c \\text{ — гіпотенуза}"},
+    "wrongLatex": "m_c = c",
+    "errorHint": "Медіана, проведена до гіпотенузи, дорівнює половині гіпотенузи для прямокутного трикутника.",
+    "detectiveClue": "Медіана прямокутного трикутника до гіпотенузи.",
+    "alchemistIngredients": ["\\frac{c}{2}"],
+    "variables": [
+      {"symbol": "m_c", "name": "Медіана до гіпотенузи c", "unit": "безрозм."},
+      {"symbol": "c", "name": "Гіпотенуза", "unit": "безрозм."}
+    ],
+    "intuition": "Середина гіпотенузи — центр описаного кола, і відстань від нього до вершини дорівнює c/2.",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-quad-g12",
+    "subject": "math",
+    "topicId": "geo-quad",
+    "title": "Вписаний чотирикутник: протилежні кути",
+    "grade": 8,
+    "difficulty": 1.2,
+    "latex": "\\angle A + \\angle C = 180^\\circ",
+    "lhs": "\\angle A + \\angle C",
+    "rhsTokens": ["180^\\circ"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{чотирикутник вписаний у коло}"},
+    "wrongLatex": "\\angle A = \\angle C",
+    "errorHint": "У вписаному чотирикутнику протилежні кути в сумі дають 180°, а рівними вони бувають лише в окремих випадках.",
+    "detectiveClue": "Протилежні кути вписаного чотирикутника.",
+    "alchemistIngredients": ["180^\\circ"],
+    "variables": [
+      {"symbol": "∠A, ∠C", "name": "Протилежні кути", "unit": "безрозм."}
+    ],
+    "intuition": "Вписані кути, що спираються на одну дугу, а протилежні кути спираються на доповняльні дуги.",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-quad-g13",
+    "subject": "math",
+    "topicId": "geo-quad",
+    "title": "Периметр правильного n-кутника",
+    "grade": 9,
+    "difficulty": 1.3,
+    "latex": "P = n \\cdot a_n",
+    "lhs": "P",
+    "rhsTokens": ["n \\cdot a_n"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{правильний } n\\text{-кутник}"},
+    "wrongLatex": "P = (n - 1) \\cdot a_n",
+    "errorHint": "Правильний n-кутник має n рівних сторін, тому периметр — n · aₙ.",
+    "detectiveClue": "Периметр правильного многокутника.",
+    "alchemistIngredients": ["n \\cdot a_n"],
+    "variables": [
+      {"symbol": "P", "name": "Периметр", "unit": "безрозм."},
+      {"symbol": "n", "name": "Кількість сторін", "unit": "безрозм."},
+      {"symbol": "a_n", "name": "Сторона", "unit": "безрозм."}
+    ],
+    "intuition": "Усі сторони правильного многокутника рівні, тож периметр — кількість сторін, помножена на сторону.",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-quad-g14",
+    "subject": "math",
+    "topicId": "geo-quad",
+    "title": "Площа многокутника через периметр і вписане коло",
+    "grade": 9,
+    "difficulty": 1.5,
+    "latex": "S = \\frac{P \\cdot r}{2}",
+    "lhs": "S",
+    "rhsTokens": ["\\frac{P \\cdot r}{2}"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{многокутник описаний навколо кола радіуса } r"},
+    "wrongLatex": "S = P \\cdot r",
+    "errorHint": "Множник 1/2 обов’язковий: трикутники від центра до сторін мають основу сторону й висоту r.",
+    "detectiveClue": "Площа описаного навколо кола многокутника.",
+    "alchemistIngredients": ["\\frac{P \\cdot r}{2}"],
+    "variables": [
+      {"symbol": "S", "name": "Площа", "unit": "безрозм."},
+      {"symbol": "P", "name": "Периметр", "unit": "безрозм."},
+      {"symbol": "r", "name": "Радіус вписаного кола", "unit": "безрозм."}
+    ],
+    "intuition": "Сполучіть центр вписаного кола з вершинами: одержимо трикутники з висотою r, сума їх площ — P·r/2.",
+    "sources": ["nmt-ref-sheet", "nmt-scope-2026", "derived"]
+  },
+  {
+    "id": "m-circ-10",
+    "subject": "math",
+    "topicId": "geo-circ",
+    "title": "Дотична перпендикулярна до радіуса",
+    "grade": 7,
+    "difficulty": 1.2,
+    "latex": "l \\text{ — дотична в точці } A \\Rightarrow OA \\perp l",
+    "lhs": "l \\text{ — дотична в точці } A",
+    "rhsTokens": ["OA \\perp l"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "l \\text{ — дотична в точці } A \\Rightarrow OA \\parallel l",
+    "errorHint": "Дотична до кола перпендикулярна радіусу в точці дотику, а не паралельна йому.",
+    "detectiveClue": "Властивість дотичної до кола.",
+    "alchemistIngredients": ["OA \\perp l"],
+    "variables": [
+      {"symbol": "O", "name": "Центр кола", "unit": "безрозм."},
+      {"symbol": "A", "name": "Точка дотику", "unit": "безрозм."},
+      {"symbol": "l", "name": "Дотична пряма", "unit": "безрозм."}
+    ],
+    "intuition": "Найкоротша відстань від центра до прямої — перпендикуляр; для дотичної він дорівнює радіусу.",
+    "sources": ["nmt-ref-sheet", "nmt-scope-2026", "mon-geo-7-9"]
+  },
+  {
+    "id": "m-circ-11",
+    "subject": "math",
+    "topicId": "geo-circ",
+    "title": "Рівність відрізків дотичних із однієї точки",
+    "grade": 7,
+    "difficulty": 1.2,
+    "latex": "AB = AC",
+    "lhs": "AB",
+    "rhsTokens": ["AC"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "AB, AC \\text{ — дотичні з точки } A \\text{ до кола}"},
+    "wrongLatex": "AB = 2 \\cdot AC",
+    "errorHint": "Дві дотичні, проведені з однієї точки до кола, рівні між собою; подвоєння немає.",
+    "detectiveClue": "Відрізки дотичних із зовнішньої точки.",
+    "alchemistIngredients": ["AC"],
+    "variables": [
+      {"symbol": "A", "name": "Зовнішня точка", "unit": "безрозм."},
+      {"symbol": "B, C", "name": "Точки дотику", "unit": "безрозм."}
+    ],
+    "intuition": "Прямокутні трикутники з спільною гіпотенузою та рівними радіусами мають рівні катети-дотичні.",
+    "sources": ["nmt-ref-sheet", "nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-tr-1",
+    "subject": "math",
+    "topicId": "geo-transf",
+    "title": "Паралельне перенесення на координатній площині",
+    "grade": 9,
+    "difficulty": 1.1,
+    "latex": "T_{(a;\\,b)}(x; y) = (x + a; y + b)",
+    "lhs": "T_{(a;\\,b)}(x; y)",
+    "rhsTokens": ["(x + a; y + b)"],
+    "relation": {"kind": "equality", "connector": "="},
+    "wrongLatex": "T_{(a;\\,b)}(x; y) = (x - a; y + b)",
+    "errorHint": "Перенесення на вектор (a; b) додає a до x і b до y; знак залежить від напрямку вектора.",
+    "detectiveClue": "Координати точки після паралельного перенесення.",
+    "alchemistIngredients": ["(x + a; y + b)"],
+    "variables": [
+      {"symbol": "(a; b)", "name": "Вектор перенесення", "unit": "безрозм."},
+      {"symbol": "(x; y)", "name": "Початкова точка", "unit": "безрозм."}
+    ],
+    "intuition": "Кожна точка зміщується на той самий вектор (a; b), тому координати змінюються на сталі.",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-tr-2",
+    "subject": "math",
+    "topicId": "geo-transf",
+    "title": "Симетрія відносно осі Ox",
+    "grade": 9,
+    "difficulty": 1.0,
+    "latex": "s_{Ox}(x; y) = (x; -y)",
+    "lhs": "s_{Ox}(x; y)",
+    "rhsTokens": ["(x; -y)"],
+    "relation": {"kind": "equality", "connector": "="},
+    "wrongLatex": "s_{Ox}(x; y) = (-x; y)",
+    "errorHint": "Симетрія відносно осі x змінює знак y: вісь x залишається на місці.",
+    "detectiveClue": "Точка, симетрична відносно осі абсцис.",
+    "alchemistIngredients": ["(x; -y)"],
+    "variables": [
+      {"symbol": "(x; y)", "name": "Початкова точка", "unit": "безрозм."}
+    ],
+    "intuition": "Відрізок від точки до осі x перпендикулярний осі й відбивається з протилежного боку.",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-tr-3",
+    "subject": "math",
+    "topicId": "geo-transf",
+    "title": "Симетрія відносно осі Oy",
+    "grade": 9,
+    "difficulty": 1.0,
+    "latex": "s_{Oy}(x; y) = (-x; y)",
+    "lhs": "s_{Oy}(x; y)",
+    "rhsTokens": ["(-x; y)"],
+    "relation": {"kind": "equality", "connector": "="},
+    "wrongLatex": "s_{Oy}(x; y) = (x; -y)",
+    "errorHint": "Симетрія відносно осі y змінює знак x: вісь y залишається на місці.",
+    "detectiveClue": "Точка, симетрична відносно осі ординат.",
+    "alchemistIngredients": ["(-x; y)"],
+    "variables": [
+      {"symbol": "(x; y)", "name": "Початкова точка", "unit": "безрозм."}
+    ],
+    "intuition": "Аналогічно m-tr-2: відбивається горизонтальна координата.",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-tr-4",
+    "subject": "math",
+    "topicId": "geo-transf",
+    "title": "Центральна симетрія відносно початку",
+    "grade": 9,
+    "difficulty": 1.2,
+    "latex": "Z_{O}(x; y) = (-x; -y)",
+    "lhs": "Z_{O}(x; y)",
+    "rhsTokens": ["(-x; -y)"],
+    "relation": {"kind": "equality", "connector": "="},
+    "wrongLatex": "Z_{O}(x; y) = (-x; y)",
+    "errorHint": "Центральна симетрія змінює знаки обох координат: точка і її образ симетричні відносно початку.",
+    "detectiveClue": "Точка, симетрична відносно початку координат.",
+    "alchemistIngredients": ["(-x; -y)"],
+    "variables": [
+      {"symbol": "(x; y)", "name": "Початкова точка", "unit": "безрозм."},
+      {"symbol": "O", "name": "Центр симетрії", "unit": "безрозм."}
+    ],
+    "intuition": "Початок є серединою відрізка між точкою і її образом.",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-tr-5",
+    "subject": "math",
+    "topicId": "geo-transf",
+    "title": "Поворот на 90° проти годинникової стрілки",
+    "grade": 9,
+    "difficulty": 1.5,
+    "latex": "R_{O,\\,90^\\circ}(x; y) = (-y; x)",
+    "lhs": "R_{O,\\,90^\\circ}(x; y)",
+    "rhsTokens": ["(-y; x)"],
+    "relation": {"kind": "equality", "connector": "="},
+    "wrongLatex": "R_{O,\\,90^\\circ}(x; y) = (y; -x)",
+    "errorHint": "Поворот проти годинникової стрілки міняє місцями координати і змінює знак першої; за годинниковою — навпаки.",
+    "detectiveClue": "Координати точки після повороту на 90° навколо початку.",
+    "alchemistIngredients": ["(-y; x)"],
+    "variables": [
+      {"symbol": "(x; y)", "name": "Початкова точка", "unit": "безрозм."},
+      {"symbol": "O", "name": "Центр повороту", "unit": "безрозм."}
+    ],
+    "intuition": "Вектор (1; 0) повертається в (0; 1), тож (x; y) переходить у (−y; x).",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
+  },
+  {
+    "id": "m-tr-6",
+    "subject": "math",
+    "topicId": "geo-transf",
+    "title": "Гомотетія з центром у початку",
+    "grade": 9,
+    "difficulty": 1.4,
+    "latex": "H_{O,\\,k}(x; y) = (kx; ky)",
+    "lhs": "H_{O,\\,k}(x; y)",
+    "rhsTokens": ["(kx; ky)"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "k \\ne 0"},
+    "wrongLatex": "H_{O,\\,k}(x; y) = (x + k; y + k)",
+    "errorHint": "Гомотетія множить координати на k відносно центра; додавання k — це перенесення, а не гомотетія.",
+    "detectiveClue": "Образ точки при гомотетії з центром у початку.",
+    "alchemistIngredients": ["(kx; ky)"],
+    "variables": [
+      {"symbol": "k", "name": "Коефіцієнт гомотетії, k ≠ 0", "unit": "безрозм."},
+      {"symbol": "(x; y)", "name": "Початкова точка", "unit": "безрозм."}
+    ],
+    "intuition": "Промені з центра проходять через точку і її образ; відстані множаться на |k|.",
+    "sources": ["nmt-scope-2026", "mon-geo-7-9", "derived"]
   }
 ]

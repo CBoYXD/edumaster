@@ -1,0 +1,920 @@
+{
+  "status": "partial",
+  "source": "nmt-physics-syllabus",
+  "note": "Outcome-level inventory from the visually inspected syllabus. Open notes mark work not supplied by linked cards or explanations; this file does not claim that all skills or card correctness have been audited.",
+  "rows": [
+    {
+      "section": "Mechanics",
+      "pdfPages": [
+        2
+      ],
+      "outcome": "Reference frame, material point, trajectory, distance and displacement",
+      "cardIds": [
+        "p-kin-1",
+        "p-kin-10",
+        "p-kin-11"
+      ],
+      "conceptIds": [
+        "motion-frame"
+      ]
+    },
+    {
+      "section": "Mechanics",
+      "pdfPages": [
+        2
+      ],
+      "outcome": "Velocity addition and relative motion",
+      "cardIds": [
+        "p-ext-1"
+      ],
+      "conceptIds": [
+        "motion-frame"
+      ]
+    },
+    {
+      "section": "Mechanics",
+      "pdfPages": [
+        2
+      ],
+      "outcome": "Average and instantaneous velocity",
+      "cardIds": [
+        "p-kin-1",
+        "p-kin-10"
+      ],
+      "conceptIds": [
+        "motion-graphs",
+        "instantaneous-velocity-example"
+      ]
+    },
+    {
+      "section": "Mechanics",
+      "pdfPages": [
+        2,
+        3
+      ],
+      "outcome": "Uniform and uniformly accelerated motion, acceleration and graphs",
+      "cardIds": [
+        "p-kin-2",
+        "p-kin-3",
+        "p-kin-4",
+        "p-kin-5",
+        "p-kin-12",
+        "p-kin-13"
+      ],
+      "conceptIds": [
+        "motion-graphs",
+        "motion-graph-example",
+        "motion-reversal-example"
+      ]
+    },
+    {
+      "section": "Mechanics",
+      "pdfPages": [
+        3
+      ],
+      "outcome": "Uniform circular motion, period, frequency, angular speed and centripetal acceleration",
+      "cardIds": [
+        "p-kin-6",
+        "p-kin-7",
+        "p-kin-14",
+        "p-kin-15",
+        "p-kin-16"
+      ],
+      "conceptIds": []
+    },
+    {
+      "section": "Mechanics",
+      "pdfPages": [
+        3
+      ],
+      "outcome": "Newton laws, inertial frame, force addition and Galilean relativity",
+      "cardIds": [
+        "p-dyn-1",
+        "p-dyn-7",
+        "p-dyn-8",
+        "p-ext-1",
+        "p-dyn-13",
+        "p-dyn-14"
+      ],
+      "conceptIds": [
+        "forces",
+        "inertia-safety",
+        "force-directions-example"
+      ]
+    },
+    {
+      "section": "Mechanics",
+      "pdfPages": [
+        3
+      ],
+      "outcome": "Gravitation, free fall, weightlessness and artificial satellites",
+      "cardIds": [
+        "p-dyn-2",
+        "p-dyn-5",
+        "p-dyn-6",
+        "p-dyn-9",
+        "p-kin-8",
+        "p-ext-2",
+        "p-dyn-12"
+      ],
+      "conceptIds": [
+        "weight-weightlessness"
+      ]
+    },
+    {
+      "section": "Mechanics",
+      "pdfPages": [
+        3
+      ],
+      "outcome": "Elastic and friction forces, Hooke law",
+      "cardIds": [
+        "p-dyn-3",
+        "p-dyn-4"
+      ],
+      "conceptIds": []
+    },
+    {
+      "section": "Mechanics",
+      "pdfPages": [
+        3
+      ],
+      "outcome": "Moment of force and equilibrium types",
+      "cardIds": [
+        "p-stat-2",
+        "p-stat-6",
+        "p-stat-7"
+      ],
+      "conceptIds": [
+        "equilibrium-types"
+      ]
+    },
+    {
+      "section": "Mechanics",
+      "pdfPages": [
+        3
+      ],
+      "outcome": "Momentum conservation and reactive motion",
+      "cardIds": [
+        "p-cons-1",
+        "p-cons-9",
+        "p-cons-11",
+        "p-cons-12"
+      ],
+      "conceptIds": [
+        "energy",
+        "reactive-motion"
+      ]
+    },
+    {
+      "section": "Mechanics",
+      "pdfPages": [
+        3,
+        4
+      ],
+      "outcome": "Work, kinetic and potential energy, conservation, power and efficiency",
+      "cardIds": [
+        "p-cons-2",
+        "p-cons-3",
+        "p-cons-4",
+        "p-cons-5",
+        "p-cons-6",
+        "p-cons-7",
+        "p-cons-8",
+        "p-cons-10",
+        "p-ext-3",
+        "p-stat-11",
+        "p-stat-12"
+      ],
+      "conceptIds": [
+        "energy",
+        "simple-machines"
+      ]
+    },
+    {
+      "section": "Mechanics",
+      "pdfPages": [
+        4
+      ],
+      "outcome": "Pressure, Pascal law, atmospheric pressure, buoyancy and floating",
+      "cardIds": [
+        "p-stat-3",
+        "p-stat-4",
+        "p-stat-5",
+        "p-stat-8",
+        "p-stat-9",
+        "p-stat-10"
+      ],
+      "conceptIds": [
+        "buoyancy",
+        "measure-instruments"
+      ]
+    },
+    {
+      "section": "Mechanics",
+      "pdfPages": [
+        3,
+        4
+      ],
+      "outcome": "Devices and experiments: balance, dynamometer, stroboscope, barometer, manometer, pump, lever, communicating vessels, pulley, inclined plane, lock and hydraulic press",
+      "cardIds": [
+        "p-meas-1",
+        "p-stat-2",
+        "p-stat-5"
+      ],
+      "conceptIds": [
+        "measure-instruments",
+        "simple-machines",
+        "pressure-device-example",
+        "stroboscope-example",
+        "communicating-vessels-example",
+        "pulley-lever-example",
+        "suction-pump",
+        "measurement-uncertainty-example"
+      ],
+      "open": "Further experimental-data interpretation remains open."
+    },
+    {
+      "section": "Mechanics",
+      "pdfPages": [
+        2,
+        3,
+        4
+      ],
+      "outcome": "Graph analysis, combined calculations and experiment planning",
+      "cardIds": [],
+      "conceptIds": [
+        "motion-graphs",
+        "measure-instruments",
+        "motion-graph-example",
+        "motion-reversal-example"
+      ],
+      "open": "Additional experiment-planning and combined-problem exercises remain open."
+    },
+    {
+      "section": "Molecular physics and thermodynamics",
+      "pdfPages": [
+        4
+      ],
+      "outcome": "Molecular kinetic theory, molecule mass, Avogadro constant and root mean square speed",
+      "cardIds": [
+        "p-mkt-1",
+        "p-mkt-2",
+        "p-mkt-7",
+        "p-mkt-8",
+        "p-mkt-9",
+        "p-mkt-21"
+      ],
+      "conceptIds": [
+        "thermal-models"
+      ]
+    },
+    {
+      "section": "Molecular physics and thermodynamics",
+      "pdfPages": [
+        4
+      ],
+      "outcome": "Ideal gas, temperature, equation of state and isoprocesses",
+      "cardIds": [
+        "p-mkt-3",
+        "p-mkt-4",
+        "p-mkt-5",
+        "p-mkt-10",
+        "p-mkt-16",
+        "p-mkt-17",
+        "p-mkt-18"
+      ],
+      "conceptIds": [
+        "thermal-models",
+        "gas-graph-example",
+        "gas-isoprocess-examples"
+      ]
+    },
+    {
+      "section": "Molecular physics and thermodynamics",
+      "pdfPages": [
+        5
+      ],
+      "outcome": "Internal energy, heat, heat capacity, work and first law",
+      "cardIds": [
+        "p-th-1",
+        "p-th-3",
+        "p-th-4",
+        "p-th-10"
+      ],
+      "conceptIds": [
+        "heat-transfer"
+      ]
+    },
+    {
+      "section": "Molecular physics and thermodynamics",
+      "pdfPages": [
+        5
+      ],
+      "outcome": "First law for isoprocesses and adiabatic process",
+      "cardIds": [
+        "p-th-4",
+        "p-th-10",
+        "p-th-11",
+        "p-th-12"
+      ],
+      "conceptIds": [
+        "heat-transfer"
+      ]
+    },
+    {
+      "section": "Molecular physics and thermodynamics",
+      "pdfPages": [
+        5
+      ],
+      "outcome": "Irreversibility, heat engine, maximum efficiency and environmental consequences",
+      "cardIds": [
+        "p-th-5",
+        "p-th-14"
+      ],
+      "conceptIds": [
+        "heat-transfer",
+        "heat-engine"
+      ]
+    },
+    {
+      "section": "Molecular physics and thermodynamics",
+      "pdfPages": [
+        5,
+        6
+      ],
+      "outcome": "Evaporation, boiling, condensation, saturated vapour and humidity",
+      "cardIds": [
+        "p-mkt-6",
+        "p-mkt-11",
+        "p-th-8"
+      ],
+      "conceptIds": [
+        "thermal-models",
+        "dew-point"
+      ]
+    },
+    {
+      "section": "Molecular physics and thermodynamics",
+      "pdfPages": [
+        5,
+        6
+      ],
+      "outcome": "Melting, solidification, combustion and heat balance",
+      "cardIds": [
+        "p-th-2",
+        "p-th-6",
+        "p-th-7",
+        "p-th-8",
+        "p-th-9"
+      ],
+      "conceptIds": [
+        "heat-transfer"
+      ]
+    },
+    {
+      "section": "Molecular physics and thermodynamics",
+      "pdfPages": [
+        6
+      ],
+      "outcome": "Surface tension, wetting and capillary effects",
+      "cardIds": [
+        "p-mkt-12",
+        "p-mkt-13",
+        "p-mkt-20",
+        "p-mkt-22"
+      ],
+      "conceptIds": [
+        "solid-liquid"
+      ]
+    },
+    {
+      "section": "Molecular physics and thermodynamics",
+      "pdfPages": [
+        6
+      ],
+      "outcome": "Crystalline and amorphous solids, deformation and Young modulus",
+      "cardIds": [
+        "p-mkt-14",
+        "p-mkt-15",
+        "p-mkt-19"
+      ],
+      "conceptIds": [
+        "solid-liquid",
+        "crystal-anisotropy",
+        "elastic-graph-example",
+        "plasticity-graph"
+      ]
+    },
+    {
+      "section": "Molecular physics and thermodynamics",
+      "pdfPages": [
+        6,
+        7
+      ],
+      "outcome": "Isoprocess graphs, experiments, calorimeter, psychrometer and combined tasks",
+      "cardIds": [],
+      "conceptIds": [
+        "measure-instruments",
+        "gas-graph-example",
+        "gas-isoprocess-examples",
+        "psychrometer",
+        "calorimeter-planning-example"
+      ],
+      "open": "Calorimeter experiment-planning and combined-problem exercises remain open."
+    },
+    {
+      "section": "Electrodynamics",
+      "pdfPages": [
+        7
+      ],
+      "outcome": "Electric charge, conservation, Coulomb law, field and superposition",
+      "cardIds": [
+        "p-es-1",
+        "p-es-2",
+        "p-es-6",
+        "p-es-7",
+        "p-es-9",
+        "p-es-15",
+        "p-es-16"
+      ],
+      "conceptIds": [
+        "charge-field",
+        "electric-field-directions"
+      ]
+    },
+    {
+      "section": "Electrodynamics",
+      "pdfPages": [
+        7
+      ],
+      "outcome": "Conductors, dielectrics, work, potential and voltage",
+      "cardIds": [
+        "p-es-3",
+        "p-es-8",
+        "p-es-10",
+        "p-es-17",
+        "p-es-18",
+        "p-es-20"
+      ],
+      "conceptIds": [
+        "charge-field"
+      ]
+    },
+    {
+      "section": "Electrodynamics",
+      "pdfPages": [
+        8
+      ],
+      "outcome": "Capacitance, capacitor arrangements and stored energy",
+      "cardIds": [
+        "p-es-4",
+        "p-es-5",
+        "p-es-11",
+        "p-es-12",
+        "p-es-13",
+        "p-es-14",
+        "p-ext-4"
+      ],
+      "conceptIds": []
+    },
+    {
+      "section": "Electrodynamics",
+      "pdfPages": [
+        8
+      ],
+      "outcome": "Current, resistance, Ohm law, series and parallel connections",
+      "cardIds": [
+        "p-dc-1",
+        "p-dc-2",
+        "p-dc-4",
+        "p-dc-10",
+        "p-dc-11",
+        "p-dc-12",
+        "p-dc-13",
+        "p-dc-14"
+      ],
+      "conceptIds": [
+        "circuit-meters"
+      ]
+    },
+    {
+      "section": "Electrodynamics",
+      "pdfPages": [
+        8
+      ],
+      "outcome": "EMF, complete circuit, electrical work and Joule heating",
+      "cardIds": [
+        "p-dc-3",
+        "p-dc-5",
+        "p-dc-6",
+        "p-dc-7",
+        "p-dc-8",
+        "p-dc-9"
+      ],
+      "conceptIds": [
+        "circuit-meters"
+      ]
+    },
+    {
+      "section": "Electrodynamics",
+      "pdfPages": [
+        8,
+        9
+      ],
+      "outcome": "Current in metals and superconductivity",
+      "cardIds": [
+        "p-med-2"
+      ],
+      "conceptIds": [
+        "media-carriers",
+        "superconductivity"
+      ]
+    },
+    {
+      "section": "Electrodynamics",
+      "pdfPages": [
+        9
+      ],
+      "outcome": "Electrolytes and Faraday laws",
+      "cardIds": [
+        "p-med-3",
+        "p-med-4"
+      ],
+      "conceptIds": [
+        "media-carriers"
+      ]
+    },
+    {
+      "section": "Electrodynamics",
+      "pdfPages": [
+        9
+      ],
+      "outcome": "Gas discharge, plasma, current in vacuum and semiconductors",
+      "cardIds": [],
+      "conceptIds": [
+        "media-carriers",
+        "media-discharge",
+        "semiconductor-devices"
+      ]
+    },
+    {
+      "section": "Electrodynamics",
+      "pdfPages": [
+        9,
+        10
+      ],
+      "outcome": "Magnetic field, forces on conductor and charge",
+      "cardIds": [
+        "p-mag-1",
+        "p-mag-2",
+        "p-mag-8"
+      ],
+      "conceptIds": [
+        "magnetic-induction",
+        "magnetic-direction-example",
+        "field-direction-exercise",
+        "earth-magnetic-compass",
+        "wire-field-direction"
+      ],
+      "open": "Further conductor and field-direction diagrams remain open."
+    },
+    {
+      "section": "Electrodynamics",
+      "pdfPages": [
+        9,
+        10
+      ],
+      "outcome": "Magnetic material properties and ferromagnetism",
+      "cardIds": [],
+      "conceptIds": [
+        "magnetic-induction",
+        "magnetic-materials"
+      ]
+    },
+    {
+      "section": "Electrodynamics",
+      "pdfPages": [
+        9,
+        10
+      ],
+      "outcome": "Magnetic flux, induction, Lenz law, self-induction and magnetic energy",
+      "cardIds": [
+        "p-mag-3",
+        "p-mag-4",
+        "p-mag-5",
+        "p-mag-6",
+        "p-mag-7"
+      ],
+      "conceptIds": [
+        "magnetic-induction"
+      ]
+    },
+    {
+      "section": "Electrodynamics",
+      "pdfPages": [
+        9,
+        10,
+        11
+      ],
+      "outcome": "Field and diode graphs, instruments, combined problems and experiments",
+      "cardIds": [
+        "p-dc-15",
+        "p-dc-16"
+      ],
+      "conceptIds": [
+        "circuit-meters",
+        "diode-graph-example",
+        "circuit-measurement-example",
+        "field-direction-exercise"
+      ],
+      "open": "Field diagrams, apparatus, experiment planning and additional graph exercises remain open."
+    },
+    {
+      "section": "Oscillations, waves and optics",
+      "pdfPages": [
+        11
+      ],
+      "outcome": "Harmonic oscillation, phase, amplitude, period, frequency and pendulums",
+      "cardIds": [
+        "p-osc-1",
+        "p-osc-2",
+        "p-osc-3",
+        "p-osc-5",
+        "p-osc-6",
+        "p-osc-7"
+      ],
+      "conceptIds": [
+        "waves"
+      ]
+    },
+    {
+      "section": "Oscillations, waves and optics",
+      "pdfPages": [
+        11
+      ],
+      "outcome": "Forced oscillations, resonance, transverse and longitudinal waves",
+      "cardIds": [
+        "p-osc-4"
+      ],
+      "conceptIds": [
+        "waves"
+      ]
+    },
+    {
+      "section": "Oscillations, waves and optics",
+      "pdfPages": [
+        11,
+        12
+      ],
+      "outcome": "Sound speed, intensity, pitch, timbre, infrasound and ultrasound",
+      "cardIds": [
+        "p-osc-4"
+      ],
+      "conceptIds": [
+        "sound-properties",
+        "infra-ultrasound"
+      ]
+    },
+    {
+      "section": "Oscillations, waves and optics",
+      "pdfPages": [
+        12
+      ],
+      "outcome": "LC oscillations, energy, resonance, alternating current and transformer",
+      "cardIds": [
+        "p-emw-1",
+        "p-emw-2",
+        "p-emw-3",
+        "p-emw-4",
+        "p-emw-5",
+        "p-emw-7",
+        "p-emw-8",
+        "p-emw-9",
+        "p-emw-10",
+        "p-ext-5"
+      ],
+      "conceptIds": [
+        "em-waves"
+      ]
+    },
+    {
+      "section": "Oscillations, waves and optics",
+      "pdfPages": [
+        12,
+        13
+      ],
+      "outcome": "Electromagnetic wave speed, spectrum and communication",
+      "cardIds": [
+        "p-emw-6",
+        "p-emw-11"
+      ],
+      "conceptIds": [
+        "em-waves",
+        "radio-principles",
+        "spectrum-bands"
+      ]
+    },
+    {
+      "section": "Oscillations, waves and optics",
+      "pdfPages": [
+        12,
+        13
+      ],
+      "outcome": "Reflection and refraction, plane mirror and total internal reflection",
+      "cardIds": [
+        "p-opt-1",
+        "p-opt-5",
+        "p-opt-8",
+        "p-opt-9",
+        "p-ext-6"
+      ],
+      "conceptIds": [
+        "optics-rays",
+        "mirror-construction-example"
+      ],
+      "open": "Ray-construction exercises remain open."
+    },
+    {
+      "section": "Oscillations, waves and optics",
+      "pdfPages": [
+        13
+      ],
+      "outcome": "Thin lens, optical power and image construction",
+      "cardIds": [
+        "p-opt-2",
+        "p-opt-3"
+      ],
+      "conceptIds": [
+        "optics-rays",
+        "optics-lens-signs",
+        "lens-ray-construction",
+        "lens-calculation-example",
+        "virtual-lens-example",
+        "diverging-lens-example"
+      ],
+      "open": "Further virtual-image ray-construction diagrams and exercises remain open."
+    },
+    {
+      "section": "Oscillations, waves and optics",
+      "pdfPages": [
+        13
+      ],
+      "outcome": "Interference, diffraction, gratings, dispersion and polarization",
+      "cardIds": [
+        "p-opt-4",
+        "p-opt-6",
+        "p-opt-7"
+      ],
+      "conceptIds": [
+        "optics-wave",
+        "spectral-analysis",
+        "grating-example",
+        "light-sources-color"
+      ],
+      "open": "Further device applications and exercises remain open."
+    },
+    {
+      "section": "Oscillations, waves and optics",
+      "pdfPages": [
+        12,
+        13,
+        14
+      ],
+      "outcome": "Oscillation graphs, optical equipment, experiments and combined problems",
+      "cardIds": [],
+      "conceptIds": [
+        "waves",
+        "optics-rays",
+        "oscillation-graph-example",
+        "eye-vision",
+        "optical-instruments"
+      ],
+      "open": "Graph, diagram and experiment exercises remain open."
+    },
+    {
+      "section": "Quantum physics and relativity",
+      "pdfPages": [
+        14
+      ],
+      "outcome": "Relativity postulates, velocity addition and mass–energy relation",
+      "cardIds": [
+        "p-rq-1",
+        "p-rq-7",
+        "p-rq-8",
+        "p-rq-12",
+        "p-ext-7"
+      ],
+      "conceptIds": [
+        "relativity"
+      ]
+    },
+    {
+      "section": "Quantum physics and relativity",
+      "pdfPages": [
+        14
+      ],
+      "outcome": "Photon, Planck hypothesis, photoelectric effect and stopping potential",
+      "cardIds": [
+        "p-rq-2",
+        "p-rq-3",
+        "p-rq-9",
+        "p-ext-8"
+      ],
+      "conceptIds": [
+        "photoeffect"
+      ]
+    },
+    {
+      "section": "Quantum physics and relativity",
+      "pdfPages": [
+        14
+      ],
+      "outcome": "Light pressure and its experimental observation",
+      "cardIds": [],
+      "conceptIds": [
+        "photoeffect",
+        "radiation-pressure",
+        "radiation-pressure-experiment"
+      ]
+    },
+    {
+      "section": "Quantum physics and relativity",
+      "pdfPages": [
+        14,
+        15
+      ],
+      "outcome": "Rutherford model, Bohr postulates, spectra and laser",
+      "cardIds": [
+        "p-rq-4"
+      ],
+      "conceptIds": [
+        "photoeffect",
+        "atom-spectra",
+        "laser"
+      ]
+    },
+    {
+      "section": "Quantum physics and relativity",
+      "pdfPages": [
+        15
+      ],
+      "outcome": "Nuclear composition, isotopes, binding energy and reactions",
+      "cardIds": [
+        "p-rq-6"
+      ],
+      "conceptIds": [
+        "nuclear-decay",
+        "isotopes-example",
+        "nuclear-q-example",
+        "binding-energy-example",
+        "reactor-efficiency-example",
+        "nuclear-forces"
+      ],
+      "open": "Additional nuclear-reaction and binding-energy exercises remain open."
+    },
+    {
+      "section": "Quantum physics and relativity",
+      "pdfPages": [
+        15
+      ],
+      "outcome": "Fission, reactors and fusion",
+      "cardIds": [],
+      "conceptIds": [
+        "nuclear-decay",
+        "nuclear-energy"
+      ]
+    },
+    {
+      "section": "Quantum physics and relativity",
+      "pdfPages": [
+        15
+      ],
+      "outcome": "Radioactivity, alpha, beta, gamma and half-life",
+      "cardIds": [
+        "p-rq-5",
+        "p-rq-10",
+        "p-rq-11",
+        "p-rq-13"
+      ],
+      "conceptIds": [
+        "nuclear-decay",
+        "radiation-detectors"
+      ]
+    },
+    {
+      "section": "Quantum physics and relativity",
+      "pdfPages": [
+        15,
+        16
+      ],
+      "outcome": "Decay curves, energy-level diagrams, tracks, detectors and combined problems",
+      "cardIds": [],
+      "conceptIds": [
+        "nuclear-decay",
+        "half-life-example",
+        "decay-curve-example"
+      ],
+      "open": "Decay-curve plots, experimental tracks and combined problems remain open."
+    }
+  ]
+}
