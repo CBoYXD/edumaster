@@ -56,15 +56,16 @@ export const QuestionStep: React.FC<QuestionStepProps> = ({
 
   return (
     <>
-      <div className="mt-5">
-        <h2 className="font-serif text-2xl font-bold leading-snug sm:text-3xl">{task.title}</h2>
-        <p className={`mt-2 text-sm leading-relaxed sm:text-base ${theme.textMuted}`}>
+      <div className="mt-4">
+        {/* Never uppercased: titles carry symbols such as «sin α» where case matters. */}
+        <h2 className="ui-title text-2xl normal-case sm:text-3xl">{task.title}</h2>
+        <p className={`mt-2 text-[15px] leading-relaxed sm:text-base ${theme.textMuted}`}>
           {task.questionText}
         </p>
       </div>
 
       {task.lhsLatex && (
-        <div className="mt-5 rounded-xl border border-current/15 bg-black/15 px-4 py-4 text-center text-xl sm:text-2xl">
+        <div className="ui-formula ui-formula-wrap mt-4 px-4 py-3 text-center text-xl sm:text-2xl">
           <MathFormula latex={task.lhsLatex} displayMode />
         </div>
       )}
@@ -77,11 +78,11 @@ export const QuestionStep: React.FC<QuestionStepProps> = ({
       )}
 
       {task.formulaLatex && task.kind === 'alchemist_valve' && (
-        <div className="mt-5 rounded-xl border border-amber-500/30 bg-black/25 p-5 text-center">
+        <div className="ui-formula ui-formula-wrap mt-4 p-4 text-center">
           <div className="text-xl sm:text-2xl">
             <MathFormula latex={task.formulaLatex} displayMode />
           </div>
-          <div className="mt-3 inline-flex items-center gap-2 rounded-lg border border-amber-400/40 bg-amber-400/15 px-3.5 py-1.5 text-xs font-bold text-amber-300">
+          <div className="ui-mark mt-3 inline-flex items-center gap-2 py-1 text-[13px] font-bold">
             <Sparkles className="h-3.5 w-3.5" />
             Вентиль: {task.valveChange}
           </div>
@@ -89,16 +90,14 @@ export const QuestionStep: React.FC<QuestionStepProps> = ({
       )}
 
       {task.options && (
-        <div className="min-w-0 [&>div]:grid-cols-1 [&>div>button]:min-w-0 sm:[&>div]:grid-cols-2">
-          <AnswerOptions
-            world={world}
-            theme={theme}
-            options={task.options}
-            correctOptionId={task.correctOptionId}
-            feedback={feedback}
-            onSelect={onSelectOption}
-          />
-        </div>
+        <AnswerOptions
+          world={world}
+          theme={theme}
+          options={task.options}
+          correctOptionId={task.correctOptionId}
+          feedback={feedback}
+          onSelect={onSelectOption}
+        />
       )}
 
       {(task.kind === 'assemble' || task.kind === 'alchemist_crucible') && task.tokens && (

@@ -5,6 +5,7 @@ import type { WorldMode } from '../../types/curriculum';
 import { ModeActionPanel, type ModeActionResult } from '../ModeActionPanel';
 
 interface ModeActionStepProps {
+  paused: boolean;
   world: WorldMode;
   worldName: string;
   index: number;
@@ -19,6 +20,7 @@ interface ModeActionStepProps {
 
 /** Step 2: the interactive mode action unlocked by a correct answer. */
 export const ModeActionStep: React.FC<ModeActionStepProps> = ({
+  paused,
   world,
   worldName,
   index,
@@ -30,8 +32,8 @@ export const ModeActionStep: React.FC<ModeActionStepProps> = ({
   onComplete,
 }) => (
   <div>
-    <div className="mt-4 flex items-center gap-2 text-sm font-bold text-emerald-400">
-      <CheckCircle2 className="h-5 w-5 shrink-0" />
+    <div className="mt-4 flex items-start gap-2 text-sm font-extrabold text-good">
+      <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
       <span>
         {formulaPoints > 0
           ? `Формулу розв’язано правильно (+${formulaPoints} очок)! Тепер виконайте дію режиму «${worldName}»:`
@@ -40,6 +42,7 @@ export const ModeActionStep: React.FC<ModeActionStepProps> = ({
     </div>
 
     <ModeActionPanel
+      paused={paused}
       key={`action-${world}-${index}`}
       world={world}
       roundIndex={index}

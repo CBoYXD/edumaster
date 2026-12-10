@@ -1,7 +1,7 @@
 import React from 'react';
 import { X } from 'lucide-react';
 import type { TaskKind } from '../../types/curriculum';
-import { MathFormula } from '../MathFormula';
+import { FitFormula } from '../FitFormula';
 import type { WorldTheme } from './worldThemes';
 
 interface TokenAssemblerProps {
@@ -29,8 +29,8 @@ export const TokenAssembler: React.FC<TokenAssemblerProps> = ({
   onClear,
   onSubmit,
 }) => (
-  <div className="mt-6 space-y-4">
-    <div className="min-h-[78px] rounded-xl border-2 border-dashed border-current/25 bg-black/15 p-4">
+  <div className="mt-4 space-y-4">
+    <div className="ui-notice min-h-[78px] p-3.5">
       <div className={`mb-2 font-mono text-[11px] uppercase ${theme.textMuted}`}>
         {kind === 'alchemist_crucible'
           ? 'Вміст тигля (натисніть, щоб прибрати):'
@@ -46,10 +46,12 @@ export const TokenAssembler: React.FC<TokenAssemblerProps> = ({
               type="button"
               disabled={locked}
               onClick={() => onRemove(pos)}
-              className="flex items-center gap-1.5 rounded-lg border border-amber-400/50 bg-amber-400/20 px-3 py-2 text-base font-bold"
+              className="ui-mark flex min-h-11 min-w-0 max-w-full cursor-pointer items-center gap-1.5 border-2 border-ink !px-3 text-base font-bold"
             >
-              <MathFormula latex={tokens[tokIdx]} />
-              <X className="h-3.5 w-3.5 opacity-70" />
+              <span className="min-w-0">
+                <FitFormula latex={tokens[tokIdx]} />
+              </span>
+              <X className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             </button>
           ))}
         </div>
@@ -65,22 +67,22 @@ export const TokenAssembler: React.FC<TokenAssemblerProps> = ({
             type="button"
             disabled={used || locked}
             onClick={() => onAdd(i)}
-            className={`rounded-xl border px-4 py-2.5 text-base font-bold transition-all ${
-              used ? 'border-current/10 opacity-30' : theme.optionIdle
+            className={`${theme.optionIdle} min-w-11 !px-4 !text-base ${
+              used ? 'border-dotted opacity-40' : ''
             }`}
           >
-            <MathFormula latex={tok} />
+            <FitFormula latex={tok} />
           </button>
         );
       })}
     </div>
 
-    <div className="flex gap-2.5 pt-2">
+    <div className="flex flex-wrap gap-3 pt-1">
       <button
         type="button"
         disabled={selectedTokens.length === 0 || locked}
         onClick={onSubmit}
-        className={`rounded-xl px-6 py-3 text-sm font-bold disabled:opacity-40 ${theme.accentBg}`}
+        className={theme.accentBg}
       >
         Перевірити формулу
       </button>
@@ -88,7 +90,7 @@ export const TokenAssembler: React.FC<TokenAssemblerProps> = ({
         type="button"
         disabled={selectedTokens.length === 0 || locked}
         onClick={onClear}
-        className="rounded-xl border border-current/20 px-4 py-3 text-sm font-semibold hover:bg-black/10 disabled:opacity-40"
+        className="ui-btn ui-btn-secondary"
       >
         Очистити
       </button>

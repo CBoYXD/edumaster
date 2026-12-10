@@ -11,7 +11,7 @@ from src.exceptions import register_exception_handlers
 from src.leaderboards.router import router as leaderboards_router
 from src.ratings.router import router as ratings_router
 from src.system.router import router as system_router
-from src.team.router import router as team_router
+from src.team.hub import Hub
 from src.team.ws import router as team_ws_router
 from src.users.router import router as users_router
 
@@ -22,6 +22,7 @@ logging.basicConfig(level=logging.INFO)
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     engine, sessionmaker = create_engine_and_sessionmaker(get_settings().database_url)
     app.state.sessionmaker = sessionmaker
+    app.state.hub = Hub(sessionmaker)
     try:
         yield
     finally:
@@ -44,7 +45,6 @@ def create_app() -> FastAPI:
         users_router,
         ratings_router,
         leaderboards_router,
-        team_router,
     ):
         api.include_router(router)
     app.include_router(api)

@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { calculateTaskScore } from '../../engine/scoring';
 import { isNumericMatch } from '../../engine/mentalMath';
 import { soundEngine } from '../../services/sound';
-import type { GameTask, SessionType, TaskAnswerEvent, WorldMode } from '../../types/curriculum';
+import type { GameTask, TaskAnswerEvent, WorldMode } from '../../types/curriculum';
 import {
   DEFAULT_TASK_TIME_LIMIT_SEC,
   KEYPAD_PENALTY_FLOOR_MS,
@@ -16,8 +16,8 @@ import type { AnswerFeedback, SessionPhase } from './types';
 import { useQuestionTimer } from './useQuestionTimer';
 
 interface UseTaskAnswerParams {
+  paused: boolean;
   world: WorldMode;
-  sessionType: SessionType;
   isTimed: boolean;
   task: GameTask | undefined;
   index: number;
@@ -31,13 +31,12 @@ interface UseTaskAnswerParams {
     nextLives: number;
   }) => void;
   onRecordFormulaResult: (formulaId: string, correct: boolean, responseTimeMs: number) => void;
-  onTeamAnswer?: (correct: boolean, points: number) => void;
 }
 
 /** Per-task input state, answer evaluation and the question countdown. */
 export function useTaskAnswer({
+  paused,
   world,
-  sessionType,
   isTimed,
   task,
   index,
@@ -46,7 +45,6 @@ export function useTaskAnswer({
   lives,
   recordAnswer,
   onRecordFormulaResult,
-  onTeamAnswer,
 }: UseTaskAnswerParams) {
   const [phase, setPhase] = useState<SessionPhase>('question');
   const [numericInput, setNumericInput] = useState('');
@@ -54,7 +52,16 @@ export function useTaskAnswer({
   const [feedback, setFeedback] = useState<AnswerFeedback | null>(null);
   const [shake, setShake] = useState(false);
   const taskStartedAtRef = useRef<number>(Date.now());
+  const pausedAtRef = useRef<number | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
+
+  useLayoutEffect(() => {
+    if (paused) pausedAtRef.current = Date.now();
+    else if (pausedAtRef.current !== null) {
+      taskStartedAtRef.current += Date.now() - pausedAtRef.current;
+      pausedAtRef.current = null;
+    }
+  }, [paused]);
 
   const triggerShake = useCallback(() => {
     setShake(true);
@@ -63,7 +70,7 @@ export function useTaskAnswer({
 
   const commitAnswer = useCallback(
     (correct: boolean, selectedOptionId?: string, customMessage?: string) => {
-      if (!task || feedback || finished || phase !== 'question') return;
+      if (paused || !task || feedback || finished || phase !== 'question') return;
 
       const responseTimeMs = Math.max(
         MIN_RECORDED_RESPONSE_MS,
@@ -96,9 +103,6 @@ export function useTaskAnswer({
       if (task.formulaId) {
         onRecordFormulaResult(task.formulaId, correct, responseTimeMs);
       }
-      if (sessionType === 'team' && onTeamAnswer) {
-        onTeamAnswer(correct, awarded);
-      }
 
       recordAnswer({ event, awarded, nextStreak, nextLives });
 
@@ -117,6 +121,7 @@ export function useTaskAnswer({
     },
     [
       task,
+      paused,
       feedback,
       finished,
       phase,
@@ -124,8 +129,6 @@ export function useTaskAnswer({
       lives,
       world,
       onRecordFormulaResult,
-      sessionType,
-      onTeamAnswer,
       recordAnswer,
       triggerShake,
     ],
@@ -142,7 +145,7 @@ export function useTaskAnswer({
     applyPenalty,
   } = useQuestionTimer({
     initialLimitSec: task?.timeLimitSec ?? DEFAULT_TASK_TIME_LIMIT_SEC,
-    active: isTimed && Boolean(task) && !feedback && !finished && phase === 'question',
+    active: !paused && isTimed && Boolean(task) && !feedback && !finished && phase === 'question',
     onExpire: handleTimeout,
   });
 
@@ -158,10 +161,10 @@ export function useTaskAnswer({
   }, [index, task, finished, resetTimer]);
 
   useEffect(() => {
-    if (phase === 'question' && task?.kind === 'terminal_ddos' && !feedback && !finished) {
+    if (!paused && phase === 'question' && task?.kind === 'terminal_ddos' && !feedback && !finished) {
       inputRef.current?.focus();
     }
-  }, [phase, task, feedback, finished]);
+  }, [paused, phase, task, feedback, finished]);
 
   const handleSelectOption = useCallback(
     (optionId: string) => {

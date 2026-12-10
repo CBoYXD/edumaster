@@ -1,23 +1,17 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { WORLD_MAP } from '../data/topics';
 import { getComboMultiplier } from '../engine/scoring';
-import type {
-  GameTask,
-  SessionType,
-  TaskAnswerEvent,
-  TeamRoomState,
-  WorldMode,
-} from '../types/curriculum';
+import type { GameTask, SessionType, TaskAnswerEvent, WorldMode } from '../types/curriculum';
 import type { ModeActionResult } from './ModeActionPanel';
 import { ActionToast } from './session/ActionToast';
 import { BossBanner } from './session/BossBanner';
+import { SESSION_TYPE_LABELS } from './session/constants';
 import { ModeActionStep } from './session/ModeActionStep';
 import { ProgressTimerBar } from './session/ProgressTimerBar';
 import { QuestionStep } from './session/QuestionStep';
 import { SessionHud } from './session/SessionHud';
 import { SessionResults } from './session/SessionResults';
 import { TaskCard } from './session/TaskCard';
-import { TeamScoreboard } from './session/TeamScoreboard';
 import { useBossBanner } from './session/useBossBanner';
 import { useModeState } from './session/useModeState';
 import { useSessionBodyState } from './session/useSessionBodyState';
@@ -29,17 +23,12 @@ import { WORLD_THEMES } from './session/worldThemes';
 import { WorldStatusStrip } from './session/WorldStatusStrip';
 
 interface GameSessionViewProps {
+  paused: boolean;
   world: WorldMode;
   sessionType: SessionType;
   tasks: GameTask[];
   seed: number;
-  playerId: string;
-  teamRoom?: TeamRoomState | null;
   onRecordFormulaResult: (formulaId: string, correct: boolean, responseTimeMs: number) => void;
-  onTeamAnswer?: (correct: boolean, points: number) => void;
-  onTeamModeAction?: (bonusPoints: number, progressDelta: number, summaryText: string) => void;
-  onTeamPlayerFinished?: () => void;
-  onHostEndTeamMatch?: () => void;
   onSessionComplete: (
     events: TaskAnswerEvent[],
     totalScore: number,
@@ -50,17 +39,12 @@ interface GameSessionViewProps {
 }
 
 export const GameSessionView: React.FC<GameSessionViewProps> = ({
+  paused,
   world,
   sessionType,
   tasks,
   seed,
-  playerId,
-  teamRoom,
   onRecordFormulaResult,
-  onTeamAnswer,
-  onTeamModeAction,
-  onTeamPlayerFinished,
-  onHostEndTeamMatch,
   onSessionComplete,
   onExit,
   onPlayAgain,
@@ -78,14 +62,14 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
     world,
     seed,
     taskCount: tasks.length,
-    bombCountdownActive: world === 'sapper' && isTimed && !finished,
+    bombCountdownActive: world === 'sapper' && isTimed && !finished && !paused,
     onBombTimerExpired: finish,
   });
   const { applyModeAction } = mode;
 
   const answer = useTaskAnswer({
     world,
-    sessionType,
+    paused,
     isTimed,
     task: currentTask,
     index,
@@ -94,7 +78,6 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
     lives,
     recordAnswer: progress.recordAnswer,
     onRecordFormulaResult,
-    onTeamAnswer,
   });
   const { phase, feedback } = answer;
 
@@ -102,16 +85,13 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
 
   useSessionBodyState(finished);
   useSessionCompletion({
-    sessionType,
-    teamStatus: teamRoom?.status,
     finished,
     events,
     summary,
-    finish,
     onSessionComplete,
-    onTeamPlayerFinished,
   });
   useSessionKeyboard({
+    paused,
     finished,
     phase,
     feedback,
@@ -128,10 +108,6 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
       const bombDetonated = applyModeAction(result);
       applyActionBonus(result.bonusPoints);
 
-      if (sessionType === 'team' && onTeamModeAction) {
-        onTeamModeAction(result.bonusPoints, result.progressDelta, result.summaryText);
-      }
-
       if (bombDetonated && isTimed) {
         finish();
         return;
@@ -139,17 +115,24 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
 
       advanceToNext(lives);
     },
-    [
-      applyModeAction,
-      applyActionBonus,
-      sessionType,
-      onTeamModeAction,
-      isTimed,
-      finish,
-      advanceToNext,
-      lives,
-    ],
+    [applyModeAction, applyActionBonus, isTimed, finish, advanceToNext, lives],
   );
+
+  // An action may have scheduled its completion just before the battle appeared.
+  const pendingAction = useRef<ModeActionResult | null>(null);
+  const pausedRef = useRef(paused);
+  useLayoutEffect(() => { pausedRef.current = paused; }, [paused]);
+  const completeVisibleAction = useCallback((result: ModeActionResult) => {
+    if (pausedRef.current) pendingAction.current = result;
+    else handleModeActionComplete(result);
+  }, [handleModeActionComplete]);
+  useEffect(() => {
+    if (!paused && pendingAction.current) {
+      const result = pendingAction.current;
+      pendingAction.current = null;
+      handleModeActionComplete(result);
+    }
+  }, [paused, handleModeActionComplete]);
 
   if (finished) {
     return (
@@ -160,13 +143,10 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
         sessionType={sessionType}
         summary={summary}
         answeredCount={events.length}
-        teamRoom={teamRoom}
-        playerId={playerId}
         bombState={mode.bombState}
         towerFloorCount={mode.towerFloors.length}
         treasureBank={mode.treasureBank}
         modeActionsDone={mode.modeActionsDone}
-        onHostEndTeamMatch={onHostEndTeamMatch}
         onExit={onExit}
         onPlayAgain={onPlayAgain}
       />
@@ -180,11 +160,12 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
       data-testid="game-session-stage"
       data-world={world}
       data-phase={phase}
-      className={`relative min-h-[calc(100vh-4rem)] px-4 py-5 sm:px-6 ${theme.pageBg}`}
+      className={theme.pageBg}
     >
       <div className="mx-auto max-w-4xl">
         <SessionHud
           worldName={worldCfg.name}
+          sessionLabel={SESSION_TYPE_LABELS[sessionType]}
           index={index}
           taskCount={tasks.length}
           showLives={sessionType === 'survival'}
@@ -203,8 +184,6 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
           treasureBank={mode.treasureBank}
           modeActionsDone={mode.modeActionsDone}
         />
-
-        {sessionType === 'team' && teamRoom && <TeamScoreboard teamRoom={teamRoom} />}
 
         {mode.lastActionBanner && phase === 'question' && (
           <ActionToast text={mode.lastActionBanner} />
@@ -230,6 +209,7 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
         >
           {phase === 'mode_action' ? (
             <ModeActionStep
+              paused={paused}
               world={world}
               worldName={worldCfg.name}
               index={index}
@@ -238,7 +218,7 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
               bombState={mode.bombState}
               terminalState={mode.terminalState}
               towerFloors={mode.towerFloors}
-              onComplete={handleModeActionComplete}
+              onComplete={completeVisibleAction}
             />
           ) : (
             <QuestionStep

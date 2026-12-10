@@ -3,6 +3,7 @@ import { CheckCircle2, CloudUpload, LogIn, LogOut, Trash2, User, X } from 'lucid
 import type { OfflineSyncItem, PlayerProfile, SrsMap, WorldMode } from '../types/curriculum';
 import { ALL_FORMULAS } from '../data/formulas';
 import { updateAccount } from '../services/api';
+import { Modal } from './Modal';
 
 interface ProfileModalProps {
   profile: PlayerProfile;
@@ -73,189 +74,165 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Профіль гравця"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/70 p-4 backdrop-blur-xs"
-    >
-      <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-stone-200 px-6 py-4">
-          <div className="flex items-center gap-2.5">
-            <User className="h-5 w-5 text-stone-700" />
-            <h2 className="font-serif text-xl font-bold text-stone-900">Профіль гравця</h2>
+    <Modal label="Профіль гравця" onClose={onClose} className="max-w-lg">
+      <div className="flex items-center justify-between gap-3 border-b-2 border-ink px-4 py-3 sm:px-6">
+        <div className="flex items-center gap-2.5">
+          <User className="h-5 w-5" aria-hidden="true" />
+          <h2 className="ui-heading text-xl">Профіль гравця</h2>
+        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Закрити профіль"
+          className="ui-icon-btn"
+        >
+          <X className="h-5 w-5" />
+        </button>
+      </div>
+
+      <div className="min-h-0 space-y-4 overflow-y-auto p-4 sm:p-6">
+        {/* Unified 2-rating summary */}
+        <dl className="ui-board">
+          <div className="!basis-24">
+            <dt>Офлайн очки</dt>
+            <dd>{profile.offlineTotalScore.toLocaleString('uk-UA')}</dd>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Закрити профіль"
-            className="rounded-lg p-1.5 text-stone-500 hover:bg-stone-100"
-          >
-            <X className="h-5 w-5" />
-          </button>
+          <div className="!basis-24">
+            <dt>Онлайн-рейтинг</dt>
+            <dd>{profile.onlineRatingPoints}</dd>
+          </div>
+          <div className="!basis-24">
+            <dt>Вивчено (80%+)</dt>
+            <dd>
+              {masteredCount}/{ALL_FORMULAS.length}
+            </dd>
+          </div>
+        </dl>
+
+        {/* Account card */}
+        <div className="ui-card p-3.5">
+          {profile.isAuthenticated ? (
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="min-w-0 flex-1 basis-48">
+                <div className="text-[13px] font-extrabold text-good">Ви увійшли в акаунт</div>
+                <div className="mt-0.5 text-xs text-ink-2">
+                  Усі офлайн- та командні результати зберігаються на сервері.
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => void onSignOut()}
+                className="ui-btn ui-btn-secondary shrink-0"
+              >
+                <LogOut className="h-4 w-4" aria-hidden="true" />
+                Вийти
+              </button>
+            </div>
+          ) : (
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <div className="text-[13px] font-extrabold">Вхід в акаунт</div>
+                <div className="mt-0.5 text-xs text-ink-2">
+                  Увійдіть, щоб зберігати прогрес та потрапити в єдиний Офлайн- і Онлайн-рейтинг.
+                </div>
+              </div>
+              <button type="button" onClick={onSignIn} className="ui-btn ui-btn-primary shrink-0">
+                <LogIn className="h-4 w-4" aria-hidden="true" />
+                Увійти
+              </button>
+            </div>
+          )}
         </div>
 
-        <div className="space-y-5 p-6">
-          {/* Unified 2-rating summary */}
-          <div className="grid grid-cols-3 gap-2.5 text-center">
-            <div className="rounded-xl bg-stone-50 p-3">
-              <div className="font-mono text-lg font-bold text-stone-950 tabular-nums">
-                {profile.offlineTotalScore.toLocaleString('uk-UA')}
-              </div>
-              <div className="text-[11px] font-semibold text-stone-500">Офлайн очки</div>
-            </div>
-            <div className="rounded-xl bg-stone-50 p-3">
-              <div className="font-mono text-lg font-bold text-stone-950 tabular-nums">
-                {profile.onlineRatingPoints}
-              </div>
-              <div className="text-[11px] font-semibold text-stone-500">Онлайн-рейтинг</div>
-            </div>
-            <div className="rounded-xl bg-stone-50 p-3">
-              <div className="font-mono text-lg font-bold text-stone-950 tabular-nums">
-                {masteredCount}/{ALL_FORMULAS.length}
-              </div>
-              <div className="text-[11px] text-stone-500">Вивчено (80%+)</div>
-            </div>
-          </div>
-
-          {/* Account card */}
-          <div className="rounded-xl border border-stone-200 bg-stone-50 p-4">
-            {profile.isAuthenticated ? (
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <div className="text-xs font-bold text-emerald-700">Ви увійшли в акаунт</div>
-                  <div className="mt-0.5 text-xs text-stone-600">
-                    Усі офлайн- та командні результати зберігаються на сервері.
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => void onSignOut()}
-                  className="flex shrink-0 items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs font-bold text-stone-700 hover:bg-stone-100"
-                >
-                  <LogOut className="h-3.5 w-3.5" />
-                  Вийти
-                </button>
-              </div>
-            ) : (
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <div className="text-xs font-bold text-stone-900">Вхід в акаунт</div>
-                  <div className="mt-0.5 text-xs text-stone-600">
-                    Увійдіть, щоб зберігати прогрес та потрапити в єдиний Офлайн- і Онлайн-рейтинг.
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={onSignIn}
-                  className="flex shrink-0 items-center justify-center gap-2 rounded-lg bg-stone-900 px-4 py-2.5 text-xs font-bold text-white hover:bg-stone-800"
-                >
-                  <LogIn className="h-3.5 w-3.5" />
-                  Увійти
-                </button>
-              </div>
-            )}
-          </div>
-
-          {/* Pending offline sync */}
-          {pendingSync.length > 0 && profile.isAuthenticated && (
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-950">
-              <span>Офлайн-сесій у черзі синхронізації: {pendingSync.length}</span>
-              <button
-                type="button"
-                onClick={() => void onSyncNow()}
-                className="flex items-center gap-1 rounded-md bg-amber-500 px-2.5 py-1 font-bold text-stone-950 hover:bg-amber-400"
-              >
-                <CloudUpload className="h-3.5 w-3.5" />
-                Синхронізувати
-              </button>
-            </div>
-          )}
-
-          {errorMsg && (
-            <div
-              role="alert"
-              className="rounded-lg bg-red-50 px-3 py-2 text-xs font-semibold text-red-700"
-            >
-              {errorMsg}
-            </div>
-          )}
-          {statusMsg && (
-            <div className="flex items-center gap-2 rounded-lg bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800">
-              <CheckCircle2 className="h-4 w-4 shrink-0" />
-              {statusMsg}
-            </div>
-          )}
-
-          <form onSubmit={handleSave} className="space-y-3">
-            <div>
-              <label
-                htmlFor="profile-callsign"
-                className="mb-1 block text-xs font-bold text-stone-700"
-              >
-                Позивний (відображається в таблицях рейтингів та командній грі)
-              </label>
-              <input
-                id="profile-callsign"
-                type="text"
-                value={callsign}
-                onChange={(e) => setCallsign(e.target.value)}
-                maxLength={24}
-                required
-                className="w-full rounded-lg border border-stone-300 px-3.5 py-2 text-sm text-stone-900 focus:border-stone-900 focus:outline-none"
-              />
-            </div>
-
+        {/* Pending offline sync */}
+        {pendingSync.length > 0 && profile.isAuthenticated && (
+          <div className="ui-notice flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5 text-[13px]">
+            <span>Офлайн-сесій у черзі синхронізації: {pendingSync.length}</span>
             <button
-              type="submit"
-              disabled={busy}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-stone-900 py-2.5 text-sm font-bold text-white hover:bg-stone-800 disabled:opacity-50"
+              type="button"
+              onClick={() => void onSyncNow()}
+              className="ui-btn ui-btn-secondary"
             >
-              {busy ? 'Збереження...' : 'Зберегти позивний'}
+              <CloudUpload className="h-4 w-4" aria-hidden="true" />
+              Синхронізувати
             </button>
-          </form>
-
-          {/* Danger Zone: Reset SRS */}
-          <div className="border-t border-stone-200 pt-4">
-            {!confirmReset ? (
-              <button
-                type="button"
-                onClick={() => setConfirmReset(true)}
-                className="flex items-center gap-1.5 text-xs font-semibold text-stone-500 hover:text-red-700"
-              >
-                <Trash2 className="h-3.5 w-3.5" />
-                Скинути локальний прогрес SRS
-              </button>
-            ) : (
-              <div className="flex items-center justify-between rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs">
-                <span className="font-semibold text-red-900">
-                  Скинути статистику вивчення формул?
-                </span>
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setConfirmReset(false)}
-                    className="font-bold text-stone-600"
-                  >
-                    Ні
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onResetProgress();
-                      setConfirmReset(false);
-                      setStatusMsg('Локальний прогрес формул скинуто.');
-                    }}
-                    className="rounded bg-red-600 px-2.5 py-1 font-bold text-white"
-                  >
-                    Так, скинути
-                  </button>
-                </div>
-              </div>
-            )}
           </div>
+        )}
+
+        {errorMsg && (
+          <div role="alert" className="ui-alert px-3 py-2 text-[13px] font-bold">
+            {errorMsg}
+          </div>
+        )}
+        {statusMsg && (
+          <div
+            role="status"
+            className="ui-notice flex items-center gap-2 px-3 py-2 text-[13px] font-bold"
+          >
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-good" aria-hidden="true" />
+            {statusMsg}
+          </div>
+        )}
+
+        <form onSubmit={handleSave} className="space-y-3">
+          <div>
+            <label htmlFor="profile-callsign" className="mb-1 block text-[13px] font-bold">
+              Позивний (відображається в таблицях рейтингів та командній грі)
+            </label>
+            <input
+              id="profile-callsign"
+              type="text"
+              value={callsign}
+              onChange={(e) => setCallsign(e.target.value)}
+              maxLength={24}
+              required
+              className="ui-input"
+            />
+          </div>
+
+          <button type="submit" disabled={busy} className="ui-btn ui-btn-primary w-full">
+            {busy ? 'Збереження...' : 'Зберегти позивний'}
+          </button>
+        </form>
+
+        {/* Danger Zone: Reset SRS */}
+        <div className="border-t border-hair pt-2">
+          {!confirmReset ? (
+            <button
+              type="button"
+              onClick={() => setConfirmReset(true)}
+              className="ui-link !text-[13px]"
+            >
+              <Trash2 className="h-4 w-4" aria-hidden="true" />
+              Скинути локальний прогрес SRS
+            </button>
+          ) : (
+            <div className="ui-alert flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-[13px]">
+              <span className="font-bold">Скинути статистику вивчення формул?</span>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setConfirmReset(false)}
+                  className="ui-btn ui-btn-secondary"
+                >
+                  Ні
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onResetProgress();
+                    setConfirmReset(false);
+                    setStatusMsg('Локальний прогрес формул скинуто.');
+                  }}
+                  className="ui-btn ui-btn-secondary !border-bad"
+                >
+                  Так, скинути
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
-    </div>
+    </Modal>
   );
 };

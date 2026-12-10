@@ -7,16 +7,74 @@ import type {
 } from '../types/curriculum';
 import { fetchOfflineLeaderboard, fetchOnlineLeaderboard } from '../services/api';
 import { getRatingTier } from '../engine/scoring';
+import type { RatingBoard } from './uiArea';
 
 interface LeaderboardViewProps {
   profile: PlayerProfile;
   onSignIn: () => void;
+  /** Owned by the app shell, which dresses itself to match the open board. */
+  board: RatingBoard;
+  onSelectBoard: (board: RatingBoard) => void;
 }
 
-type RatingBoard = 'offline' | 'online';
+interface RatingRow {
+  uid: string;
+  callsign: string;
+  isCurrentUser?: boolean;
+  /** One value per column after the player's name. */
+  values: Array<string | number>;
+}
 
-export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ profile, onSignIn }) => {
-  const [board, setBoard] = useState<RatingBoard>('offline');
+const COLUMNS: Record<RatingBoard, string[]> = {
+  offline: ['Ігор', 'Точність', 'Найкращий забіг', 'Загальний рахунок'],
+  online: ['Рівень', 'Матчів / Перемог', 'Командні очки', 'Онлайн-рейтинг'],
+};
+
+const MEDAL_COUNT = 3;
+
+function toOfflineRow(entry: OfflineLeaderboardEntry): RatingRow {
+  const accuracy =
+    entry.totalAnswered > 0 ? Math.round((entry.totalCorrect / entry.totalAnswered) * 100) : 0;
+  return {
+    uid: entry.uid,
+    callsign: entry.callsign,
+    isCurrentUser: entry.isCurrentUser,
+    values: [
+      entry.gamesPlayed,
+      `${accuracy}%`,
+      entry.bestScore.toLocaleString('uk-UA'),
+      entry.totalScore.toLocaleString('uk-UA'),
+    ],
+  };
+}
+
+function toOnlineRow(entry: OnlineLeaderboardEntry): RatingRow {
+  return {
+    uid: entry.uid,
+    callsign: entry.callsign,
+    isCurrentUser: entry.isCurrentUser,
+    values: [
+      getRatingTier(entry.ratingPoints).name,
+      `${entry.matchesPlayed} / ${entry.wins}`,
+      entry.totalOnlineScore.toLocaleString('uk-UA'),
+      entry.ratingPoints.toLocaleString('uk-UA'),
+    ],
+  };
+}
+
+const Place: React.FC<{ place: number }> = ({ place }) => (
+  <span className="inline-flex items-center gap-1 font-mono font-bold tabular-nums">
+    {place}
+    {place <= MEDAL_COUNT && <Medal className="h-4 w-4 shrink-0" aria-hidden="true" />}
+  </span>
+);
+
+export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
+  profile,
+  onSignIn,
+  board,
+  onSelectBoard,
+}) => {
   const [offlineRows, setOfflineRows] = useState<OfflineLeaderboardEntry[]>([]);
   const [onlineRows, setOnlineRows] = useState<OnlineLeaderboardEntry[]>([]);
   const [loading, setLoading] = useState(true);
@@ -42,48 +100,54 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ profile, onSig
     void loadRatings();
   }, [loadRatings]);
 
+  const columns = COLUMNS[board];
+  const rows = board === 'offline' ? offlineRows.map(toOfflineRow) : onlineRows.map(toOnlineRow);
+  const emptyText =
+    board === 'offline'
+      ? loading
+        ? 'Завантаження офлайн-рейтингу ...'
+        : 'Офлайн-рейтинг поки порожній. Увійдіть та зіграйте першу сесію, щоб очолити таблицю!'
+      : loading
+        ? 'Завантаження онлайн-рейтингу ...'
+        : 'Онлайн-рейтинг поки порожній. Зіграйте командний матч (від 2 гравців), щоб потрапити сюди!';
+
   return (
-    <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-8">
-      <div className="flex flex-col gap-4 border-b border-stone-200 pb-6 md:flex-row md:items-end md:justify-between">
+    <main className="ui-sheet">
+      <div className="flex flex-col gap-3 border-b-2 border-ink pb-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <span className="font-mono text-xs uppercase tracking-wider text-stone-500">
-            Спільний рейтинг для всіх 6 режимів
-          </span>
-          <h1 className="mt-1 font-serif text-3xl font-bold text-stone-900">
-            Єдині рейтинги гравців
-          </h1>
-          <p className="mt-1 text-sm text-stone-600">
+          <span className="ui-label !text-accent">Спільний рейтинг для всіх 6 режимів</span>
+          <h1 className="ui-title mt-1 text-2xl sm:text-3xl lg:text-4xl">Єдині рейтинги гравців</h1>
+          <p className="mt-1 max-w-[62ch] text-sm text-ink-2">
             Дві загальні таблиці без поділу на режими: один рейтинг для всіх офлайн-ігор і другий
             рейтинг для командних онлайн-матчів.
           </p>
         </div>
 
-        <div className="flex shrink-0 flex-wrap items-center gap-2 sm:flex-nowrap">
+        <div className="flex shrink-0 flex-wrap items-center gap-3">
           {!profile.isAuthenticated && (
-            <button
-              type="button"
-              onClick={onSignIn}
-              className="flex items-center gap-2 whitespace-nowrap rounded-lg bg-stone-900 px-4 py-2 text-xs font-bold text-white hover:bg-stone-800"
-            >
-              <LogIn className="h-3.5 w-3.5 shrink-0" />
+            <button type="button" onClick={onSignIn} className="ui-btn ui-btn-primary">
+              <LogIn className="h-4 w-4 shrink-0" aria-hidden="true" />
               Увійти, щоб потрапити в рейтинг
             </button>
           )}
           <button
             type="button"
             onClick={() => void loadRatings()}
-            className="flex items-center gap-2 whitespace-nowrap rounded-lg border border-stone-300 bg-white px-3.5 py-2 text-xs font-bold text-stone-700 hover:bg-stone-100"
+            className="ui-btn ui-btn-secondary"
           >
-            <RefreshCw className={`h-3.5 w-3.5 shrink-0 ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw
+              className={`h-4 w-4 shrink-0 ${loading ? 'animate-spin' : ''}`}
+              aria-hidden="true"
+            />
             Оновити
           </button>
         </div>
       </div>
 
       {/* EXACTLY 2 UNIFIED RATING TABS (NO MODE-SPECIFIC BOARDS OR TITLES) */}
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div
-          className="inline-flex rounded-xl border border-stone-200 bg-white p-1"
+          className="grid w-full grid-cols-2 gap-1.5 sm:w-auto"
           role="tablist"
           aria-label="Перемикач рейтингів"
         >
@@ -92,14 +156,10 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ profile, onSig
             role="tab"
             data-testid="tab-offline-rating"
             aria-selected={board === 'offline'}
-            onClick={() => setBoard('offline')}
-            className={`flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-bold transition-colors ${
-              board === 'offline'
-                ? 'bg-stone-900 text-white'
-                : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900'
-            }`}
+            onClick={() => onSelectBoard('offline')}
+            className="ui-choice sm:!px-5"
           >
-            <Trophy className="h-4 w-4" />
+            <Trophy className="h-4 w-4 shrink-0" aria-hidden="true" />
             1. Офлайн-рейтинг
           </button>
           <button
@@ -107,19 +167,15 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ profile, onSig
             role="tab"
             data-testid="tab-online-rating"
             aria-selected={board === 'online'}
-            onClick={() => setBoard('online')}
-            className={`flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-bold transition-colors ${
-              board === 'online'
-                ? 'bg-stone-900 text-white'
-                : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900'
-            }`}
+            onClick={() => onSelectBoard('online')}
+            className="ui-choice sm:!px-5"
           >
-            <Globe className="h-4 w-4" />
+            <Globe className="h-4 w-4 shrink-0" aria-hidden="true" />
             2. Онлайн-рейтинг
           </button>
         </div>
 
-        <div className="text-xs font-medium text-stone-500">
+        <div className="text-xs font-medium text-ink-2">
           {board === 'offline'
             ? 'Усі одиночні ігри (Сапер, Термінал, Скарбничка, Вежа, Бюро, Алхімік)'
             : 'Усі командні онлайн-матчі по всіх режимах'}
@@ -127,172 +183,106 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ profile, onSig
       </div>
 
       {errorMsg && (
-        <div
-          role="alert"
-          className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800"
-        >
+        <div role="alert" className="ui-alert mt-4 p-4 text-sm font-bold">
           {errorMsg}
         </div>
       )}
 
       {/* Rating Table */}
-      <section className="mt-6 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xs">
-        {board === 'offline' ? (
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-stone-200 bg-stone-50 font-mono text-xs uppercase text-stone-500">
-              <tr>
-                <th className="w-14 px-4 py-3">#</th>
-                <th className="px-4 py-3">Гравець</th>
-                <th className="px-4 py-3 text-right">Ігор</th>
-                <th className="px-4 py-3 text-right">Точність</th>
-                <th className="px-4 py-3 text-right">Найкращий забіг</th>
-                <th className="px-4 py-3 text-right">Загальний рахунок</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-stone-100">
-              {offlineRows.length === 0 ? (
-                <tr>
-                  <td colSpan={6} className="px-4 py-12 text-center text-stone-500">
-                    {loading
-                      ? 'Завантаження офлайн-рейтингу ...'
-                      : 'Офлайн-рейтинг поки порожній. Увійдіть та зіграйте першу сесію, щоб очолити таблицю!'}
-                  </td>
-                </tr>
-              ) : (
-                offlineRows.map((entry, idx) => {
-                  const acc =
-                    entry.totalAnswered > 0
-                      ? Math.round((entry.totalCorrect / entry.totalAnswered) * 100)
-                      : 0;
-                  return (
-                    <tr
-                      key={entry.uid}
-                      className={
-                        entry.isCurrentUser
-                          ? 'bg-amber-50/90 font-semibold'
-                          : 'hover:bg-stone-50/80'
-                      }
-                    >
-                      <td className="px-4 py-3.5 font-mono text-xs font-bold text-stone-500">
-                        {idx === 0 ? (
-                          <Medal className="h-4 w-4 text-amber-500" />
-                        ) : idx === 1 ? (
-                          <Medal className="h-4 w-4 text-slate-400" />
-                        ) : idx === 2 ? (
-                          <Medal className="h-4 w-4 text-amber-700" />
-                        ) : (
-                          idx + 1
-                        )}
-                      </td>
-                      <td className="px-4 py-3.5">
-                        <div className="flex items-center gap-2">
-                          <span className="font-bold text-stone-900">{entry.callsign}</span>
-                          {entry.isCurrentUser && (
-                            <span className="rounded bg-stone-900 px-1.5 py-0.5 font-mono text-[10px] text-amber-400">
-                              ВИ
-                            </span>
-                          )}
-                        </div>
-                      </td>
-                      <td className="px-4 py-3.5 text-right font-mono text-xs text-stone-600 tabular-nums">
-                        {entry.gamesPlayed}
-                      </td>
-                      <td className="px-4 py-3.5 text-right font-mono text-xs text-stone-700 tabular-nums">
-                        {acc}%
-                      </td>
-                      <td className="px-4 py-3.5 text-right font-mono text-xs font-semibold text-stone-700 tabular-nums">
-                        {entry.bestScore.toLocaleString('uk-UA')}
-                      </td>
-                      <td className="px-4 py-3.5 text-right font-mono text-base font-bold text-stone-950 tabular-nums">
-                        {entry.totalScore.toLocaleString('uk-UA')}
-                      </td>
-                    </tr>
-                  );
-                })
-              )}
-            </tbody>
-          </table>
+      <section className="ui-panel mt-4">
+        {rows.length === 0 ? (
+          <p role="status" className="px-4 py-12 text-center text-sm text-ink-2">
+            {emptyText}
+          </p>
         ) : (
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-stone-200 bg-stone-50 font-mono text-xs uppercase text-stone-500">
-              <tr>
-                <th className="w-14 px-4 py-3">#</th>
-                <th className="px-4 py-3">Гравець</th>
-                <th className="px-4 py-3">Рівень</th>
-                <th className="px-4 py-3 text-right">Матчів / Перемог</th>
-                <th className="px-4 py-3 text-right">Командні очки</th>
-                <th className="px-4 py-3 text-right">Онлайн-рейтинг</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-stone-100">
-              {onlineRows.length === 0 ? (
+          <>
+            <table className="hidden w-full text-left text-sm md:table">
+              <thead className="ui-label border-b-2 border-ink">
                 <tr>
-                  <td colSpan={6} className="px-4 py-12 text-center text-stone-500">
-                    {loading
-                      ? 'Завантаження онлайн-рейтингу ...'
-                      : 'Онлайн-рейтинг поки порожній. Зіграйте командний матч (від 2 гравців), щоб потрапити сюди!'}
-                  </td>
-                </tr>
-              ) : (
-                onlineRows.map((entry, idx) => {
-                  const tier = getRatingTier(entry.ratingPoints);
-                  return (
-                    <tr
-                      key={entry.uid}
-                      className={
-                        entry.isCurrentUser
-                          ? 'bg-amber-50/90 font-semibold'
-                          : 'hover:bg-stone-50/80'
-                      }
+                  <th scope="col" className="w-16 px-4 py-3">
+                    #
+                  </th>
+                  <th scope="col" className="px-3 py-3">
+                    Гравець
+                  </th>
+                  {columns.map((column, i) => (
+                    <th
+                      key={column}
+                      scope="col"
+                      className={`px-3 py-3 ${board === 'online' && i === 0 ? '' : 'text-right'}`}
                     >
-                      <td className="px-4 py-3.5 font-mono text-xs font-bold text-stone-500">
-                        {idx === 0 ? (
-                          <Medal className="h-4 w-4 text-amber-500" />
-                        ) : idx === 1 ? (
-                          <Medal className="h-4 w-4 text-slate-400" />
-                        ) : idx === 2 ? (
-                          <Medal className="h-4 w-4 text-amber-700" />
-                        ) : (
-                          idx + 1
-                        )}
+                      {column}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row, idx) => (
+                  <tr
+                    key={row.uid}
+                    className={`border-b border-hair last:border-b-0 ${row.isCurrentUser ? 'ui-me' : ''}`}
+                  >
+                    <td className="px-4 py-3">
+                      <Place place={idx + 1} />
+                    </td>
+                    <th scope="row" className="px-3 py-3 font-extrabold">
+                      <span className="flex items-center gap-2">
+                        <span className="[overflow-wrap:anywhere]">{row.callsign}</span>
+                        {row.isCurrentUser && <span className="ui-tag ui-tag-solid">ВИ</span>}
+                      </span>
+                    </th>
+                    {row.values.map((value, i) => (
+                      <td
+                        key={columns[i]}
+                        className={`px-3 py-3 font-mono tabular-nums ${
+                          board === 'online' && i === 0 ? 'font-bold' : 'text-right'
+                        } ${i === row.values.length - 1 ? 'text-base font-bold' : 'text-[13px]'}`}
+                      >
+                        {value}
                       </td>
-                      <td className="px-4 py-3.5">
-                        <div className="flex items-center gap-2">
-                          <span className="font-bold text-stone-900">{entry.callsign}</span>
-                          {entry.isCurrentUser && (
-                            <span className="rounded bg-stone-900 px-1.5 py-0.5 font-mono text-[10px] text-amber-400">
-                              ВИ
-                            </span>
-                          )}
-                        </div>
-                      </td>
-                      <td className="px-4 py-3.5 text-xs font-bold" style={{ color: tier.accent }}>
-                        {tier.name}
-                      </td>
-                      <td className="px-4 py-3.5 text-right font-mono text-xs text-stone-700 tabular-nums">
-                        {entry.matchesPlayed} / {entry.wins}
-                      </td>
-                      <td className="px-4 py-3.5 text-right font-mono text-xs text-stone-600 tabular-nums">
-                        {entry.totalOnlineScore.toLocaleString('uk-UA')}
-                      </td>
-                      <td className="px-4 py-3.5 text-right font-mono text-base font-bold text-stone-950 tabular-nums">
-                        {entry.ratingPoints.toLocaleString('uk-UA')}
-                      </td>
-                    </tr>
-                  );
-                })
-              )}
-            </tbody>
-          </table>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+
+            {/* Same rows as labelled cards where six columns do not fit. */}
+            <ol className="md:hidden">
+              {rows.map((row, idx) => (
+                <li
+                  key={row.uid}
+                  className={`border-b border-hair px-3 py-2.5 last:border-b-0 ${row.isCurrentUser ? 'ui-me' : ''}`}
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="w-10 shrink-0">
+                      <Place place={idx + 1} />
+                    </span>
+                    <span className="min-w-0 font-extrabold [overflow-wrap:anywhere]">
+                      {row.callsign}
+                    </span>
+                    {row.isCurrentUser && <span className="ui-tag ui-tag-solid">ВИ</span>}
+                  </div>
+                  <dl className="mt-1 grid grid-cols-2 gap-x-3 gap-y-1 pl-[3.25rem]">
+                    {row.values.map((value, i) => (
+                      <div key={columns[i]}>
+                        <dt className="ui-label !text-[11px] !text-current">{columns[i]}</dt>
+                        <dd className="font-mono text-sm font-bold tabular-nums">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </li>
+              ))}
+            </ol>
+          </>
         )}
       </section>
 
       {profile.isAuthenticated && (
-        <div className="mt-4 flex items-center gap-2 text-xs text-stone-500">
-          <UserCheck className="h-4 w-4 text-emerald-600" />
+        <div className="mt-3 flex items-start gap-2 text-xs text-ink-2">
+          <UserCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>
-            Ви увійшли як <strong>{profile.callsign}</strong>. Усі завершені ігри автоматично
-            зберігаються у відповідний єдиний рейтинг на сервері.
+            Ви увійшли як <strong className="text-ink">{profile.callsign}</strong>. Усі завершені
+            ігри автоматично зберігаються у відповідний єдиний рейтинг на сервері.
           </span>
         </div>
       )}

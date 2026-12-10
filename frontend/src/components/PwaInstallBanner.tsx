@@ -28,28 +28,24 @@ export const PwaInstallBanner: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pt-3 sm:px-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-stone-300 bg-stone-900 px-4 py-2.5 text-stone-100">
-        <div className="flex items-center gap-3 text-sm">
-          <Download className="h-4 w-4 text-amber-400 shrink-0" />
+    <div className="mx-auto w-full max-w-7xl px-3 py-2 sm:px-6">
+      <div className="ui-panel flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-3 py-2">
+        <div className="flex min-w-0 flex-1 basis-60 items-center gap-3 text-sm">
+          <Download className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
           <span>
             Встановіть <strong>Формуларіум</strong> на пристрій для миттєвого запуску та повної
             офлайн-роботи.
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={handleInstall}
-            className="rounded-lg bg-amber-400 px-3 py-1.5 text-xs font-bold text-stone-950 hover:bg-amber-300"
-          >
+          <button type="button" onClick={handleInstall} className="ui-btn ui-btn-primary">
             Встановити
           </button>
           <button
             type="button"
             onClick={() => setDismissed(true)}
             aria-label="Закрити банер встановлення"
-            className="rounded-lg p-1 text-stone-400 hover:text-white"
+            className="ui-icon-btn"
           >
             <X className="h-4 w-4" />
           </button>

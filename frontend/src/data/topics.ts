@@ -1,4 +1,4 @@
-import type { TeamId, TopicSection, WorldMode } from '../types/curriculum';
+import type { TopicSection, WorldMode } from '../types/curriculum';
 
 export interface WorldConfig {
   id: WorldMode;
@@ -109,14 +109,6 @@ export const WORLD_MAP: Record<WorldMode, WorldConfig> = {
   bureau: WORLD_CONFIGS[4],
   alchemist: WORLD_CONFIGS[5],
 };
-
-export const TEAM_PRESETS: Array<{ id: TeamId; name: string; colorHex: string; bgClass: string }> =
-  [
-    { id: 'alpha', name: 'Команда Альфа', colorHex: '#2563EB', bgClass: 'bg-blue-600' },
-    { id: 'omega', name: 'Команда Омега', colorHex: '#DC2626', bgClass: 'bg-red-600' },
-    { id: 'sigma', name: 'Команда Сігма', colorHex: '#059669', bgClass: 'bg-emerald-600' },
-    { id: 'delta', name: 'Команда Дельта', colorHex: '#D97706', bgClass: 'bg-amber-600' },
-  ];
 
 export const TOPICS: TopicSection[] = [
   // МАТЕМАТИКА — Алгебра і початки аналізу (10 розділів)
