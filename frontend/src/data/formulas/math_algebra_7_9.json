@@ -1607,20 +1607,39 @@
     "title": "Область визначення y = k/x",
     "grade": 8,
     "difficulty": 1.1,
-    "latex": "y = \\frac{k}{x} \\iff x \\ne 0",
-    "lhs": "y = \\frac{k}{x}",
-    "rhsTokens": ["x \\ne 0"],
-    "relation": {"kind": "equivalence", "connector": "\\iff"},
-    "wrongLatex": "y = \\frac{k}{x} \\iff x \\ne k",
-    "errorHint": "Знаменник x не може дорівнювати нулю — це визначає область, а не значення функції.",
-    "detectiveClue": "Область визначення функції y = k/x.",
-    "alchemistIngredients": ["x \\ne 0"],
-    "variables": [
-      {"symbol": "k", "name": "Стала", "unit": "безрозм."},
-      {"symbol": "x", "name": "Незалежна змінна", "unit": "безрозм."}
+    "latex": "D(f) = \\mathbb R \\setminus \\{0\\}",
+    "lhs": "D(f)",
+    "rhsTokens": [
+      "\\mathbb R \\setminus \\{0\\}"
     ],
-    "intuition": "Гіпербола має дві гілки; x = 0 — вертикальна асимптота, тож область визначення — всі x, крім нуля.",
-    "sources": ["nmt-scope-2026", "mon-alg-7-9"]
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "f(x)=\\frac{k}{x},\\; k\\in\\mathbb R"
+    },
+    "wrongLatex": "D(f) = \\mathbb R",
+    "errorHint": "Нуль не належить області визначення: знаменник x не може дорівнювати нулю.",
+    "detectiveClue": "Область визначення функції y = k/x.",
+    "alchemistIngredients": [
+      "\\mathbb R \\setminus \\{0\\}"
+    ],
+    "variables": [
+      {
+        "symbol": "k",
+        "name": "Стала",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "x",
+        "name": "Незалежна змінна",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Функція визначена для всіх дійсних x, крім нуля. При k ≠ 0 її графік — гіпербола; при k = 0 — пряма y = 0 без точки x = 0.",
+    "sources": [
+      "nmt-scope-2026",
+      "mon-alg-7-9"
+    ]
   },
   {
     "id": "m-fun-2",
@@ -1629,19 +1648,35 @@
     "title": "Область визначення y = √x",
     "grade": 8,
     "difficulty": 1.1,
-    "latex": "y = \\sqrt{x} \\iff x \\ge 0",
-    "lhs": "y = \\sqrt{x}",
-    "rhsTokens": ["x \\ge 0"],
-    "relation": {"kind": "equivalence", "connector": "\\iff"},
-    "wrongLatex": "y = \\sqrt{x} \\iff x > 0",
-    "errorHint": "Арифметичний корінь парного степеня визначений для невід’ємного підкореневого виразу, включно з нулем.",
-    "detectiveClue": "Область визначення кореня квадратного.",
-    "alchemistIngredients": ["x \\ge 0"],
-    "variables": [
-      {"symbol": "x", "name": "Підкореневий вираз", "unit": "безрозм."}
+    "latex": "D(f) = [0;+\\infty)",
+    "lhs": "D(f)",
+    "rhsTokens": [
+      "[0;+\\infty)"
     ],
-    "intuition": "При x = 0 значення √0 = 0 існує, тому нерівність нестрога.",
-    "sources": ["nmt-scope-2026", "mon-alg-7-9", "nmt-ref-sheet"]
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "f(x)=\\sqrt{x}"
+    },
+    "wrongLatex": "D(f) = (0;+\\infty)",
+    "errorHint": "Арифметичний квадратний корінь визначений також для x = 0.",
+    "detectiveClue": "Область визначення кореня квадратного.",
+    "alchemistIngredients": [
+      "[0;+\\infty)"
+    ],
+    "variables": [
+      {
+        "symbol": "x",
+        "name": "Підкореневий вираз",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "При x = 0 значення √0 = 0 існує, тому нуль належить області визначення.",
+    "sources": [
+      "nmt-scope-2026",
+      "mon-alg-7-9",
+      "nmt-ref-sheet"
+    ]
   },
   {
     "id": "m-fun-3",
@@ -1652,17 +1687,32 @@
     "difficulty": 1.1,
     "latex": "y = |x| \\Rightarrow y \\ge 0",
     "lhs": "y = |x|",
-    "rhsTokens": ["y \\ge 0"],
-    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
-    "wrongLatex": "y = |x| \\Rightarrow y > 0",
-    "errorHint": "Модуль невід’ємний, і при x = 0 він дорівнює нулю; тож нестрога нерівність.",
+    "rhsTokens": [
+      "y \\ge 0"
+    ],
+    "relation": {
+      "kind": "implication",
+      "connector": "\\Rightarrow"
+    },
+    "wrongLatex": "y = |x| \\Rightarrow y < 0",
+    "errorHint": "Модуль будь-якого дійсного числа невід’ємний, зокрема |0| = 0.",
     "detectiveClue": "Область значень функції модуля.",
-    "alchemistIngredients": ["y \\ge 0"],
+    "alchemistIngredients": [
+      "y \\ge 0"
+    ],
     "variables": [
-      {"symbol": "x", "name": "Незалежна змінна", "unit": "безрозм."}
+      {
+        "symbol": "x",
+        "name": "Незалежна змінна",
+        "unit": "безрозм."
+      }
     ],
     "intuition": "Область визначення — усі дійсні x; графік — два промені з вершиною в початку.",
-    "sources": ["nmt-ref-sheet", "nmt-scope-2026", "mon-alg-7-9"]
+    "sources": [
+      "nmt-ref-sheet",
+      "nmt-scope-2026",
+      "mon-alg-7-9"
+    ]
   },
   {
     "id": "m-fun-4",

@@ -626,6 +626,21 @@
       "formulaId": "m-stp-9",
       "step": 3,
       "correction": "Condition: convex polyhedron stated for Euler’s relation."
+    },
+    {
+      "formulaId": "m-fun-1",
+      "step": 4,
+      "correction": "Domain is a set for f(x)=k/x; arbitrary y is not equivalent to the denominator condition. k=0 has no vertical asymptote."
+    },
+    {
+      "formulaId": "m-fun-2",
+      "step": 4,
+      "correction": "Domain is [0,+∞) for f(x)=√x; the function equation is not equivalent to the input condition."
+    },
+    {
+      "formulaId": "m-fun-3",
+      "step": 4,
+      "correction": "The authored false implication now contradicts nonnegative absolute value even at zero."
     }
   ],
   "addedCardIds": [

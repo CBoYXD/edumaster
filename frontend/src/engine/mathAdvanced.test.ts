@@ -67,6 +67,25 @@ test('selected algebra grades follow the retrieved MON program', () => {
   }
 });
 
+test('function domains are sets rather than false equivalences involving arbitrary y', () => {
+  const reciprocal = FORMULA_MAP['m-fun-1'];
+  const radical = FORMULA_MAP['m-fun-2'];
+  assert.equal(reciprocal.latex, 'D(f) = \\mathbb R \\setminus \\{0\\}');
+  assert.match(reciprocal.relation?.conditions ?? '', /f\(x\)=\\frac\{k\}\{x\}/);
+  assert.match(reciprocal.intuition, /при k = 0/);
+  assert.equal(radical.latex, 'D(f) = [0;+\\infty)');
+  assert.equal(radical.relation?.conditions, 'f(x)=\\sqrt{x}');
+  assert.equal(FORMULA_MAP['m-fun-3'].wrongLatex, 'y = |x| \\Rightarrow y < 0');
+  // x=1 is in the domain but y=0 need not equal 1/x; k=0 remains defined there.
+  assert.notEqual(0, 1 / 1);
+  assert.equal(0 / 1, 0);
+  assert.equal(Math.sqrt(0), 0);
+  for (const card of [reciprocal, radical]) {
+    const task = generateSessionTasks({ world: 'terminal', sessionType: 'training', topicIds: [card.topicId], srs: {}, seed: 1 });
+    assert.ok(task.some(item => item.formulaId === card.id));
+  }
+});
+
 test('grade-nine obtuse-angle values follow the retrieved geometry program', () => {
   for (let i = 27; i <= 38; i++) {
     const card = FORMULA_MAP[`m-trig-t${i}`];
