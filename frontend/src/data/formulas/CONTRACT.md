@@ -323,3 +323,10 @@ model or sign conventions and a checked source.
 angle; it shares an answer family with the fully wetting case. `p-emw-9` and
 `p-emw-10` add sinusoidal average power and series-RLC resonance with their
 model assumptions.
+
+`physics-concepts.json` holds grade-tagged explanatory text for non-formula
+outcomes, including carriers, discharge, the p–n junction, wave polarization,
+ray optics and radiation types. The topic reference modal exposes these under
+“Пояснення”; they are not included in formula drills or SRS formula counts.
+This is a partial set of explanations, not a claim that every practical or
+experimental outcome has been implemented.

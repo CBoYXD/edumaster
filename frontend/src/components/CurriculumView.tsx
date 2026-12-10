@@ -15,6 +15,7 @@ import {
 import { TOPICS, ALL_TOPIC_IDS } from '../data/topics';
 import { ALL_FORMULAS } from '../data/formulas';
 import sources from '../data/formulas/sources.json';
+import physicsConcepts from '../data/formulas/physics-concepts.json';
 import type { FormulaItem, SessionType, SrsMap, Subject, WorldMode } from '../types/curriculum';
 import { getTopicMastery } from '../engine/srs';
 import { MathFormula } from './MathFormula';
@@ -37,7 +38,7 @@ function FormulaConditions({ formula }: { formula: FormulaItem }) {
   );
 }
 
-function FormulaSources({ formula }: { formula: FormulaItem }) {
+function FormulaSources({ formula }: { formula: Pick<FormulaItem, 'sources'> }) {
   const references = (formula.sources ?? [])
     .map((id) => sources.sources.find((source) => source.id === id))
     .filter((source) => source !== undefined);
@@ -153,6 +154,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
   const [openTopicId, setOpenTopicId] = useState<string | null>(null);
   const [flashcardIndex, setFlashcardIndex] = useState<number | null>(null);
   const [flashcardFlipped, setFlashcardFlipped] = useState(false);
+  const [conceptsOpen, setConceptsOpen] = useState(false);
 
   const selectedSet = useMemo(() => new Set(selectedTopicIds), [selectedTopicIds]);
 
@@ -210,6 +212,10 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
   }, [openTopicId, formulasByTopic, gradeFilter]);
 
   const openTopic = openTopicId ? TOPICS.find((t) => t.id === openTopicId) : null;
+  const openConcepts = physicsConcepts.filter(
+    (concept) => concept.topicId === openTopicId &&
+      (gradeFilter === 'all' || concept.grades.includes(gradeFilter)),
+  );
 
   const activeSelectionCount =
     selectedTopicIds.length === 0
@@ -492,6 +498,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                               setOpenTopicId(topic.id);
                               setFlashcardIndex(null);
                               setFlashcardFlipped(false);
+                              setConceptsOpen(false);
                             }}
                             className="flex items-center gap-1 text-xs font-bold text-stone-700 hover:text-stone-950"
                           >
@@ -547,12 +554,15 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
 
             {/* Sub-bar: Codex vs Flashcards */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 bg-stone-50 px-6 py-2.5">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => setFlashcardIndex(null)}
+                  onClick={() => {
+                    setFlashcardIndex(null);
+                    setConceptsOpen(false);
+                  }}
                   className={`rounded-md px-3 py-1.5 text-xs font-bold ${
-                    flashcardIndex === null
+                    flashcardIndex === null && !conceptsOpen
                       ? 'bg-stone-900 text-white'
                       : 'text-stone-600 hover:bg-stone-200'
                   }`}
@@ -564,6 +574,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                   onClick={() => {
                     setFlashcardIndex(0);
                     setFlashcardFlipped(false);
+                    setConceptsOpen(false);
                   }}
                   className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-bold ${
                     flashcardIndex !== null
@@ -574,6 +585,20 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                   <Sparkles className="h-3.5 w-3.5" />
                   Флешкартки SRS
                 </button>
+                {openConcepts.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFlashcardIndex(null);
+                      setConceptsOpen(true);
+                    }}
+                    className={`rounded-md px-3 py-1.5 text-xs font-bold ${
+                      conceptsOpen ? 'bg-stone-900 text-white' : 'text-stone-600 hover:bg-stone-200'
+                    }`}
+                  >
+                    Пояснення ({openConcepts.length})
+                  </button>
+                )}
               </div>
               <div className="flex items-center gap-2">
                 <button
@@ -591,7 +616,17 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
             </div>
 
             <div className="flex-1 overflow-y-auto p-6">
-              {flashcardIndex !== null && openTopicFormulas[flashcardIndex] ? (
+              {conceptsOpen ? (
+                <div className="space-y-4">
+                  {openConcepts.map((concept) => (
+                    <article key={concept.id} className="rounded-xl border border-stone-200 bg-white p-4">
+                      <h3 className="text-sm font-bold text-stone-900">{concept.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-stone-700">{concept.body}</p>
+                      <FormulaSources formula={concept} />
+                    </article>
+                  ))}
+                </div>
+              ) : flashcardIndex !== null && openTopicFormulas[flashcardIndex] ? (
                 /* Interactive Flashcard Mode */
                 (() => {
                   const card = openTopicFormulas[flashcardIndex];

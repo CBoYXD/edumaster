@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import concepts from '../data/formulas/physics-concepts.json';
+import sources from '../data/formulas/sources.json';
+import { TOPIC_MAP } from '../data/topics';
+
+test('physics explanations have stable unique IDs, grade tags, topics and checked sources', () => {
+  assert.equal(new Set(concepts.map(c => c.id)).size, concepts.length);
+  for (const concept of concepts) {
+    assert.equal(TOPIC_MAP[concept.topicId]?.subject, 'physics', concept.id);
+    assert.ok(concept.title && concept.body && concept.grades.length, concept.id);
+    assert.ok(concept.grades.every(grade => grade >= 7 && grade <= 11), concept.id);
+    for (const id of concept.sources) assert.ok(sources.sources.some(s => s.id === id && s.status !== 'unverified'), `${concept.id}: ${id}`);
+  }
+});
+
+test('current-in-media explanations distinguish carriers and discharge regimes', () => {
+  const carriers = concepts.find(c => c.id === 'media-carriers')!;
+  assert.match(carriers.body, /металах.*електрони/);
+  assert.match(carriers.body, /електролітах.*йони/);
+  assert.match(carriers.body, /електрони й дірки/);
+  const discharge = concepts.find(c => c.id === 'media-discharge')!;
+  assert.match(discharge.body, /зовнішнього йонізатора/);
+  assert.match(discharge.body, /p–n-перехід/);
+});
