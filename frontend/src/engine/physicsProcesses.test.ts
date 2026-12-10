@@ -551,3 +551,14 @@ test('added physics errors remain false in zero and coincident limits', () => {
   assert.notEqual(4, 5);
   assert.notEqual(1, 2);
 });
+
+test('vector error choices contradict the zero vector even at rest', () => {
+  for (const id of ['p-dyn-1', 'p-cons-1', 'p-dyn-7', 'p-es-7', 'p-es-15']) {
+    const card = FORMULA_MAP[id];
+    assert.match(card.wrongLatex, /^\|.*\| = 1\\,\\text\{/, id);
+    assert.match(card.errorHint, /нульовому вектору/, id);
+    assert.doesNotThrow(() => katex.renderToString(card.wrongLatex, { throwOnError: true }), id);
+  }
+  assert.equal(Math.hypot(0, 0, 0), 0);
+  assert.notEqual(Math.hypot(0, 0, 0), 1);
+});
