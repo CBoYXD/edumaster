@@ -327,3 +327,24 @@ test('calculus interpretations state coordinate signs and the bounded region', (
   assert.equal(coordinate(1) - coordinate(0), -1); // signed velocity may be negative
   assert.equal(Math.abs(coordinate(1) - coordinate(0)), 1); // distance is nonnegative
 });
+
+test('circle and sphere retain dimensional meaning and distinct wrong choices at unit radius', () => {
+  const circle = FORMULA_MAP['m-vec-11'];
+  const sphere = FORMULA_MAP['m-vec-20'];
+  assert.equal(circle.dimension, 2);
+  assert.equal(sphere.dimension, 3);
+  assert.deepEqual(circle.variables.map(v => v.symbol), ['(x_0,y_0)', '(x,y)', 'R']);
+  assert.doesNotMatch(circle.detectiveClue, /сфер/);
+  for (const card of [circle, sphere]) {
+    assert.match(card.relation?.conditions ?? '', /R\s*>\s*0/);
+    assert.match(card.wrongLatex, /= R\^2\+R\^2$/);
+  }
+  assert.equal(1 ** 2, 1);
+  assert.notEqual(1 ** 2, 1 ** 2 + 1 ** 2);
+});
+
+test('intersecting-chord conditions distinguish the shared point and its location', () => {
+  const conditions = FORMULA_MAP['m-circ-8'].relation?.conditions ?? '';
+  assert.match(conditions, /перетинаються в точці/);
+  assert.match(conditions, /E\\text\{ всередині кола\}/);
+});

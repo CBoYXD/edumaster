@@ -465,7 +465,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                         {mastery}%
                       </span>
                     </div>
-                    <div className="my-3 overflow-x-auto rounded-lg bg-stone-50 px-3 py-3 text-center text-lg text-stone-900">
+                    <div className="my-3 overflow-x-auto rounded-lg bg-stone-50 px-3 py-3 text-center text-sm text-stone-900 sm:text-lg">
                       <MathFormula latex={f.latex} displayMode />
                     </div>
                     <FormulaConditions formula={f} />
@@ -749,7 +749,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                             <span className="font-mono text-xs uppercase tracking-wider text-emerald-700">
                               {card.title}
                             </span>
-                            <div className="my-4 text-2xl text-stone-950">
+                            <div className="my-4 max-w-full text-xs text-stone-950 sm:text-2xl">
                               <MathFormula latex={card.latex} displayMode />
                             </div>
                             <FormulaConditions formula={card} />
@@ -825,7 +825,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                           </span>
                         </div>
 
-                        <div className="my-3 overflow-x-auto rounded-lg bg-stone-50 px-3 py-3 text-center text-base text-stone-950">
+                        <div className="my-3 overflow-x-auto rounded-lg bg-stone-50 px-3 py-3 text-center text-xs text-stone-950 sm:text-base">
                           <MathFormula latex={f.latex} displayMode />
                         </div>
 

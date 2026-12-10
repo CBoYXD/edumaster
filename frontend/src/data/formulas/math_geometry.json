@@ -772,7 +772,7 @@
   {
     "id": "m-circ-8",
     "sources": ["mon-geo-7-9", "derived", "amsi-circle"],
-    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{хорди } AB \\text{ і } CD \\text{ перетинаються в точці } E \\text{ всередині кола}"},
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{хорди }AB\\text{ і }CD\\text{ перетинаються в точці }E;\\;E\\text{ всередині кола}"},
     "subject": "math",
     "topicId": "geo-circ",
     "title": "Теорема про перетинні хорди",
