@@ -128,6 +128,9 @@ an explicit relation whose latex has a non-`=` top-level connector (`relation-im
   shuffled eagerly, as before this change, so seeds keep their random stream), then other subject
   (shuffled only if the earlier groups do not supply enough eligible cards). Vetted statements
   follow, only where allowed.
+- In find-error questions, the target's condition is shown below the prompt and each
+  alternative true statement carries its own conditions, split across lines. The
+  options remain single-tap; this does not prove all authored distractors correct.
 - Every formula-backed mode is produced by `buildFormulaTask`; `generateSessionTasks` dispatches to it.
 - The question sentence is `GameTask.questionText`. Renderers read that field; it replaces the
   earlier `prompt` key, which the publication gate reads as transcript text.

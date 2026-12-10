@@ -9,6 +9,7 @@ test('condition clauses wrap at top-level separators without splitting grouped t
     'x_{1,2}>0,', '\\text{a, b};', 'y<0',
   ]);
   assert.deepEqual(splitConditionLatex('x>0'), ['x>0']);
+  assert.deepEqual(splitConditionLatex('x>0,\\quad y>0'), ['x>0,', 'y>0']);
   assert.deepEqual(splitConditionLatex('x\\in\\left(0,\\;1\\right),\\;y>0'), [
     'x\\in\\left(0,\\;1\\right),', 'y>0',
   ]);

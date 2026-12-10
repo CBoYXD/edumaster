@@ -89,14 +89,16 @@ export const QuestionStep: React.FC<QuestionStepProps> = ({
       )}
 
       {task.options && (
-        <AnswerOptions
-          world={world}
-          theme={theme}
-          options={task.options}
-          correctOptionId={task.correctOptionId}
-          feedback={feedback}
-          onSelect={onSelectOption}
-        />
+        <div className="min-w-0 [&>div]:grid-cols-1 [&>div>button]:min-w-0 sm:[&>div]:grid-cols-2">
+          <AnswerOptions
+            world={world}
+            theme={theme}
+            options={task.options}
+            correctOptionId={task.correctOptionId}
+            feedback={feedback}
+            onSelect={onSelectOption}
+          />
+        </div>
       )}
 
       {(task.kind === 'assemble' || task.kind === 'alchemist_crucible') && task.tokens && (

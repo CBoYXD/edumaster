@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import type { FormulaItem, GameTask } from '../types/curriculum';
 import { ALL_FORMULAS, FORMULA_MAP, getFormulasByTopics } from '../data/formulas';
 import { createRng } from './prng';
+import { splitConditionLatex } from './conditionLatex';
 import { answerKey, premiseLatex, resolveRelation } from './formulaContract';
 import {
   buildFormulaTask,
@@ -17,6 +18,11 @@ const SESSION_TYPES = ['training', 'timed', 'survival', 'team'] as const;
 const PHYSICS_SCOPE = ['phy-kin', 'phy-dyn', 'phy-cons'];
 const DISPLACEMENT_FAMILY = 'kin.displacement.const_accel';
 const SEED_SWEEP = 211;
+
+function underlyingStatement(label: string): string {
+  const prefix = '\\begin{gathered}';
+  return label.startsWith(prefix) ? label.slice(prefix.length).split('\\\\')[0].trim() : label;
+}
 
 test('audited numeric aliases are rejected as fragment distractors', () => {
   for (let i = 1; i <= 26; i++) {
@@ -41,6 +47,23 @@ test('audited numeric aliases are rejected as fragment distractors', () => {
     [equivalent],
   );
   assert.ok(Math.abs(Math.sqrt(3) / 3 - 1 / Math.sqrt(3)) < 1e-12);
+});
+
+test('find-error alternatives carry their own conditions, separate from the target condition', () => {
+  const target = formula('p-kin-3');
+  const candidates = [formula('p-mkt-5'), formula('p-mag-3')];
+  const labels = pickDistractorLabels(target, candidates, createRng(12), 2, 'latex', false, candidates, true);
+  for (const candidate of candidates) {
+    const label = labels.find(value => value.includes(candidate.latex));
+    assert.ok(label, candidate.id);
+    for (const clause of splitConditionLatex(candidate.relation!.conditions!)) {
+      assert.ok(label.includes(clause), candidate.id);
+    }
+  }
+  const task = buildFormulaTask('find_error', target, ALL_FORMULAS, createRng(12), 0);
+  assert.equal(task.conditionLatex, target.relation?.conditions);
+  assert.match(task.questionText, /інші записи мають власні умови/);
+  assert.equal(task.options?.find(option => option.id === 'err')?.label, target.wrongLatex);
 });
 
 function formula(id: string): FormulaItem {
@@ -232,7 +255,7 @@ function assertOneCorrectDisplacement(
     assert.ok(!oracle.has(answerKey(wrong!.label)), 'the wrong option must not be a true displacement');
     const decoys = options.filter((o) => o.id !== 'err' && o.id !== 'ok1');
     assert.ok(
-      decoys.every((o) => !oracle.has(answerKey(o.label))),
+      decoys.every((o) => !oracle.has(answerKey(underlyingStatement(o.label)))),
       'find-error decoys are never displacement aliases',
     );
     return;
@@ -345,7 +368,7 @@ test('p-kin-3 keeps one correct displacement with injected aliases in scoped, sp
           }
           // The marked answer (and find-error's true p-kin-3 decoy 'ok1') may share the alias text key.
           const offered = task.options!.some(
-            (o) => o.id !== task.correctOptionId && o.id !== 'ok1' && keysOf(alias).includes(answerKey(o.label)),
+            (o) => o.id !== task.correctOptionId && o.id !== 'ok1' && keysOf(alias).includes(answerKey(underlyingStatement(o.label))),
           );
           assert.equal(offered, false, `${poolName} seed ${seed} ${mode}: ${alias.id} offered as an option`);
         }

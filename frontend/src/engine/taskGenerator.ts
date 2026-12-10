@@ -1,6 +1,7 @@
 import type { FormulaItem, GameTask, SessionType, SrsMap, WorldMode } from '../types/curriculum';
 import { ALL_FORMULAS, getFormulasByTopics } from '../data/formulas';
 import { createRng, type Rng } from './prng';
+import { splitConditionLatex } from './conditionLatex';
 import { getFormulaPriority } from './srs';
 import { generateInterrogationCase, generateMentalMath } from './mentalMath';
 import {
@@ -97,7 +98,8 @@ function rhsOfStatement(statement: string): string {
  * Wrong options for a choice task. Eligible catalog cards come first, then the target's vetted
  * wrong statements when `allowVetted` is set. Labels equal to the correct option, or to the
  * target's authored wrong statement, are never returned. Returns fewer than `count` labels when no
- * eligible source remains; callers must not pad with unreviewed text.
+ * eligible source remains; callers must not pad with unreviewed text. In find-error mode,
+ * true alternatives include their own conditions, split into readable lines.
  */
 export function pickDistractorLabels(
   target: FormulaItem,
@@ -107,21 +109,26 @@ export function pickDistractorLabels(
   field: OptionField,
   allowVetted: boolean,
   universe: FormulaItem[] = ALL_FORMULAS,
+  includeConditions = false,
 ): string[] {
   const used = new Set<string>([answerKey(cardLabel(target, field))]);
   if (field === 'rhs') for (const alias of target.rhsAliases ?? []) used.add(answerKey(alias));
   if (field === 'latex') used.add(answerKey(target.wrongLatex));
   const picked: string[] = [];
-  const take = (label: string): void => {
+  const take = (label: string, conditions?: string): void => {
     const key = answerKey(label);
     if (used.has(key)) return;
     used.add(key);
-    picked.push(label);
+    picked.push(conditions
+      ? `\\begin{gathered}${label}\\\\ \\text{за умови}\\\\ ${splitConditionLatex(conditions).join('\\\\ ')}\\end{gathered}`
+      : label);
   };
 
   for (const c of candidateOrder(target, pool, rng, universe)) {
     if (picked.length >= count) break;
-    if (isDistractorCandidate(target, c)) take(cardLabel(c, field));
+    if (isDistractorCandidate(target, c)) {
+      take(cardLabel(c, field), includeConditions && field === 'latex' ? resolveRelation(c).conditions : undefined);
+    }
   }
   if (allowVetted) {
     for (const vetted of target.vettedWrong ?? []) {
@@ -201,7 +208,7 @@ function buildFindErrorTask(
   idx: number,
 ): GameTask {
   // Every option besides the wrong one must be a true card, so vetted wrong statements are not used.
-  const trueOthers = pickDistractorLabels(formula, pool, rng, 2, 'latex', false);
+  const trueOthers = pickDistractorLabels(formula, pool, rng, 2, 'latex', false, ALL_FORMULAS, true);
   const options = rng.shuffle([
     { id: 'err', label: formula.wrongLatex, isLatex: true },
     { id: 'ok1', label: formula.latex, isLatex: true },
@@ -216,7 +223,7 @@ function buildFindErrorTask(
     subject: formula.subject,
     difficulty: Math.min(2.5, Number((formula.difficulty + 0.15).toFixed(2))),
     title: 'Пошук помилки у формулі',
-    questionText: 'Серед чотирьох записів сховалася ОДНА хибна формула. Знайдіть її:',
+    questionText: `Знайдіть один хибний запис. Умови нижче стосуються «${formula.title}»; інші записи мають власні умови поруч.`,
     conditionLatex: resolveRelation(formula).conditions,
     options,
     correctOptionId: 'err',
