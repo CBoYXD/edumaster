@@ -485,10 +485,20 @@ async def test_reconnect_restores_the_same_slot_round_and_own_answer(
     new_hub: Callable[[], Hub],
     sessionmaker: async_sessionmaker[AsyncSession],
 ) -> None:
-    monkeypatch.setattr(c, 'ROUND_MS', 5000)
+    # Keep the phase clock fixed while database and socket operations are awaited.
+    # Explicitly release the phase timer only after reconnect has been checked.
+    clock = 1_000_000
+    release = asyncio.Event()
+
+    async def controlled_sleep(_at_ms: int) -> None:
+        await release.wait()
+
+    monkeypatch.setattr(hub_module, 'now_ms', lambda: clock)
+    monkeypatch.setattr(hub_module, '_sleep_until', controlled_sleep)
     hub = new_hub()
     a, b, code = await duel(hub, sessionmaker)
-    current = await open_round(hub.store, code, 0)
+    current = hub.store.rooms[code].match.round
+    assert current is not None and current.index == 0 and not current.revealed
     await a.send(SubmitAnswer(round_id=current.id, choice_id=current.correct_choice_id))
     before = a.view()
 
@@ -503,6 +513,14 @@ async def test_reconnect_restores_the_same_slot_round_and_own_answer(
     assert after['round']['myChoiceId'] == current.correct_choice_id
     assert after['seats'][before['youSeatIndex']]['connected'] is True
     assert b.view()['seats'][before['youSeatIndex']]['connected'] is True
+
+    # Advancing the same clock to the deadline exercises the real timer transition.
+    phase_timer = hub.store.rooms[code].tasks['phase']
+    clock = current.deadline_ms
+    release.set()
+    await phase_timer
+    assert a.view()['round']['id'] == current.id
+    assert a.view()['round']['revealed'] is True
 
 
 @pytest.mark.parametrize('origin', ['queue', 'friend'])
