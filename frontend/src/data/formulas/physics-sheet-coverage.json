@@ -10,10 +10,21 @@
         "p-meas-4",
         "p-meas-5",
         "p-meas-6",
-        "p-meas-7"
+        "p-meas-7",
+        "p-meas-8",
+        "p-meas-9",
+        "p-meas-10",
+        "p-meas-11",
+        "p-meas-12",
+        "p-meas-13",
+        "p-meas-14",
+        "p-meas-15",
+        "p-meas-16",
+        "p-meas-17",
+        "p-meas-18"
       ],
-      "open": "The topic explains all printed prefixes; conversion practice covers selected examples, not every prefix.",
-      "explanationTopicId": "phy-measure"
+      "explanationTopicId": "phy-measure",
+      "open": "Every printed prefix has conversion practice; per-card scientific and distractor review remains incomplete."
     },
     {
       "page": 1,

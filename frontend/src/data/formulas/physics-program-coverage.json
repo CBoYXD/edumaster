@@ -6,13 +6,28 @@
       "section": "Measurement and SI",
       "source": "mon-physics-7-9",
       "cardIds": [
-        "p-meas-1"
+        "p-meas-1",
+        "p-meas-4",
+        "p-meas-5",
+        "p-meas-6",
+        "p-meas-7",
+        "p-meas-8",
+        "p-meas-9",
+        "p-meas-10",
+        "p-meas-11",
+        "p-meas-12",
+        "p-meas-13",
+        "p-meas-14",
+        "p-meas-15",
+        "p-meas-16",
+        "p-meas-17",
+        "p-meas-18"
       ],
       "conceptIds": [
         "measure-si",
         "measure-instruments"
       ],
-      "open": "Prefix conversion exercises and practical measurement outcomes remain open."
+      "open": "Practical measurement and uncertainty interpretation exercises remain open."
     },
     {
       "grade": 7,

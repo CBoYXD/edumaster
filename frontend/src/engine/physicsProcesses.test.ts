@@ -62,6 +62,7 @@ test('reference-sheet group mapping resolves cards and keeps identified gaps vis
     for (const id of row.cardIds) assert.ok(FORMULA_MAP[id], `${row.printedGroup}: ${id}`);
   }
   assert.ok(coverage.rows.some(row => row.printedGroup === 'SI prefixes' && row.open));
+  assert.equal(coverage.rows.find(row => row.printedGroup === 'SI prefixes')?.cardIds.length, 15);
   assert.equal(coverage.rows.find(row => row.printedGroup === 'Special angle table')?.cardIds.length, 18);
 });
 
@@ -191,6 +192,12 @@ test('prefix conversions include area scaling and render in tasks', () => {
   const expected: Record<string, string> = {
     'p-meas-4': '10^3\\,\\text{м}', 'p-meas-5': '10^{-3}\\,\\text{м}',
     'p-meas-6': '10^{-4}\\,\\text{м}^2', 'p-meas-7': '10^{-6}\\,\\text{с}',
+    'p-meas-8': '10^{15}\\,\\text{Вт}', 'p-meas-9': '10^{12}\\,\\text{Вт}',
+    'p-meas-10': '10^{9}\\,\\text{Гц}', 'p-meas-11': '10^{6}\\,\\text{Гц}',
+    'p-meas-12': '10^{2}\\,\\text{Па}', 'p-meas-13': '10^{1}\\,\\text{м}',
+    'p-meas-14': '10^{-1}\\,\\text{м}', 'p-meas-15': '10^{-2}\\,\\text{м}',
+    'p-meas-16': '10^{-9}\\,\\text{м}', 'p-meas-17': '10^{-12}\\,\\text{Ф}',
+    'p-meas-18': '10^{-15}\\,\\text{с}',
   };
   for (const [id, rhs] of Object.entries(expected)) {
     const card = FORMULA_MAP[id];

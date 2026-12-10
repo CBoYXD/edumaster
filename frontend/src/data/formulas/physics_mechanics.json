@@ -2243,5 +2243,379 @@
       "conditions": "m>0,\\;g>0,\\;0\\le\\alpha\\le\\pi/2;\\;\\text{без тертя, рівномірний рух, сила вздовж площини}"
     },
     "answerFamily": "mechanics.incline.ideal"
+  },
+  {
+    "id": "p-meas-8",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Петават в одиницях СІ",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{ПВт} = 10^{15}\\,\\text{Вт}",
+    "lhs": "1\\,\\text{ПВт}",
+    "rhsTokens": [
+      "10^{15}\\,\\text{Вт}"
+    ],
+    "wrongLatex": "1\\,\\text{ПВт} = 10^{16}\\,\\text{Вт}",
+    "errorHint": "Префікс у скороченні ПВт означає множник 10 у степені 15.",
+    "detectiveClue": "Переведіть 1 ПВт в одиницю Вт.",
+    "alchemistIngredients": [
+      "10^{15}\\,\\text{Вт}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{ПВт}",
+        "name": "Петават",
+        "unit": "ПВт"
+      }
+    ],
+    "intuition": "1 ПВт дорівнює 10 у степені 15 одиниць Вт.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-9",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Терават в одиницях СІ",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{ТВт} = 10^{12}\\,\\text{Вт}",
+    "lhs": "1\\,\\text{ТВт}",
+    "rhsTokens": [
+      "10^{12}\\,\\text{Вт}"
+    ],
+    "wrongLatex": "1\\,\\text{ТВт} = 10^{13}\\,\\text{Вт}",
+    "errorHint": "Префікс у скороченні ТВт означає множник 10 у степені 12.",
+    "detectiveClue": "Переведіть 1 ТВт в одиницю Вт.",
+    "alchemistIngredients": [
+      "10^{12}\\,\\text{Вт}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{ТВт}",
+        "name": "Терават",
+        "unit": "ТВт"
+      }
+    ],
+    "intuition": "1 ТВт дорівнює 10 у степені 12 одиниць Вт.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-10",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Гігагерц в одиницях СІ",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{ГГц} = 10^{9}\\,\\text{Гц}",
+    "lhs": "1\\,\\text{ГГц}",
+    "rhsTokens": [
+      "10^{9}\\,\\text{Гц}"
+    ],
+    "wrongLatex": "1\\,\\text{ГГц} = 10^{10}\\,\\text{Гц}",
+    "errorHint": "Префікс у скороченні ГГц означає множник 10 у степені 9.",
+    "detectiveClue": "Переведіть 1 ГГц в одиницю Гц.",
+    "alchemistIngredients": [
+      "10^{9}\\,\\text{Гц}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{ГГц}",
+        "name": "Гігагерц",
+        "unit": "ГГц"
+      }
+    ],
+    "intuition": "1 ГГц дорівнює 10 у степені 9 одиниць Гц.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-11",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Мегагерц в одиницях СІ",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{МГц} = 10^{6}\\,\\text{Гц}",
+    "lhs": "1\\,\\text{МГц}",
+    "rhsTokens": [
+      "10^{6}\\,\\text{Гц}"
+    ],
+    "wrongLatex": "1\\,\\text{МГц} = 10^{7}\\,\\text{Гц}",
+    "errorHint": "Префікс у скороченні МГц означає множник 10 у степені 6.",
+    "detectiveClue": "Переведіть 1 МГц в одиницю Гц.",
+    "alchemistIngredients": [
+      "10^{6}\\,\\text{Гц}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{МГц}",
+        "name": "Мегагерц",
+        "unit": "МГц"
+      }
+    ],
+    "intuition": "1 МГц дорівнює 10 у степені 6 одиниць Гц.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-12",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Гектопаскаль в одиницях СІ",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{гПа} = 10^{2}\\,\\text{Па}",
+    "lhs": "1\\,\\text{гПа}",
+    "rhsTokens": [
+      "10^{2}\\,\\text{Па}"
+    ],
+    "wrongLatex": "1\\,\\text{гПа} = 10^{3}\\,\\text{Па}",
+    "errorHint": "Префікс у скороченні гПа означає множник 10 у степені 2.",
+    "detectiveClue": "Переведіть 1 гПа в одиницю Па.",
+    "alchemistIngredients": [
+      "10^{2}\\,\\text{Па}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{гПа}",
+        "name": "Гектопаскаль",
+        "unit": "гПа"
+      }
+    ],
+    "intuition": "1 гПа дорівнює 10 у степені 2 одиниць Па.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-13",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Декаметр в одиницях СІ",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{дам} = 10^{1}\\,\\text{м}",
+    "lhs": "1\\,\\text{дам}",
+    "rhsTokens": [
+      "10^{1}\\,\\text{м}"
+    ],
+    "wrongLatex": "1\\,\\text{дам} = 10^{2}\\,\\text{м}",
+    "errorHint": "Префікс у скороченні дам означає множник 10 у степені 1.",
+    "detectiveClue": "Переведіть 1 дам в одиницю м.",
+    "alchemistIngredients": [
+      "10^{1}\\,\\text{м}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{дам}",
+        "name": "Декаметр",
+        "unit": "дам"
+      }
+    ],
+    "intuition": "1 дам дорівнює 10 у степені 1 одиниць м.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-14",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Дециметр в одиницях СІ",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{дм} = 10^{-1}\\,\\text{м}",
+    "lhs": "1\\,\\text{дм}",
+    "rhsTokens": [
+      "10^{-1}\\,\\text{м}"
+    ],
+    "wrongLatex": "1\\,\\text{дм} = 10^{0}\\,\\text{м}",
+    "errorHint": "Префікс у скороченні дм означає множник 10 у степені -1.",
+    "detectiveClue": "Переведіть 1 дм в одиницю м.",
+    "alchemistIngredients": [
+      "10^{-1}\\,\\text{м}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{дм}",
+        "name": "Дециметр",
+        "unit": "дм"
+      }
+    ],
+    "intuition": "1 дм дорівнює 10 у степені -1 одиниць м.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-15",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Сантиметр в одиницях СІ",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{см} = 10^{-2}\\,\\text{м}",
+    "lhs": "1\\,\\text{см}",
+    "rhsTokens": [
+      "10^{-2}\\,\\text{м}"
+    ],
+    "wrongLatex": "1\\,\\text{см} = 10^{-1}\\,\\text{м}",
+    "errorHint": "Префікс у скороченні см означає множник 10 у степені -2.",
+    "detectiveClue": "Переведіть 1 см в одиницю м.",
+    "alchemistIngredients": [
+      "10^{-2}\\,\\text{м}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{см}",
+        "name": "Сантиметр",
+        "unit": "см"
+      }
+    ],
+    "intuition": "1 см дорівнює 10 у степені -2 одиниць м.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-16",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Нанометр в одиницях СІ",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{нм} = 10^{-9}\\,\\text{м}",
+    "lhs": "1\\,\\text{нм}",
+    "rhsTokens": [
+      "10^{-9}\\,\\text{м}"
+    ],
+    "wrongLatex": "1\\,\\text{нм} = 10^{-8}\\,\\text{м}",
+    "errorHint": "Префікс у скороченні нм означає множник 10 у степені -9.",
+    "detectiveClue": "Переведіть 1 нм в одиницю м.",
+    "alchemistIngredients": [
+      "10^{-9}\\,\\text{м}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{нм}",
+        "name": "Нанометр",
+        "unit": "нм"
+      }
+    ],
+    "intuition": "1 нм дорівнює 10 у степені -9 одиниць м.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-17",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Пікофарад в одиницях СІ",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{пФ} = 10^{-12}\\,\\text{Ф}",
+    "lhs": "1\\,\\text{пФ}",
+    "rhsTokens": [
+      "10^{-12}\\,\\text{Ф}"
+    ],
+    "wrongLatex": "1\\,\\text{пФ} = 10^{-11}\\,\\text{Ф}",
+    "errorHint": "Префікс у скороченні пФ означає множник 10 у степені -12.",
+    "detectiveClue": "Переведіть 1 пФ в одиницю Ф.",
+    "alchemistIngredients": [
+      "10^{-12}\\,\\text{Ф}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{пФ}",
+        "name": "Пікофарад",
+        "unit": "пФ"
+      }
+    ],
+    "intuition": "1 пФ дорівнює 10 у степені -12 одиниць Ф.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-18",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Фемтосекунда в одиницях СІ",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\text{фс} = 10^{-15}\\,\\text{с}",
+    "lhs": "1\\,\\text{фс}",
+    "rhsTokens": [
+      "10^{-15}\\,\\text{с}"
+    ],
+    "wrongLatex": "1\\,\\text{фс} = 10^{-14}\\,\\text{с}",
+    "errorHint": "Префікс у скороченні фс означає множник 10 у степені -15.",
+    "detectiveClue": "Переведіть 1 фс в одиницю с.",
+    "alchemistIngredients": [
+      "10^{-15}\\,\\text{с}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\text{фс}",
+        "name": "Фемтосекунда",
+        "unit": "фс"
+      }
+    ],
+    "intuition": "1 фс дорівнює 10 у степені -15 одиниць с.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
   }
 ]

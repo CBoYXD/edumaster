@@ -346,7 +346,9 @@ an answer family to guard the vacuum limit.
 
 `p-meas-4`–`p-meas-7` add conversion practice for kilo, milli and micro
 prefixes and for a squared unit. The remaining prefixes are explained in the
-measurement topic but do not each have a dedicated exercise.
+measurement topic. Subsequent cards `p-meas-8`–`p-meas-18` provide conversion
+practice for the remaining eleven printed prefixes; `p-meas-6` is the separate
+squared-unit example. This covers table entries, not the full card audit.
 
 Answer-key normalization preserves text in mathematical subscripts: useful
 and total work, or fluid and body density, are different quantities. The
