@@ -49,7 +49,7 @@ export const MathFormula: React.FC<MathFormulaProps> = React.memo(
           <span className="sr-only" dangerouslySetInnerHTML={{ __html: fullMathml }} />
           <span aria-hidden="true" className="contents">
             {htmlParts.map((html, index) => (
-              <span key={index} className="max-w-full overflow-x-auto" dangerouslySetInnerHTML={{ __html: html }} />
+              <span key={index} data-formula-segment className="max-w-full overflow-x-auto px-[3px]" dangerouslySetInnerHTML={{ __html: html }} />
             ))}
           </span>
         </span>
@@ -58,7 +58,8 @@ export const MathFormula: React.FC<MathFormulaProps> = React.memo(
 
     return (
       <span
-        className={`inline-block align-middle max-w-full overflow-x-auto ${className}`}
+        data-formula-segment
+        className={`inline-block align-middle max-w-full overflow-x-auto pr-[3px] ${className}`}
         dangerouslySetInnerHTML={{ __html: htmlParts[0] ?? '' }}
       />
     );

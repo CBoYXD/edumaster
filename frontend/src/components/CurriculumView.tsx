@@ -19,7 +19,7 @@ import physicsConcepts from '../data/formulas/physics-concepts.json';
 import type { FormulaItem, SessionType, SrsMap, Subject, WorldMode } from '../types/curriculum';
 import { getTopicMastery } from '../engine/srs';
 import { MasteryMeter } from './MasteryMeter';
-import { FitFormula } from './FitFormula';
+import { FitFormula, fitInlineSegments } from './FitFormula';
 import { MathConditions, MathFormula } from './MathFormula';
 import { Modal } from './Modal';
 
@@ -35,7 +35,7 @@ function pluralFormulas(n: number): string {
 function FormulaConditions({ formula }: { formula: FormulaItem }) {
   if (!formula.relation?.conditions) return null;
   return (
-    <div className="my-2 text-xs text-stone-600">
+    <div key={formula.id} ref={fitInlineSegments} className="my-2 text-xs text-stone-600">
       Умови: <MathConditions latex={formula.relation.conditions} />
     </div>
   );
