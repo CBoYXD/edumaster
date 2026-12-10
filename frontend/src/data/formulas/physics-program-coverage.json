@@ -68,7 +68,9 @@
         "p-stat-10",
         "p-cons-11",
         "p-cons-12",
-        "p-dyn-12"
+        "p-dyn-12",
+        "p-dyn-13",
+        "p-dyn-14"
       ],
       "conceptIds": [
         "forces",

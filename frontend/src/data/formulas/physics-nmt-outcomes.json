@@ -92,7 +92,9 @@
         "p-dyn-1",
         "p-dyn-7",
         "p-dyn-8",
-        "p-ext-1"
+        "p-ext-1",
+        "p-dyn-13",
+        "p-dyn-14"
       ],
       "conceptIds": [
         "forces",

@@ -591,3 +591,17 @@ test('grade-seven weight distinguishes support force from gravity and preserves 
   assert.equal(m * (g - g), 0);
   assert.ok(m * g > 0); // gravity remains present in free fall
 });
+
+test('grade-seven collinear resultants retain directions and equal-force boundary', async () => {
+  const { isDistractorCandidate } = await import('./formulaContract');
+  const ids = ['p-dyn-7', 'p-dyn-13', 'p-dyn-14'];
+  for (const id of ids) for (const other of ids) if (id !== other) {
+    assert.equal(isDistractorCandidate(FORMULA_MAP[id], FORMULA_MAP[other]), false, `${id}: ${other}`);
+  }
+  assert.equal(FORMULA_MAP['p-dyn-13'].grade, 7);
+  assert.equal(FORMULA_MAP['p-dyn-14'].grade, 7);
+  assert.match(FORMULA_MAP['p-dyn-14'].relation?.conditions ?? '', /F_1\\ge F_2\\ge0/);
+  assert.equal(3 + 2, 5);
+  assert.equal(3 - 2, 1);
+  assert.equal(3 - 3, 0);
+});

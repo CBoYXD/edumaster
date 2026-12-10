@@ -1135,10 +1135,24 @@
     "alchemistIngredients": [
       "\\sum_i\\vec F_i"
     ],
-    "variables": [{"symbol": "\\vec F", "name": "Рівнодійна сил", "unit": "Н"}, {"symbol": "\\vec F_i", "name": "i-та сила, прикладена до тіла", "unit": "Н"}],
+    "variables": [
+      {
+        "symbol": "\\vec F",
+        "name": "Рівнодійна сил",
+        "unit": "Н"
+      },
+      {
+        "symbol": "\\vec F_i",
+        "name": "i-та сила, прикладена до тіла",
+        "unit": "Н"
+      }
+    ],
     "intuition": "Сили додаються як вектори; дві рівні протилежні сили дають нульову рівнодійну.",
     "sources": [
-      "nmt-physics-sheet-2026", "mon-physics-10-11"]
+      "nmt-physics-sheet-2026",
+      "mon-physics-10-11"
+    ],
+    "answerFamily": "force-resultant"
   },
   {
     "id": "p-dyn-8",
@@ -2443,5 +2457,89 @@
       "conditions": "m>0,\\;g>0,\\;a_y=0,\\;\\text{горизонтальна опора},\\;\\text{інші вертикальні сили відсутні}"
     },
     "answerFamily": "apparent-weight"
+  },
+  {
+    "id": "p-dyn-13",
+    "subject": "physics",
+    "topicId": "phy-dyn",
+    "title": "Рівнодійна співнапрямлених сил",
+    "grade": 7,
+    "difficulty": 1.1,
+    "latex": "F_{\\text{рез}} = F_1+F_2",
+    "lhs": "F_{\\text{рез}}",
+    "rhsTokens": [
+      "F_1+F_2"
+    ],
+    "wrongLatex": "F_{\\text{рез}} = F_1+F_2+1\\,\\text{Н}",
+    "errorHint": "Для вказаних напрямів сил рівнодійну визначає наведена формула; додатковий 1 Н зайвий.",
+    "detectiveClue": "Дві сили напрямлені вздовж однієї прямої в один бік.",
+    "alchemistIngredients": [
+      "F_1+F_2"
+    ],
+    "variables": [
+      {
+        "symbol": "F_{\\text{рез}}",
+        "name": "Модуль рівнодійної",
+        "unit": "Н"
+      },
+      {
+        "symbol": "F_1,F_2",
+        "name": "Модулі сил, прикладених до одного тіла",
+        "unit": "Н"
+      }
+    ],
+    "intuition": "Дві сили напрямлені вздовж однієї прямої в один бік. Сили 3 Н і 2 Н дають рівнодійну 5 Н у тому самому напрямі.",
+    "sources": [
+      "mon-physics-7-9",
+      "nmt-physics-syllabus"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "F_1,F_2\\ge0,\\;\\text{сили діють на одне тіло в одному напрямі}"
+    },
+    "answerFamily": "force-resultant"
+  },
+  {
+    "id": "p-dyn-14",
+    "subject": "physics",
+    "topicId": "phy-dyn",
+    "title": "Рівнодійна протилежних сил",
+    "grade": 7,
+    "difficulty": 1.1,
+    "latex": "F_{\\text{рез}} = F_1-F_2",
+    "lhs": "F_{\\text{рез}}",
+    "rhsTokens": [
+      "F_1-F_2"
+    ],
+    "wrongLatex": "F_{\\text{рез}} = F_1-F_2+1\\,\\text{Н}",
+    "errorHint": "Для вказаних напрямів сил рівнодійну визначає наведена формула; додатковий 1 Н зайвий.",
+    "detectiveClue": "Дві сили діють уздовж однієї прямої у протилежних напрямах; перша не менша за другу.",
+    "alchemistIngredients": [
+      "F_1-F_2"
+    ],
+    "variables": [
+      {
+        "symbol": "F_{\\text{рез}}",
+        "name": "Модуль рівнодійної",
+        "unit": "Н"
+      },
+      {
+        "symbol": "F_1,F_2",
+        "name": "Модулі сил, прикладених до одного тіла",
+        "unit": "Н"
+      }
+    ],
+    "intuition": "Дві сили діють уздовж однієї прямої у протилежних напрямах; перша не менша за другу. Сили 3 Н і 2 Н дають 1 Н у напрямі більшої сили; рівні протилежні сили дають нуль.",
+    "sources": [
+      "mon-physics-7-9",
+      "nmt-physics-syllabus"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "F_1\\ge F_2\\ge0,\\;\\text{сили діють на одне тіло в протилежних напрямах}"
+    },
+    "answerFamily": "force-resultant"
   }
 ]

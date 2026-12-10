@@ -207,6 +207,23 @@
       "grade": 7,
       "section": "Forces, fluids and momentum",
       "pdfPages": [
+        22,
+        23
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Resultant of collinear forces",
+      "cardIds": [
+        "p-dyn-13",
+        "p-dyn-14"
+      ],
+      "conceptIds": [
+        "forces"
+      ]
+    },
+    {
+      "grade": 7,
+      "section": "Forces, fluids and momentum",
+      "pdfPages": [
         21,
         22,
         23
