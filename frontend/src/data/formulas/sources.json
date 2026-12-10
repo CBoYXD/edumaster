@@ -547,6 +547,20 @@
       "url": "https://openstax.org/books/university-physics-volume-3/pages/9-7-semiconductor-devices",
       "status": "fetched",
       "checked": "Read 2026-12-10: forward and reverse bias and the nonlinear diode current–voltage relation."
+    },
+    {
+      "id": "openstax-unit-circle",
+      "title": "OpenStax Algebra and Trigonometry 2e: Unit Circle",
+      "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-3-unit-circle",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: unit-circle sine and cosine, reference angles 120°, 135°, and 150°."
+    },
+    {
+      "id": "openstax-other-trig",
+      "title": "OpenStax Algebra and Trigonometry: Other Trigonometric Functions",
+      "url": "https://openstax.org/books/algebra-and-trigonometry/pages/7-4-the-other-trigonometric-functions",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: tangent and cotangent as ratios, including the 150° example."
     }
   ]
 }

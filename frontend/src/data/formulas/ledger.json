@@ -2023,6 +2023,24 @@
         "m-trig-t26"
       ],
       "note": "All 22 defined mathematics-sheet cells and the four additional physics-sheet cotangent cells have cards; the undefined table entries are explained in the topic."
+    },
+    {
+      "row": "9: sine, cosine, tangent and cotangent at 120°, 135° and 150° (MON geometry program printed p. 33)",
+      "status": "covered",
+      "cardIds": [
+        "m-trig-t27",
+        "m-trig-t28",
+        "m-trig-t29",
+        "m-trig-t30",
+        "m-trig-t31",
+        "m-trig-t32",
+        "m-trig-t33",
+        "m-trig-t34",
+        "m-trig-t35",
+        "m-trig-t36",
+        "m-trig-t37",
+        "m-trig-t38"
+      ]
     }
   ],
   "closedCoverage": [

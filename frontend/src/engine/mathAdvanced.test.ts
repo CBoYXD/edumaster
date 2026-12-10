@@ -67,6 +67,15 @@ test('selected algebra grades follow the retrieved MON program', () => {
   }
 });
 
+test('grade-nine obtuse-angle values follow the retrieved geometry program', () => {
+  for (let i = 27; i <= 38; i++) {
+    const card = FORMULA_MAP[`m-trig-t${i}`];
+    assert.equal(card.grade, 9, card.id);
+    assert.equal(card.topicId, 'geo-tri', card.id);
+    assert.ok(card.sources?.includes('mon-geo-7-9'), card.id);
+  }
+});
+
 test('inherited math relations previously lacking checked sources cite a checked reference', () => {
   const ids = `m-comb-4 m-comb-5 m-comb-8 m-ext-10 m-fsu-4 m-fsu-5 m-fsu-6 m-fsu-7
     m-fsu-8 m-fsu-11 m-pow-13 m-quad-3 m-prog-2 m-prog-6 m-tri-7 m-tri-8 m-tri-9

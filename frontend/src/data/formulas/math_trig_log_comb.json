@@ -4127,5 +4127,393 @@
       "kind": "equality",
       "connector": "="
     }
+  },
+  {
+    "id": "m-trig-t27",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Табличне значення sin 120°",
+    "grade": 9,
+    "difficulty": 1.2,
+    "latex": "\\sin120^\\circ = \\frac{\\sqrt{3}}{2}",
+    "lhs": "\\sin120^\\circ",
+    "rhsTokens": [
+      "\\frac{\\sqrt{3}}{2}"
+    ],
+    "wrongLatex": "\\sin120^\\circ = \\frac{\\sqrt{3}}{2}+1",
+    "errorHint": "Використайте опорний гострий кут і знак у другій чверті; зайва одиниця змінює результат.",
+    "detectiveClue": "Значення sin кута 120° у другій чверті.",
+    "alchemistIngredients": [
+      "\\frac{\\sqrt{3}}{2}"
+    ],
+    "variables": [],
+    "intuition": "У другій чверті синус додатний, а косинус, тангенс і котангенс від’ємні. Використайте опорний кут 180° − α.",
+    "sources": [
+      "mon-geo-7-9",
+      "openstax-unit-circle",
+      "openstax-other-trig"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "m-trig-t28",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Табличне значення sin 135°",
+    "grade": 9,
+    "difficulty": 1.2,
+    "latex": "\\sin135^\\circ = \\frac{\\sqrt{2}}{2}",
+    "lhs": "\\sin135^\\circ",
+    "rhsTokens": [
+      "\\frac{\\sqrt{2}}{2}"
+    ],
+    "wrongLatex": "\\sin135^\\circ = \\frac{\\sqrt{2}}{2}+1",
+    "errorHint": "Використайте опорний гострий кут і знак у другій чверті; зайва одиниця змінює результат.",
+    "detectiveClue": "Значення sin кута 135° у другій чверті.",
+    "alchemistIngredients": [
+      "\\frac{\\sqrt{2}}{2}"
+    ],
+    "variables": [],
+    "intuition": "У другій чверті синус додатний, а косинус, тангенс і котангенс від’ємні. Використайте опорний кут 180° − α.",
+    "sources": [
+      "mon-geo-7-9",
+      "openstax-unit-circle",
+      "openstax-other-trig"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    },
+    "rhsAliases": [
+      "\\frac{1}{\\sqrt{2}}"
+    ]
+  },
+  {
+    "id": "m-trig-t29",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Табличне значення sin 150°",
+    "grade": 9,
+    "difficulty": 1.2,
+    "latex": "\\sin150^\\circ = \\frac{1}{2}",
+    "lhs": "\\sin150^\\circ",
+    "rhsTokens": [
+      "\\frac{1}{2}"
+    ],
+    "wrongLatex": "\\sin150^\\circ = \\frac{1}{2}+1",
+    "errorHint": "Використайте опорний гострий кут і знак у другій чверті; зайва одиниця змінює результат.",
+    "detectiveClue": "Значення sin кута 150° у другій чверті.",
+    "alchemistIngredients": [
+      "\\frac{1}{2}"
+    ],
+    "variables": [],
+    "intuition": "У другій чверті синус додатний, а косинус, тангенс і котангенс від’ємні. Використайте опорний кут 180° − α.",
+    "sources": [
+      "mon-geo-7-9",
+      "openstax-unit-circle",
+      "openstax-other-trig"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    },
+    "rhsAliases": [
+      "0.5",
+      "\\frac12"
+    ]
+  },
+  {
+    "id": "m-trig-t30",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Табличне значення cos 120°",
+    "grade": 9,
+    "difficulty": 1.2,
+    "latex": "\\cos120^\\circ = -\\frac{1}{2}",
+    "lhs": "\\cos120^\\circ",
+    "rhsTokens": [
+      "-\\frac{1}{2}"
+    ],
+    "wrongLatex": "\\cos120^\\circ = -\\frac{1}{2}+1",
+    "errorHint": "Використайте опорний гострий кут і знак у другій чверті; зайва одиниця змінює результат.",
+    "detectiveClue": "Значення cos кута 120° у другій чверті.",
+    "alchemistIngredients": [
+      "-\\frac{1}{2}"
+    ],
+    "variables": [],
+    "intuition": "У другій чверті синус додатний, а косинус, тангенс і котангенс від’ємні. Використайте опорний кут 180° − α.",
+    "sources": [
+      "mon-geo-7-9",
+      "openstax-unit-circle",
+      "openstax-other-trig"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    },
+    "rhsAliases": [
+      "-0.5",
+      "-\\frac12"
+    ]
+  },
+  {
+    "id": "m-trig-t31",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Табличне значення cos 135°",
+    "grade": 9,
+    "difficulty": 1.2,
+    "latex": "\\cos135^\\circ = -\\frac{\\sqrt{2}}{2}",
+    "lhs": "\\cos135^\\circ",
+    "rhsTokens": [
+      "-\\frac{\\sqrt{2}}{2}"
+    ],
+    "wrongLatex": "\\cos135^\\circ = -\\frac{\\sqrt{2}}{2}+1",
+    "errorHint": "Використайте опорний гострий кут і знак у другій чверті; зайва одиниця змінює результат.",
+    "detectiveClue": "Значення cos кута 135° у другій чверті.",
+    "alchemistIngredients": [
+      "-\\frac{\\sqrt{2}}{2}"
+    ],
+    "variables": [],
+    "intuition": "У другій чверті синус додатний, а косинус, тангенс і котангенс від’ємні. Використайте опорний кут 180° − α.",
+    "sources": [
+      "mon-geo-7-9",
+      "openstax-unit-circle",
+      "openstax-other-trig"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    },
+    "rhsAliases": [
+      "-\\frac{1}{\\sqrt{2}}"
+    ]
+  },
+  {
+    "id": "m-trig-t32",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Табличне значення cos 150°",
+    "grade": 9,
+    "difficulty": 1.2,
+    "latex": "\\cos150^\\circ = -\\frac{\\sqrt{3}}{2}",
+    "lhs": "\\cos150^\\circ",
+    "rhsTokens": [
+      "-\\frac{\\sqrt{3}}{2}"
+    ],
+    "wrongLatex": "\\cos150^\\circ = -\\frac{\\sqrt{3}}{2}+1",
+    "errorHint": "Використайте опорний гострий кут і знак у другій чверті; зайва одиниця змінює результат.",
+    "detectiveClue": "Значення cos кута 150° у другій чверті.",
+    "alchemistIngredients": [
+      "-\\frac{\\sqrt{3}}{2}"
+    ],
+    "variables": [],
+    "intuition": "У другій чверті синус додатний, а косинус, тангенс і котангенс від’ємні. Використайте опорний кут 180° − α.",
+    "sources": [
+      "mon-geo-7-9",
+      "openstax-unit-circle",
+      "openstax-other-trig"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "m-trig-t33",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Табличне значення tg 120°",
+    "grade": 9,
+    "difficulty": 1.2,
+    "latex": "\\tan120^\\circ = -\\sqrt{3}",
+    "lhs": "\\tan120^\\circ",
+    "rhsTokens": [
+      "-\\sqrt{3}"
+    ],
+    "wrongLatex": "\\tan120^\\circ = -\\sqrt{3}+1",
+    "errorHint": "Використайте опорний гострий кут і знак у другій чверті; зайва одиниця змінює результат.",
+    "detectiveClue": "Значення tg кута 120° у другій чверті.",
+    "alchemistIngredients": [
+      "-\\sqrt{3}"
+    ],
+    "variables": [],
+    "intuition": "У другій чверті синус додатний, а косинус, тангенс і котангенс від’ємні. Використайте опорний кут 180° − α.",
+    "sources": [
+      "mon-geo-7-9",
+      "openstax-unit-circle",
+      "openstax-other-trig"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "m-trig-t34",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Табличне значення tg 135°",
+    "grade": 9,
+    "difficulty": 1.2,
+    "latex": "\\tan135^\\circ = -1",
+    "lhs": "\\tan135^\\circ",
+    "rhsTokens": [
+      "-1"
+    ],
+    "wrongLatex": "\\tan135^\\circ = -1+1",
+    "errorHint": "Використайте опорний гострий кут і знак у другій чверті; зайва одиниця змінює результат.",
+    "detectiveClue": "Значення tg кута 135° у другій чверті.",
+    "alchemistIngredients": [
+      "-1"
+    ],
+    "variables": [],
+    "intuition": "У другій чверті синус додатний, а косинус, тангенс і котангенс від’ємні. Використайте опорний кут 180° − α.",
+    "sources": [
+      "mon-geo-7-9",
+      "openstax-unit-circle",
+      "openstax-other-trig"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    },
+    "rhsAliases": [
+      "-1.0",
+      "-\\frac{2}{2}"
+    ]
+  },
+  {
+    "id": "m-trig-t35",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Табличне значення tg 150°",
+    "grade": 9,
+    "difficulty": 1.2,
+    "latex": "\\tan150^\\circ = -\\frac{\\sqrt{3}}{3}",
+    "lhs": "\\tan150^\\circ",
+    "rhsTokens": [
+      "-\\frac{\\sqrt{3}}{3}"
+    ],
+    "wrongLatex": "\\tan150^\\circ = -\\frac{\\sqrt{3}}{3}+1",
+    "errorHint": "Використайте опорний гострий кут і знак у другій чверті; зайва одиниця змінює результат.",
+    "detectiveClue": "Значення tg кута 150° у другій чверті.",
+    "alchemistIngredients": [
+      "-\\frac{\\sqrt{3}}{3}"
+    ],
+    "variables": [],
+    "intuition": "У другій чверті синус додатний, а косинус, тангенс і котангенс від’ємні. Використайте опорний кут 180° − α.",
+    "sources": [
+      "mon-geo-7-9",
+      "openstax-unit-circle",
+      "openstax-other-trig"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    },
+    "rhsAliases": [
+      "-\\frac{1}{\\sqrt{3}}"
+    ]
+  },
+  {
+    "id": "m-trig-t36",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Табличне значення ctg 120°",
+    "grade": 9,
+    "difficulty": 1.2,
+    "latex": "\\cot120^\\circ = -\\frac{\\sqrt{3}}{3}",
+    "lhs": "\\cot120^\\circ",
+    "rhsTokens": [
+      "-\\frac{\\sqrt{3}}{3}"
+    ],
+    "wrongLatex": "\\cot120^\\circ = -\\frac{\\sqrt{3}}{3}+1",
+    "errorHint": "Використайте опорний гострий кут і знак у другій чверті; зайва одиниця змінює результат.",
+    "detectiveClue": "Значення ctg кута 120° у другій чверті.",
+    "alchemistIngredients": [
+      "-\\frac{\\sqrt{3}}{3}"
+    ],
+    "variables": [],
+    "intuition": "У другій чверті синус додатний, а косинус, тангенс і котангенс від’ємні. Використайте опорний кут 180° − α.",
+    "sources": [
+      "mon-geo-7-9",
+      "openstax-unit-circle",
+      "openstax-other-trig"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    },
+    "rhsAliases": [
+      "-\\frac{1}{\\sqrt{3}}"
+    ]
+  },
+  {
+    "id": "m-trig-t37",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Табличне значення ctg 135°",
+    "grade": 9,
+    "difficulty": 1.2,
+    "latex": "\\cot135^\\circ = -1",
+    "lhs": "\\cot135^\\circ",
+    "rhsTokens": [
+      "-1"
+    ],
+    "wrongLatex": "\\cot135^\\circ = -1+1",
+    "errorHint": "Використайте опорний гострий кут і знак у другій чверті; зайва одиниця змінює результат.",
+    "detectiveClue": "Значення ctg кута 135° у другій чверті.",
+    "alchemistIngredients": [
+      "-1"
+    ],
+    "variables": [],
+    "intuition": "У другій чверті синус додатний, а косинус, тангенс і котангенс від’ємні. Використайте опорний кут 180° − α.",
+    "sources": [
+      "mon-geo-7-9",
+      "openstax-unit-circle",
+      "openstax-other-trig"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    },
+    "rhsAliases": [
+      "-1.0",
+      "-\\frac{2}{2}"
+    ]
+  },
+  {
+    "id": "m-trig-t38",
+    "subject": "math",
+    "topicId": "geo-tri",
+    "title": "Табличне значення ctg 150°",
+    "grade": 9,
+    "difficulty": 1.2,
+    "latex": "\\cot150^\\circ = -\\sqrt{3}",
+    "lhs": "\\cot150^\\circ",
+    "rhsTokens": [
+      "-\\sqrt{3}"
+    ],
+    "wrongLatex": "\\cot150^\\circ = -\\sqrt{3}+1",
+    "errorHint": "Використайте опорний гострий кут і знак у другій чверті; зайва одиниця змінює результат.",
+    "detectiveClue": "Значення ctg кута 150° у другій чверті.",
+    "alchemistIngredients": [
+      "-\\sqrt{3}"
+    ],
+    "variables": [],
+    "intuition": "У другій чверті синус додатний, а косинус, тангенс і котангенс від’ємні. Використайте опорний кут 180° − α.",
+    "sources": [
+      "mon-geo-7-9",
+      "openstax-unit-circle",
+      "openstax-other-trig"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
   }
 ]
