@@ -3,7 +3,17 @@
 from datetime import datetime
 from uuid import UUID, uuid7
 
-from sqlalchemy import BigInteger, DateTime, ForeignKey, Index, Integer, Text, UniqueConstraint, func
+from sqlalchemy import (
+    BigInteger,
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    Text,
+    UniqueConstraint,
+    func,
+)
 from sqlalchemy.dialects.postgresql import UUID as PGUUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -51,11 +61,17 @@ Index('online_ratings_leaderboard_idx', OnlineRating.rating_points.desc(), Onlin
 class TeamMatch(Base):
     __tablename__ = 'team_matches'
     # A room code and seed identify one played match, which makes recording idempotent.
-    __table_args__ = (UniqueConstraint('room_code', 'seed'),)
+    __table_args__ = (
+        UniqueConstraint('room_code', 'seed'),
+        CheckConstraint("format IS NULL OR format IN ('duel', 'team2v2')", name='format_valid'),
+    )
 
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid7)
     room_code: Mapped[str] = mapped_column(Text)
-    world: Mapped[str] = mapped_column(Text)
+    # Legacy team-room rows carry a world; battles have none and store NULL.
+    world: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # 'duel' or 'team2v2' for battles; NULL for rows written before battles had formats.
+    format: Mapped[str | None] = mapped_column(Text, nullable=True)
     seed: Mapped[int] = mapped_column(BigInteger)
     host_user_id: Mapped[UUID | None] = mapped_column(
         PGUUID(as_uuid=True), ForeignKey('users.id', ondelete='SET NULL')
@@ -78,3 +94,9 @@ class TeamMatchParticipant(Base):
     user_id: Mapped[UUID] = mapped_column(
         PGUUID(as_uuid=True), ForeignKey('users.id', ondelete='CASCADE'), primary_key=True
     )
+    # Battle outcome per seat; NULL on legacy rows.
+    team_id: Mapped[str | None] = mapped_column(Text, nullable=True)
+    callsign: Mapped[str | None] = mapped_column(Text, nullable=True)
+    score: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    rating_delta: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    rating_after: Mapped[int | None] = mapped_column(Integer, nullable=True)

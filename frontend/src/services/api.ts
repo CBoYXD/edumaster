@@ -1,7 +1,6 @@
 import type {
   OfflineLeaderboardEntry,
   OnlineLeaderboardEntry,
-  OpenRoomSummary,
   PlayerAccount,
   OfflineStats,
   WorldMode,
@@ -96,13 +95,3 @@ export async function fetchOnlineLeaderboard(): Promise<OnlineLeaderboardEntry[]
   return data.entries;
 }
 
-// --- Team rooms ------------------------------------------------------------
-
-export async function fetchOpenTeamRooms(): Promise<OpenRoomSummary[]> {
-  try {
-    const data = await request<{ rooms: OpenRoomSummary[] }>('/rooms');
-    return Array.isArray(data.rooms) ? data.rooms : [];
-  } catch {
-    return [];
-  }
-}

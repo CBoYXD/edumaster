@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AuthModal } from './components/AuthModal';
 import { CurriculumView } from './components/CurriculumView';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -6,6 +6,7 @@ import { GameSessionView } from './components/GameSessionView';
 import { LeaderboardView } from './components/LeaderboardView';
 import { ProfileModal } from './components/ProfileModal';
 import { PwaInstallBanner } from './components/PwaInstallBanner';
+import { BattleView } from './components/battle/BattleView';
 import { TeamLobbyView } from './components/TeamLobbyView';
 import { TopNav, type ActiveTab } from './components/TopNav';
 import { WorldsHub } from './components/WorldsHub';
@@ -16,7 +17,7 @@ import { generateSessionTasks } from './engine/taskGenerator';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 import { usePlayerProfile } from './hooks/usePlayerProfile';
 import { useSrsProgress } from './hooks/useSrsProgress';
-import { useTeamRoom } from './hooks/useTeamRoom';
+import { useBattleSocket } from './hooks/useBattleSocket';
 import { soundEngine } from './services/sound';
 import { loadPrefs, savePrefs } from './services/storage';
 import {
@@ -24,7 +25,6 @@ import {
   type GameTask,
   type SessionType,
   type TaskAnswerEvent,
-  type TeamRoomState,
   type WorldMode,
 } from './types/curriculum';
 
@@ -59,44 +59,24 @@ function FormulariumApp() {
     signIn,
     signOut,
     recordSoloSession,
-    recordGuestTeamResult,
   } = usePlayerProfile({ srs, preferredWorld: selectedWorld });
 
   const flushQueueQuietly = useCallback(() => void flushOfflineQueue(), [flushOfflineQueue]);
   const isOnline = useOnlineStatus(flushQueueQuietly);
 
-  const startTeamSession = useCallback((room: TeamRoomState) => {
-    setActiveSession((current) => {
-      if (current?.sessionType === 'team' && current.seed === room.seed) return current;
-      return {
-        world: room.world,
-        sessionType: 'team',
-        topicIds: room.topicIds,
-        seed: room.seed,
-        tasks: generateSessionTasks({
-          world: room.world,
-          sessionType: 'team',
-          topicIds: room.topicIds,
-          srs: {},
-          seed: room.seed,
-          count: room.questionCount,
-        }),
-      };
-    });
-  }, []);
+  // Online battles: the server owns every state change. Signed-out visitors get no socket at all.
+  const battleSocket = useBattleSocket(profile.isAuthenticated);
+  const { battle } = battleSocket;
+  const refreshedBattleRef = useRef<string | null>(null);
 
-  const finishTeamMatch = useCallback(
-    (room: TeamRoomState) => {
-      if (room.rankedEligible && profile.isAuthenticated) void refreshAccount();
-    },
-    [profile.isAuthenticated, refreshAccount],
-  );
-
-  const team = useTeamRoom({
-    profile,
-    onMatchPlaying: startTeamSession,
-    onMatchFinished: finishTeamMatch,
-  });
+  // A finished, rated battle changes the signed-in player's online rating: refresh the account once per match.
+  useEffect(() => {
+    if (!battle || battle.status !== 'finished' || !battle.result) return;
+    const key = `${battle.roomCode}-${battle.seed}`;
+    if (refreshedBattleRef.current === key) return;
+    refreshedBattleRef.current = key;
+    void refreshAccount();
+  }, [battle, refreshAccount]);
 
   useEffect(() => {
     soundEngine.enabled = soundEnabled;
@@ -132,18 +112,6 @@ function FormulariumApp() {
     (events: TaskAnswerEvent[], totalScore: number) => {
       if (!activeSession) return;
 
-      if (activeSession.sessionType === 'team') {
-        // Signed-in players are ranked by the server; guests only get a local preview.
-        const room = team.room;
-        if (room?.rankedEligible && !profile.isAuthenticated) {
-          const me = room.players.find((p) => p.id === profile.id);
-          const isDraw = room.winnerTeamId === null;
-          const won = Boolean(!isDraw && me && room.winnerTeamId === me.teamId);
-          recordGuestTeamResult(totalScore, won, isDraw);
-        }
-        return;
-      }
-
       recordSoloSession({
         ...summarizeAnswerEvents(events),
         totalScore,
@@ -151,20 +119,10 @@ function FormulariumApp() {
         sessionType: activeSession.sessionType,
       });
     },
-    [
-      activeSession,
-      profile.id,
-      profile.isAuthenticated,
-      recordGuestTeamResult,
-      recordSoloSession,
-      team.room,
-    ],
+    [activeSession, recordSoloSession],
   );
 
-  const leaveSession = useCallback(() => {
-    if (activeSession?.sessionType === 'team') team.leaveRoom();
-    setActiveSession(null);
-  }, [activeSession, team]);
+  const leaveSession = useCallback(() => setActiveSession(null), []);
 
   const overallMastery = useMemo(() => getOverallMastery(ALL_FORMULAS, srs).percent, [srs]);
   const openSignIn = useCallback(() => setAuthOpen(true), []);
@@ -178,18 +136,25 @@ function FormulariumApp() {
           sessionType={activeSession.sessionType}
           tasks={activeSession.tasks}
           seed={activeSession.seed}
-          playerId={profile.id}
-          teamRoom={activeSession.sessionType === 'team' ? team.room : null}
           onRecordFormulaResult={recordFormulaResult}
-          onTeamAnswer={team.reportAnswer}
-          onTeamModeAction={team.reportModeAction}
-          onTeamPlayerFinished={team.reportFinished}
-          onHostEndTeamMatch={team.endMatch}
           onSessionComplete={handleSessionComplete}
           onExit={leaveSession}
           onPlayAgain={() =>
             launchSession(activeSession.world, activeSession.sessionType, activeSession.topicIds)
           }
+        />
+      );
+    }
+
+    // A live battle takes over the body until it is left; the tabs stay usable underneath.
+    if (battle) {
+      return (
+        <BattleView
+          battle={battle}
+          connection={battleSocket.connection}
+          syncedAt={battleSocket.syncedAt}
+          error={battleSocket.error}
+          actions={battleSocket.actions}
         />
       );
     }
@@ -230,16 +195,12 @@ function FormulariumApp() {
         return (
           <TeamLobbyView
             profile={profile}
-            selectedWorld={selectedWorld}
-            onSelectWorld={setSelectedWorld}
-            waitingRoom={team.room?.status === 'waiting' ? team.room : null}
-            teamError={team.error}
+            connection={battleSocket.connection}
+            queue={battleSocket.queue}
+            syncedAt={battleSocket.syncedAt}
+            error={battleSocket.error}
+            actions={battleSocket.actions}
             onSignIn={openSignIn}
-            onCreateTeamRoom={team.createRoom}
-            onJoinTeamRoom={team.joinRoom}
-            onSwitchTeam={team.switchTeam}
-            onStartTeamMatch={team.startMatch}
-            onLeaveTeamRoom={team.leaveRoom}
           />
         );
       default:

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ALL_FORMULAS } from '../data/formulas';
-import { calculateOnlineRatingDelta, type SessionStats } from '../engine/scoring';
+import type { SessionStats } from '../engine/scoring';
 import { fetchAccount, logoutAccount, recordOfflineSession, updateAccount } from '../services/api';
 import {
   createDefaultProfile,
@@ -22,7 +22,6 @@ import type {
 import { useLatest } from './useLatest';
 
 const MASTERED_THRESHOLD = 80;
-const MIN_ONLINE_RATING = 100;
 
 function offlineStatsPatch(stats: OfflineStats): Partial<PlayerProfile> {
   return {
@@ -220,18 +219,6 @@ export function usePlayerProfile({ srs, preferredWorld }: Options) {
     [latest, patchProfile],
   );
 
-  /** Local-only rating preview for a guest who finished a ranked team match. */
-  const recordGuestTeamResult = useCallback((totalScore: number, won: boolean, isDraw: boolean) => {
-    const delta = calculateOnlineRatingDelta(won, isDraw);
-    setProfile((prev) => ({
-      ...prev,
-      onlineRatingPoints: Math.max(MIN_ONLINE_RATING, prev.onlineRatingPoints + delta),
-      onlineTotalScore: prev.onlineTotalScore + totalScore,
-      onlineWins: prev.onlineWins + (won ? 1 : 0),
-      onlineMatchesPlayed: prev.onlineMatchesPlayed + 1,
-    }));
-  }, []);
-
   return {
     profile,
     setProfile,
@@ -241,6 +228,5 @@ export function usePlayerProfile({ srs, preferredWorld }: Options) {
     signIn,
     signOut,
     recordSoloSession,
-    recordGuestTeamResult,
   };
 }

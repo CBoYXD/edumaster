@@ -8,7 +8,7 @@ class Settings(BaseSettings):
 
     environment: str = 'local'
     api_port: int = 4100
-    # Comma-separated browser origins allowed to open the team WebSocket (empty = any origin).
+    # Comma-separated browser origins allowed to open the battle WebSocket. Empty = same origin only.
     allowed_origins: str = ''
     # SQLAlchemy URL; the driver must be psycopg 3 (`postgresql+psycopg://`).
     database_url: str = 'postgresql+psycopg://edumaster:edumaster@127.0.0.1:5432/edumaster'

@@ -1,131 +1,246 @@
+"""The battle WebSocket through the real app: origin, hello, session checks, friend rooms and reconnect.
+
+Each test runs one app (one hub, one store) on a TestClient, against the migrated harness database. Accounts
+are created through the public register endpoint, so the session cookies are the real ones.
+"""
+
+from collections.abc import Callable, Iterator
+from typing import Any
+from uuid import uuid4
+
 import pytest
-from fastapi import FastAPI
-from fastapi.testclient import TestClient
+from sqlalchemy.ext.asyncio import AsyncEngine
+from starlette.testclient import TestClient, WebSocketTestSession
+from starlette.websockets import WebSocketDisconnect
 
-from src.team import repo
-from src.team import ws as team_ws
-from src.team.router import router as team_router
-from src.team.ws import CreateTeamRoom, Hello, TeamAnswer, TeamModeAction, clamp_int, parse_client_message
+from src.auth.service import SESSION_COOKIE
+from src.config import get_settings
+from src.main import create_app
+from src.team.hub import Hub
 
-
-def test_clamp_int_rounds_clamps_and_falls_back():
-    assert clamp_int(7.5, 0, 10, 3) == 8
-    assert clamp_int(99, 0, 10, 3) == 10
-    assert clamp_int('abc', 0, 10, 3) == 3
-    assert clamp_int(0, 2, 10, 5) == 5
-    assert clamp_int(float('nan'), 0, 10, 4) == 4
-
-
-def test_parse_rejects_garbage():
-    assert parse_client_message('not json') is None
-    assert parse_client_message('[]') is None
-    assert parse_client_message('null') is None
-    assert parse_client_message('{"type": "nope"}') is None
-
-
-def test_parse_hello_validates_fields():
-    msg = parse_client_message('{"type":"hello","playerId":"ab","uid":"u1","callsign":"x"}')
-    assert msg == Hello(player_id=None, uid='u1', callsign='')
-
-
-def test_parse_create_room_clamps_values():
-    msg = parse_client_message(
-        '{"type":"create_team_room","world":"bogus","teamCount":9,"questionCount":1,"topicIds":["a",1]}'
-    )
-    assert msg == CreateTeamRoom(world='sapper', team_count=4, question_count=6, topic_ids=['a'])
-
-
-def test_parse_answer_and_action_limits():
-    assert parse_client_message('{"type":"team_answer","correct":true,"points":99999}') == TeamAnswer(
-        True, 2000
-    )
-    action = parse_client_message('{"type":"team_mode_action","bonusPoints":5,"progressDelta":1}')
-    assert action == TeamModeAction(5, 1, 'виконав дію режиму')
+ORIGIN = 'http://testserver'
+PASSWORD = uuid4().hex
 
 
 @pytest.fixture
-def client(monkeypatch: pytest.MonkeyPatch):
-    repo.rooms.clear()
-    recorded: list[str] = []
-
-    async def fake_record(_sessionmaker: object, state: object) -> None:
-        recorded.append(state.room_code)  # type: ignore[attr-defined]
-
-    monkeypatch.setattr(team_ws, 'record_ranked_match', fake_record)
-
-    app = FastAPI()
-    app.state.sessionmaker = None  # guests never touch the database
-    app.include_router(team_router, prefix='/api')
-    app.include_router(team_ws.router)
-    test_client = TestClient(app)
-    test_client.recorded = recorded  # type: ignore[attr-defined]
-    yield test_client
-    repo.rooms.clear()
+def client(database_url: str, engine: AsyncEngine, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
+    monkeypatch.setenv('DATABASE_URL', database_url)
+    get_settings.cache_clear()
+    with TestClient(create_app(), base_url=ORIGIN) as test_client:
+        yield test_client
+    get_settings.cache_clear()
 
 
-def hello(ws, player_id: str, callsign: str) -> None:
-    ws.send_json({'type': 'hello', 'playerId': player_id, 'callsign': callsign})
+def register(client: TestClient, callsign: str) -> str:
+    """Creates an account through the API and returns its session token. The cookie jar is left empty."""
+    response = client.post(
+        '/api/auth/register',
+        json={'username': f'ws{uuid4().hex[:10]}', 'password': PASSWORD, 'callsign': callsign},
+    )
+    assert response.status_code == 201, response.text
+    token = response.cookies[SESSION_COOKIE]
+    client.cookies.clear()
+    return token
+
+
+def open_socket(client: TestClient, token: str | None = None, origin: str | None = ORIGIN) -> Any:
+    headers: dict[str, str] = {}
+    if origin is not None:
+        headers['origin'] = origin
+    if token is not None:
+        headers['cookie'] = f'{SESSION_COOKIE}={token}'
+    return client.websocket_connect('/ws/team', headers=headers)
+
+
+def hello(ws: WebSocketTestSession) -> None:
+    ws.send_json({'type': 'hello'})
     assert ws.receive_json()['type'] == 'welcome'
 
 
-def test_full_ranked_match_flow(client: TestClient):
-    with client.websocket_connect('/ws/team') as host, client.websocket_connect('/ws/team') as guest:
-        hello(host, 'host-1', 'Host')
-        host.send_json({'type': 'create_team_room', 'world': 'tower', 'teamCount': 2, 'questionCount': 8})
-        room = host.receive_json()['room']
-        code = room['roomCode']
-        assert room['status'] == 'waiting' and room['world'] == 'tower'
-
-        assert client.get('/api/rooms').json()['rooms'][0]['roomCode'] == code
-
-        hello(guest, 'guest-1', 'Guest')
-        guest.send_json({'type': 'join_team_room', 'roomCode': code.lower()})
-        assert len(guest.receive_json()['room']['players']) == 2
-        assert len(host.receive_json()['room']['players']) == 2
-
-        host.send_json({'type': 'start_team_match'})
-        assert host.receive_json()['room']['status'] == 'playing'
-        guest.receive_json()
-
-        host.send_json({'type': 'team_answer', 'correct': True, 'points': 120})
-        state = host.receive_json()['room']
-        assert state['teams'][0]['score'] == 120
-        guest.receive_json()
-
-        host.send_json({'type': 'end_team_match'})
-        final = host.receive_json()['room']
-        assert final['status'] == 'finished'
-        assert final['winnerTeamId'] == 'alpha'
-        assert final['rankedEligible'] is True
-        assert client.recorded == [code]  # type: ignore[attr-defined]
+def read_frame(
+    ws: WebSocketTestSession, kind: str, predicate: Callable[[dict[str, Any]], bool] = lambda frame: True
+) -> dict[str, Any]:
+    """Reads frames until one of `kind` satisfies the predicate. Unrelated frames are skipped."""
+    for _ in range(50):
+        frame = ws.receive_json()
+        if frame.get('type') == kind and predicate(frame):
+            return frame
+    raise AssertionError(f'no {kind} frame matched')
 
 
-def test_join_unknown_room_returns_error(client: TestClient):
-    with client.websocket_connect('/ws/team') as ws:
-        hello(ws, 'player-1', 'Solo')
-        ws.send_json({'type': 'join_team_room', 'roomCode': 'ZZZZZZ'})
-        message = ws.receive_json()
-        assert message['type'] == 'error'
-        assert 'ZZZZZZ' in message['message']
+def read_battle(
+    ws: WebSocketTestSession, predicate: Callable[[dict[str, Any]], bool] = lambda battle: True
+) -> dict[str, Any]:
+    frame = read_frame(ws, 'battle', lambda f: f['battle'] is not None and predicate(f['battle']))
+    return frame['battle']
 
 
-def test_only_host_can_start(client: TestClient):
-    with client.websocket_connect('/ws/team') as host, client.websocket_connect('/ws/team') as guest:
-        hello(host, 'host-1', 'Host')
-        host.send_json({'type': 'create_team_room'})
-        code = host.receive_json()['room']['roomCode']
-        hello(guest, 'guest-1', 'Guest')
-        guest.send_json({'type': 'join_team_room', 'roomCode': code})
-        guest.receive_json()
-        host.receive_json()
-
-        guest.send_json({'type': 'start_team_match'})
-        assert guest.receive_json()['type'] == 'error'
+def test_socket_from_a_foreign_origin_or_without_origin_is_refused(client: TestClient) -> None:
+    with pytest.raises(WebSocketDisconnect):
+        with open_socket(client, origin='https://evil.example'):
+            pass
+    with pytest.raises(WebSocketDisconnect):
+        with open_socket(client, origin=None):
+            pass
 
 
-def test_messages_before_hello_are_ignored(client: TestClient):
-    with client.websocket_connect('/ws/team') as ws:
-        ws.send_json({'type': 'create_team_room'})
-        ws.send_json({'type': 'hello', 'playerId': 'player-1', 'callsign': 'Late'})
-        assert ws.receive_json()['type'] == 'welcome'
-        assert repo.rooms == {}
+def test_hello_without_a_live_session_is_refused_and_closed(client: TestClient) -> None:
+    with open_socket(client) as ws:
+        ws.send_json({'type': 'hello'})
+        error = ws.receive_json()
+        assert error['type'] == 'error' and error['code'] == 'auth_required'
+        with pytest.raises(WebSocketDisconnect) as closed:
+            ws.receive_json()
+        assert closed.value.code == 1008
+
+
+def test_commands_before_hello_are_refused_but_keep_the_socket(client: TestClient) -> None:
+    token = register(client, 'Альфа')
+    with open_socket(client, token) as ws:
+        ws.send_json({'type': 'queue_join', 'format': 'duel'})
+        refused = ws.receive_json()
+        assert refused['type'] == 'error' and refused['code'] == 'hello_required'
+        hello(ws)  # the same socket still works once it has said hello
+
+
+def test_oversized_frame_is_refused_and_closes_the_socket(client: TestClient) -> None:
+    token = register(client, 'Альфа')
+    with open_socket(client, token) as ws:
+        ws.send_text('x' * 4096)
+        error = ws.receive_json()
+        assert error['code'] == 'message_too_large'
+        with pytest.raises(WebSocketDisconnect) as closed:
+            ws.receive_json()
+        assert closed.value.code == 1009
+
+
+def test_binary_frames_are_refused_with_bad_request(client: TestClient) -> None:
+    token = register(client, 'Альфа')
+    with open_socket(client, token) as ws:
+        ws.send_bytes(b'\x00\x01')
+        assert ws.receive_json()['code'] == 'bad_request'
+        hello(ws)
+
+
+def test_logging_out_ends_the_session_on_an_open_socket(client: TestClient) -> None:
+    token = register(client, 'Альфа')
+    with open_socket(client, token) as ws:
+        hello(ws)
+        response = client.post('/api/auth/logout', cookies={SESSION_COOKIE: token})
+        assert response.status_code == 204
+        ws.send_json({'type': 'queue_join', 'format': 'duel'})
+        assert read_frame(ws, 'error')['code'] == 'session_ended'
+        with pytest.raises(WebSocketDisconnect) as closed:
+            ws.receive_json()
+        assert closed.value.code == 1008
+
+
+def test_queue_join_and_leave_over_the_socket(client: TestClient) -> None:
+    token = register(client, 'Альфа')
+    with open_socket(client, token) as ws:
+        hello(ws)
+        ws.send_json({'type': 'queue_join', 'format': 'duel'})
+        queued = read_frame(ws, 'queue', lambda frame: frame['queue'] is not None)
+        assert queued['queue']['format'] == 'duel'
+        assert queued['queue']['expiresInMs'] > 0
+        ws.send_json({'type': 'queue_leave'})
+        assert read_frame(ws, 'queue', lambda frame: frame['queue'] is None)['queue'] is None
+
+
+def test_unknown_room_code_is_reported_as_not_found(client: TestClient) -> None:
+    token = register(client, 'Альфа')
+    with open_socket(client, token) as ws:
+        hello(ws)
+        ws.send_json({'type': 'join_room', 'roomCode': 'ZZZZZZ'})
+        assert read_frame(ws, 'error')['code'] == 'not_found'
+
+
+def test_friend_room_by_code_plays_a_round_over_real_sockets(client: TestClient) -> None:
+    host_token = register(client, 'Господар')
+    guest_token = register(client, 'Гість')
+    with open_socket(client, host_token) as host, open_socket(client, guest_token) as guest:
+        hello(host)
+        hello(guest)
+        host.send_json({'type': 'create_room', 'format': 'duel'})
+        code = read_battle(host)['roomCode']
+
+        guest.send_json({'type': 'join_room', 'roomCode': code.lower()})  # codes are case-insensitive
+        assert len(read_battle(guest)['seats']) == 2
+
+        host.send_json({'type': 'set_ready', 'ready': True})
+        guest.send_json({'type': 'set_ready', 'ready': True})
+        playing = read_battle(host, lambda battle: battle['status'] == 'playing')
+        question = playing['round']
+        assert question['correctChoiceId'] is None
+        assert len(question['choices']) == 4
+
+        choice = question['choices'][0]['id']
+        host.send_json({'type': 'submit_answer', 'roundId': question['id'], 'choiceId': choice})
+        answered = read_battle(host, lambda battle: battle['round']['myChoiceId'] is not None)
+        assert answered['round']['myChoiceId'] == choice
+
+        host.send_json({'type': 'leave_room'})
+        cancelled = read_battle(guest, lambda battle: battle['status'] == 'cancelled')
+        assert cancelled['cancelReason'] == 'player_left'
+
+
+def test_dropped_socket_keeps_the_seat_and_reconnect_resumes_it(client: TestClient) -> None:
+    host_token = register(client, 'Господар')
+    guest_token = register(client, 'Гість')
+    with open_socket(client, guest_token) as guest:
+        hello(guest)
+        with open_socket(client, host_token) as host:
+            hello(host)
+            host.send_json({'type': 'create_room', 'format': 'duel'})
+            created = read_battle(host)
+            code, host_seat = created['roomCode'], created['youSeatIndex']
+            guest.send_json({'type': 'join_room', 'roomCode': code})
+            read_battle(guest)
+        # The host's socket has closed; its seat is held for the reconnect grace.
+        dark = read_battle(guest, lambda battle: any(not seat['connected'] for seat in battle['seats']))
+        assert dark['status'] == 'waiting'
+
+        with open_socket(client, host_token) as host_again:
+            hello(host_again)
+            resumed = read_battle(host_again)
+            assert resumed['roomCode'] == code
+            assert resumed['youSeatIndex'] == host_seat
+        back = read_battle(guest, lambda battle: all(seat['connected'] for seat in battle['seats']))
+        assert back['roomCode'] == code
+
+
+def test_storage_failure_fails_one_command_closed_and_keeps_the_socket(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A database outage during a command must not drop the socket or change any battle state."""
+    token = register(client, 'Тест')
+    with open_socket(client, token) as ws:
+        hello(ws)
+
+        async def broken_lookup(self: Hub, token: str | None) -> None:
+            raise RuntimeError('database is down')
+
+        monkeypatch.setattr(Hub, 'account', broken_lookup)
+        ws.send_json({'type': 'queue_join', 'format': 'duel'})
+        assert read_frame(ws, 'error')['code'] == 'internal'
+
+        monkeypatch.undo()
+        ws.send_json({'type': 'queue_join', 'format': 'duel'})
+        assert read_frame(ws, 'queue')['queue'] is not None
+
+
+def test_storage_failure_during_hello_keeps_the_socket_so_hello_can_be_retried(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    token = register(client, 'Тест')
+    with open_socket(client, token) as ws:
+
+        async def broken_lookup(self: Hub, token: str | None) -> None:
+            raise RuntimeError('database is down')
+
+        monkeypatch.setattr(Hub, 'account', broken_lookup)
+        ws.send_json({'type': 'hello'})
+        assert read_frame(ws, 'error')['code'] == 'internal'
+
+        monkeypatch.undo()
+        hello(ws)

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { calculateTaskScore } from '../../engine/scoring';
 import { isNumericMatch } from '../../engine/mentalMath';
 import { soundEngine } from '../../services/sound';
-import type { GameTask, SessionType, TaskAnswerEvent, WorldMode } from '../../types/curriculum';
+import type { GameTask, TaskAnswerEvent, WorldMode } from '../../types/curriculum';
 import {
   DEFAULT_TASK_TIME_LIMIT_SEC,
   KEYPAD_PENALTY_FLOOR_MS,
@@ -17,7 +17,6 @@ import { useQuestionTimer } from './useQuestionTimer';
 
 interface UseTaskAnswerParams {
   world: WorldMode;
-  sessionType: SessionType;
   isTimed: boolean;
   task: GameTask | undefined;
   index: number;
@@ -31,13 +30,11 @@ interface UseTaskAnswerParams {
     nextLives: number;
   }) => void;
   onRecordFormulaResult: (formulaId: string, correct: boolean, responseTimeMs: number) => void;
-  onTeamAnswer?: (correct: boolean, points: number) => void;
 }
 
 /** Per-task input state, answer evaluation and the question countdown. */
 export function useTaskAnswer({
   world,
-  sessionType,
   isTimed,
   task,
   index,
@@ -46,7 +43,6 @@ export function useTaskAnswer({
   lives,
   recordAnswer,
   onRecordFormulaResult,
-  onTeamAnswer,
 }: UseTaskAnswerParams) {
   const [phase, setPhase] = useState<SessionPhase>('question');
   const [numericInput, setNumericInput] = useState('');
@@ -96,9 +92,6 @@ export function useTaskAnswer({
       if (task.formulaId) {
         onRecordFormulaResult(task.formulaId, correct, responseTimeMs);
       }
-      if (sessionType === 'team' && onTeamAnswer) {
-        onTeamAnswer(correct, awarded);
-      }
 
       recordAnswer({ event, awarded, nextStreak, nextLives });
 
@@ -124,8 +117,6 @@ export function useTaskAnswer({
       lives,
       world,
       onRecordFormulaResult,
-      sessionType,
-      onTeamAnswer,
       recordAnswer,
       triggerShake,
     ],

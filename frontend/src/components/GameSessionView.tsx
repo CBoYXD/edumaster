@@ -1,13 +1,7 @@
 import React, { useCallback } from 'react';
 import { WORLD_MAP } from '../data/topics';
 import { getComboMultiplier } from '../engine/scoring';
-import type {
-  GameTask,
-  SessionType,
-  TaskAnswerEvent,
-  TeamRoomState,
-  WorldMode,
-} from '../types/curriculum';
+import type { GameTask, SessionType, TaskAnswerEvent, WorldMode } from '../types/curriculum';
 import type { ModeActionResult } from './ModeActionPanel';
 import { ActionToast } from './session/ActionToast';
 import { BossBanner } from './session/BossBanner';
@@ -17,7 +11,6 @@ import { QuestionStep } from './session/QuestionStep';
 import { SessionHud } from './session/SessionHud';
 import { SessionResults } from './session/SessionResults';
 import { TaskCard } from './session/TaskCard';
-import { TeamScoreboard } from './session/TeamScoreboard';
 import { useBossBanner } from './session/useBossBanner';
 import { useModeState } from './session/useModeState';
 import { useSessionBodyState } from './session/useSessionBodyState';
@@ -33,13 +26,7 @@ interface GameSessionViewProps {
   sessionType: SessionType;
   tasks: GameTask[];
   seed: number;
-  playerId: string;
-  teamRoom?: TeamRoomState | null;
   onRecordFormulaResult: (formulaId: string, correct: boolean, responseTimeMs: number) => void;
-  onTeamAnswer?: (correct: boolean, points: number) => void;
-  onTeamModeAction?: (bonusPoints: number, progressDelta: number, summaryText: string) => void;
-  onTeamPlayerFinished?: () => void;
-  onHostEndTeamMatch?: () => void;
   onSessionComplete: (
     events: TaskAnswerEvent[],
     totalScore: number,
@@ -54,13 +41,7 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
   sessionType,
   tasks,
   seed,
-  playerId,
-  teamRoom,
   onRecordFormulaResult,
-  onTeamAnswer,
-  onTeamModeAction,
-  onTeamPlayerFinished,
-  onHostEndTeamMatch,
   onSessionComplete,
   onExit,
   onPlayAgain,
@@ -85,7 +66,6 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
 
   const answer = useTaskAnswer({
     world,
-    sessionType,
     isTimed,
     task: currentTask,
     index,
@@ -94,7 +74,6 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
     lives,
     recordAnswer: progress.recordAnswer,
     onRecordFormulaResult,
-    onTeamAnswer,
   });
   const { phase, feedback } = answer;
 
@@ -102,14 +81,10 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
 
   useSessionBodyState(finished);
   useSessionCompletion({
-    sessionType,
-    teamStatus: teamRoom?.status,
     finished,
     events,
     summary,
-    finish,
     onSessionComplete,
-    onTeamPlayerFinished,
   });
   useSessionKeyboard({
     finished,
@@ -128,10 +103,6 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
       const bombDetonated = applyModeAction(result);
       applyActionBonus(result.bonusPoints);
 
-      if (sessionType === 'team' && onTeamModeAction) {
-        onTeamModeAction(result.bonusPoints, result.progressDelta, result.summaryText);
-      }
-
       if (bombDetonated && isTimed) {
         finish();
         return;
@@ -139,16 +110,7 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
 
       advanceToNext(lives);
     },
-    [
-      applyModeAction,
-      applyActionBonus,
-      sessionType,
-      onTeamModeAction,
-      isTimed,
-      finish,
-      advanceToNext,
-      lives,
-    ],
+    [applyModeAction, applyActionBonus, isTimed, finish, advanceToNext, lives],
   );
 
   if (finished) {
@@ -160,13 +122,10 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
         sessionType={sessionType}
         summary={summary}
         answeredCount={events.length}
-        teamRoom={teamRoom}
-        playerId={playerId}
         bombState={mode.bombState}
         towerFloorCount={mode.towerFloors.length}
         treasureBank={mode.treasureBank}
         modeActionsDone={mode.modeActionsDone}
-        onHostEndTeamMatch={onHostEndTeamMatch}
         onExit={onExit}
         onPlayAgain={onPlayAgain}
       />
@@ -203,8 +162,6 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
           treasureBank={mode.treasureBank}
           modeActionsDone={mode.modeActionsDone}
         />
-
-        {sessionType === 'team' && teamRoom && <TeamScoreboard teamRoom={teamRoom} />}
 
         {mode.lastActionBanner && phase === 'question' && (
           <ActionToast text={mode.lastActionBanner} />
