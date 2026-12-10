@@ -764,7 +764,8 @@
       "conceptIds": [
         "optics-wave",
         "spectral-analysis",
-        "grating-example"
+        "grating-example",
+        "light-sources-color"
       ],
       "open": "Further device applications and exercises remain open."
     },

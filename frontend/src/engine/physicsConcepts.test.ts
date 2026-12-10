@@ -236,3 +236,10 @@ test('measurement exercises have consistent units and explicit simplifying assum
   assert.match(body('water-mixing-lab'), /теплообміном із посудиною і довкіллям знехтувати/);
   assert.match(body('spring-friction-lab'), /рівномірно/);
 });
+
+test('color explanation distinguishes source spectrum, dispersion and reflection', () => {
+  const body = concepts.find(c => c.id === 'light-sources-color')!.body;
+  assert.match(body, /показник заломлення залежить від частоти/);
+  assert.match(body, /спектра освітлення/);
+  assert.match(body, /відбиває/);
+});
