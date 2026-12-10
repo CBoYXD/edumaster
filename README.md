@@ -38,12 +38,81 @@ just up        # або: docker compose --env-file config/.env up -d --build
 Код `api/` і `frontend/` змонтовано в контейнери, зміни підхоплюються без перезапуску.
 `just` без аргументів показує всі команди (логи, міграції, перевірки, консоль бази тощо).
 
-### Продакшн
+### Продакшн (один сервер)
+
+Схема: Caddy з HTTPS — єдиний сервіс із портами назовні (80 і 443). Він віддає SPA з frontend (nginx), а `/api/*` і `/ws/*` передає API (FastAPI) без проміжних проксі. API працює з Postgres. Контейнер `backup` робить дампи бази за розкладом. Інші сервіси доступні лише всередині Compose-мережі.
+
+**Передумови**
+
+- Сервер з Docker Engine і Docker Compose v2 та [just](https://just.systems).
+- DNS: запис домену, що стоїть у `SITE_ADDRESS`, вказує на сервер. Порти 80 і 443 відкриті назовні (80 потрібен для переадресації на HTTPS і видачі сертифіката).
+- Файл змінних `config/.env` (він у `.gitignore`) або інший файл, вказаний через `EDU_ENV_FILE`. Файл не потрапляє в репозиторій.
+
+У файлі мають бути такі значення (шаблон — `config/.env.example`):
+
+- `SITE_ADDRESS` — домен у нижньому регістрі, без схеми, порту й шляху.
+- `ALLOWED_ORIGINS` — через кому https-origin сайту; має включати origin, що збігається з `SITE_ADDRESS`. WebSocket відхиляє будь-який інший Origin.
+- `POSTGRES_PASSWORD` — згенеруйте командою `openssl rand -hex 32`. Пароль використовують Postgres, міграції, API і резервні копії. Він записується в тому `pgdata` під час першого запуску, тому пізніша зміна значення в файлі не змінює пароль у самій базі.
+- `BACKUP_INTERVAL_SECONDS` — необов’язково; за замовчуванням 86400 (раз на добу).
+
+**Запуск**
 
 ```bash
-# у config/.env: SITE_ADDRESS=example.com, POSTGRES_PASSWORD, ALLOWED_ORIGINS=https://example.com
-just deploy    # docker-compose.prod.yml: db + migrate + api + frontend (nginx) + Caddy з HTTPS
+just deploy
 ```
+
+Команда перевіряє значення (`scripts/deploy/preflight.sh`; вона не виводить їх у журнал), збирає образи, виконує міграції, запускає сервіси і чекає до 300 с, поки вони стануть healthy. Якщо щось не піднялося, код повернення ненульовий. Послідовність: `db` (healthy) → `migrate` (один раз, код 0) → `api`, `frontend` → `caddy`. Повторний `just deploy` безпечний: існуючі дані й томи не змінюються.
+
+**Статус і збої (обмежені виводи)**
+
+```bash
+just prod-ps
+docker compose --env-file config/.env -f docker-compose.prod.yml logs --tail 100 migrate api caddy backup
+```
+
+- `preflight: …` — значення в файлі невірні або відсутні; повідомлення називає змінну, але не її значення.
+- `migrate` із кодом не 0 — API не стартує; дивіться `logs --tail 100 migrate`.
+- `api` не healthy — дивіться `logs --tail 100 api`; перевірте, чи міграції пройшли.
+- `backup` пише `FAILED` — останній дамп не створено, попередні збережено; дивіться `logs --tail 100 backup`.
+
+Зупинка без видалення даних: `just prod-down`. Ніколи не додавайте `-v`: це видаляє базу і дампи.
+
+**Перевірка на локальному хості (loopback)**
+
+Для перевірки без домену задайте `SITE_ADDRESS=localhost`, `ALLOWED_ORIGINS=https://localhost:<порт HTTPS>`, `EDU_BIND_ADDRESS=127.0.0.1` і вільні `EDU_HTTP_PORT` та `EDU_HTTPS_PORT`. Сертифікат тоді видає локальний CA Caddy; його копіюють у тимчасовий каталог поза репозиторієм:
+
+```bash
+docker compose --env-file config/.env -f docker-compose.prod.yml cp caddy:/data/caddy/pki/authorities/local/root.crt "$TMPDIR/caddy-root.crt"
+curl -fsS --cacert "$TMPDIR/caddy-root.crt" "https://localhost:<порт HTTPS>/api/health"   # очікуємо {"ok":true,…}
+curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' "http://localhost:<порт HTTP>/"  # очікуємо 308 на https
+```
+
+Прапорець `-k` не використовуйте. Для публічного домену `--cacert` не потрібен: Caddy отримує публічний сертифікат через ACME, і це залежить від DNS та мережі.
+
+**Резервні копії**
+
+- Перший дамп робиться, щойно Postgres готовий, далі — кожні `BACKUP_INTERVAL_SECONDS`. Зберігаються 7 останніх повних дампів у томі `backups` з іменами `edumaster-YYYYMMDDTHHMMSSZ.dump` (дата й час UTC). Файли мають права 0600. Новий дамп спочатку пишеться у тимчасовий файл, перевіряється і лише потім перейменовується. Якщо дамп не вдався, попередні дампи не видаляються.
+- Список дампів:
+
+```bash
+docker compose --env-file config/.env -f docker-compose.prod.yml exec -T backup sh /opt/edumaster/backup.sh list
+```
+
+- Експорт одного дампа на сервер (каталог поза репозиторієм):
+
+```bash
+docker compose --env-file config/.env -f docker-compose.prod.yml cp backup:/backups/<файл>.dump "$TMPDIR/"
+```
+
+- Ізольоване відновлення в **нову** порожню базу. Команда не перезаписує живу базу і нічого не видаляє. Назву бази обирайте нову (наприклад, `restore_check`):
+
+```bash
+docker compose --env-file config/.env -f docker-compose.prod.yml exec -T backup sh /opt/edumaster/backup.sh restore <файл>.dump restore_check
+docker compose --env-file config/.env -f docker-compose.prod.yml exec -T db psql -U edumaster -d restore_check -v ON_ERROR_STOP=1 -Atc 'select version_num from alembic_version'
+docker compose --env-file config/.env -f docker-compose.prod.yml exec -T db dropdb -U edumaster restore_check   # коли перевірку завершено
+```
+
+- Обмеження: дампи лежать на тому самому сервері, тож вони рятують від випадкового видалення або псування даних, але не від втрати диска чи сервера. Копію за межі сервера (інший хост або сховище) налаштуйте окремо; ця інструкція не визначає призначення. Дамп містить хеші паролів і сесій, тому його не можна публікувати або додавати в репозиторій. Кімнати та матчі командної гри живуть у пам’яті процесу API: дамп їх не містить, і після перезапуску API вони зникають.
 
 ## Перевірки
 
