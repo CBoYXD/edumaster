@@ -1222,6 +1222,9 @@
     },
     "sources": [
       "mon-std-10-11"
+    ],
+    "rhsAliases": [
+      "\\sin\\alpha"
     ]
   },
   {
@@ -2201,7 +2204,10 @@
       "kind": "equality",
       "connector": "=",
       "conditions": "k \\in \\mathbb{Z}"
-    }
+    },
+    "rhsAliases": [
+      "\\frac{2\\tan\\frac{\\alpha}{2}}{1 + \\tan^2\\frac{\\alpha}{2}}"
+    ]
   },
   {
     "id": "m-trig-p1",

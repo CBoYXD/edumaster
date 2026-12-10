@@ -83,3 +83,24 @@ test('every supported literal numeric answer has one matching value across fixed
   }
   assert.ok(supported >= 49, `Only ${supported} literal numeric targets were checked`);
 });
+
+test('half-angle and integer-ratio aliases cannot appear as alternate fragments', () => {
+  const halfAngle = '\\frac{2\\tan\\frac{\\alpha}{2}}{1 + \\tan^2\\frac{\\alpha}{2}}';
+  const pairs = [
+    ['m-trig-a13', '\\sin\\alpha'], ['m-trig-b20', halfAngle], ['m-ext-2', halfAngle],
+    ['m-stp-9', '\\frac{2}{1}'], ['m-ext-10', '2'],
+  ];
+  for (const [id, alias] of pairs) {
+    const card = FORMULA_MAP[id];
+    assert.ok(card.rhsAliases?.includes(alias), id);
+    for (let seed = 1; seed <= 211; seed++) {
+      const task = buildFormulaTask('terminal_patch', card, ALL_FORMULAS, createRng(seed), 0);
+      assert.ok(task.options!.every(option => option.id === task.correctOptionId || option.label !== alias), `${id}: ${seed}`);
+    }
+  }
+  for (const alpha of [-2, 0, 0.3, 1, 2]) {
+    const t = Math.tan(alpha / 2);
+    assert.ok(Math.abs(2 * t / (1 + t * t) - Math.sin(alpha)) < 1e-12);
+  }
+  assert.equal(2 / 1, 2);
+});

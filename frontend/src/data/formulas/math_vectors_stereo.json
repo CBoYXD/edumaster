@@ -805,6 +805,9 @@
     },
     "sources": [
       "mon-std-10-11"
+    ],
+    "rhsAliases": [
+      "\\frac{2}{1}"
     ]
   },
   {

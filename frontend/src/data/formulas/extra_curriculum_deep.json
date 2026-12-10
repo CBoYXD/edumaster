@@ -59,6 +59,9 @@
     "intuition": "3π/2 змінює cos на sin; косинус у IV чверті додатний.",
     "sources": [
       "mon-std-10-11"
+    ],
+    "rhsAliases": [
+      "\\frac{2\\tan\\frac{\\alpha}{2}}{1 + \\tan^2\\frac{\\alpha}{2}}"
     ]
   },
   {
@@ -335,7 +338,14 @@
       }
     ],
     "intuition": "Відрізок від вершини до центра мас завжди вдвічі довший за відрізок до середини сторони.",
-    "sources": ["mon-geo-7-9", "derived", "amsi-similarity"]
+    "sources": [
+      "mon-geo-7-9",
+      "derived",
+      "amsi-similarity"
+    ],
+    "rhsAliases": [
+      "2"
+    ]
   },
   {
     "id": "m-ext-11",

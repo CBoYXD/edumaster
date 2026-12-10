@@ -497,3 +497,7 @@ The energy-of-binding and rest-energy-change cards use different physical
 meanings for Δm, but their right-hand fragments Δm·c² and Δmc² are algebraic
 aliases. Their curated `rhsAliases` prevent both fragments appearing in the
 same terminal question; the complete statements remain separate cards.
+The half-angle expression for sin α and the plain sin α fragment have curated
+aliases, with the former's restricted domain retained; integer 2 and 2/1 are
+also excluded as alternate fragments. The statements using these fragments
+remain separate when their instructional contexts differ.
