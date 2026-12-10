@@ -256,3 +256,9 @@ for `p-kin-1`, `p-kin-2`, `p-kin-4`, `p-kin-5`; model boundaries for the
 spring, friction, hydraulic press, humidity and transformer cards; and clearer
 heat, energy and Carnot-cycle explanations. These changes do not complete the
 remaining inherited-card audit.
+
+`catalogSweep.test.ts` renders all catalog LaTeX fields and sweeps three fixed
+seeds through the formula task modes, checking IDs, topic links, conditions and
+feedback. Its option-ID assertion is structural only; it does not prove that
+other displayed choices are scientifically false or mutually exclusive.
+Source-backed semantic uniqueness across the catalog remains open.
