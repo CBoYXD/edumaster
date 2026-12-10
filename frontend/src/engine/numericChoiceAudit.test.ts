@@ -74,11 +74,11 @@ test('every supported literal numeric answer has one matching value across fixed
     supported++;
     for (let seed = 1; seed <= 50; seed++) {
       const task = buildFormulaTask('terminal_patch', card, ALL_FORMULAS, createRng(seed), 0);
-      const matches = task.options!.filter(option => {
+      const matchCount: number = task.options!.filter(option => {
         const value = numericRadical(option.label);
         return value !== undefined && Math.abs(value - expected) < 1e-12;
-      });
-      assert.equal(matches.length, 1, `${card.id}, seed ${seed}: ${task.options!.map(o => o.label).join(', ')}`);
+      }).length;
+      assert.equal(matchCount, 1, `${card.id}, seed ${seed}: ${task.options!.map(o => o.label).join(', ')}`);
     }
   }
   assert.ok(supported >= 49, `Only ${supported} literal numeric targets were checked`);
