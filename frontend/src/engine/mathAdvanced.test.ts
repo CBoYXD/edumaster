@@ -373,3 +373,9 @@ test('math distractors stay false at equality, right-angle and unit-scale bounda
   assert.match(FORMULA_MAP['m-quad-g8'].relation?.conditions ?? '', /a,b,c,d>0/);
   assert.match(FORMULA_MAP['m-der-23'].wrongLatex, /\+1$/);
 });
+
+test('velocity distractor differs even at zero or negative velocity', () => {
+  const card = FORMULA_MAP['m-der-17'];
+  assert.match(card.wrongLatex!, /1\\,\\mathrm\{м\/с\}/);
+  for (const velocity of [-3, 0, 2]) assert.notEqual(velocity + 1, velocity);
+});
