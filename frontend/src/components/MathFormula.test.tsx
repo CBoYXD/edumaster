@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import katex from 'katex';
 import { ALL_FORMULAS } from '../data/formulas';
-import { splitConditionLatex } from './MathFormula';
+import { MathFormula, splitConditionLatex } from './MathFormula';
 import { splitDisplayLatex } from '../engine/conditionLatex';
 
 test('condition clauses wrap at top-level separators without splitting grouped text', () => {
@@ -29,6 +31,13 @@ test('displayed statements wrap at safe boundaries and every fragment renders', 
       assert.doesNotThrow(() => katex.renderToString(part, { throwOnError: true, strict: false }), `${card.id}: ${part}`);
     }
   }
+});
+
+test('wrapped display retains the complete accessible formula', () => {
+  const latex = 'a=b,\\quad c=d';
+  const html = renderToStaticMarkup(createElement(MathFormula, { latex, displayMode: true }));
+  assert.match(html, /aria-hidden="true"/);
+  assert.ok(html.includes(`<annotation encoding="application/x-tex">${latex}</annotation>`));
 });
 
 test('every catalog condition remains renderable when wrapped into clauses', () => {

@@ -28,12 +28,30 @@ export const MathFormula: React.FC<MathFormulaProps> = React.memo(
       });
     }, [latex, displayMode]);
 
+    const fullMathml = useMemo(() => {
+      if (htmlParts.length <= 1) return '';
+      try {
+        return katex.renderToString(latex, {
+          displayMode: true,
+          output: 'mathml',
+          throwOnError: false,
+          strict: false,
+          trust: false,
+        });
+      } catch {
+        return '';
+      }
+    }, [latex, htmlParts]);
+
     if (htmlParts.length > 1) {
       return (
         <span className={`inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 ${className}`}>
-          {htmlParts.map((html, index) => (
-            <span key={index} className="max-w-full overflow-x-auto" dangerouslySetInnerHTML={{ __html: html }} />
-          ))}
+          <span className="sr-only" dangerouslySetInnerHTML={{ __html: fullMathml }} />
+          <span aria-hidden="true" className="contents">
+            {htmlParts.map((html, index) => (
+              <span key={index} className="max-w-full overflow-x-auto" dangerouslySetInnerHTML={{ __html: html }} />
+            ))}
+          </span>
         </span>
       );
     }
