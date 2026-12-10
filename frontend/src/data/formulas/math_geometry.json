@@ -94,7 +94,10 @@
   },
   {
     "id": "m-tri-5",
-    "sources": ["nmt-ref-sheet", "mon-geo-7-9"],
+    "sources": [
+      "nmt-ref-sheet",
+      "mon-geo-7-9"
+    ],
     "subject": "math",
     "topicId": "geo-tri",
     "title": "Площа трикутника через дві сторони та кут між ними",
@@ -102,16 +105,39 @@
     "difficulty": 1.2,
     "latex": "S = \\frac{1}{2} a b \\sin\\gamma",
     "lhs": "S",
-    "rhsTokens": ["\\frac{1}{2}", "a", "b", "\\sin\\gamma"],
-    "wrongLatex": "S = \\frac{1}{2} a b \\cos\\gamma",
-    "errorHint": "Висота виражається через синус кута γ (h = b sin γ), а не косинус.",
-    "detectiveClue": "Відомі дві сторони трикутника та кут строго між ними.",
-    "alchemistIngredients": ["\\frac{1}{2}", "a", "b", "\\sin\\gamma"],
-    "variables": [
-      { "symbol": "a, b", "name": "Дві сторони", "unit": "м" },
-      { "symbol": "\\gamma", "name": "Кут між сторонами a і b", "unit": "° / рад" }
+    "rhsTokens": [
+      "\\frac{1}{2}",
+      "a",
+      "b",
+      "\\sin\\gamma"
     ],
-    "intuition": "Підставте висоту h = b · sin γ у базову формулу S = ½ · a · h."
+    "wrongLatex": "S = \\frac{1}{2}ab\\sin\\gamma+ab",
+    "errorHint": "Площа дорівнює половині добутку двох сторін на синус кута між ними; доданок ab зайвий.",
+    "detectiveClue": "Відомі дві сторони трикутника та кут строго між ними.",
+    "alchemistIngredients": [
+      "\\frac{1}{2}",
+      "a",
+      "b",
+      "\\sin\\gamma"
+    ],
+    "variables": [
+      {
+        "symbol": "a, b",
+        "name": "Дві сторони",
+        "unit": "м"
+      },
+      {
+        "symbol": "\\gamma",
+        "name": "Кут між сторонами a і b",
+        "unit": "° / рад"
+      }
+    ],
+    "intuition": "Підставте висоту h = b · sin γ у базову формулу S = ½ · a · h.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a>0,\\;b>0,\\;0<\\gamma<\\pi"
+    }
   },
   {
     "id": "m-tri-6",
@@ -242,7 +268,10 @@
   },
   {
     "id": "m-tri-12",
-    "sources": ["nmt-ref-sheet", "mon-geo-7-9"],
+    "sources": [
+      "nmt-ref-sheet",
+      "mon-geo-7-9"
+    ],
     "subject": "math",
     "topicId": "geo-tri",
     "title": "Теорема косинусів",
@@ -250,16 +279,37 @@
     "difficulty": 1.4,
     "latex": "c^2 = a^2 + b^2 - 2ab\\cos\\gamma",
     "lhs": "c^2",
-    "rhsTokens": ["a^2 + b^2", "-", "2ab\\cos\\gamma"],
-    "wrongLatex": "c^2 = a^2 + b^2 + 2ab\\cos\\gamma",
-    "errorHint": "Перед 2ab cos γ стоїть мінус (для гострого кута третя сторона коротша за гіпотенузу).",
-    "detectiveClue": "Узагальнення теореми Піфагора для довільного трикутника.",
-    "alchemistIngredients": ["a^2 + b^2", "-2ab", "\\cos\\gamma"],
-    "variables": [
-      { "symbol": "c", "name": "Сторона навпроти кута γ", "unit": "м" },
-      { "symbol": "\\gamma", "name": "Кут між сторонами a і b", "unit": "° / рад" }
+    "rhsTokens": [
+      "a^2 + b^2",
+      "-",
+      "2ab\\cos\\gamma"
     ],
-    "intuition": "При γ = 90° косинус дорівнює нулю і залишається теорема Піфагора."
+    "wrongLatex": "c^2 = a^2+b^2-2ab\\cos\\gamma+ab",
+    "errorHint": "За теоремою косинусів додаткового доданка ab немає.",
+    "detectiveClue": "Узагальнення теореми Піфагора для довільного трикутника.",
+    "alchemistIngredients": [
+      "a^2 + b^2",
+      "-2ab",
+      "\\cos\\gamma"
+    ],
+    "variables": [
+      {
+        "symbol": "c",
+        "name": "Сторона навпроти кута γ",
+        "unit": "м"
+      },
+      {
+        "symbol": "\\gamma",
+        "name": "Кут між сторонами a і b",
+        "unit": "° / рад"
+      }
+    ],
+    "intuition": "При γ = 90° косинус дорівнює нулю і залишається теорема Піфагора.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a>0,\\;b>0,\\;0<\\gamma<\\pi"
+    }
   },
   {
     "id": "m-tri-13",
@@ -349,8 +399,16 @@
   },
   {
     "id": "m-tri-17",
-    "sources": ["mon-geo-7-9", "derived", "amsi-similarity"],
-    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{подібні фігури, коефіцієнт } k"},
+    "sources": [
+      "mon-geo-7-9",
+      "derived",
+      "amsi-similarity"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "k>0,\\;\\text{подібні фігури, коефіцієнт }k"
+    },
     "subject": "math",
     "topicId": "geo-tri",
     "title": "Відношення периметрів і площ подібних фігур",
@@ -358,20 +416,32 @@
     "difficulty": 1.2,
     "latex": "\\frac{P_1}{P_2} = k, \\quad \\frac{S_1}{S_2} = k^2",
     "lhs": "\\frac{S_1}{S_2}",
-    "rhsTokens": ["k^2"],
-    "wrongLatex": "\\frac{S_1}{S_2} = k",
-    "errorHint": "Площі подібних фігур відносяться як КВАДРАТ коефіцієнта подібності k²!",
+    "rhsTokens": [
+      "k^2"
+    ],
+    "wrongLatex": "\\frac{S_1}{S_2} = k^2+k",
+    "errorHint": "Відношення площ дорівнює k²; додаткове k додатне.",
     "detectiveClue": "Як зміниться площа трикутника, якщо всі його сторони збільшити у k разів?",
-    "alchemistIngredients": ["k^2"],
+    "alchemistIngredients": [
+      "k^2"
+    ],
     "proportionality": {
       "variableLatex": "k",
       "changeLabel": "збільшити всі сторони в 3 рази",
       "correctOutcome": "площа збільшиться в 9 разів",
-      "distractors": ["площа збільшиться в 3 рази", "площа збільшиться в 6 разів", "площа збільшиться в 27 разів"],
+      "distractors": [
+        "площа збільшиться в 3 рази",
+        "площа збільшиться в 6 разів",
+        "площа збільшиться в 27 разів"
+      ],
       "explanation": "Площа масштабується як k²: 3² = 9."
     },
     "variables": [
-      { "symbol": "k", "name": "Коефіцієнт подібності", "unit": "безрозм." }
+      {
+        "symbol": "k",
+        "name": "Коефіцієнт подібності",
+        "unit": "безрозм."
+      }
     ],
     "intuition": "Лінійні розміри (периметр, висота, медіана) ростуть у k разів, площі — у k² разів."
   },
@@ -531,8 +601,16 @@
   },
   {
     "id": "m-quad-g8",
-    "sources": ["mon-geo-7-9", "derived", "mathworld-tangential"],
-    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{чотирикутник описаний навколо кола}"},
+    "sources": [
+      "mon-geo-7-9",
+      "derived",
+      "mathworld-tangential"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a,b,c,d>0,\\;\\text{чотирикутник описаний навколо кола}"
+    },
     "subject": "math",
     "topicId": "geo-quad",
     "title": "Описаний чотирикутник",
@@ -540,13 +618,24 @@
     "difficulty": 1.3,
     "latex": "a + c = b + d",
     "lhs": "a + c",
-    "rhsTokens": ["b", "+", "d"],
-    "wrongLatex": "a \\cdot c = b \\cdot d",
-    "errorHint": "У чотирикутник можна вписати коло тоді й лише тоді, коли рівні СУМИ протилежних сторін: a + c = b + d.",
+    "rhsTokens": [
+      "b",
+      "+",
+      "d"
+    ],
+    "wrongLatex": "a+c = b+d+a",
+    "errorHint": "Для описаного чотирикутника суми протилежних сторін рівні; додатковий додатний доданок a зайвий.",
     "detectiveClue": "Критерій існування вписаного й описаного кіл для чотирикутника.",
-    "alchemistIngredients": ["a + c", "b + d"],
+    "alchemistIngredients": [
+      "a + c",
+      "b + d"
+    ],
     "variables": [
-      { "symbol": "a, c; b, d", "name": "Пари протилежних сторін", "unit": "м" }
+      {
+        "symbol": "a, c; b, d",
+        "name": "Пари протилежних сторін",
+        "unit": "м"
+      }
     ],
     "intuition": "Описаний навколо кола чотирикутник: суми протилежних сторін рівні. Вписаність і рівність A + C = 180° — окрема картка m-quad-g12."
   },

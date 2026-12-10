@@ -208,7 +208,11 @@
   },
   {
     "id": "m-fsu-11",
-    "sources": ["mon-alg-7-9", "derived", "libretexts-amgm"],
+    "sources": [
+      "mon-alg-7-9",
+      "derived",
+      "libretexts-amgm"
+    ],
     "subject": "math",
     "topicId": "alg-fsu",
     "title": "Нерівність Коші (середнє арифметичне ≥ геометричного)",
@@ -216,14 +220,28 @@
     "difficulty": 1.6,
     "latex": "\\frac{a + b}{2} \\ge \\sqrt{ab}",
     "lhs": "\\frac{a + b}{2}",
-    "rhsTokens": ["\\sqrt{ab}"],
-    "relation": { "kind": "inequality", "connector": "\\ge", "conditions": "a \\ge 0,\\; b \\ge 0" },
-    "wrongLatex": "\\frac{a + b}{2} \\le \\sqrt{ab}",
-    "errorHint": "Середнє арифметичне завжди більше або дорівнює середньому геометричному (рівність при a = b).",
+    "rhsTokens": [
+      "\\sqrt{ab}"
+    ],
+    "relation": {
+      "kind": "inequality",
+      "connector": "\\ge",
+      "conditions": "a \\ge 0,\\; b \\ge 0"
+    },
+    "wrongLatex": "\\frac{a+b}{2}<\\sqrt{ab}",
+    "errorHint": "Середнє арифметичне не менше за середнє геометричне; рівність настає при a = b.",
     "detectiveClue": "Оцінка найменшого значення суми двох додатних чисел при відомому добутку.",
-    "alchemistIngredients": ["a + b", "2", "\\sqrt{ab}"],
+    "alchemistIngredients": [
+      "a + b",
+      "2",
+      "\\sqrt{ab}"
+    ],
     "variables": [
-      { "symbol": "a, b", "name": "Невід’ємні числа (a, b ≥ 0)", "unit": "безрозм." }
+      {
+        "symbol": "a, b",
+        "name": "Невід’ємні числа (a, b ≥ 0)",
+        "unit": "безрозм."
+      }
     ],
     "intuition": "Випливає з того, що (√a − √b)² ≥ 0."
   },

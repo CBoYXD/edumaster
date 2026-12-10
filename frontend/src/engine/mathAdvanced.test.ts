@@ -356,3 +356,20 @@ test('logarithm and spatial-coordinate cards name all inputs', () => {
   assert.deepEqual(FORMULA_MAP['m-vec-4'].variables.map(v => v.symbol), ['AB', '(x_1;y_1;z_1)', '(x_2;y_2;z_2)']);
   assert.deepEqual(FORMULA_MAP['m-vec-10'].variables.map(v => v.symbol), ['\\varphi', '(a_x;a_y;a_z)', '(b_x;b_y;b_z)']);
 });
+
+test('math distractors stay false at equality, right-angle and unit-scale boundaries', () => {
+  assert.match(FORMULA_MAP['m-fsu-11'].wrongLatex, /</);
+  assert.equal((2 + 2) / 2, Math.sqrt(2 * 2));
+  const area = FORMULA_MAP['m-tri-5'];
+  const cosine = FORMULA_MAP['m-tri-12'];
+  for (const card of [area, cosine]) {
+    assert.match(card.relation?.conditions ?? '', /0<\\gamma<\\pi/);
+    assert.match(card.wrongLatex, /\+ab$/);
+  }
+  assert.ok(Math.abs(Math.sin(Math.PI / 4) - Math.cos(Math.PI / 4)) < 1e-12);
+  assert.ok(Math.abs(Math.cos(Math.PI / 2)) < 1e-12);
+  assert.match(FORMULA_MAP['m-tri-17'].relation?.conditions ?? '', /k>0/);
+  assert.notEqual(1 ** 2, 1 ** 2 + 1);
+  assert.match(FORMULA_MAP['m-quad-g8'].relation?.conditions ?? '', /a,b,c,d>0/);
+  assert.match(FORMULA_MAP['m-der-23'].wrongLatex, /\+1$/);
+});
