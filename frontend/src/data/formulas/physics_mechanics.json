@@ -845,5 +845,475 @@
       { "symbol": "\\omega", "name": "Циклічна частота", "unit": "рад/с" }
     ],
     "intuition": "Максимум швидкості в положенні рівноваги, максимум прискорення — у крайніх точках."
+  },
+  {
+    "id": "p-kin-10",
+    "subject": "physics",
+    "topicId": "phy-kin",
+    "title": "Середня шляхова швидкість",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "v_{\\text{сер}} = \\frac{\\sum_i s_i}{\\sum_i t_i}",
+    "lhs": "v_{\\text{сер}}",
+    "rhsTokens": [
+      "\\frac{\\sum_i s_i}{\\sum_i t_i}"
+    ],
+    "wrongLatex": "v_{\\text{сер}} = \\frac{\\sum_i t_i}{\\sum_i s_i}",
+    "errorHint": "Повний шлях поділи на повний час; це не середнє швидкостей без урахування часу.",
+    "detectiveClue": "Середня шляхова швидкість. Повний шлях поділи на повний час; це не середнє швидкостей без урахування часу.",
+    "alchemistIngredients": [
+      "\\frac{\\sum_i s_i}{\\sum_i t_i}"
+    ],
+    "variables": [
+      {
+        "symbol": "v_{\\text{сер}}",
+        "name": "Середня шляхова швидкість",
+        "unit": "див. умову"
+      }
+    ],
+    "intuition": "Повний шлях поділи на повний час; це не середнє швидкостей без урахування часу.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\sum_i t_i>0,\\quad s_i\\ge 0"
+    }
+  },
+  {
+    "id": "p-kin-11",
+    "subject": "physics",
+    "topicId": "phy-kin",
+    "title": "Координата рівномірного руху",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "x = x_0+v_x t",
+    "lhs": "x",
+    "rhsTokens": [
+      "x_0+v_x t"
+    ],
+    "wrongLatex": "x = x_0+v_x/t",
+    "errorHint": "Проєкція швидкості може бути від’ємною; за нульової швидкості координата не змінюється.",
+    "detectiveClue": "Координата рівномірного руху. Проєкція швидкості може бути від’ємною; за нульової швидкості координата не змінюється.",
+    "alchemistIngredients": [
+      "x_0+v_x t"
+    ],
+    "variables": [
+      {
+        "symbol": "x",
+        "name": "Координата рівномірного руху",
+        "unit": "див. умову"
+      }
+    ],
+    "intuition": "Проєкція швидкості може бути від’ємною; за нульової швидкості координата не змінюється.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "v_x=\\text{const},\\quad t\\ge 0"
+    }
+  },
+  {
+    "id": "p-kin-12",
+    "subject": "physics",
+    "topicId": "phy-kin",
+    "title": "Проєкція швидкості при сталому прискоренні",
+    "grade": 9,
+    "difficulty": 1.0,
+    "latex": "v_x = v_{0x}+a_x t",
+    "lhs": "v_x",
+    "rhsTokens": [
+      "v_{0x}+a_x t"
+    ],
+    "wrongLatex": "v_x = v_{0x}+a_x t^2",
+    "errorHint": "Доданок aₓt має одиниці швидкості; при гальмуванні його знак протилежний початковій швидкості.",
+    "detectiveClue": "Проєкція швидкості при сталому прискоренні. Доданок aₓt має одиниці швидкості; при гальмуванні його знак протилежний початковій швидкості.",
+    "alchemistIngredients": [
+      "v_{0x}+a_x t"
+    ],
+    "variables": [
+      {
+        "symbol": "v_x",
+        "name": "Проєкція швидкості при сталому прискоренні",
+        "unit": "див. умову"
+      }
+    ],
+    "intuition": "Доданок aₓt має одиниці швидкості; при гальмуванні його знак протилежний початковій швидкості.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a_x=\\text{const},\\quad t\\ge 0"
+    }
+  },
+  {
+    "id": "p-kin-13",
+    "subject": "physics",
+    "topicId": "phy-kin",
+    "title": "Координата при сталому прискоренні",
+    "grade": 9,
+    "difficulty": 1.0,
+    "latex": "x = x_0+v_{0x}t+\\frac{a_x t^2}{2}",
+    "lhs": "x",
+    "rhsTokens": [
+      "x_0+v_{0x}t+\\frac{a_x t^2}{2}"
+    ],
+    "wrongLatex": "x = x_0+v_{0x}t+a_x t^2",
+    "errorHint": "Координата дорівнює початковій координаті плюс знакова проєкція переміщення.",
+    "detectiveClue": "Координата при сталому прискоренні. Координата дорівнює початковій координаті плюс знакова проєкція переміщення.",
+    "alchemistIngredients": [
+      "x_0+v_{0x}t+\\frac{a_x t^2}{2}"
+    ],
+    "variables": [
+      {
+        "symbol": "x",
+        "name": "Координата при сталому прискоренні",
+        "unit": "див. умову"
+      }
+    ],
+    "intuition": "Координата дорівнює початковій координаті плюс знакова проєкція переміщення.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a_x=\\text{const},\\quad t\\ge 0"
+    }
+  },
+  {
+    "id": "p-kin-14",
+    "subject": "physics",
+    "topicId": "phy-kin",
+    "title": "Період за числом обертів",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "T = \\frac{t}{N}",
+    "lhs": "T",
+    "rhsTokens": [
+      "\\frac{t}{N}"
+    ],
+    "wrongLatex": "T = \\frac{N}{t}",
+    "errorHint": "Період — час одного оберту або циклу; N повних циклів тривають час t.",
+    "detectiveClue": "Період за числом обертів. Період — час одного оберту або циклу; N повних циклів тривають час t.",
+    "alchemistIngredients": [
+      "\\frac{t}{N}"
+    ],
+    "variables": [
+      {
+        "symbol": "T",
+        "name": "Період за числом обертів",
+        "unit": "див. умову"
+      }
+    ],
+    "intuition": "Період — час одного оберту або циклу; N повних циклів тривають час t.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "t>0,\\quad N>0"
+    }
+  },
+  {
+    "id": "p-kin-15",
+    "subject": "physics",
+    "topicId": "phy-kin",
+    "title": "Частота за числом обертів",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "\\nu = \\frac{N}{t}",
+    "lhs": "\\nu",
+    "rhsTokens": [
+      "\\frac{N}{t}"
+    ],
+    "wrongLatex": "\\nu = \\frac{t}{N}",
+    "errorHint": "Частота — кількість повних циклів за одиницю часу, у герцах.",
+    "detectiveClue": "Частота за числом обертів. Частота — кількість повних циклів за одиницю часу, у герцах.",
+    "alchemistIngredients": [
+      "\\frac{N}{t}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\nu",
+        "name": "Частота за числом обертів",
+        "unit": "див. умову"
+      }
+    ],
+    "intuition": "Частота — кількість повних циклів за одиницю часу, у герцах.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "t>0,\\quad N>0"
+    }
+  },
+  {
+    "id": "p-kin-16",
+    "subject": "physics",
+    "topicId": "phy-kin",
+    "title": "Середня кутова швидкість",
+    "grade": 10,
+    "difficulty": 1.0,
+    "latex": "\\overline{\\omega} = \\frac{\\Delta\\varphi}{\\Delta t}",
+    "lhs": "\\overline{\\omega}",
+    "rhsTokens": [
+      "\\frac{\\Delta\\varphi}{\\Delta t}"
+    ],
+    "wrongLatex": "\\overline{\\omega} = \\Delta\\varphi\\Delta t",
+    "errorHint": "Кутове переміщення в радіанах поділи на інтервал часу; знак відповідає напряму відліку.",
+    "detectiveClue": "Середня кутова швидкість. Кутове переміщення в радіанах поділи на інтервал часу; знак відповідає напряму відліку.",
+    "alchemistIngredients": [
+      "\\frac{\\Delta\\varphi}{\\Delta t}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\overline{\\omega}",
+        "name": "Середня кутова швидкість",
+        "unit": "див. умову"
+      }
+    ],
+    "intuition": "Кутове переміщення в радіанах поділи на інтервал часу; знак відповідає напряму відліку.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\Delta t>0"
+    }
+  },
+  {
+    "id": "p-kin-17",
+    "subject": "physics",
+    "topicId": "phy-kin",
+    "title": "Горизонтальна проєкція вектора",
+    "grade": 10,
+    "difficulty": 1.0,
+    "latex": "a_x = a\\cos\\alpha",
+    "lhs": "a_x",
+    "rhsTokens": [
+      "a\\cos\\alpha"
+    ],
+    "wrongLatex": "a_x = a\\sin\\alpha",
+    "errorHint": "Кут α відлічується від додатного напряму осі x до вектора; формула зберігає знак проєкції.",
+    "detectiveClue": "Горизонтальна проєкція вектора. Кут α відлічується від додатного напряму осі x до вектора; формула зберігає знак проєкції.",
+    "alchemistIngredients": [
+      "a\\cos\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "a_x",
+        "name": "Горизонтальна проєкція вектора",
+        "unit": "див. умову"
+      }
+    ],
+    "intuition": "Кут α відлічується від додатного напряму осі x до вектора; формула зберігає знак проєкції.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a\\ge 0"
+    }
+  },
+  {
+    "id": "p-kin-18",
+    "subject": "physics",
+    "topicId": "phy-kin",
+    "title": "Вертикальна проєкція вектора",
+    "grade": 10,
+    "difficulty": 1.0,
+    "latex": "a_y = a\\sin\\alpha",
+    "lhs": "a_y",
+    "rhsTokens": [
+      "a\\sin\\alpha"
+    ],
+    "wrongLatex": "a_y = a\\cos\\alpha",
+    "errorHint": "Кут α відлічується від додатного напряму осі x до вектора; формула зберігає знак проєкції.",
+    "detectiveClue": "Вертикальна проєкція вектора. Кут α відлічується від додатного напряму осі x до вектора; формула зберігає знак проєкції.",
+    "alchemistIngredients": [
+      "a\\sin\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "a_y",
+        "name": "Вертикальна проєкція вектора",
+        "unit": "див. умову"
+      }
+    ],
+    "intuition": "Кут α відлічується від додатного напряму осі x до вектора; формула зберігає знак проєкції.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a\\ge 0"
+    }
+  },
+  {
+    "id": "p-dyn-7",
+    "subject": "physics",
+    "topicId": "phy-dyn",
+    "title": "Рівнодійна сил",
+    "grade": 9,
+    "difficulty": 1.0,
+    "latex": "\\vec F = \\sum_i\\vec F_i",
+    "lhs": "\\vec F",
+    "rhsTokens": [
+      "\\sum_i\\vec F_i"
+    ],
+    "wrongLatex": "\\vec F = \\sum_i |\\vec F_i|",
+    "errorHint": "Сили додаються як вектори; дві рівні протилежні сили дають нульову рівнодійну.",
+    "detectiveClue": "Рівнодійна сил. Сили додаються як вектори; дві рівні протилежні сили дають нульову рівнодійну.",
+    "alchemistIngredients": [
+      "\\sum_i\\vec F_i"
+    ],
+    "variables": [
+      {
+        "symbol": "\\vec F",
+        "name": "Рівнодійна сил",
+        "unit": "див. умову"
+      }
+    ],
+    "intuition": "Сили додаються як вектори; дві рівні протилежні сили дають нульову рівнодійну.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ]
+  },
+  {
+    "id": "p-dyn-8",
+    "subject": "physics",
+    "topicId": "phy-dyn",
+    "title": "Третій закон Ньютона",
+    "grade": 9,
+    "difficulty": 1.0,
+    "latex": "\\vec F_{12} = -\\vec F_{21}",
+    "lhs": "\\vec F_{12}",
+    "rhsTokens": [
+      "-\\vec F_{21}"
+    ],
+    "wrongLatex": "\\vec F_{12} = \\vec F_{21}",
+    "errorHint": "Сили взаємодії діють на різні тіла, однакові за модулем і протилежні за напрямом.",
+    "detectiveClue": "Третій закон Ньютона. Сили взаємодії діють на різні тіла, однакові за модулем і протилежні за напрямом.",
+    "alchemistIngredients": [
+      "-\\vec F_{21}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\vec F_{12}",
+        "name": "Третій закон Ньютона",
+        "unit": "див. умову"
+      }
+    ],
+    "intuition": "Сили взаємодії діють на різні тіла, однакові за модулем і протилежні за напрямом.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ]
+  },
+  {
+    "id": "p-stat-6",
+    "subject": "physics",
+    "topicId": "phy-stat",
+    "title": "Рівновага сил",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "\\sum_i\\vec F_i = \\vec 0",
+    "lhs": "\\sum_i\\vec F_i",
+    "rhsTokens": [
+      "\\vec 0"
+    ],
+    "wrongLatex": "\\sum_i\\vec F_i = m\\vec g",
+    "errorHint": "Для рівноваги тіла рівнодійна сил дорівнює нулю; для твердого тіла потрібна також рівновага моментів.",
+    "detectiveClue": "Рівновага сил. Для рівноваги тіла рівнодійна сил дорівнює нулю; для твердого тіла потрібна також рівновага моментів.",
+    "alchemistIngredients": [
+      "\\vec 0"
+    ],
+    "variables": [
+      {
+        "symbol": "\\sum_i\\vec F_i",
+        "name": "Рівновага сил",
+        "unit": "див. умову"
+      }
+    ],
+    "intuition": "Для рівноваги тіла рівнодійна сил дорівнює нулю; для твердого тіла потрібна також рівновага моментів.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ]
+  },
+  {
+    "id": "p-stat-7",
+    "subject": "physics",
+    "topicId": "phy-stat",
+    "title": "Рівновага моментів",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "\\sum_i M_i = 0",
+    "lhs": "\\sum_i M_i",
+    "rhsTokens": [
+      "0"
+    ],
+    "wrongLatex": "\\sum_i M_i = 1",
+    "errorHint": "Алгебраїчна сума моментів відносно вибраної осі дорівнює нулю; напрями обертання мають протилежні знаки.",
+    "detectiveClue": "Рівновага моментів. Алгебраїчна сума моментів відносно вибраної осі дорівнює нулю; напрями обертання мають протилежні знаки.",
+    "alchemistIngredients": [
+      "0"
+    ],
+    "variables": [
+      {
+        "symbol": "\\sum_i M_i",
+        "name": "Рівновага моментів",
+        "unit": "див. умову"
+      }
+    ],
+    "intuition": "Алгебраїчна сума моментів відносно вибраної осі дорівнює нулю; напрями обертання мають протилежні знаки.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ]
+  },
+  {
+    "id": "p-stat-8",
+    "subject": "physics",
+    "topicId": "phy-stat",
+    "title": "Тиск на площину",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "p = \\frac{F_\\perp}{S}",
+    "lhs": "p",
+    "rhsTokens": [
+      "\\frac{F_\\perp}{S}"
+    ],
+    "wrongLatex": "p = F_\\perp S",
+    "errorHint": "Тиск — модуль нормальної сили на одиницю площі, у паскалях.",
+    "detectiveClue": "Тиск на площину. Тиск — модуль нормальної сили на одиницю площі, у паскалях.",
+    "alchemistIngredients": [
+      "\\frac{F_\\perp}{S}"
+    ],
+    "variables": [
+      {
+        "symbol": "p",
+        "name": "Тиск на площину",
+        "unit": "див. умову"
+      }
+    ],
+    "intuition": "Тиск — модуль нормальної сили на одиницю площі, у паскалях.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "S>0"
+    }
   }
 ]

@@ -43,6 +43,13 @@
       "url": null,
       "status": "derived",
       "checked": "Не окреме джерело. Картка, позначена цим id, спирається на перелічені вище джерела; вивід записано в полі intuition або errorHint."
+    },
+    {
+      "id": "nmt-physics-sheet-2026",
+      "title": "УЦОЯО: НМТ 2026, фізика — довідкові матеріали",
+      "url": "https://testportal.gov.ua/wp-content/uploads/2026/01/Fizyka_dovidkovi-materialy_2026.pdf",
+      "status": "partial",
+      "checked": "2026-12-10: сторінку 1 перевірено за зображенням PDF; решта сторінок потребує окремої перевірки."
     }
   ]
 }

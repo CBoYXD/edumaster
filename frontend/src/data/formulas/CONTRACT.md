@@ -178,3 +178,14 @@ may add IDs; they must not remove or rename one.
 3. Add `dimension` for coordinate statements.
 4. Run `bun test` in `frontend/`; the validator and ledger tests show what to acknowledge.
 5. Update `ledger.json` (`fixed` or `openValidationIssues`) in the same change.
+
+## Physics reference sheet: first-page additions
+
+The 2026 physics reference sheet was inspected visually on page 1. Cards
+`p-kin-10`–`p-kin-18`, `p-dyn-7`–`p-dyn-8` and `p-stat-6`–`p-stat-8` add
+missing relations from that page; `physicsSheet.test.ts` checks their links and
+rendering. The sheet does not assign school grades, so the grades of these new
+cards require verification against the adopted programs. The remaining pages,
+complete row mapping, inherited-card source audit and integration checks remain
+open. Source metadata applies to the added relations, not a claim that the
+whole catalog has been audited.
