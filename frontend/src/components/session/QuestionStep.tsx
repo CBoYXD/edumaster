@@ -59,13 +59,20 @@ export const QuestionStep: React.FC<QuestionStepProps> = ({
       <div className="mt-5">
         <h2 className="font-serif text-2xl font-bold leading-snug sm:text-3xl">{task.title}</h2>
         <p className={`mt-2 text-sm leading-relaxed sm:text-base ${theme.textMuted}`}>
-          {task.prompt}
+          {task.questionText}
         </p>
       </div>
 
       {task.lhsLatex && (
         <div className="mt-5 rounded-xl border border-current/15 bg-black/15 px-4 py-4 text-center text-xl sm:text-2xl">
           <MathFormula latex={task.lhsLatex} displayMode />
+        </div>
+      )}
+
+      {task.conditionLatex && (
+        <div className={`mt-3 text-center text-sm sm:text-base ${theme.textMuted}`}>
+          <span className="mr-2 font-bold">Умови:</span>
+          <MathFormula latex={task.conditionLatex} />
         </div>
       )}
 

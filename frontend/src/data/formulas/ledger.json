@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "$comment": "Coverage ledger for the formula catalog. `fixed` lists corrections made in step 1 and covered by tests. `openValidationIssues` must equal the output of validateFormulaSeeds exactly (checked by formulaContract.test.ts), so a new catalog defect cannot appear unacknowledged. `openCoverage` lists catalog work that later stages own; it is not a completion claim.",
+  "fixed": [
+    { "formulaId": "m-fsu-9", "correction": "Equivalence: premise, ⇔ and result; b, d ≠ 0 stated; no inserted equals sign." },
+    { "formulaId": "m-fsu-11", "correction": "Inequality ≥ only; premise without an equals sign; a, b ≥ 0 stated." },
+    { "formulaId": "m-trig-a23", "correction": "sin x = a implies x = … with k ∈ ℤ and |a| ≤ 1 stated." },
+    { "formulaId": "m-trig-a24", "correction": "cos x = a implies x = … with k ∈ ℤ and |a| ≤ 1 stated." },
+    { "formulaId": "m-trig-a25", "correction": "tan x = a implies x = … with k ∈ ℤ; no restriction on a." },
+    { "formulaId": "m-vec-5", "correction": "Dimension fixed to 2D: result and wrong candidate both have two coordinates." },
+    { "formulaId": "m-vec-6", "correction": "Parallelism stated as ∃k with nonzero vectors; zero-vector convention in the intuition; the dot-product decoy is an explicit wrong criterion." },
+    { "formulaId": "m-vec-9", "correction": "Perpendicularity: ⇔ for nonzero vectors; 3D dimension recorded." },
+    { "formulaId": "p-kin-3", "correction": "Displacement answer family shared with p-kin-4/5/8; time-domain scope sentence; constant-acceleration condition; vetted wrong fallbacks." },
+    { "formulaId": "p-kin-4", "correction": "Joined to the displacement answer family; a ≠ 0 and constant-a conditions." },
+    { "formulaId": "p-kin-5", "correction": "Joined to the displacement answer family; constant-a condition." },
+    { "formulaId": "p-kin-8", "correction": "Joined to the displacement answer family; v₀ = 0 and constant g conditions." }
+  ],
+  "openValidationIssues": [
+    { "formulaId": "m-trig-a13", "code": "token-not-in-latex", "note": "Right-hand token and latex differ in notation (α/2 versus fraction form)." },
+    { "formulaId": "m-vec-2", "code": "relation-implicit", "note": "No top-level connector; the card's relation has to be stated." },
+    { "formulaId": "m-vec-10", "code": "token-not-in-latex", "note": "Token and latex differ in the norm notation." },
+    { "formulaId": "m-str-2", "code": "token-not-in-latex", "note": "Bare \\cdot token is not written that way in the latex." },
+    { "formulaId": "p-dc-4", "code": "token-not-in-latex", "note": "Token and latex differ in the fraction layout." },
+    { "formulaId": "p-opt-2", "code": "token-not-in-latex", "note": "Bare + token is not present in the latex." },
+    { "formulaId": "p-rq-3", "code": "token-not-in-latex", "note": "Subscript text differs between token and latex." },
+    { "formulaId": "p-rq-5", "code": "token-not-in-latex", "note": "Exponent layout differs between token and latex." },
+    { "formulaId": "m-ext-5", "code": "token-not-in-latex", "note": "Token and latex differ in the trigonometric fraction layout." },
+    { "formulaId": "p-ext-7", "code": "token-not-in-latex", "note": "Token and latex differ in the square-root layout." }
+  ],
+  "openCoverage": [
+    { "area": "Math foundations: 7 numbers, algebra, linear equations; 7–8 geometry; 8–9 rational expressions, inequalities, functions, transformations", "stage": "math-foundations", "status": "open" },
+    { "area": "Math data, probability and counting (9–11); progression q = 1 branch; variance/σ claim in the topic description", "stage": "math-foundations", "status": "open" },
+    { "area": "Advanced math and NMT: functions and trigonometry (10), 3D incidence, exponential/logarithmic and calculus (10–11), stereometry sections (11)", "stage": "advanced-math-nmt", "status": "open" },
+    { "area": "Physics missing topics: measurement, mechanics balance and conservation, thermal, static/DC circuits, current in media, induction/oscillations, optics, relativity and quantum", "stage": "physics-and-integration", "status": "open" },
+    { "area": "Physics wrong records outside the drills (mechanics, thermo/electro/quantum, extra_curriculum_deep)", "stage": "physics-and-integration", "status": "open" },
+    { "area": "Math explanation and domain corrections (quadrant mnemonics, auxiliary phase, slope pair, domain sweep)", "stage": "math-foundations", "status": "open" },
+    { "area": "Source metadata and authority per card, and conditions rendered on the curriculum view", "stage": "all", "status": "open" }
+  ]
+}

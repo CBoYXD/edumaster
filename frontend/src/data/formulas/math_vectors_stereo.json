@@ -84,11 +84,13 @@
     "difficulty": 1.0,
     "latex": "\\vec{a} + \\vec{b} = (a_x + b_x;\\; a_y + b_y), \\quad k\\vec{a} = (ka_x;\\; ka_y)",
     "lhs": "k\\vec{a}",
-    "rhsTokens": ["(ka_x;\\; ka_y;\\; ka_z)"],
-    "wrongLatex": "k\\vec{a} = (k + a_x;\\; k + a_y;\\; k + a_z)",
+    "rhsTokens": ["(ka_x;\\; ka_y)"],
+    "relation": { "kind": "equality", "connector": "=", "conditions": "\\vec{a} = (a_x;\\; a_y)" },
+    "dimension": 2,
+    "wrongLatex": "k\\vec{a} = (k + a_x;\\; k + a_y)",
     "errorHint": "При множенні вектора на скаляр k кожна координата МНОЖИТЬСЯ на k, а не додається.",
     "detectiveClue": "Лінійні операції над векторами в координатній формі.",
-    "alchemistIngredients": ["k a_x", "k a_y", "k a_z"],
+    "alchemistIngredients": ["k a_x", "k a_y"],
     "variables": [
       { "symbol": "k", "name": "Дійсний множник (скаляр)", "unit": "безрозм." }
     ],
@@ -101,17 +103,18 @@
     "title": "Умова колінеарності (паралельності) векторів",
     "grade": 9,
     "difficulty": 1.4,
-    "latex": "\\frac{a_x}{b_x} = \\frac{a_y}{b_y} = \\frac{a_z}{b_z} = k \\iff \\vec{a} = k\\vec{b}",
+    "latex": "\\vec{a} \\parallel \\vec{b} \\iff \\exists k \\in \\mathbb{R}:\\; \\vec{a} = k\\vec{b}",
     "lhs": "\\vec{a} \\parallel \\vec{b}",
-    "rhsTokens": ["\\frac{a_x}{b_x} = \\frac{a_y}{b_y} = \\frac{a_z}{b_z}"],
-    "wrongLatex": "a_x b_x + a_y b_y + a_z b_z = 0",
-    "errorHint": "Нульовий скалярний добуток — це умова ПЕРПЕНДИКУЛЯРНОСТІ; для колінеарності відповідні координати пропорційні!",
+    "rhsTokens": ["\\exists k \\in \\mathbb{R}:\\; \\vec{a} = k\\vec{b}"],
+    "relation": { "kind": "equivalence", "connector": "\\iff", "conditions": "\\vec{a} \\ne \\vec{0},\\; \\vec{b} \\ne \\vec{0}" },
+    "wrongLatex": "\\vec{a} \\parallel \\vec{b} \\iff a_x b_x + a_y b_y + a_z b_z = 0",
+    "errorHint": "Нульовий скалярний добуток — це умова ПЕРПЕНДИКУЛЯРНОСТІ; для паралельності потрібен множник k: a⃗ = k·b⃗ (для ненульових векторів).",
     "detectiveClue": "Перевірка, чи лежать два вектори на паралельних прямих.",
-    "alchemistIngredients": ["a_x/b_x", "a_y/b_y", "a_z/b_z"],
+    "alchemistIngredients": ["\\exists k", "\\vec{a} = k\\vec{b}"],
     "variables": [
       { "symbol": "k", "name": "Коефіцієнт пропорційності", "unit": "безрозм." }
     ],
-    "intuition": "Якщо k > 0 — вектори співнапрямлені; якщо k < 0 — протилежно напрямлені."
+    "intuition": "Якщо k > 0 — вектори співнапрямлені; якщо k < 0 — протилежно напрямлені. Нульовий вектор за домовленістю паралельний будь-якому вектору, тому картка стосується ненульових векторів."
   },
   {
     "id": "m-vec-7",
@@ -161,6 +164,8 @@
     "latex": "\\vec{a} \\perp \\vec{b} \\iff a_x b_x + a_y b_y + a_z b_z = 0",
     "lhs": "\\vec{a} \\perp \\vec{b}",
     "rhsTokens": ["a_x b_x + a_y b_y + a_z b_z", "=", "0"],
+    "relation": { "kind": "equivalence", "connector": "\\iff", "conditions": "\\vec{a} \\ne \\vec{0},\\; \\vec{b} \\ne \\vec{0}" },
+    "dimension": 3,
     "wrongLatex": "\\vec{a} \\perp \\vec{b} \\iff a_x b_x + a_y b_y + a_z b_z = 1",
     "errorHint": "cos 90° = 0, отже скалярний добуток перпендикулярних векторів дорівнює НУЛЮ.",
     "detectiveClue": "Найчастіша задача НМТ: знайти параметр x, при якому два вектори перпендикулярні.",

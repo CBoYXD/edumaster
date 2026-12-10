@@ -33,6 +33,17 @@ export interface ProportionalityRule {
   explanation: string;
 }
 
+/** What joins a card's premise (`lhs`) to its result (`rhsTokens`). */
+export type RelationKind = 'equality' | 'equivalence' | 'inequality' | 'implication' | 'standalone';
+
+export interface FormulaRelation {
+  kind: RelationKind;
+  /** LaTeX drawn between premise and result; `null` for a standalone statement (nothing is drawn). */
+  connector: string | null;
+  /** LaTeX restrictions the card states (domain, nonzero denominators, integer k, dimension). */
+  conditions?: string;
+}
+
 export interface FormulaSeed {
   id: string;
   subject: Subject;
@@ -56,6 +67,22 @@ export interface FormulaSeed {
   proportionality?: ProportionalityRule;
   variables: VariableDef[];
   intuition: string;
+  /**
+   * Explicit relation. Absent means "inferred": `=` only when every top-level connector in the latex
+   * is `=` (see `inferRelation`). Cards with any other connector must state their relation explicitly.
+   */
+  relation?: FormulaRelation;
+  /** Spatial dimension of a coordinate statement; `;`-separated coordinate lists must match it. */
+  dimension?: 2 | 3;
+  /**
+   * Cards sharing an answerFamily state the same fact under their stated conditions. A family member
+   * is never a distractor for another member, whatever its text.
+   */
+  answerFamily?: string;
+  /** Ukrainian sentence appended to prompts, e.g. a variable restriction for a time-domain answer. */
+  answerScope?: string;
+  /** Reviewed false statements, used only when the candidate pool cannot supply enough distractors. */
+  vettedWrong?: string[];
 }
 
 export interface FormulaItem extends FormulaSeed {
@@ -110,10 +137,14 @@ export interface GameTask {
   subject: Subject;
   difficulty: number;
   title: string;
-  prompt: string;
+  /** Question text shown above the answer area. */
+  questionText: string;
   isBoss?: boolean;
   formulaLatex?: string;
+  /** Premise plus connector shown above the answer area (e.g. `a/b = c/d \iff`). */
   lhsLatex?: string;
+  /** Restrictions of the card shown with the question (e.g. `b \ne 0`). */
+  conditionLatex?: string;
   options?: { id: string; label: string; isLatex?: boolean; wireColor?: string }[];
   correctOptionId?: string;
   tokens?: string[];
