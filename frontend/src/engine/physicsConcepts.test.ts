@@ -192,3 +192,12 @@ test('magnet and compass explanation distinguishes geographic and magnetic direc
   assert.match(body, /замикаються всередині магніту/);
   assert.match(body, /відрізнятися від географічної півночі/);
 });
+
+test('optical explanations distinguish eye correction and real images', () => {
+  const eye = concepts.find(c => c.id === 'eye-vision')!.body;
+  const instruments = concepts.find(c => c.id === 'optical-instruments')!.body;
+  assert.match(eye, /короткозорого.*розсіювальну лінзу/);
+  assert.match(eye, /далекозорості.*збиральну лінзу/);
+  assert.match(instruments, /дійсне зображення на світлочутливому сенсорі/);
+  assert.match(instruments, /об’єктив.*проміжне дійсне/);
+});

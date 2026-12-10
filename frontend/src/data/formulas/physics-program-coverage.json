@@ -219,7 +219,9 @@
       ],
       "conceptIds": [
         "optics-rays",
-        "lens-ray-construction"
+        "lens-ray-construction",
+        "eye-vision",
+        "optical-instruments"
       ],
       "open": "Ray diagrams, instruments and experimental activities remain open."
     },

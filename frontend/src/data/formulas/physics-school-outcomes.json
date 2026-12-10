@@ -703,6 +703,24 @@
     },
     {
       "grade": 9,
+      "section": "Light phenomena",
+      "pdfPages": [
+        38,
+        39
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Eye, vision correction and simple optical instruments",
+      "cardIds": [
+        "p-opt-2",
+        "p-opt-3"
+      ],
+      "conceptIds": [
+        "eye-vision",
+        "optical-instruments"
+      ]
+    },
+    {
+      "grade": 9,
       "section": "Atoms and nuclei",
       "pdfPages": [
         40,

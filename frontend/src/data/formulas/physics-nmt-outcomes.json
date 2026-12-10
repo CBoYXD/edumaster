@@ -779,7 +779,9 @@
       "conceptIds": [
         "waves",
         "optics-rays",
-        "oscillation-graph-example"
+        "oscillation-graph-example",
+        "eye-vision",
+        "optical-instruments"
       ],
       "open": "Graph, diagram and experiment exercises remain open."
     },

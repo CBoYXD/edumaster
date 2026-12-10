@@ -743,6 +743,20 @@
       "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter2-1/",
       "status": "fetched",
       "checked": "Read 2026-12-10: Earth rotation relative to the Sun and orbital period."
+    },
+    {
+      "id": "openstax-eye",
+      "title": "OpenStax Physics: Lenses and Vision",
+      "url": "https://openstax.org/books/physics/pages/16-3-lenses",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: image formation and optical models of vision correction."
+    },
+    {
+      "id": "openstax-optical-instruments",
+      "title": "OpenStax University Physics, Volume 3: Microscopes and Telescopes",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/2-8-microscopes-and-telescopes",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: objective and eyepiece image formation."
     }
   ]
 }
