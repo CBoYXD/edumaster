@@ -287,3 +287,17 @@ test('grade-nine probability and mean cards cite the retrieved algebra program',
   const n = 10, m = 3;
   assert.equal((n - m) / n, 1 - m / n);
 });
+
+test('logarithm bases and the single-critical-point maximum state their domains', () => {
+  for (const id of ['m-log-3', 'm-log-4', 'm-log-5']) {
+    const conditions = FORMULA_MAP[id].relation?.conditions ?? '';
+    assert.match(conditions, /a>0/, id);
+    assert.match(conditions, /a\\ne1/, id);
+  }
+  assert.match(FORMULA_MAP['m-int-8'].relation?.conditions ?? '', /F\\prime=f/);
+  const maximum = FORMULA_MAP['m-der-23'];
+  assert.match(maximum.relation?.conditions ?? '', /\\setminus\\\{x_0\\\}/);
+  // An arbitrary interior x0 is insufficient when another stationary point exists.
+  const f = (x: number) => -((x - 0.5) ** 2);
+  assert.ok(f(0.5) > Math.max(f(-1), f(1), f(0)));
+});

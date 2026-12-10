@@ -110,7 +110,7 @@
     "relation": {
       "kind": "equality",
       "connector": "=",
-      "conditions": "x > 0,\\; y > 0"
+      "conditions": "a>0,\\;a\\ne1,\\;x>0,\\;y>0"
     },
     "sources": [
       "mon-std-10-11"
@@ -149,7 +149,7 @@
     "relation": {
       "kind": "equality",
       "connector": "=",
-      "conditions": "x > 0,\\; y > 0"
+      "conditions": "a>0,\\;a\\ne1,\\;x>0,\\;y>0"
     },
     "sources": [
       "mon-std-10-11"
@@ -187,7 +187,7 @@
     "relation": {
       "kind": "equality",
       "connector": "=",
-      "conditions": "b > 0"
+      "conditions": "a>0,\\;a\\ne1,\\;b>0"
     },
     "sources": [
       "mon-std-10-11"
