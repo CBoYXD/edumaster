@@ -247,7 +247,7 @@
     "relation": {
       "kind": "equality",
       "connector": "=",
-      "conditions": "v_0=0,\\; g=\\text{const},\\; \\text{без опору повітря},\\; h\\ge 0"
+      "conditions": "v_0=0,\\; g>0,\\; g=\\text{const},\\; t\\ge0,\\;\\text{без опору повітря},\\; h\\ge 0"
     },
     "answerFamily": "kin.displacement.const_accel",
     "wrongLatex": "v = \\sqrt{gh}",
@@ -415,7 +415,7 @@
     },
     "variables": [{"symbol": "F", "name": "Модуль сили гравітаційного притягання", "unit": "Н"}, {"symbol": "G", "name": "Гравітаційна стала", "unit": "Н·м²/кг²"}, {"symbol": "m_1", "name": "Маса першого тіла", "unit": "кг"}, {"symbol": "m_2", "name": "Маса другого тіла", "unit": "кг"}, {"symbol": "r", "name": "Відстань між центрами", "unit": "м"}],
     "intuition": "Універсальний закон для яблука, Місяця й галактик.",
-    "relation": {"kind": "equality", "connector": "=", "conditions": "r>0,\\;m_1,m_2>0,\\;\\text{точкові або сферично-симетричні тіла}"}
+    "relation": {"kind": "equality", "connector": "=", "conditions": "r>0,\\;m_1,m_2>0,\\;\\text{точкові або неперекривні сферично-симетричні тіла}"}
   },
   {
     "id": "p-dyn-6",
@@ -510,7 +510,7 @@
     "relation": {
       "kind": "equality",
       "connector": "=",
-      "conditions": "\\rho,g=\\text{const},\\; h\\ge 0"
+      "conditions": "\\rho,g=\\text{const},\\; h\\ge 0,\\;\\text{нерухома однорідна рідина}"
     }
   },
   {

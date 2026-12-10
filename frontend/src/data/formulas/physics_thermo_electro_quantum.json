@@ -113,7 +113,7 @@
     "relation": {
       "kind": "equality",
       "connector": "=",
-      "conditions": "\\nu=\\text{const},\\; \\text{ідеальний газ},\\; T_1,T_2>0"
+      "conditions": "\\nu>0,\\;\\nu=\\text{const},\\;V_1,V_2>0,\\;\\text{ідеальний газ},\\;T_1,T_2>0"
     }
   },
   {
@@ -144,7 +144,7 @@
     "relation": {
       "kind": "equality",
       "connector": "=",
-      "conditions": "p_{\\text{н}}>0,\\;\\rho_{\\text{н}}>0,\\;\\text{порівняння за однакової температури}"
+      "conditions": "p_{\\text{н}}>0,\\;\\rho_{\\text{н}}>0,\\;\\text{ідеальна пара; порівняння за однакової температури}"
     }
   },
   {
@@ -306,7 +306,7 @@
     "relation": {
       "kind": "equality",
       "connector": "=",
-      "conditions": "Q_1>0,\\;T_1>0,\\;0<T_2\\le T_1;\\;\\eta_{\\max}\\text{ — оборотний цикл між двома резервуарами}"
+      "conditions": "Q_1>0,\\;0\\le|Q_2|\\le Q_1,\\;T_1>0,\\;0<T_2\\le T_1;\\;\\eta_{\\max}\\text{ — оборотний цикл між двома резервуарами}"
     }
   },
   {
@@ -992,7 +992,7 @@
     "alchemistIngredients": ["\\Delta m", "c^2"],
     "variables": [{"symbol": "\\Delta m", "name": "Дефект маси ядра", "unit": "кг"}, {"symbol": "Z", "name": "Кількість протонів", "unit": "безрозм."}, {"symbol": "A", "name": "Кількість нуклонів", "unit": "безрозм."}, {"symbol": "m_p", "name": "Маса протона", "unit": "кг"}, {"symbol": "m_n", "name": "Маса нейтрона", "unit": "кг"}, {"symbol": "M_{\\text{я}}", "name": "Маса ядра", "unit": "кг"}, {"symbol": "E_{\\text{зв}}", "name": "Енергія зв’язку ядра", "unit": "Дж"}, {"symbol": "c", "name": "Швидкість світла у вакуумі", "unit": "м/с"}],
     "intuition": "Різниця мас при утворенні ядра виділяється у вигляді енергії Δm·c².",
-    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{зв’язане ядро},\\;A\\ge Z\\ge0"}
+    "relation": {"kind": "equality", "connector": "=", "conditions": "A,Z\\in\\mathbb Z,\\;\\text{зв’язане ядро},\\;A\\ge Z\\ge0"}
   },
   {
     "id": "p-mkt-7",

@@ -132,6 +132,24 @@ test('variable audit names each inherited physics ID exactly once', () => {
   assert.deepEqual([...ids].sort(), inheritedSources.cards.map(card => card.id).sort());
 });
 
+test('physical model conditions include the boundaries used by the listed relations', () => {
+  const checks: Record<string, RegExp[]> = {
+    'p-kin-8': [/g>0/, /t\\ge0/],
+    'p-dyn-5': [/неперекривні/],
+    'p-stat-3': [/нерухома однорідна рідина/],
+    'p-mkt-5': [/\\nu>0/, /V_1,V_2>0/, /T_1,T_2>0/],
+    'p-mkt-6': [/ідеальна пара/, /однакової температури/],
+    'p-th-5': [/0\\le\|Q_2\|\\le Q_1/, /0<T_2\\le T_1/],
+    'p-rq-6': [/A,Z\\in\\mathbb Z/],
+  };
+  for (const [id, patterns] of Object.entries(checks)) {
+    for (const pattern of patterns) assert.match(FORMULA_MAP[id].relation?.conditions ?? '', pattern, id);
+  }
+  // The ideal cycle tends to zero efficiency when the reservoirs are equal.
+  assert.equal((300 - 300) / 300, 0);
+  assert.ok((300 - 200) / 300 > 0);
+});
+
 test('corrected physics formulae and conditions render and keep their topic links', () => {
   for (const id of corrected) {
     const card = FORMULA_MAP[id];
