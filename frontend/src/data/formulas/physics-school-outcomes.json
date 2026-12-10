@@ -771,6 +771,21 @@
       "section": "Atoms and nuclei",
       "pdfPages": [
         40,
+        41
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Nuclear fission, chain reaction and power-plant efficiency",
+      "cardIds": [],
+      "conceptIds": [
+        "nuclear-energy",
+        "reactor-efficiency-example"
+      ]
+    },
+    {
+      "grade": 9,
+      "section": "Atoms and nuclei",
+      "pdfPages": [
+        40,
         41,
         42
       ],

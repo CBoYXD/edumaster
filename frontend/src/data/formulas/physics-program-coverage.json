@@ -240,7 +240,9 @@
         "nuclear-decay",
         "radiation-detectors",
         "isotopes-example",
-        "dosimeter"
+        "dosimeter",
+        "nuclear-energy",
+        "reactor-efficiency-example"
       ],
       "open": "Activity, reaction exercises and nuclear applications need review."
     },

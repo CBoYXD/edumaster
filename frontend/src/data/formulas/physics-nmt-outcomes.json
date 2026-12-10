@@ -861,7 +861,8 @@
         "nuclear-decay",
         "isotopes-example",
         "nuclear-q-example",
-        "binding-energy-example"
+        "binding-energy-example",
+        "reactor-efficiency-example"
       ],
       "open": "Additional nuclear-reaction and binding-energy exercises remain open."
     },

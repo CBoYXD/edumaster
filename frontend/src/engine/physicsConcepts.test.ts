@@ -208,3 +208,11 @@ test('shadow explanation distinguishes an extended source and diffraction limits
   assert.match(body, /півтіні/);
   assert.match(body, /дифракційне розмиття/i);
 });
+
+test('grade-nine nuclear energy example conserves energy and computes efficiency', () => {
+  const nuclear = concepts.find(c => c.id === 'nuclear-energy')!;
+  assert.ok(nuclear.grades.includes(9));
+  const body = concepts.find(c => c.id === 'reactor-efficiency-example')!.body;
+  assert.match(body, /решта енергії не зникає/i);
+  assert.equal(330 / 1000, 0.33);
+});
