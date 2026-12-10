@@ -216,3 +216,9 @@ test('grade-nine nuclear energy example conserves energy and computes efficiency
   assert.match(body, /решта енергії не зникає/i);
   assert.equal(330 / 1000, 0.33);
 });
+
+test('nuclear-force explanation distinguishes short range from electric repulsion', () => {
+  const body = concepts.find(c => c.id === 'nuclear-forces')!.body;
+  assert.match(body, /електрично відштовхуються/);
+  assert.match(body, /на значно більших відстанях.*швидко слабшає/);
+});

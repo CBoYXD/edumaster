@@ -771,6 +771,13 @@
       "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter12-1/",
       "status": "fetched",
       "checked": "Read 2026-12-10: reflected-signal round-trip timing and one-way range; school formula also follows from distance = speed × time."
+    },
+    {
+      "id": "openstax-nuclear-forces",
+      "title": "OpenStax University Physics, Volume 3: Properties of Nuclei",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/10-1-properties-of-nuclei",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: short-range nuclear attraction and electrostatic repulsion of protons."
     }
   ]
 }
