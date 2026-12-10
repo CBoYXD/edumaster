@@ -80,7 +80,6 @@ export function BattleView({ battle, connection, syncedAt, error, actions }: Bat
 
       {round && screen.stem && (
         <div className="ui-panel p-4 sm:p-5">
-          <p className="ui-label">{screen.roundLabel}</p>
           <p className="mt-2 text-lg font-bold [overflow-wrap:anywhere]">{screen.stem}</p>
           <div className="ui-answers mt-4">
             {screen.choices.map((choice, index) => (
