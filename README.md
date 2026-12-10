@@ -53,7 +53,7 @@ just up        # або: docker compose --env-file config/.env up -d --build
 - `SITE_ADDRESS` — домен у нижньому регістрі, без схеми, порту й шляху.
 - `ALLOWED_ORIGINS` — через кому https-origin сайту; має включати origin, що збігається з `SITE_ADDRESS`. WebSocket відхиляє будь-який інший Origin.
 - `POSTGRES_PASSWORD` — згенеруйте командою `openssl rand -hex 32`. Пароль використовують Postgres, міграції, API і резервні копії. Він записується в тому `pgdata` під час першого запуску, тому пізніша зміна значення в файлі не змінює пароль у самій базі.
-- `BACKUP_INTERVAL_SECONDS` — необов’язково; за замовчуванням 86400 (раз на добу).
+- `BACKUP_INTERVAL_SECONDS` — необов’язково; за замовчуванням 86400 (раз на добу). Якщо задано, це додатне ціле число секунд; інше значення `just deploy` відхиляє до запуску.
 
 **Запуск**
 
@@ -79,11 +79,12 @@ docker compose --env-file config/.env -f docker-compose.prod.yml logs --tail 100
 
 **Перевірка на локальному хості (loopback)**
 
-Для перевірки без домену задайте `SITE_ADDRESS=localhost`, `ALLOWED_ORIGINS=https://localhost:<порт HTTPS>`, `EDU_BIND_ADDRESS=127.0.0.1` і вільні `EDU_HTTP_PORT` та `EDU_HTTPS_PORT`. Сертифікат тоді видає локальний CA Caddy; його копіюють у тимчасовий каталог поза репозиторієм:
+Для перевірки без домену задайте `SITE_ADDRESS=localhost`, `ALLOWED_ORIGINS=https://localhost:<порт HTTPS>`, `EDU_BIND_ADDRESS=127.0.0.1` і вільні `EDU_HTTP_PORT` та `EDU_HTTPS_PORT`. Сертифікат тоді видає локальний CA Caddy; його копіюють у приватний каталог поза репозиторієм, який створює `mktemp -d` (змінна `TMPDIR` на сервері зазвичай не задана):
 
 ```bash
-docker compose --env-file config/.env -f docker-compose.prod.yml cp caddy:/data/caddy/pki/authorities/local/root.crt "$TMPDIR/caddy-root.crt"
-curl -fsS --cacert "$TMPDIR/caddy-root.crt" "https://localhost:<порт HTTPS>/api/health"   # очікуємо {"ok":true,…}
+CHECK_DIR=$(mktemp -d)   # приватний каталог (0700) поза репозиторієм
+docker compose --env-file config/.env -f docker-compose.prod.yml cp caddy:/data/caddy/pki/authorities/local/root.crt "$CHECK_DIR/caddy-root.crt"
+curl -fsS --cacert "$CHECK_DIR/caddy-root.crt" "https://localhost:<порт HTTPS>/api/health"   # очікуємо {"ok":true,…}
 curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' "http://localhost:<порт HTTP>/"  # очікуємо 308 на https
 ```
 
@@ -98,10 +99,11 @@ curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' "http://localhost:<п�
 docker compose --env-file config/.env -f docker-compose.prod.yml exec -T backup sh /opt/edumaster/backup.sh list
 ```
 
-- Експорт одного дампа на сервер (каталог поза репозиторієм):
+- Експорт одного дампа на сервер (приватний каталог поза репозиторієм; дамп містить хеші паролів і сесій, тож після перевірки видаліть його командою `rm -rf "$DUMP_DIR"`):
 
 ```bash
-docker compose --env-file config/.env -f docker-compose.prod.yml cp backup:/backups/<файл>.dump "$TMPDIR/"
+DUMP_DIR=$(mktemp -d)   # приватний каталог (0700) поза репозиторієм
+docker compose --env-file config/.env -f docker-compose.prod.yml cp backup:/backups/<файл>.dump "$DUMP_DIR/"
 ```
 
 - Ізольоване відновлення в **нову** порожню базу. Команда не перезаписує живу базу і нічого не видаляє. Назву бази обирайте нову (наприклад, `restore_check`):

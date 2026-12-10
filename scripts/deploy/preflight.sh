@@ -36,6 +36,14 @@ value_of() {
 	fi
 }
 
+# Each checked key must be a plain KEY=VALUE line. Any other line that names one (export KEY=, KEY = v,
+# KEY: v, quoted keys, a BOM) is refused, because Compose may read it as the value and this script would
+# then check a different one. The refused line is never printed.
+for key in SITE_ADDRESS ALLOWED_ORIGINS POSTGRES_PASSWORD BACKUP_INTERVAL_SECONDS; do
+	stray=$(grep -v '^[[:space:]]*#' "$env_file" | grep -E "(^|[^[:alnum:]_])$key([^[:alnum:]_]|\$)" | grep -v "^[[:space:]]*$key=" || true)
+	[ -z "$stray" ] || fail "$key must be a plain $key=VALUE line; another line that names it is refused"
+done
+
 # SITE_ADDRESS: one lowercase hostname, no scheme, port or path; example.* is the documentation placeholder.
 site=$(value_of SITE_ADDRESS)
 printf '%s' "$site" | grep -Eq '^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$' ||
@@ -59,6 +67,9 @@ while :; do
 	entry=${rest%%,*}
 	printf '%s' "$entry" | grep -Eq "$origin_pattern" ||
 		fail "ALLOWED_ORIGINS has an entry that is not an https origin (scheme https, lowercase host, optional port; no path, slash, wildcard or empty item)"
+	case $entry in
+	*:443) fail "ALLOWED_ORIGINS has an entry with port 443; browsers omit the default https port, so it would never match" ;;
+	esac
 	host=${entry#https://}
 	host=${host%%:*}
 	[ "$host" = "$site" ] && site_listed=yes
@@ -79,5 +90,15 @@ change-me | edumaster)
 esac
 printf '%s' "$password" | grep -Eq '^[A-Za-z0-9._~-]{32,}$' ||
 	fail "POSTGRES_PASSWORD must be at least 32 characters from A-Z a-z 0-9 . _ ~ - (generate with: openssl rand -hex 32)"
+
+# BACKUP_INTERVAL_SECONDS: unset or empty means the default (86400). Otherwise the rule scripts/deploy/backup.sh
+# applies: a positive whole number of seconds. Refusing here stops `just deploy` before Compose starts a backup
+# service that would otherwise restart forever. The 2>/dev/null hides dash's "Illegal number" text, which
+# would echo the value.
+interval=$(value_of BACKUP_INTERVAL_SECONDS)
+if [ -n "$interval" ]; then
+	printf '%s' "$interval" | grep -Eq '^[0-9]+$' && [ "$interval" -gt 0 ] 2>/dev/null ||
+		fail "BACKUP_INTERVAL_SECONDS must be a positive whole number of seconds, or empty for the default (86400)"
+fi
 
 printf 'preflight: ok\n'
