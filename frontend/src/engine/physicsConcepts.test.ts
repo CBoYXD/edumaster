@@ -118,3 +118,14 @@ test('standard-level quantum concepts distinguish composite particles and dose u
   assert.match(body('wave-particle-duality'), /дифракційну.*окремими подіями/);
   assert.match(body('dosimeter'), /1 Гр = 1 Дж\/кг.*не можна ототожнювати/);
 });
+
+test('standard-level explanations retain physical qualifications and worked collision', () => {
+  const body = (id: string) => concepts.find(concept => concept.id === id)?.body ?? '';
+  assert.match(body('collision-types'), /\+2 і 0 м\/с.*\+1 м\/с/);
+  assert.match(body('drag-lift'), /залежить від режиму течії.*лінійною.*квадратичною/);
+  assert.match(body('phase-triple'), /тверда, рідка і газова фази/);
+  assert.match(body('refrigerator'), /завдяки зовнішній роботі/);
+  assert.match(body('dipole-polarization'), /електростатичній рівновазі.*всередині провідника/);
+  assert.match(body('eddy-currents'), /суцільному провіднику.*нагріванні.*гальмуванні/);
+  assert.match(body('molecular-beam'), /відстань і час прольоту/);
+});

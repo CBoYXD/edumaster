@@ -265,7 +265,9 @@
         "simple-machines",
         "equilibrium-types",
         "reactive-motion",
-        "motion-graph-example"
+        "motion-graph-example",
+        "collision-types",
+        "drag-lift"
       ],
       "open": "Complete mapping of mechanics, relativity and laboratory outcomes remains open."
     },
@@ -297,7 +299,10 @@
         "dew-point",
         "heat-engine",
         "crystal-anisotropy",
-        "gas-graph-example"
+        "gas-graph-example",
+        "phase-triple",
+        "refrigerator",
+        "molecular-beam"
       ],
       "open": "Full program outcomes and experimental exercises remain open."
     },
@@ -320,7 +325,8 @@
         "p-ext-4"
       ],
       "conceptIds": [
-        "charge-field"
+        "charge-field",
+        "dipole-polarization"
       ],
       "open": "Field diagrams and detailed tasks remain open."
     },
@@ -345,7 +351,8 @@
         "media-carriers",
         "media-discharge",
         "magnetic-induction",
-        "superconductivity"
+        "superconductivity",
+        "eddy-currents"
       ],
       "open": "Meter/shunt practice and all experimental outcomes remain open."
     },

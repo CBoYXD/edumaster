@@ -631,6 +631,76 @@
       "url": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction",
       "status": "fetched",
       "checked": "Read 2026-12-10: static-friction inequality, limiting equality and kinetic friction."
+    },
+    {
+      "id": "openstax-collisions",
+      "title": "OpenStax Physics: Elastic and Inelastic Collisions",
+      "url": "https://openstax.org/books/physics/pages/8-3-elastic-and-inelastic-collisions",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: momentum and kinetic-energy conditions in collisions."
+    },
+    {
+      "id": "openstax-drag",
+      "title": "OpenStax College Physics 2e: Drag Forces",
+      "url": "https://openstax.org/books/college-physics-2e/pages/5-2-drag-forces",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: resistance direction and speed dependence for different flow regimes."
+    },
+    {
+      "id": "nasa-lift",
+      "title": "NASA Glenn Research Center: Lift Equation",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-equation-2/",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: lift depends on geometry, inclination and flow conditions."
+    },
+    {
+      "id": "openstax-phase-diagram",
+      "title": "OpenStax College Physics: Phase Changes",
+      "url": "https://openstax.org/books/college-physics/pages/13-5-phase-changes",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: phase coexistence and triple point."
+    },
+    {
+      "id": "openstax-second-law",
+      "title": "OpenStax University Physics, Volume 2: Statements of the Second Law",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/4-4-statements-of-the-second-law-of-thermodynamics",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: spontaneous heat transfer and work input to refrigerators."
+    },
+    {
+      "id": "openstax-conductor-equilibrium",
+      "title": "OpenStax University Physics, Volume 2: Conductors in Electrostatic Equilibrium",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/6-4-conductors-in-electrostatic-equilibrium",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: charge redistribution and interior field."
+    },
+    {
+      "id": "openstax-dielectric",
+      "title": "OpenStax University Physics, Volume 2: Molecular Model of a Dielectric",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/8-5-molecular-model-of-a-dielectric",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: molecular polarization and electric dipoles."
+    },
+    {
+      "id": "openstax-lenz",
+      "title": "OpenStax University Physics, Volume 2: Lenz’s Law",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/13-2-lenzs-law",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: induced currents oppose changes in magnetic flux."
+    },
+    {
+      "id": "nobel-molecular-beams",
+      "title": "Nobel lecture: Molecular Beams",
+      "url": "https://www.nobelprize.org/uploads/2018/06/stern-lecture.pdf",
+      "status": "fetched",
+      "checked": "Read 2026-12-10, PDF pp. 1–2: molecular beam velocity selection and measurement."
+    },
+    {
+      "id": "openstax-eddy-currents",
+      "title": "OpenStax University Physics, Volume 2: Eddy Currents",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/13-5-eddy-currents",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: induction of eddy currents and magnetic damping."
     }
   ]
 }
