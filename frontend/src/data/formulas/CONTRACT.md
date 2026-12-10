@@ -451,6 +451,10 @@ The inherited-card pass distinguishes Coulomb's constant from permittivity,
 states charge and voltage conventions for capacitance, labels average current,
 and corrects the full-circuit short-circuit claim to refer to current magnitude.
 These corrections do not complete the inherited-card audit.
+All 78 inherited physics cards now have explicit checks for the symbols in
+their variable rows, including units and signed quantities where applicable.
+The list is checked against the base IDs; variable coverage alone does not
+prove every physical condition, grade or distractor.
 Magnetic flux, LC radiation and RMS heating explanations now state their
 geometry or comparison assumptions. The grating, full-circuit, Carnot and
 decay distractors were checked at zero-order, zero-EMF, equal-temperature

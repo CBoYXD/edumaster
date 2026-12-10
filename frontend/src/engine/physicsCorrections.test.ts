@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import katex from 'katex';
 
 import { ALL_FORMULAS, FORMULA_MAP } from '../data/formulas';
+import inheritedSources from '../data/formulas/physics-inherited-sources.json';
 import { TOPIC_MAP } from '../data/topics';
 import { createRng } from './prng';
 import { buildFormulaTask, type FormulaMode } from './taskGenerator';
 
-test('mechanics variables describe the quantities actually used in inherited relations', () => {
-  const expected: Record<string, string[]> = {
+const mechanicsVariables: Record<string, string[]> = {
     'p-kin-2': ['a', 'v', 'v_0', 't'], 'p-kin-3': ['s', 'v_0', 'a', 't'],
     'p-kin-4': ['s', 'v', 'v_0', 'a'], 'p-kin-5': ['s', 'v_0', 'v', 't'],
     'p-kin-6': ['a_{\\text{д}}', 'v', 'R', '\\omega'],
@@ -28,15 +28,16 @@ test('mechanics variables describe the quantities actually used in inherited rel
     'p-osc-4': ['\\lambda', 'v', 'T', '\\nu'],
     'p-osc-5': ['v_{\\max}', 'a_{\\max}', '\\omega', 'x_{\\max}'],
   };
-  for (const [id, symbols] of Object.entries(expected)) {
+
+test('mechanics variables describe the quantities actually used in inherited relations', () => {
+  for (const [id, symbols] of Object.entries(mechanicsVariables)) {
     const card = FORMULA_MAP[id];
     assert.deepEqual(card.variables.map(variable => variable.symbol), symbols, id);
     assert.ok(card.variables.every(variable => variable.name && variable.unit), id);
   }
 });
 
-test('thermal and electrical variable rows follow their inherited formulas and units', () => {
-  const expected: Record<string, string[]> = {
+const thermalVariables: Record<string, string[]> = {
     'p-mkt-1': ['\\nu', 'm', 'M', 'N', 'N_A'],
     'p-mkt-2': ['p', 'm_0', 'n', '\\overline{v^2}', '\\overline{E}_{\\text{к}}'],
     'p-mkt-3': ['\\overline{E}_{\\text{к}}', 'k', 'T', 'p', 'n'],
@@ -57,7 +58,9 @@ test('thermal and electrical variable rows follow their inherited formulas and u
     'p-dc-4': ['R_{\\text{пар}}', 'R_1', 'R_2'],
     'p-dc-5': ['P', 'U', 'I', 'R', 'Q', 't'],
   };
-  for (const [id, symbols] of Object.entries(expected)) {
+
+test('thermal and electrical variable rows follow their inherited formulas and units', () => {
+  for (const [id, symbols] of Object.entries(thermalVariables)) {
     const card = FORMULA_MAP[id];
     assert.deepEqual(card.variables.map(variable => variable.symbol), symbols, id);
     assert.ok(card.variables.every(variable => variable.name && variable.unit), id);
@@ -66,8 +69,7 @@ test('thermal and electrical variable rows follow their inherited formulas and u
   assert.equal(FORMULA_MAP['p-th-3'].variables.find(v => v.symbol === 'T')?.unit, 'К');
 });
 
-test('magnetism, optics and quantum variable rows match the relations and their conventions', () => {
-  const expected: Record<string, string[]> = {
+const waveVariables: Record<string, string[]> = {
     'p-mag-1': ['F_{\\text{А}}', 'B', 'I', 'l', '\\alpha'],
     'p-mag-2': ['F_{\\text{Л}}', 'q', 'v', 'B', '\\alpha'],
     'p-mag-3': ['\\Phi', 'B', 'S', '\\alpha'],
@@ -90,13 +92,29 @@ test('magnetism, optics and quantum variable rows match the relations and their 
     'p-ext-7': ['p', 'm', 'v', 'c', '\\tau', '\\tau_0'],
     'p-ext-8': ['\\nu_{\\min}', 'A_{\\text{вих}}', 'h', '\\lambda_{\\max}', 'c'],
   };
-  for (const [id, symbols] of Object.entries(expected)) {
+
+test('magnetism, optics and quantum variable rows match the relations and their conventions', () => {
+  for (const [id, symbols] of Object.entries(waveVariables)) {
     const card = FORMULA_MAP[id];
     assert.deepEqual(card.variables.map(variable => variable.symbol), symbols, id);
     assert.ok(card.variables.every(variable => variable.name && variable.unit), id);
   }
   assert.equal(FORMULA_MAP['p-mag-3'].variables[0].unit, 'Вб');
   assert.equal(FORMULA_MAP['p-rq-2'].variables.find(v => v.symbol === 'h')?.unit, 'Дж·с');
+});
+
+const remainingVariables: Record<string, string[]> = {
+    'p-kin-1': ['v', 's', 't'], 'p-kin-7': ['v', 'R', '\\omega', 'T', '\\nu'],
+    'p-stat-1': ['\\rho', 'm', 'V'], 'p-stat-5': ['F_1', 'F_2', 'S_1', 'S_2'],
+    'p-osc-1': ['T', '\\nu', '\\omega'], 'p-th-4': ['Q', '\\Delta U', 'A'],
+    'p-dc-2': ['I', 'U', 'R'], 'p-opt-2': ['D', 'F', 'd', 'f'],
+  };
+
+test('remaining inherited variable rows retain complete individual quantities', () => {
+  for (const [id, symbols] of Object.entries(remainingVariables)) {
+    assert.deepEqual(FORMULA_MAP[id].variables.map(variable => variable.symbol), symbols, id);
+  }
+  assert.match(FORMULA_MAP['p-opt-2'].variables.find(v => v.symbol === 'f')?.name ?? '', /Знакова/);
 });
 
 const corrected = [
@@ -106,6 +124,13 @@ const corrected = [
   'p-opt-2', 'p-opt-3', 'p-rq-1', 'p-rq-3', 'p-rq-4', 'p-rq-5',
   'p-ext-2', 'p-ext-3', 'p-ext-7',
 ];
+
+test('variable audit names each inherited physics ID exactly once', () => {
+  const ids = [mechanicsVariables, thermalVariables, waveVariables, remainingVariables].flatMap(Object.keys);
+  assert.equal(ids.length, 78);
+  assert.equal(new Set(ids).size, 78);
+  assert.deepEqual([...ids].sort(), inheritedSources.cards.map(card => card.id).sort());
+});
 
 test('corrected physics formulae and conditions render and keep their topic links', () => {
   for (const id of corrected) {
