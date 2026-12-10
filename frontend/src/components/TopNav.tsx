@@ -63,7 +63,7 @@ export const TopNav: React.FC<TopNavProps> = ({
 
   return (
     <header className="ui-bar sticky top-0 z-30">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 md:gap-3">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-3 sm:px-6 md:gap-3">
         <button type="button" onClick={() => onSelectTab('worlds')} className="ui-brand my-2.5">
           <span className="ui-brand-mark" aria-hidden="true">
             Σ
