@@ -553,7 +553,7 @@
   {
     "id": "m-quad-g9",
     "sources": ["mon-geo-7-9", "derived", "mathworld-regular-polygon"],
-    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{опуклий } n\\text{-кутник},\\; n \\ge 3"},
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{опуклий }n\\text{-кутник},\\;n\\in\\mathbb{N},\\;n\\ge3"},
     "subject": "math",
     "topicId": "geo-quad",
     "title": "Сума внутрішніх кутів і число діагоналей n-кутника",
@@ -572,7 +572,7 @@
   {
     "id": "m-quad-g10",
     "sources": ["mon-geo-7-9", "derived", "mathworld-regular-polygon"],
-    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{правильний } n\\text{-кутник},\\; R \\text{ — радіус описаного кола}"},
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{правильний }n\\text{-кутник},\\;n\\in\\mathbb{N},\\;n\\ge3,\\;R>0"},
     "subject": "math",
     "topicId": "geo-quad",
     "title": "Внутрішній кут і сторона правильного n-кутника",
@@ -581,8 +581,8 @@
     "latex": "\\alpha_n = \\frac{180^\\circ(n - 2)}{n}, \\quad a_n = 2R\\sin\\frac{180^\\circ}{n}",
     "lhs": "a_n",
     "rhsTokens": ["2R", "\\sin\\frac{180^\\circ}{n}"],
-    "wrongLatex": "a_n = 2R\\cos\\frac{180^\\circ}{n}",
-    "errorHint": "Половина сторони a_n/2 лежить навпроти половини центрального кута 180°/n, тому використовується синус.",
+    "wrongLatex": "a_n = 2R\\sin\\frac{180^\\circ}{n}+R",
+    "errorHint": "Сторона дорівнює 2R sin(180°/n); додатковий радіус не додається.",
     "detectiveClue": "Зв’язок сторони правильного многокутника з радіусом описаного кола R.",
     "alchemistIngredients": ["2R", "\\sin(180^\\circ/n)"],
     "variables": [
@@ -594,7 +594,7 @@
   {
     "id": "m-quad-g11",
     "sources": ["mon-geo-7-9", "derived", "mathworld-regular-polygon"],
-    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{правильний шестикутник зі стороною } a"},
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{правильний шестикутник},\\;a>0"},
     "subject": "math",
     "topicId": "geo-quad",
     "title": "Площа й радіуси правильного шестикутника",
@@ -663,7 +663,7 @@
   {
     "id": "m-circ-3",
     "sources": ["mon-geo-7-9", "derived", "mathworld-annulus"],
-    "relation": {"kind": "equality", "connector": "=", "conditions": "R > r"},
+    "relation": {"kind": "equality", "connector": "=", "conditions": "0\\le r<R"},
     "subject": "math",
     "topicId": "geo-circ",
     "title": "Площа кругового кільця",
@@ -672,8 +672,8 @@
     "latex": "S = \\pi(R^2 - r^2)",
     "lhs": "S",
     "rhsTokens": ["\\pi", "(R^2 - r^2)"],
-    "wrongLatex": "S = \\pi(R - r)^2",
-    "errorHint": "Віднімаються площі кругів πR² − πr², тобто різниця квадратів (R² − r²), а не квадрат різниці.",
+    "wrongLatex": "S = \\pi(R^2-r^2)+\\pi R^2",
+    "errorHint": "Площа кільця — різниця площ πR²−πr²; ще одну площу зовнішнього круга не додають.",
     "detectiveClue": "Площа між двома концентричними колами з радіусами R та r.",
     "alchemistIngredients": ["\\pi", "R^2 - r^2"],
     "variables": [
@@ -692,15 +692,16 @@
     "latex": "l = \\frac{\\pi R \\alpha^\\circ}{180^\\circ} = R \\cdot \\alpha_{\\text{рад}}",
     "lhs": "l",
     "rhsTokens": ["\\frac{\\pi R \\alpha^\\circ}{180^\\circ}"],
-    "wrongLatex": "l = \\frac{\\pi R \\alpha^\\circ}{360^\\circ}",
-    "errorHint": "2πR · α°/360° скорочується на 2, тому в знаменнику 180°, а не 360°.",
+    "wrongLatex": "l = R\\alpha_{\\text{рад}}+R",
+    "errorHint": "Довжина дуги l = Rα у радіанах; додатковий радіус не додають. За нульового кута довжина дуги нульова.",
     "detectiveClue": "Довжина дуги, що відповідає центральному куту α.",
     "alchemistIngredients": ["\\pi R", "\\alpha^\\circ", "180^\\circ"],
     "variables": [
       { "symbol": "l", "name": "Довжина дуги", "unit": "м" },
       { "symbol": "\\alpha", "name": "Центральний кут", "unit": "° / рад" }
     ],
-    "intuition": "У радіанах формула максимально проста: l = R · α."
+    "intuition": "У радіанах формула максимально проста: l = R · α.",
+    "relation": {"kind": "equality", "connector": "=", "conditions": "R>0,\\;0\\le\\alpha_{\\text{рад}}\\le2\\pi,\\;\\alpha^\\circ\\text{ і }\\alpha_{\\text{рад}}\\text{ — той самий кут}"}
   },
   {
     "id": "m-circ-5",
@@ -713,20 +714,21 @@
     "latex": "S_{\\text{сект}} = \\frac{\\pi R^2 \\alpha^\\circ}{360^\\circ} = \\frac{1}{2} R^2 \\alpha_{\\text{рад}}",
     "lhs": "S_{\\text{сект}}",
     "rhsTokens": ["\\frac{\\pi R^2 \\alpha^\\circ}{360^\\circ}"],
-    "wrongLatex": "S_{\\text{сект}} = \\frac{\\pi R^2 \\alpha^\\circ}{180^\\circ}",
-    "errorHint": "Частка від повного круга 360°, тому в знаменнику саме 360° (у радіанах — ½ R²α).",
+    "wrongLatex": "S_{\\text{сект}} = \\frac{1}{2}R^2\\alpha_{\\text{рад}}+R^2",
+    "errorHint": "Площа сектора дорівнює ½R²α у радіанах; додатковий R² не додають. За нульового кута площа нульова.",
     "detectiveClue": "Площа «шматочка піци» з радіусом R і центральним кутом α.",
     "alchemistIngredients": ["\\pi R^2", "\\alpha^\\circ", "360^\\circ"],
     "variables": [
       { "symbol": "R", "name": "Радіус круга", "unit": "м" },
       { "symbol": "\\alpha", "name": "Центральний кут", "unit": "° / рад" }
     ],
-    "intuition": "Також зручно рахувати як ½ · l · R (аналогія з трикутником)."
+    "intuition": "Також зручно рахувати як ½ · l · R (аналогія з трикутником).",
+    "relation": {"kind": "equality", "connector": "=", "conditions": "R>0,\\;0\\le\\alpha_{\\text{рад}}\\le2\\pi,\\;\\alpha^\\circ\\text{ і }\\alpha_{\\text{рад}}\\text{ — той самий кут}"}
   },
   {
     "id": "m-circ-6",
     "sources": ["mon-geo-7-9", "derived", "mathworld-segment"],
-    "relation": {"kind": "equality", "connector": "=", "conditions": "\\alpha \\text{ — центральний кут у радіанах}"},
+    "relation": {"kind": "equality", "connector": "=", "conditions": "R>0,\\;0\\le\\alpha\\le\\pi,\\;\\alpha\\text{ — кут у радіанах}"},
     "subject": "math",
     "topicId": "geo-circ",
     "title": "Площа кругового сегмента",
@@ -735,8 +737,8 @@
     "latex": "S_{\\text{сегм}} = \\frac{1}{2} R^2 (\\alpha_{\\text{рад}} - \\sin\\alpha)",
     "lhs": "S_{\\text{сегм}}",
     "rhsTokens": ["\\frac{1}{2} R^2", "(\\alpha_{\\text{рад}} - \\sin\\alpha)"],
-    "wrongLatex": "S_{\\text{сегм}} = \\frac{1}{2} R^2 (\\alpha_{\\text{рад}} + \\sin\\alpha)",
-    "errorHint": "Від площі сектора (½ R²α) ВІДНІМАЄТЬСЯ площа трикутника (½ R² sin α).",
+    "wrongLatex": "S_{\\text{сегм}} = \\frac{1}{2} R^2 (\\alpha_{\\text{рад}} - \\sin\\alpha)+R^2",
+    "errorHint": "Площа сегмента дорівнює ½R²(α−sin α), без додаткового R²; α беруть у радіанах.",
     "detectiveClue": "Площа частини круга, відтятої хордою при центральному куті α ≤ π.",
     "alchemistIngredients": ["\\frac{1}{2} R^2", "\\alpha - \\sin\\alpha"],
     "variables": [
@@ -748,7 +750,7 @@
   {
     "id": "m-circ-7",
     "sources": ["mon-geo-7-9", "derived", "amsi-circle"],
-    "relation": {"kind": "equality", "connector": "=", "conditions": "\\beta \\text{ — вписаний кут},\\; \\smile AB \\text{ — дуга, на яку він спирається}"},
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\beta\\text{ — вписаний кут або кут дотичної й хорди},\\;\\smile AB\\text{ — міра відповідної дуги}"},
     "subject": "math",
     "topicId": "geo-circ",
     "title": "Вписаний кут і кут між дотичною та хордою",

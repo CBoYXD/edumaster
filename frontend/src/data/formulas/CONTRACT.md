@@ -432,6 +432,9 @@ identified as undefined in the topic explanation.
 Audited `rhsAliases` on the angle cards exclude equivalent numeric fragments,
 including the sheet's 1/√3 and its rationalized √3/3 representation. Other
 relations still require their own equivalence review.
+Circle and polygon cards now declare their radii, angle ranges and integer
+side counts. Selected distractors remain distinct at zero angle, zero inner
+radius and the square's 45° half-angle.
 
 Condition rendering wraps top-level comma- and semicolon-separated LaTeX
 clauses in the curriculum and session views. The underlying task condition is
