@@ -15,16 +15,794 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
+/* Colour utilities (`bg-sheet`, `text-ink-2`, …) resolve through the current area's tokens. */
+@theme inline {
+  --color-page: var(--ui-page);
+  --color-sheet: var(--ui-sheet);
+  --color-sheet-2: var(--ui-sheet-2);
+  --color-ink: var(--ui-ink);
+  --color-ink-2: var(--ui-ink-2);
+  --color-line: var(--ui-line);
+  --color-hair: var(--ui-hair);
+  --color-accent: var(--ui-accent);
+  --color-on-accent: var(--ui-on-accent);
+  --color-mark: var(--ui-mark);
+  --color-on-mark: var(--ui-on-mark);
+  --color-good: var(--ui-good);
+  --color-bad: var(--ui-bad);
+}
+
+/*
+ * Two area treatments, chosen by `data-area` on the app root (see components/uiArea.ts).
+ * notebook — formulas and training: squared paper, ink, pen blue, margin red, highlighter.
+ * match    — live play and its ratings: charcoal panels, one signal yellow, broadcast type.
+ */
 @layer base {
+  :root,
+  [data-area='notebook'] {
+    --ui-page: #ede8d8;
+    --ui-sheet: #fbf9f1;
+    --ui-sheet-2: #f3efe0;
+    --ui-grid: #e9e4d3;
+    --ui-ink: #1b1915;
+    --ui-ink-2: #4c463b;
+    --ui-line: #8f8770;
+    --ui-hair: #cfc8b2;
+    --ui-accent: #1d3fa8;
+    --ui-on-accent: #ffffff;
+    --ui-mark: #ffe88a;
+    --ui-on-mark: #1b1915;
+    --ui-good: #1d3fa8;
+    --ui-bad: #b42318;
+    --ui-warn: #b45309;
+    --ui-focus: #b42318;
+    --ui-radius: 4px;
+    --ui-display: var(--font-serif);
+    color-scheme: light;
+  }
+
+  [data-area='match'] {
+    --ui-page: #0e1014;
+    --ui-sheet: #181b22;
+    --ui-sheet-2: #232833;
+    --ui-grid: transparent;
+    --ui-ink: #f6f5ef;
+    --ui-ink-2: #bac0cd;
+    --ui-line: #6b7385;
+    --ui-hair: #454c5c;
+    --ui-accent: #ffd33d;
+    --ui-on-accent: #17140a;
+    --ui-mark: #ffd33d;
+    --ui-on-mark: #17140a;
+    --ui-good: #40dca8;
+    --ui-bad: #ff8478;
+    --ui-warn: #ffb547;
+    --ui-focus: #7fb0ff;
+    --ui-radius: 2px;
+    --ui-display: var(--font-sans);
+    color-scheme: dark;
+  }
+
+  html {
+    /* Keeps focused and scrolled-to content clear of the sticky header. */
+    scroll-padding-top: 8rem;
+    scroll-padding-bottom: 1rem;
+  }
+
+  @media (width >= 48rem) {
+    html {
+      scroll-padding-top: 5.5rem;
+    }
+  }
+
   body {
     font-family: var(--font-sans);
     overflow-x: hidden;
+    background: #ede8d8;
+  }
+
+  body:has([data-area='match']) {
+    background: #0e1014;
   }
 
   h1,
   h2,
   h3 {
     text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ui-focus);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* The page body of a screen: a notebook sheet with a margin rule, or the open studio floor. */
+  .ui-sheet {
+    position: relative;
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    flex: 1;
+    padding: 1.25rem 1rem 2.5rem;
+  }
+
+  [data-area='notebook'] .ui-sheet {
+    padding-left: 1.75rem;
+    background-color: var(--ui-sheet);
+    background-image:
+      linear-gradient(var(--ui-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--ui-grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  [data-area='notebook'] .ui-sheet::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0.7rem;
+    width: 4px;
+    border-inline: 1px solid var(--ui-bad);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  @media (width >= 64rem) {
+    .ui-sheet {
+      padding: 1.75rem 2rem 3rem;
+    }
+
+    [data-area='notebook'] .ui-sheet {
+      padding-left: 5.5rem;
+    }
+
+    [data-area='notebook'] .ui-sheet::before {
+      left: 3.5rem;
+      width: 5px;
+    }
+  }
+
+  .ui-title {
+    font-family: var(--ui-display);
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  .ui-heading {
+    font-family: var(--ui-display);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  [data-area='match'] :is(.ui-title, .ui-heading) {
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
+  }
+
+  /* Small mono caption above a block. */
+  .ui-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ui-ink-2);
+  }
+
+  [data-area='match'] .ui-label {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+  }
+
+  .ui-panel {
+    background: var(--ui-sheet);
+    border: 2px solid var(--ui-ink);
+    border-radius: var(--ui-radius);
+  }
+
+  [data-area='match'] .ui-panel {
+    border: 1px solid var(--ui-hair);
+  }
+
+  .ui-card {
+    background: var(--ui-sheet);
+    border: 1.5px solid var(--ui-line);
+    border-radius: var(--ui-radius);
+  }
+
+  [data-area='match'] .ui-card {
+    border-color: var(--ui-hair);
+  }
+
+  .ui-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.125rem;
+    border: 2px solid transparent;
+    border-radius: var(--ui-radius);
+    font-size: 0.875rem;
+    font-weight: 800;
+    line-height: 1.3;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  [data-area='match'] .ui-btn {
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .ui-btn:active:not(:disabled) {
+    transform: translate(1px, 1px);
+  }
+
+  .ui-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .ui-btn-primary {
+    background: var(--ui-accent);
+    border-color: var(--ui-accent);
+    color: var(--ui-on-accent);
+  }
+
+  [data-area='notebook'] .ui-btn-primary {
+    box-shadow: 3px 3px 0 var(--ui-ink);
+  }
+
+  /* The slanted slab of the broadcast look; squared off while focused so the ring stays whole. */
+  [data-area='match'] .ui-btn-primary {
+    padding-inline: 1.5rem;
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  }
+
+  [data-area='match'] .ui-btn-primary:focus-visible {
+    clip-path: none;
+  }
+
+  .ui-btn-secondary {
+    background: var(--ui-sheet);
+    border-color: var(--ui-ink);
+    color: var(--ui-ink);
+  }
+
+  [data-area='match'] .ui-btn-secondary {
+    background: transparent;
+    border-color: var(--ui-line);
+  }
+
+  .ui-btn-secondary:hover:not(:disabled) {
+    background: var(--ui-sheet-2);
+  }
+
+  .ui-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 2.75rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--ui-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+
+  .ui-icon-btn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1.5px solid var(--ui-line);
+    border-radius: var(--ui-radius);
+    background: var(--ui-sheet);
+    color: var(--ui-ink);
+    cursor: pointer;
+  }
+
+  /* One option of a set. The chosen one differs by border weight, fill and underline. */
+  .ui-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    padding: 0.375rem 0.625rem;
+    border: 1.5px solid var(--ui-line);
+    border-radius: var(--ui-radius);
+    background: var(--ui-sheet);
+    color: var(--ui-ink);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .ui-choice:is([aria-pressed='true'], [aria-selected='true']) {
+    border: 3px solid var(--ui-ink);
+    background: var(--ui-mark);
+    color: var(--ui-on-mark);
+    font-weight: 800;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  [data-area='match'] .ui-choice {
+    background: var(--ui-sheet-2);
+  }
+
+  [data-area='match'] .ui-choice:is([aria-pressed='true'], [aria-selected='true']) {
+    border-color: var(--ui-ink);
+    border-bottom: 6px solid var(--ui-accent);
+    background: var(--ui-ink);
+    color: var(--ui-page);
+  }
+
+  .ui-input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 2px solid var(--ui-line);
+    border-radius: var(--ui-radius);
+    background: var(--ui-sheet);
+    color: var(--ui-ink);
+    font-size: 1rem;
+  }
+
+  [data-area='match'] .ui-input {
+    background: #000;
+  }
+
+  .ui-input::placeholder {
+    color: var(--ui-ink-2);
+    opacity: 1;
+  }
+
+  .ui-input:focus-visible {
+    border-color: var(--ui-ink);
+  }
+
+  /* A boxed formula. */
+  .ui-formula {
+    border: 2px dashed var(--ui-accent);
+    border-radius: var(--ui-radius);
+    background: var(--ui-sheet);
+    color: var(--ui-ink);
+  }
+
+  [data-area='match'] .ui-formula {
+    border: 1px solid var(--ui-hair);
+    background: var(--ui-sheet-2);
+  }
+
+  .ui-mark {
+    padding-inline: 0.3rem;
+    background: var(--ui-mark);
+    color: var(--ui-on-mark);
+    box-decoration-break: clone;
+  }
+
+  .ui-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.125rem 0.5rem;
+    border: 1.5px solid currentColor;
+    border-radius: var(--ui-radius);
+    font-size: 0.6875rem;
+    font-weight: 800;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .ui-tag-solid {
+    border-color: var(--ui-ink);
+    background: var(--ui-ink);
+    color: var(--ui-sheet);
+  }
+
+  .ui-alert {
+    border: 2px solid var(--ui-bad);
+    border-radius: var(--ui-radius);
+    background: var(--ui-sheet);
+    color: var(--ui-ink);
+  }
+
+  .ui-notice {
+    border: 1.5px dashed var(--ui-ink-2);
+    border-radius: var(--ui-radius);
+    background: var(--ui-sheet);
+    color: var(--ui-ink);
+  }
+
+  /* Ruled progress bar; the number beside it carries the value. */
+  .ui-meter {
+    height: 0.75rem;
+    min-width: 3rem;
+    border: 1px solid var(--ui-ink);
+    background:
+      linear-gradient(var(--ui-accent), var(--ui-accent)) left center / var(--value) 100% no-repeat,
+      repeating-linear-gradient(
+        90deg,
+        transparent 0 calc(10% - 1px),
+        var(--ui-line) calc(10% - 1px) 10%
+      ),
+      var(--ui-sheet);
+  }
+
+  [data-area='match'] .ui-meter {
+    border-color: var(--ui-line);
+  }
+
+  /* Scoreboard strip: labelled cells that wrap and share the row. */
+  .ui-board {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1px;
+    border: 2px solid var(--ui-ink);
+    background: var(--ui-ink);
+  }
+
+  .ui-board > * {
+    flex: 1 1 6.5rem;
+    min-width: 0;
+    padding: 0.375rem 0.75rem;
+    background: var(--ui-sheet);
+  }
+
+  [data-area='match'] .ui-board {
+    gap: 2px;
+    border: 0;
+    background: var(--ui-page);
+  }
+
+  .ui-board dt {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ui-ink-2);
+  }
+
+  .ui-board dd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 1.125rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-area='match'] .ui-board dt {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  [data-area='match'] .ui-board dd {
+    font-size: 1.375rem;
+  }
+
+  /* Answer option: one tap answers. Number above the formula on phones, beside it on wider screens. */
+  .ui-answer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 0;
+    min-height: 5rem;
+    border: 2px solid var(--ui-line);
+    border-radius: var(--ui-radius);
+    background: var(--ui-sheet);
+    color: var(--ui-ink);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .ui-answer:hover:not(:disabled) {
+    border-color: var(--ui-ink);
+    box-shadow: 3px 3px 0 var(--ui-ink);
+  }
+
+  .ui-answer:disabled {
+    cursor: default;
+  }
+
+  .ui-answer-key {
+    display: grid;
+    flex: none;
+    place-items: center;
+    align-self: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-top: 0.5rem;
+    border: 1.5px solid var(--ui-ink);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  [data-area='match'] .ui-answer {
+    border-width: 3px;
+    border-color: var(--ui-sheet-2);
+  }
+
+  [data-area='match'] .ui-answer:hover:not(:disabled) {
+    border-color: var(--ui-accent);
+    box-shadow: none;
+  }
+
+  [data-area='match'] .ui-answer-key {
+    align-self: stretch;
+    width: auto;
+    height: 1.75rem;
+    margin-top: 0;
+    border: 0;
+    border-radius: 0;
+    background: #7fb0ff;
+    color: #17140a;
+    font-size: 1.125rem;
+  }
+
+  @media (width >= 40rem) {
+    .ui-answer {
+      flex-direction: row;
+    }
+
+    .ui-answer-key {
+      width: 2rem;
+      height: 2rem;
+      margin-top: 0;
+      margin-left: 0.75rem;
+    }
+
+    [data-area='match'] .ui-answer-key {
+      width: 3rem;
+      height: auto;
+      margin-left: 0;
+      font-size: 1.5rem;
+    }
+  }
+
+  [data-area='match'] .ui-answer:nth-child(2) .ui-answer-key {
+    background: #ff8478;
+  }
+
+  [data-area='match'] .ui-answer:nth-child(3) .ui-answer-key {
+    background: #40dca8;
+  }
+
+  [data-area='match'] .ui-answer:nth-child(4) .ui-answer-key {
+    background: #ffb547;
+  }
+
+  .ui-answer[data-state='correct'] {
+    border: 3px solid var(--ui-good);
+  }
+
+  .ui-answer[data-state='wrong'] {
+    border: 3px dashed var(--ui-bad);
+  }
+
+  .ui-answer[data-state='other'] {
+    border-style: dotted;
+    color: var(--ui-ink-2);
+  }
+
+  [data-area='match'] .ui-answer[data-state='correct'] {
+    border-color: var(--ui-good);
+  }
+
+  [data-area='match'] .ui-answer[data-state='wrong'] {
+    border-color: var(--ui-bad);
+  }
+
+  [data-area='match'] .ui-answer[data-state='other'] .ui-answer-key:is(span) {
+    background: var(--ui-sheet-2);
+    color: var(--ui-ink-2);
+  }
+
+  /* Header shared by both areas. */
+  .ui-bar {
+    border-bottom: 2px solid var(--ui-ink);
+    background: var(--ui-page);
+    color: var(--ui-ink);
+  }
+
+  [data-area='match'] .ui-bar {
+    border-bottom: 1px solid var(--ui-hair);
+    background: #000;
+  }
+
+  .ui-brand {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .ui-brand-mark {
+    display: grid;
+    place-items: center;
+    width: 2.125rem;
+    height: 2.125rem;
+    border: 2px solid var(--ui-ink);
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    color: var(--ui-accent);
+  }
+
+  @media (width < 26rem) {
+    .ui-brand {
+      gap: 0.375rem;
+      font-size: 1rem;
+    }
+
+    .ui-brand-mark {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+  }
+
+  [data-area='match'] .ui-brand {
+    position: relative;
+    isolation: isolate;
+    margin-left: 0.25rem;
+    padding-inline: 0.625rem;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    text-transform: uppercase;
+    color: var(--ui-on-accent);
+  }
+
+  [data-area='match'] .ui-brand::before {
+    content: '';
+    position: absolute;
+    inset: 0.25rem 0;
+    z-index: -1;
+    background: var(--ui-accent);
+    transform: skewX(-12deg);
+  }
+
+  [data-area='match'] .ui-brand-mark {
+    display: none;
+  }
+
+  .ui-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.375rem;
+    border: 1.5px solid var(--ui-hair);
+    border-bottom: 0;
+    border-radius: 8px 8px 0 0;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--ui-ink-2);
+    cursor: pointer;
+  }
+
+  .ui-tab[aria-current='page'] {
+    border: 2px solid var(--ui-ink);
+    border-bottom: 4px solid var(--ui-accent);
+    background: var(--ui-sheet);
+    color: var(--ui-ink);
+    font-weight: 800;
+  }
+
+  .ui-tab:focus-visible {
+    outline-offset: -4px;
+  }
+
+  [data-area='match'] .ui-tab {
+    border: 0;
+    border-block: 4px solid transparent;
+    border-radius: 0;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  [data-area='match'] .ui-tab[aria-current='page'] {
+    border-bottom-color: var(--ui-accent);
+    background: transparent;
+  }
+
+  .ui-dialog {
+    position: fixed;
+    inset: 0;
+    width: calc(100% - 1.5rem);
+    height: fit-content;
+    max-height: calc(100dvh - 1.5rem);
+    margin: auto;
+    overflow: hidden;
+    border: 2px solid var(--ui-ink);
+    border-radius: var(--ui-radius);
+    background: var(--ui-sheet);
+    color: var(--ui-ink);
+  }
+
+  [data-area='match'] .ui-dialog {
+    border: 1px solid var(--ui-line);
+    border-top: 4px solid var(--ui-accent);
+  }
+
+  .ui-dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ui-dialog::backdrop {
+    background: rgb(12 10 9 / 0.72);
+  }
+
+  /* The signed-in player's own row in a standings table. */
+  .ui-me {
+    background: var(--ui-mark);
+    color: var(--ui-on-mark);
+  }
+
+  [data-area='match'] .ui-me {
+    background: var(--ui-sheet-2);
+    color: var(--ui-ink);
+    box-shadow: inset 5px 0 0 var(--ui-accent);
+  }
+
+  .ui-team-alpha {
+    --team: #7fb0ff;
+  }
+
+  .ui-team-omega {
+    --team: #ff8478;
+  }
+
+  .ui-team-sigma {
+    --team: #40dca8;
+  }
+
+  .ui-team-delta {
+    --team: #ffb547;
+  }
+
+  .ui-crest {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.75rem;
+    background: var(--team);
+    color: #17140a;
+    font-size: 1.25rem;
+    font-weight: 800;
+    clip-path: polygon(0 0, 100% 0, 100% 74%, 50% 100%, 0 74%);
   }
 }
 
@@ -34,6 +812,23 @@
 
 .katex-display {
   margin: 0 !important;
+}
+
+/*
+ * Long display formulas wrap at KaTeX's own break points (after relations and operators);
+ * a single unbreakable part still scrolls inside the box instead of widening the page.
+ * Unlayered, because katex.min.css is unlayered and would otherwise win.
+ */
+.ui-formula-wrap {
+  overflow-x: auto;
+}
+
+.ui-formula-wrap .katex-display > .katex {
+  white-space: normal;
+}
+
+.ui-formula-wrap .katex .base {
+  margin-block: 0.15em;
 }
 
 @keyframes shake-x {

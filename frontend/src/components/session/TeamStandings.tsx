@@ -16,17 +16,13 @@ export const TeamStandings: React.FC<TeamStandingsProps> = ({
   teamGoalLabel,
   onHostEndMatch,
 }) => (
-  <div className="mt-5 space-y-2.5 rounded-xl border border-current/15 bg-black/20 p-4">
-    <div className="flex items-center justify-between">
-      <span className={`font-mono text-xs uppercase ${theme.textMuted}`}>
+  <div className="mt-5 space-y-2.5">
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <span className={`ui-label ${theme.textMuted}`}>
         Підсумок команд (Кімната #{teamRoom.roomCode})
       </span>
       {onHostEndMatch && (
-        <button
-          type="button"
-          onClick={onHostEndMatch}
-          className="rounded-md bg-amber-400 px-2.5 py-1 text-xs font-bold text-stone-950 hover:bg-amber-300"
-        >
+        <button type="button" onClick={onHostEndMatch} className={theme.accentBg}>
           Завершити матч зараз
         </button>
       )}
@@ -37,25 +33,31 @@ export const TeamStandings: React.FC<TeamStandingsProps> = ({
         const members = teamRoom.players.filter((p) => p.teamId === team.id);
         if (members.length === 0) return null;
         return (
-          <div key={team.id} className="rounded-lg border border-white/10 bg-black/25 p-3">
-            <div className="flex items-center justify-between text-sm font-bold">
-              <span className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded-full" style={{ backgroundColor: team.colorHex }} />
-                {team.name}
-              </span>
-              <span className="font-mono tabular-nums">
+          <div
+            key={team.id}
+            className={`ui-card ui-team-${team.id} !border-t-4 !border-t-[var(--team)]`}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 px-3 py-2">
+              <span className="text-sm font-extrabold uppercase">{team.name}</span>
+              <span className="font-mono text-sm font-bold tabular-nums">
                 {team.score.toLocaleString('uk-UA')} очок · {team.modeProgress}{' '}
                 {teamGoalLabel.toLowerCase()}
               </span>
             </div>
-            <div className="mt-1.5 flex flex-wrap gap-2 text-xs opacity-80">
+            <ul className="border-t border-hair">
               {members.map((m) => (
-                <span key={m.id} className="rounded bg-white/10 px-2 py-0.5">
-                  {m.callsign}: {m.score} ({m.solved}/{teamRoom.questionCount})
-                  {m.finished ? ' ✓' : ' ...'}
-                </span>
+                <li
+                  key={m.id}
+                  className="flex flex-wrap items-center justify-between gap-x-3 px-3 py-1.5 text-[13px]"
+                >
+                  <span className="font-bold [overflow-wrap:anywhere]">{m.callsign}</span>
+                  <span className="font-mono text-ink-2 tabular-nums">
+                    {m.score} очок ({m.solved}/{teamRoom.questionCount}){' '}
+                    {m.finished ? '✓ фініш' : '… грає'}
+                  </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         );
       })}

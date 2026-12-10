@@ -76,7 +76,8 @@ export const AlchemistReactorAction: React.FC<{
         />
       </div>
 
-      <div className="mt-4 grid grid-cols-3 gap-2.5">
+      {/* Wraps on narrow screens: «КРИСТАЛІЗУВАТИ» does not fit a third of a phone. */}
+      <div className="mt-4 flex flex-wrap gap-2.5">
         <button
           type="button"
           disabled={Boolean(resolved)}
@@ -84,7 +85,7 @@ export const AlchemistReactorAction: React.FC<{
             soundEngine.playClick();
             setPressure((p) => Math.max(5, p - 12));
           }}
-          className="rounded-xl border border-sky-400/40 bg-sky-950/60 py-2.5 text-xs font-bold text-sky-200 hover:bg-sky-900/70"
+          className="min-h-11 flex-1 rounded-xl border border-sky-400/40 bg-sky-950/60 px-3 py-2.5 text-xs font-bold text-sky-200 hover:bg-sky-900/70"
         >
           − Стравити пару
         </button>
@@ -92,7 +93,7 @@ export const AlchemistReactorAction: React.FC<{
           type="button"
           disabled={Boolean(resolved)}
           onClick={handleLock}
-          className={`rounded-xl py-2.5 text-xs font-extrabold uppercase ${
+          className={`min-h-11 flex-1 rounded-xl px-3 py-2.5 text-xs font-extrabold uppercase ${
             inZone
               ? 'bg-emerald-400 text-stone-950 hover:bg-emerald-300'
               : 'bg-amber-400 text-stone-950 hover:bg-amber-300'
@@ -107,7 +108,7 @@ export const AlchemistReactorAction: React.FC<{
             soundEngine.playClick();
             setPressure((p) => Math.min(95, p + 12));
           }}
-          className="rounded-xl border border-orange-400/40 bg-orange-950/60 py-2.5 text-xs font-bold text-orange-200 hover:bg-orange-900/70"
+          className="min-h-11 flex-1 rounded-xl border border-orange-400/40 bg-orange-950/60 px-3 py-2.5 text-xs font-bold text-orange-200 hover:bg-orange-900/70"
         >
           + Додати жар
         </button>

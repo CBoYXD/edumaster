@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Copy, KeyRound, LogIn, Play, RefreshCw, Shield, Users } from 'lucide-react';
+import { Copy, KeyRound, LogIn, Play, RefreshCw, Shield, WifiOff } from 'lucide-react';
 import { WORLD_CONFIGS, ALL_TOPIC_IDS, TOPICS, WORLD_MAP } from '../data/topics';
 import type {
   OpenRoomSummary,
@@ -9,6 +9,14 @@ import type {
   WorldMode,
 } from '../types/curriculum';
 import { fetchOpenTeamRooms } from '../services/api';
+
+const TEAM_CRESTS: Record<TeamId, string> = { alpha: 'А', omega: 'Ω', sigma: 'Σ', delta: 'Δ' };
+
+const TEAM_GRID_COLUMNS: Record<number, string> = {
+  2: 'sm:grid-cols-2',
+  3: 'md:grid-cols-3',
+  4: 'sm:grid-cols-2 lg:grid-cols-4',
+};
 
 interface TeamLobbyViewProps {
   profile: PlayerProfile;
@@ -85,106 +93,101 @@ export const TeamLobbyView: React.FC<TeamLobbyViewProps> = ({
   );
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:py-8">
-      <div className="flex flex-col gap-4 border-b border-stone-200 pb-6 md:flex-row md:items-end md:justify-between">
-        <div>
-          <span className="font-mono text-xs uppercase tracking-wider text-stone-500">
-            Реальна мережева гра через WebSocket · Без ботів
-          </span>
-          <h1 className="mt-1 font-serif text-3xl font-bold text-stone-900">Командна гра онлайн</h1>
-          <p className="mt-1 text-sm text-stone-600">
-            Створіть кімнату на 2–4 команди в будь-якому з 6 режимів, поділіться кодом із друзями та
-            змагайтеся наживо за єдиний Онлайн-рейтинг.
-          </p>
-        </div>
-
-        <div className="flex shrink-0 items-center gap-4 rounded-xl border border-stone-200 bg-white px-4 py-3 shadow-2xs">
-          <div className="whitespace-nowrap">
-            <div className="font-mono text-[11px] uppercase text-stone-500">Онлайн-рейтинг</div>
-            <div className="font-mono text-lg font-bold text-stone-950 tabular-nums">
-              {profile.onlineRatingPoints} · {profile.onlineWins} перемог
-            </div>
+    <main className="ui-sheet">
+      {!waitingRoom && (
+        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-6">
+          <div>
+            <h1 className="ui-title text-2xl sm:text-4xl lg:text-5xl">Командна гра онлайн</h1>
+            <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
+              Створіть кімнату на 2–4 команди в будь-якому з 6 режимів, поділіться кодом із друзями
+              та змагайтеся наживо за єдиний Онлайн-рейтинг.
+            </p>
+            <span className="ui-label mt-1 block">
+              Реальна мережева гра через WebSocket · Без ботів
+            </span>
           </div>
-          {!profile.isAuthenticated && (
-            <button
-              type="button"
-              onClick={onSignIn}
-              className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-stone-900 px-3.5 py-2 text-xs font-bold text-white hover:bg-stone-800"
-            >
-              <LogIn className="h-3.5 w-3.5 shrink-0" />
-              Увійти
-            </button>
-          )}
+
+          <div className="flex shrink-0 flex-wrap items-center gap-3">
+            <div className="border-l-[6px] border-accent py-0.5 pl-3">
+              <div className="ui-label">Онлайн-рейтинг</div>
+              <div className="font-mono text-lg font-bold tabular-nums">
+                {profile.onlineRatingPoints} · {profile.onlineWins} перемог
+              </div>
+            </div>
+            {!profile.isAuthenticated && (
+              <button type="button" onClick={onSignIn} className="ui-btn ui-btn-secondary">
+                <LogIn className="h-4 w-4 shrink-0" aria-hidden="true" />
+                Увійти
+              </button>
+            )}
+          </div>
         </div>
-      </div>
+      )}
 
       {teamError && (
-        <div
-          role="alert"
-          className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800"
-        >
+        <div role="alert" className="ui-alert mt-4 px-4 py-3 text-sm font-bold">
           {teamError}
         </div>
       )}
 
       {/* ACTIVE WAITING ROOM LOBBY */}
       {waitingRoom ? (
-        <section
-          data-testid="team-waiting-room"
-          className="mt-6 rounded-2xl border-2 border-stone-900 bg-white p-6 shadow-lg"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-5">
+        <section data-testid="team-waiting-room" aria-labelledby="waiting-room-title">
+          <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <div className="font-mono text-xs uppercase text-stone-500">
-                Кімната очікування · Режим «{WORLD_MAP[waitingRoom.world].name}» ·{' '}
-                {waitingRoom.questionCount} завдань
-              </div>
-              <div className="mt-1 flex items-center gap-3">
+              <h1 id="waiting-room-title" className="ui-title text-2xl sm:text-4xl lg:text-5xl">
+                Кімната очікування
+              </h1>
+              <p className="mt-1 text-sm text-ink-2">
+                Режим «{WORLD_MAP[waitingRoom.world].name}» · {waitingRoom.questionCount} завдань
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="bg-accent px-4 py-1 text-on-accent">
+                <span className="block text-[11px] font-extrabold uppercase tracking-widest">
+                  Код кімнати
+                </span>
                 <span
                   data-testid="room-code-display"
-                  className="font-mono text-3xl font-extrabold tracking-[0.2em] text-stone-950"
+                  className="block font-mono text-3xl font-extrabold tracking-[0.18em]"
                 >
                   {waitingRoom.roomCode}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => handleCopyCode(waitingRoom.roomCode)}
-                  className="flex items-center gap-1.5 rounded-lg bg-stone-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-stone-800"
-                >
-                  <Copy className="h-3.5 w-3.5" />
-                  {copied ? 'Скопійовано!' : 'Скопіювати код'}
-                </button>
               </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              {isHost ? (
-                <button
-                  type="button"
-                  data-testid="start-team-match-btn"
-                  onClick={onStartTeamMatch}
-                  className="flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white hover:bg-emerald-500"
-                >
-                  <Play className="h-4 w-4" />
-                  {isRankedReady ? 'Почати рейтингову командну гру' : 'Запустити кімнату'}
-                </button>
-              ) : (
-                <span className="rounded-lg border border-stone-200 bg-stone-50 px-3.5 py-2 text-xs font-semibold text-stone-600">
-                  Очікуємо, коли організатор запустить гру...
-                </span>
-              )}
               <button
                 type="button"
-                onClick={onLeaveTeamRoom}
-                className="rounded-xl border border-stone-300 bg-white px-4 py-3 text-xs font-bold text-stone-700 hover:bg-stone-100"
+                onClick={() => handleCopyCode(waitingRoom.roomCode)}
+                className="ui-btn ui-btn-secondary"
               >
-                Вийти з кімнати
+                <Copy className="h-4 w-4" aria-hidden="true" />
+                {copied ? 'Скопійовано!' : 'Скопіювати код'}
               </button>
             </div>
           </div>
 
+          <div className="mt-4 flex flex-wrap items-center gap-3 border-y-2 border-hair py-3">
+            {isHost ? (
+              <button
+                type="button"
+                data-testid="start-team-match-btn"
+                onClick={onStartTeamMatch}
+                className="ui-btn ui-btn-primary min-h-14 flex-1 !text-base sm:flex-none"
+              >
+                <Play className="h-4 w-4 shrink-0" aria-hidden="true" />
+                {isRankedReady ? 'Почати рейтингову командну гру' : 'Запустити кімнату'}
+              </button>
+            ) : (
+              <p role="status" className="flex-1 text-sm font-bold sm:flex-none">
+                Очікуємо, коли організатор запустить гру...
+              </p>
+            )}
+            <button type="button" onClick={onLeaveTeamRoom} className="ui-btn ui-btn-secondary">
+              Вийти з кімнати
+            </button>
+          </div>
+
           {!isRankedReady && (
-            <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-950">
+            <div className="ui-notice mt-3 px-4 py-3 text-[13px]">
               Запросіть друзів за кодом <strong>{waitingRoom.roomCode}</strong> (або відкрийте другу
               вкладку браузера). Онлайн-рейтинг зараховується, коли змагаються щонайменше 2 гравці в
               різних командах.
@@ -192,62 +195,66 @@ export const TeamLobbyView: React.FC<TeamLobbyViewProps> = ({
           )}
 
           {/* Teams Grid with Live Team Switching */}
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div
+            className={`mt-4 grid gap-3 ${TEAM_GRID_COLUMNS[waitingRoom.teams.length] ?? 'sm:grid-cols-2'}`}
+          >
             {waitingRoom.teams.map((team) => {
               const members = waitingRoom.players.filter((p) => p.teamId === team.id);
               const myMembership = members.some((p) => p.id === profile.id);
               return (
                 <div
                   key={team.id}
-                  className={`flex flex-col justify-between rounded-xl border-2 p-4 ${
-                    myMembership ? 'border-stone-900 bg-stone-50' : 'border-stone-200 bg-white'
+                  className={`ui-card ui-team-${team.id} flex min-w-0 flex-col !border-t-[6px] !border-t-[var(--team)] ${
+                    myMembership ? '!border-x-2 !border-b-2 !border-x-ink !border-b-ink' : ''
                   }`}
                 >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="flex items-center gap-2 font-bold text-stone-900">
-                        <span
-                          className="h-3 w-3 rounded-full"
-                          style={{ backgroundColor: team.colorHex }}
-                        />
-                        {team.name}
-                      </span>
-                      <span className="font-mono text-xs text-stone-500">
-                        {members.length} грав.
-                      </span>
-                    </div>
-
-                    <ul className="mt-3 space-y-1.5 text-sm">
-                      {members.length === 0 ? (
-                        <li className="text-xs italic text-stone-400">Поки порожньо</li>
-                      ) : (
-                        members.map((m) => (
-                          <li
-                            key={m.id}
-                            className="flex items-center justify-between rounded-md bg-white px-2.5 py-1.5 text-xs font-semibold text-stone-800 shadow-2xs"
-                          >
-                            <span>
-                              {m.callsign} {m.id === profile.id ? '(Ви)' : ''}
-                            </span>
-                            {m.id === waitingRoom.hostId && (
-                              <span className="font-mono text-[10px] font-bold uppercase text-amber-700">
-                                ХОСТ
-                              </span>
-                            )}
-                          </li>
-                        ))
-                      )}
-                    </ul>
+                  <div className="flex items-center gap-2.5 px-3 py-2.5">
+                    <span className="ui-crest" aria-hidden="true">
+                      {TEAM_CRESTS[team.id]}
+                    </span>
+                    <h2 className="ui-heading min-w-0 flex-1 text-base">{team.name}</h2>
+                    <span className="shrink-0 font-mono text-xs text-ink-2">
+                      {members.length} грав.
+                    </span>
                   </div>
 
+                  <ul className="border-t border-hair">
+                    {members.length === 0 ? (
+                      <li className="px-3 py-3 text-[13px] text-ink-2">Поки порожньо</li>
+                    ) : (
+                      members.map((m) => (
+                        <li
+                          key={m.id}
+                          className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-b border-hair px-3 py-2.5 last:border-b-0"
+                        >
+                          <span className="flex min-w-0 flex-wrap items-center gap-1.5">
+                            <span className="text-[15px] font-extrabold [overflow-wrap:anywhere]">
+                              {m.callsign}
+                            </span>
+                            {m.id === profile.id && <span className="ui-tag ui-tag-solid">Ви</span>}
+                            {m.id === waitingRoom.hostId && <span className="ui-tag">Хост</span>}
+                          </span>
+                          {!m.connected && (
+                            <span className="ui-tag text-bad">
+                              <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
+                              Немає зв’язку
+                            </span>
+                          )}
+                        </li>
+                      ))
+                    )}
+                  </ul>
+
                   {!myMembership && (
-                    <button
-                      type="button"
-                      onClick={() => onSwitchTeam(team.id)}
-                      className="mt-4 w-full rounded-lg border border-stone-300 bg-white py-2 text-xs font-bold text-stone-800 hover:border-stone-900 hover:bg-stone-900 hover:text-white"
-                    >
-                      Перейти в цю команду
-                    </button>
+                    <div className="mt-auto p-2.5">
+                      <button
+                        type="button"
+                        onClick={() => onSwitchTeam(team.id)}
+                        className="ui-btn ui-btn-secondary w-full"
+                      >
+                        Перейти в цю команду
+                      </button>
+                    </div>
                   )}
                 </div>
               );
@@ -255,101 +262,183 @@ export const TeamLobbyView: React.FC<TeamLobbyViewProps> = ({
           </div>
         </section>
       ) : (
-        /* CREATE / JOIN GRID */
-        <div className="mt-6 grid gap-6 lg:grid-cols-12">
-          <section className="space-y-5 lg:col-span-7">
-            <div className="rounded-2xl border border-stone-200 bg-white p-6">
-              <h2 className="font-serif text-xl font-bold text-stone-900">
+        /* JOIN / OPEN ROOMS / CREATE */
+        <>
+          <section
+            aria-labelledby="join-title"
+            className="mt-4 border-y-2 border-accent bg-sheet px-3 py-3 sm:px-4"
+          >
+            <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-6">
+              <div className="lg:max-w-sm">
+                <h2 id="join-title" className="ui-heading text-lg">
+                  Приєднатися до команди
+                </h2>
+                <p className="text-xs text-ink-2">
+                  Введіть 6-значний код від організатора або приєднайтеся до відкритої живої кімнати
+                  нижче.
+                </p>
+              </div>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (joinCode.trim().length >= 4) {
+                    onJoinTeamRoom(joinCode.trim().toUpperCase());
+                  }
+                }}
+                className="flex min-w-0 flex-1 gap-3"
+              >
+                <div className="relative min-w-0 flex-1">
+                  <KeyRound
+                    className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-2"
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="text"
+                    maxLength={6}
+                    value={joinCode}
+                    onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
+                    placeholder="КОД КІМНАТИ"
+                    aria-label="Код командної кімнати"
+                    className="ui-input min-h-12 !pl-9 font-mono !text-lg font-bold uppercase tracking-widest text-accent placeholder:font-sans placeholder:!text-sm placeholder:font-normal placeholder:tracking-normal"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={joinCode.trim().length < 4}
+                  className="ui-btn ui-btn-primary shrink-0"
+                >
+                  Увійти
+                </button>
+              </form>
+            </div>
+          </section>
+
+          <div className="mt-5 grid items-start gap-5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+            <section aria-labelledby="open-rooms-title" className="min-w-0">
+              <div className="mb-2 flex items-center justify-between gap-3">
+                <h2 id="open-rooms-title" className="ui-heading text-lg">
+                  Відкриті кімнати зараз ({openRooms.length})
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => void loadRooms()}
+                  aria-label="Оновити список кімнат"
+                  className="ui-icon-btn"
+                >
+                  <RefreshCw className={`h-4 w-4 ${loadingRooms ? 'animate-spin' : ''}`} />
+                </button>
+              </div>
+              {openRooms.length === 0 ? (
+                <p className="ui-notice p-5 text-center text-[13px]">
+                  Зараз немає відкритих кімнат. Створіть власну кімнату та запросіть команду!
+                </p>
+              ) : (
+                <ul className="space-y-2">
+                  {openRooms.map((r) => (
+                    <li key={r.roomCode} className="ui-card flex items-stretch gap-3">
+                      <img
+                        src={WORLD_MAP[r.world].image}
+                        alt=""
+                        className="w-12 shrink-0 object-cover sm:w-20"
+                      />
+                      <div className="min-w-0 flex-1 py-2.5">
+                        <div className="flex flex-wrap items-baseline gap-x-2">
+                          <span className="text-[15px] font-extrabold [overflow-wrap:anywhere]">
+                            {r.hostCallsign}
+                          </span>
+                          <span className="font-mono text-xs font-bold text-accent">
+                            #{r.roomCode}
+                          </span>
+                        </div>
+                        <div className="text-xs text-ink-2">
+                          {WORLD_MAP[r.world].name} · {r.playerCount} грав. · {r.teamCount} команди
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => onJoinTeamRoom(r.roomCode)}
+                        aria-label={`Увійти до кімнати ${r.roomCode}`}
+                        className="ui-btn ui-btn-secondary mr-2 shrink-0 self-center !px-3"
+                      >
+                        Увійти
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+
+            <section aria-labelledby="create-room-title" className="ui-panel min-w-0 p-3.5 sm:p-4">
+              <h2 id="create-room-title" className="ui-heading text-lg">
                 Створити командну кімнату
               </h2>
 
               {/* Mode Selector (All 6 interactive modes) */}
-              <div className="mt-4">
-                <div className="mb-2 text-xs font-mono uppercase tracking-wider text-stone-500">
+              <div role="group" aria-labelledby="create-mode-label" className="mt-3">
+                <div id="create-mode-label" className="ui-label mb-1.5">
                   1. Оберіть інтерактивний режим
                 </div>
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3">
                   {WORLD_CONFIGS.map((w) => (
                     <button
                       key={w.id}
                       type="button"
+                      aria-pressed={selectedWorld === w.id}
                       onClick={() => onSelectWorld(w.id)}
-                      className={`rounded-lg border px-3 py-2.5 text-left text-xs font-bold transition-colors ${
-                        selectedWorld === w.id
-                          ? 'border-stone-900 bg-stone-900 text-white'
-                          : 'border-stone-200 bg-white text-stone-700 hover:border-stone-400'
-                      }`}
+                      className="ui-choice flex-col !gap-0"
                     >
-                      <span
-                        className="mb-1 block h-2 w-2 rounded-full"
-                        style={{ backgroundColor: w.accentHex }}
-                      />
-                      <div>{w.name}</div>
-                      <div
-                        className={`mt-0.5 text-[10px] font-normal ${
-                          selectedWorld === w.id ? 'text-stone-300' : 'text-stone-500'
-                        }`}
-                      >
-                        {w.actionVerb}
-                      </div>
+                      <span>{w.name}</span>
+                      <span className="text-[11px] font-semibold normal-case">{w.actionVerb}</span>
                     </button>
                   ))}
                 </div>
               </div>
 
               {/* Team Count + Questions */}
-              <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                <div>
-                  <div className="mb-2 text-xs font-mono uppercase tracking-wider text-stone-500">
-                    2. Кількість команд
-                  </div>
-                  <div className="grid grid-cols-3 gap-2">
-                    {[2, 3, 4].map((cnt) => (
-                      <button
-                        key={cnt}
-                        type="button"
-                        onClick={() => setTeamCount(cnt)}
-                        className={`rounded-lg border py-2 text-xs font-bold ${
-                          teamCount === cnt
-                            ? 'border-amber-500 bg-amber-500 text-stone-950'
-                            : 'border-stone-200 bg-stone-50 text-stone-700 hover:border-stone-400'
-                        }`}
-                      >
-                        {cnt} команди
-                      </button>
-                    ))}
-                  </div>
+              <div role="group" aria-labelledby="create-teams-label" className="mt-3.5">
+                <div id="create-teams-label" className="ui-label mb-1.5">
+                  2. Кількість команд
                 </div>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {[2, 3, 4].map((cnt) => (
+                    <button
+                      key={cnt}
+                      type="button"
+                      aria-pressed={teamCount === cnt}
+                      onClick={() => setTeamCount(cnt)}
+                      className="ui-choice"
+                    >
+                      {cnt} команди
+                    </button>
+                  ))}
+                </div>
+              </div>
 
-                <div>
-                  <div className="mb-2 text-xs font-mono uppercase tracking-wider text-stone-500">
-                    3. Кількість раундів
-                  </div>
-                  <div className="grid grid-cols-3 gap-2">
-                    {[8, 10, 12].map((q) => (
-                      <button
-                        key={q}
-                        type="button"
-                        onClick={() => setQuestionCount(q)}
-                        className={`rounded-lg border py-2 text-xs font-bold ${
-                          questionCount === q
-                            ? 'border-amber-500 bg-amber-500 text-stone-950'
-                            : 'border-stone-200 bg-stone-50 text-stone-700 hover:border-stone-400'
-                        }`}
-                      >
-                        {q} завдань
-                      </button>
-                    ))}
-                  </div>
+              <div role="group" aria-labelledby="create-rounds-label" className="mt-3.5">
+                <div id="create-rounds-label" className="ui-label mb-1.5">
+                  3. Кількість раундів
+                </div>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {[8, 10, 12].map((q) => (
+                    <button
+                      key={q}
+                      type="button"
+                      aria-pressed={questionCount === q}
+                      onClick={() => setQuestionCount(q)}
+                      className="ui-choice"
+                    >
+                      {q} завдань
+                    </button>
+                  ))}
                 </div>
               </div>
 
               {/* Scope */}
-              <div className="mt-5">
-                <div className="mb-2 text-xs font-mono uppercase tracking-wider text-stone-500">
+              <div role="group" aria-labelledby="create-scope-label" className="mt-3.5">
+                <div id="create-scope-label" className="ui-label mb-1.5">
                   4. Охоплення курсу
                 </div>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-3 gap-1.5">
                   {(
                     [
                       { id: 'all', label: 'Весь курс' },
@@ -360,12 +449,9 @@ export const TeamLobbyView: React.FC<TeamLobbyViewProps> = ({
                     <button
                       key={item.id}
                       type="button"
+                      aria-pressed={scope === item.id}
                       onClick={() => setScope(item.id)}
-                      className={`rounded-lg border py-2 text-xs font-bold transition-colors ${
-                        scope === item.id
-                          ? 'border-stone-900 bg-stone-900 text-white'
-                          : 'border-stone-200 bg-stone-50 text-stone-700 hover:border-stone-400'
-                      }`}
+                      className="ui-choice !px-1"
                     >
                       {item.label}
                     </button>
@@ -373,122 +459,25 @@ export const TeamLobbyView: React.FC<TeamLobbyViewProps> = ({
                 </div>
               </div>
 
-              <div className="mt-6 border-t border-stone-200 pt-5">
-                <button
-                  type="button"
-                  data-testid="create-team-room-btn"
-                  onClick={() =>
-                    onCreateTeamRoom({
-                      world: selectedWorld,
-                      topicIds: resolvedTopicIds,
-                      teamCount,
-                      questionCount,
-                    })
-                  }
-                  className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-stone-900 px-6 py-3.5 text-base font-bold text-white hover:bg-stone-800"
-                >
-                  <Shield className="h-5 w-5 text-amber-400" />
-                  Створити командну кімнату
-                </button>
-              </div>
-            </div>
-          </section>
-
-          {/* Right Column: Join Room & Open Rooms */}
-          <section className="space-y-5 lg:col-span-5">
-            <div className="rounded-2xl border border-stone-200 bg-white p-6">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Users className="h-5 w-5 text-stone-700" />
-                  <h2 className="font-serif text-xl font-bold text-stone-900">
-                    Приєднатися до команди
-                  </h2>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => void loadRooms()}
-                  aria-label="Оновити список кімнат"
-                  className="rounded-lg border border-stone-200 p-1.5 text-stone-600 hover:bg-stone-100"
-                >
-                  <RefreshCw className={`h-4 w-4 ${loadingRooms ? 'animate-spin' : ''}`} />
-                </button>
-              </div>
-              <p className="mt-1 text-xs leading-relaxed text-stone-600">
-                Введіть 6-значний код від організатора або приєднайтеся до відкритої живої кімнати
-                нижче.
-              </p>
-
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  if (joinCode.trim().length >= 4) {
-                    onJoinTeamRoom(joinCode.trim().toUpperCase());
-                  }
-                }}
-                className="mt-4 flex gap-2"
+              <button
+                type="button"
+                data-testid="create-team-room-btn"
+                onClick={() =>
+                  onCreateTeamRoom({
+                    world: selectedWorld,
+                    topicIds: resolvedTopicIds,
+                    teamCount,
+                    questionCount,
+                  })
+                }
+                className="ui-btn ui-btn-secondary mt-4 min-h-12 w-full !border-accent text-accent"
               >
-                <div className="relative flex-1">
-                  <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
-                  <input
-                    type="text"
-                    maxLength={6}
-                    value={joinCode}
-                    onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
-                    placeholder="КОД КІМНАТИ"
-                    aria-label="Код командної кімнати"
-                    className="w-full rounded-lg border border-stone-300 bg-stone-50 py-2.5 pl-9 pr-3 font-mono text-sm font-bold uppercase tracking-widest text-stone-900 placeholder:font-sans placeholder:tracking-normal placeholder:font-normal focus:border-stone-900 focus:bg-white focus:outline-none"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  disabled={joinCode.trim().length < 4}
-                  className="rounded-lg bg-amber-500 px-4 py-2.5 text-sm font-bold text-stone-950 hover:bg-amber-400 disabled:opacity-40"
-                >
-                  Увійти
-                </button>
-              </form>
-
-              <div className="mt-5 border-t border-stone-200 pt-4">
-                <div className="mb-2 text-xs font-mono uppercase text-stone-500">
-                  Відкриті кімнати зараз ({openRooms.length})
-                </div>
-                {openRooms.length === 0 ? (
-                  <p className="rounded-lg border border-dashed border-stone-200 bg-stone-50 p-4 text-center text-xs text-stone-500">
-                    Зараз немає відкритих кімнат. Створіть власну кімнату зліва та запросіть
-                    команду!
-                  </p>
-                ) : (
-                  <div className="space-y-2">
-                    {openRooms.map((r) => (
-                      <div
-                        key={r.roomCode}
-                        className="flex items-center justify-between rounded-lg border border-stone-200 bg-stone-50 px-3 py-2.5 text-xs"
-                      >
-                        <div>
-                          <div className="font-bold text-stone-900">
-                            {r.hostCallsign}{' '}
-                            <span className="font-mono text-stone-500">#{r.roomCode}</span>
-                          </div>
-                          <div className="text-[11px] text-stone-600">
-                            {WORLD_MAP[r.world].name} · {r.playerCount} грав. · {r.teamCount}{' '}
-                            команди
-                          </div>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => onJoinTeamRoom(r.roomCode)}
-                          className="rounded-md bg-stone-900 px-3 py-1.5 font-bold text-white hover:bg-stone-800"
-                        >
-                          Увійти
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          </section>
-        </div>
+                <Shield className="h-5 w-5 shrink-0" aria-hidden="true" />
+                Створити командну кімнату
+              </button>
+            </section>
+          </div>
+        </>
       )}
     </main>
   );
