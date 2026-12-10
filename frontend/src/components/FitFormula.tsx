@@ -17,10 +17,13 @@ function fitToWidth(box: HTMLSpanElement | null) {
   };
 
   let width = -1;
+  let frame = 0;
   const resize = new ResizeObserver(([entry]) => {
     if (entry.contentRect.width === width) return;
     width = entry.contentRect.width;
-    fit();
+    // Refitting changes the observed height, which must not happen inside the observer callback.
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(fit);
   });
   fit();
   resize.observe(box);
@@ -30,6 +33,7 @@ function fitToWidth(box: HTMLSpanElement | null) {
 
   return () => {
     resize.disconnect();
+    cancelAnimationFrame(frame);
     document.fonts.removeEventListener('loadingdone', fit);
   };
 }
