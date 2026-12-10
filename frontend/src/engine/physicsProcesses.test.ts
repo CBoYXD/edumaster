@@ -186,3 +186,16 @@ test('meter models and signed-charge boundary assumptions are explicit', () => {
   assert.match(FORMULA_MAP['p-dc-15'].relation!.conditions!, /I>I_g>0/);
   assert.match(FORMULA_MAP['p-dc-16'].relation!.conditions!, /U\\ge I_gR_g/);
 });
+
+test('prefix conversions include area scaling and render in tasks', () => {
+  const expected: Record<string, string> = {
+    'p-meas-4': '10^3\\,\\mathrm{м}', 'p-meas-5': '10^{-3}\\,\\mathrm{м}',
+    'p-meas-6': '10^{-4}\\,\\mathrm{м}^2', 'p-meas-7': '10^{-6}\\,\\mathrm{с}',
+  };
+  for (const [id, rhs] of Object.entries(expected)) {
+    const card = FORMULA_MAP[id];
+    assert.equal(card.rhsTokens.join(' '), rhs, id);
+    assert.doesNotThrow(() => katex.renderToString(card.latex, { throwOnError: true }), id);
+    assert.equal(buildFormulaTask('terminal_patch', card, ALL_FORMULAS, createRng(15), 0).answerDisplayLatex, card.latex);
+  }
+});

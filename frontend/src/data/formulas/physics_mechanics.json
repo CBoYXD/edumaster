@@ -1994,5 +1994,145 @@
       "connector": "=",
       "conditions": "m>0,\\quad g>0,\\quad \\text{рівновага}"
     }
+  },
+  {
+    "id": "p-meas-4",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Кілометр у метрах",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\mathrm{км} = 10^3\\,\\mathrm{м}",
+    "lhs": "1\\,\\mathrm{км}",
+    "rhsTokens": [
+      "10^3\\,\\mathrm{м}"
+    ],
+    "wrongLatex": "1\\,\\mathrm{км} = 10^{-3}\\,\\mathrm{м}",
+    "errorHint": "Префікс кіло означає множник 10³: 1 км = 1000 м.",
+    "detectiveClue": "Кілометр у метрах",
+    "alchemistIngredients": [
+      "10^3\\,\\mathrm{м}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\mathrm{км}",
+        "name": "Кілометр у метрах",
+        "unit": "СІ"
+      }
+    ],
+    "intuition": "Префікс кіло означає множник 10³: 1 км = 1000 м.",
+    "sources": [
+      "nmt-physics-sheet-2026",
+      "mon-physics-7-9"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-5",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Міліметр у метрах",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\mathrm{мм} = 10^{-3}\\,\\mathrm{м}",
+    "lhs": "1\\,\\mathrm{мм}",
+    "rhsTokens": [
+      "10^{-3}\\,\\mathrm{м}"
+    ],
+    "wrongLatex": "1\\,\\mathrm{мм} = 10^3\\,\\mathrm{м}",
+    "errorHint": "Префікс мілі означає множник 10⁻³: 1 мм = 0,001 м.",
+    "detectiveClue": "Міліметр у метрах",
+    "alchemistIngredients": [
+      "10^{-3}\\,\\mathrm{м}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\mathrm{мм}",
+        "name": "Міліметр у метрах",
+        "unit": "СІ"
+      }
+    ],
+    "intuition": "Префікс мілі означає множник 10⁻³: 1 мм = 0,001 м.",
+    "sources": [
+      "nmt-physics-sheet-2026",
+      "mon-physics-7-9"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-6",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Квадратний сантиметр у квадратних метрах",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\mathrm{см}^2 = 10^{-4}\\,\\mathrm{м}^2",
+    "lhs": "1\\,\\mathrm{см}^2",
+    "rhsTokens": [
+      "10^{-4}\\,\\mathrm{м}^2"
+    ],
+    "wrongLatex": "1\\,\\mathrm{см}^2 = 10^{-2}\\,\\mathrm{м}^2",
+    "errorHint": "Оскільки 1 см = 10⁻² м, піднесення обох частин до квадрата дає 1 см² = 10⁻⁴ м².",
+    "detectiveClue": "Квадратний сантиметр у квадратних метрах",
+    "alchemistIngredients": [
+      "10^{-4}\\,\\mathrm{м}^2"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\mathrm{см}^2",
+        "name": "Квадратний сантиметр у квадратних метрах",
+        "unit": "СІ"
+      }
+    ],
+    "intuition": "Оскільки 1 см = 10⁻² м, піднесення обох частин до квадрата дає 1 см² = 10⁻⁴ м².",
+    "sources": [
+      "nmt-physics-sheet-2026",
+      "mon-physics-7-9"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "p-meas-7",
+    "subject": "physics",
+    "topicId": "phy-measure",
+    "title": "Мікросекунда в секундах",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "1\\,\\mathrm{мкс} = 10^{-6}\\,\\mathrm{с}",
+    "lhs": "1\\,\\mathrm{мкс}",
+    "rhsTokens": [
+      "10^{-6}\\,\\mathrm{с}"
+    ],
+    "wrongLatex": "1\\,\\mathrm{мкс} = 10^6\\,\\mathrm{с}",
+    "errorHint": "Префікс мікро означає множник 10⁻⁶: 1 мкс = 0,000001 с.",
+    "detectiveClue": "Мікросекунда в секундах",
+    "alchemistIngredients": [
+      "10^{-6}\\,\\mathrm{с}"
+    ],
+    "variables": [
+      {
+        "symbol": "1\\,\\mathrm{мкс}",
+        "name": "Мікросекунда в секундах",
+        "unit": "СІ"
+      }
+    ],
+    "intuition": "Префікс мікро означає множник 10⁻⁶: 1 мкс = 0,000001 с.",
+    "sources": [
+      "nmt-physics-sheet-2026",
+      "mon-physics-7-9"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
   }
 ]

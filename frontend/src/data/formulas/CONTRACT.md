@@ -343,3 +343,7 @@ Signed charge, point-charge energy in a uniform dielectric, an ammeter shunt
 and a voltmeter's series resistance are now separate drills (`p-es-19`–
 `p-es-20`, `p-dc-15`–`p-dc-16`). The dielectric and vacuum energy cards share
 an answer family to guard the vacuum limit.
+
+`p-meas-4`–`p-meas-7` add conversion practice for kilo, milli and micro
+prefixes and for a squared unit. The remaining prefixes are explained in the
+measurement topic but do not each have a dedicated exercise.

@@ -6,8 +6,13 @@
     {
       "page": 1,
       "printedGroup": "SI prefixes",
-      "cardIds": [],
-      "open": "All printed prefixes and multipliers are explained in the measurement topic; dedicated conversion exercises remain open.",
+      "cardIds": [
+        "p-meas-4",
+        "p-meas-5",
+        "p-meas-6",
+        "p-meas-7"
+      ],
+      "open": "The topic explains all printed prefixes; conversion practice covers selected examples, not every prefix.",
       "explanationTopicId": "phy-measure"
     },
     {
