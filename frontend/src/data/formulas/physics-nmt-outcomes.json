@@ -42,9 +42,9 @@
         "p-kin-10"
       ],
       "conceptIds": [
-        "motion-graphs"
-      ],
-      "open": "A numerical instantaneous-velocity exercise is not represented."
+        "motion-graphs",
+        "instantaneous-velocity-example"
+      ]
     },
     {
       "section": "Mechanics",
@@ -385,9 +385,10 @@
       ],
       "conceptIds": [
         "solid-liquid",
-        "crystal-anisotropy"
+        "crystal-anisotropy",
+        "elastic-graph-example"
       ],
-      "open": "Stress–strain graph exercises remain open."
+      "open": "Graph interpretation beyond the worked linear-elastic example remains open."
     },
     {
       "section": "Molecular physics and thermodynamics",
@@ -826,9 +827,10 @@
       ],
       "conceptIds": [
         "nuclear-decay",
-        "isotopes-example"
+        "isotopes-example",
+        "nuclear-q-example"
       ],
-      "open": "Additional worked energy-release problems remain open."
+      "open": "Additional nuclear-reaction and binding-energy exercises remain open."
     },
     {
       "section": "Quantum physics and relativity",
@@ -868,9 +870,10 @@
       "outcome": "Decay curves, energy-level diagrams, tracks, detectors and combined problems",
       "cardIds": [],
       "conceptIds": [
-        "nuclear-decay"
+        "nuclear-decay",
+        "half-life-example"
       ],
-      "open": "Graph, experimental track and combined-problem exercises remain open."
+      "open": "Decay-curve plots, experimental tracks and combined problems remain open."
     }
   ]
 }

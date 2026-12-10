@@ -75,3 +75,11 @@ test('the partial NMT outcome inventory resolves every linked card and explanati
     for (const id of row.conceptIds) assert.ok(concepts.some(concept => concept.id === id), id);
   }
 });
+
+test('worked NMT examples distinguish instantaneous and average motion and nuclear energy', () => {
+  const body = (id: string) => concepts.find(concept => concept.id === id)?.body ?? '';
+  assert.match(body('instantaneous-velocity-example'), /7 м\/с.*середня.*4 м\/с/);
+  assert.match(body('elastic-graph-example'), /200 МПа.*0,001.*2·10¹¹ Па/);
+  assert.match(body('nuclear-q-example'), /0,002·931,5 = 1,863 МеВ/);
+  assert.match(body('half-life-example'), /800\/2³ = 100.*статистичне/);
+});
