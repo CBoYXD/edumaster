@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import katex from 'katex';
 import { ALL_FORMULAS } from '../data/formulas';
-import { TOPIC_MAP } from '../data/topics';
+import { TOPICS, TOPIC_MAP } from '../data/topics';
 import { createRng } from './prng';
 import { buildFormulaTask, type FormulaMode } from './taskGenerator';
 
@@ -22,6 +22,18 @@ test('all catalog cards have valid topic links and renderable LaTeX fields', () 
       ...(card.proportionality ? [card.proportionality.variableLatex] : []),
       ...(card.expressTarget ? [card.expressTarget.targetLatex, card.expressTarget.answerLatex, ...card.expressTarget.distractors] : [])];
     for (const field of fields) render(field, `${card.id}: ${field}`);
+  }
+});
+
+test('topic labels contain the grades of all their cards and no topic is empty', () => {
+  for (const topic of TOPICS) {
+    const match = topic.grades.match(/(\d+)(?:[–-](\d+))?/);
+    assert.ok(match, topic.id);
+    const first = Number(match[1]);
+    const last = Number(match[2] ?? match[1]);
+    const cards = ALL_FORMULAS.filter(card => card.topicId === topic.id);
+    assert.ok(cards.length, topic.id);
+    for (const card of cards) assert.ok(card.grade >= first && card.grade <= last, `${topic.id}: ${card.id} grade ${card.grade}`);
   }
 });
 
