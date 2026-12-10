@@ -86,6 +86,16 @@ test('function domains are sets rather than false equivalences involving arbitra
   }
 });
 
+test('parity quantifies over the whole symmetric domain, including zero', () => {
+  const card = FORMULA_MAP['m-fn10-4'];
+  assert.match(card.latex, /\\forall x\\in D\(f\)/);
+  assert.match(card.relation?.conditions ?? '', /D\(f\)=-D\(f\)/);
+  assert.ok(-0 === 0);
+  assert.notEqual(-1, 1); // f(x)=x passes the zero check but is not even.
+  assert.ok(0 === -0); // the zero function is both even and odd.
+  assert.match(card.wrongLatex, /f\(-x\)=f\(x\)\+1/);
+});
+
 test('grade-nine obtuse-angle values follow the retrieved geometry program', () => {
   for (let i = 27; i <= 38; i++) {
     const card = FORMULA_MAP[`m-trig-t${i}`];

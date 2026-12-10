@@ -641,6 +641,11 @@
       "formulaId": "m-fun-3",
       "step": 4,
       "correction": "The authored false implication now contradicts nonnegative absolute value even at zero."
+    },
+    {
+      "formulaId": "m-fn10-4",
+      "step": 4,
+      "correction": "Parity is a statement for every point of a symmetric domain, not a test at one chosen x; the zero function is not a valid even/odd decoy."
     }
   ],
   "addedCardIds": [

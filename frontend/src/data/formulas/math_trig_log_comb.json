@@ -3034,23 +3034,24 @@
     "id": "m-fn10-4",
     "sources": [
       "mon-std-10-11",
-      "nmt-scope-2026"
+      "nmt-scope-2026",
+      "openstax-even-functions"
     ],
     "subject": "math",
     "topicId": "alg-fn10",
     "title": "Парна функція: f(−x) = f(x)",
     "grade": 10,
     "difficulty": 1.5,
-    "latex": "f \\text{ парна} \\iff f(-x) = f(x)",
+    "latex": "f \\text{ парна} \\iff \\forall x\\in D(f):\\;f(-x)=f(x)",
     "lhs": "f \\text{ парна}",
     "rhsTokens": [
-      "f(-x) = f(x)"
+      "\\forall x\\in D(f):\\;f(-x)=f(x)"
     ],
-    "wrongLatex": "f \\text{ парна} \\iff f(-x) = -f(x)",
-    "errorHint": "Парна функція має f(−x) = f(x); f(−x) = −f(x) означає непарність.",
+    "wrongLatex": "\\forall x\\in D(f):\\;f(-x)=f(x)+1",
+    "errorHint": "Парність вимагає рівності для кожного x із симетричної області визначення; сталий доданок 1 порушує її.",
     "detectiveClue": "Табличне співвідношення: парна функція: f(−x) = f(x).",
     "alchemistIngredients": [
-      "f(-x) = f(x)"
+      "\\forall x\\in D(f):\\;f(-x)=f(x)"
     ],
     "variables": [
       {
@@ -3064,11 +3065,11 @@
         "unit": "безрозм."
       }
     ],
-    "intuition": "Область визначення має бути симетричною відносно нуля (x ∈ D(f) ⇒ −x ∈ D(f)).",
+    "intuition": "Перевіряти потрібно всі x області визначення, симетричної відносно нуля. Функція f(x)=x задовольняє f(−0)=f(0), але не є парною.",
     "relation": {
       "kind": "equivalence",
       "connector": "\\iff",
-      "conditions": "x \\in D(f),\\; -x \\in D(f)"
+      "conditions": "D(f)=-D(f),\\;D(f)\\ne\\varnothing"
     }
   },
   {

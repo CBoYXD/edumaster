@@ -582,6 +582,13 @@
       "url": "https://www.weather.gov/source/zhu/ZHU_Training_Page/definitions/dry_wet_bulb_definition/dry_wet_bulb.html",
       "status": "fetched",
       "checked": "Read 2026-12-10: evaporation cooling, wet/dry measurements and saturation."
+    },
+    {
+      "id": "openstax-even-functions",
+      "title": "OpenStax Calculus, Volume 1: Functions and Graphs",
+      "url": "https://assets.openstax.org/oscms-prodcms/media/documents/Calculus_Volume_1_-_WEB_68M1Z5W.pdf",
+      "status": "fetched",
+      "checked": "Read 2026-12-10, PDF page 34: even and odd functions require the relation for every domain point."
     }
   ]
 }
