@@ -193,3 +193,11 @@ mechanical energy and efficiency in grade 8, topic 1 (PDF p. 25). The six
 inherited cards `p-stat-2` and `p-cons-2`–`p-cons-6` were moved from grade 7
 to grade 8 without changing their IDs. This check does not audit the grades of
 the other inherited cards.
+
+The NMT sheet's current-in-media block now has a dedicated `phy-media` topic:
+`p-med-1`–`p-med-4` cover drift speed, the linear temperature dependence of
+resistance, electrolysis mass and the electrochemical equivalent. The school
+program also requires explanations of carriers, discharges and the p–n
+junction; those non-formula outcomes remain open and are not represented as
+formula drills. The new topic is included by the existing subject preset, which
+is generated from `TOPICS`.
