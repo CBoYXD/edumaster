@@ -1170,6 +1170,72 @@
       "from": 8,
       "to": 9,
       "reason": "MON algebra program grade 9, printed p. 31: properties of inequalities."
+    },
+    {
+      "formulaId": "m-tri-6",
+      "from": 8,
+      "to": 9,
+      "reason": "MON geometry 7–9 program: printed pp. 20, 22–23 for isosceles triangles and tangents; pp. 37–38 for transformations and triangle-area relations."
+    },
+    {
+      "formulaId": "m-tri-7",
+      "from": 8,
+      "to": 9,
+      "reason": "MON geometry 7–9 program: printed pp. 20, 22–23 for isosceles triangles and tangents; pp. 37–38 for transformations and triangle-area relations."
+    },
+    {
+      "formulaId": "m-tri-17",
+      "from": 8,
+      "to": 9,
+      "reason": "MON geometry 7–9 program: printed pp. 20, 22–23 for isosceles triangles and tangents; pp. 37–38 for transformations and triangle-area relations."
+    },
+    {
+      "formulaId": "m-tri-24",
+      "from": 8,
+      "to": 7,
+      "reason": "MON geometry 7–9 program: printed pp. 20, 22–23 for isosceles triangles and tangents; pp. 37–38 for transformations and triangle-area relations."
+    },
+    {
+      "formulaId": "m-tri-25",
+      "from": 8,
+      "to": 7,
+      "reason": "MON geometry 7–9 program: printed pp. 20, 22–23 for isosceles triangles and tangents; pp. 37–38 for transformations and triangle-area relations."
+    },
+    {
+      "formulaId": "m-circ-10",
+      "from": 8,
+      "to": 7,
+      "reason": "MON geometry 7–9 program: printed pp. 20, 22–23 for isosceles triangles and tangents; pp. 37–38 for transformations and triangle-area relations."
+    },
+    {
+      "formulaId": "m-circ-11",
+      "from": 8,
+      "to": 7,
+      "reason": "MON geometry 7–9 program: printed pp. 20, 22–23 for isosceles triangles and tangents; pp. 37–38 for transformations and triangle-area relations."
+    },
+    {
+      "formulaId": "m-tr-1",
+      "from": 8,
+      "to": 9,
+      "reason": "MON geometry 7–9 program: printed pp. 20, 22–23 for isosceles triangles and tangents; pp. 37–38 for transformations and triangle-area relations."
+    },
+    {
+      "formulaId": "m-tr-2",
+      "from": 8,
+      "to": 9,
+      "reason": "MON geometry 7–9 program: printed pp. 20, 22–23 for isosceles triangles and tangents; pp. 37–38 for transformations and triangle-area relations."
+    },
+    {
+      "formulaId": "m-tr-3",
+      "from": 8,
+      "to": 9,
+      "reason": "MON geometry 7–9 program: printed pp. 20, 22–23 for isosceles triangles and tangents; pp. 37–38 for transformations and triangle-area relations."
+    },
+    {
+      "formulaId": "m-tr-4",
+      "from": 8,
+      "to": 9,
+      "reason": "MON geometry 7–9 program: printed pp. 20, 22–23 for isosceles triangles and tangents; pp. 37–38 for transformations and triangle-area relations."
     }
   ],
   "openValidationIssues": [],
@@ -1293,7 +1359,7 @@
       ]
     },
     {
-      "row": "8: isosceles triangle properties",
+      "row": "7: isosceles triangle properties",
       "status": "covered",
       "cardIds": [
         "m-tri-24",
@@ -1324,7 +1390,7 @@
       ]
     },
     {
-      "row": "8: tangent perpendicular to radius; equal tangent lengths",
+      "row": "7: tangent perpendicular to radius; equal tangent lengths",
       "status": "covered",
       "cardIds": [
         "m-circ-10",
@@ -1382,7 +1448,7 @@
       ]
     },
     {
-      "row": "8–9: translation, mirror and central symmetry, rotation, homothety (coordinates)",
+      "row": "9: translation, mirror and central symmetry, rotation, homothety (coordinates)",
       "status": "covered",
       "cardIds": [
         "m-tr-1",

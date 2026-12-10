@@ -76,6 +76,15 @@ test('grade-nine obtuse-angle values follow the retrieved geometry program', () 
   }
 });
 
+test('isosceles, tangent, area and transformation grades follow MON geometry', () => {
+  const grades: Record<string, number> = {
+    'm-tri-24': 7, 'm-tri-25': 7, 'm-circ-10': 7, 'm-circ-11': 7,
+    'm-tri-6': 9, 'm-tri-7': 9, 'm-tri-17': 9,
+    'm-tr-1': 9, 'm-tr-2': 9, 'm-tr-3': 9, 'm-tr-4': 9,
+  };
+  for (const [id, grade] of Object.entries(grades)) assert.equal(FORMULA_MAP[id].grade, grade, id);
+});
+
 test('acute and axis angle cards use the grade and degree notation taught by the geometry program', () => {
   const acute = [1, 2, 3, 4, 6, 9, 10, 13, 14, 15, 16, 17];
   const axes = [5, 7, 8, 11, 12, 18, 19, 22, 25];
