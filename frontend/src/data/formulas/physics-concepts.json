@@ -820,7 +820,8 @@
       "nmt-physics-syllabus",
       "openstax-thin-lens",
       "openstax-lens-rays"
-    ]
+    ],
+    "diagram": "lens-ray-example"
   },
   {
     "id": "diode-graph-example",

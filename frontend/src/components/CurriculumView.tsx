@@ -128,6 +128,23 @@ export function GasGraphExample() {
   );
 }
 
+export function LensRayExample() {
+  return (
+    <figure className="my-3">
+      <svg viewBox="0 0 300 150" role="img" aria-label="Збиральна лінза: промені від предмета на відстані 30 сантиметрів перетинаються на відстані 15 сантиметрів" className="h-auto w-full">
+        <line x1="10" y1="75" x2="290" y2="75" stroke="currentColor" />
+        <line x1="150" y1="10" x2="150" y2="140" stroke="currentColor" strokeWidth="2" />
+        <path d="M60 75 V35 M55 42 L60 35 L65 42" fill="none" stroke="currentColor" strokeWidth="2" />
+        <path d="M195 75 V95 M190 88 L195 95 L200 88" fill="none" stroke="currentColor" strokeWidth="2" />
+        <path d="M60 35 H150 L210 115 M60 35 L210 101.67" fill="none" stroke="#047857" strokeWidth="2" />
+        <circle cx="120" cy="75" r="3" fill="currentColor" /><circle cx="180" cy="75" r="3" fill="currentColor" />
+        <text x="113" y="94" fontSize="12">F</text><text x="176" y="66" fontSize="12">F</text>
+      </svg>
+      <figcaption className="text-xs leading-relaxed text-stone-700">Предмет ліворуч на 30 см; F = 10 см. Промені перетинаються на 15 см праворуч: зображення дійсне та перевернуте.</figcaption>
+    </figure>
+  );
+}
+
 export function searchFormulas(
   formulas: FormulaItem[],
   query: string,
@@ -689,6 +706,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                       {'diagram' in concept && concept.diagram === 'lens-signs' && <LensSignDiagram />}
                       {'diagram' in concept && concept.diagram === 'motion-graph' && <MotionGraphExample />}
                       {'diagram' in concept && concept.diagram === 'gas-graph' && <GasGraphExample />}
+                      {'diagram' in concept && concept.diagram === 'lens-ray-example' && <LensRayExample />}
                       <FormulaSources formula={concept} />
                     </article>
                   ))}
