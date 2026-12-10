@@ -201,11 +201,17 @@ test('average induction, normal incidence and DC limits are distinguished', () =
 
 test('reviewed false statements remain false at zero and the 45-degree boundary', () => {
   const units: Record<string, string> = {
-    'p-kin-3': 'м', 'p-cons-2': 'Дж', 'p-mag-1': 'Н', 'p-mag-2': 'Н', 'p-mag-3': 'Вб',
+    'p-kin-2': '\\text{м/с}^2', 'p-kin-3': '\\text{м}', 'p-kin-4': '\\text{м}',
+    'p-kin-5': '\\text{м}', 'p-kin-12': '\\text{м/с}', 'p-kin-13': '\\text{м}',
+    'p-kin-17': '\\text{м/с}^2', 'p-kin-18': '\\text{м/с}^2',
+    'p-cons-2': '\\text{Дж}', 'p-cons-8': '\\text{Дж}', 'p-osc-7': '\\text{м/с}^2',
+    'p-mag-1': '\\text{Н}', 'p-mag-2': '\\text{Н}', 'p-mag-3': '\\text{Вб}',
+    'p-ext-2': '\\text{Н}', 'p-th-4': '\\text{Дж}', 'p-dc-7': '\\text{В}',
+    'p-th-11': '\\text{Дж}', 'p-th-12': '\\text{Дж}',
   };
   for (const [id, unit] of Object.entries(units)) {
     const card = FORMULA_MAP[id];
-    assert.equal(card.wrongLatex, `${card.latex}+1\\,\\text{${unit}}`, id);
+    assert.equal(card.wrongLatex, `${card.latex}+1\\,${unit}`, id);
     assert.doesNotThrow(() => katex.renderToString(card.wrongLatex, { throwOnError: true }), id);
     const task = buildFormulaTask('find_error', card, ALL_FORMULAS, createRng(42), 0);
     assert.equal(task.options?.find(option => option.id === 'err')?.label, card.wrongLatex);
