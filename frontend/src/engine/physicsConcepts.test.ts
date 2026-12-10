@@ -83,3 +83,10 @@ test('worked NMT examples distinguish instantaneous and average motion and nucle
   assert.match(body('nuclear-q-example'), /0,002·931,5 = 1,863 МеВ/);
   assert.match(body('half-life-example'), /800\/2³ = 100.*статистичне/);
 });
+
+test('measurement and magnetic-direction examples retain the sign and aliasing caveats', () => {
+  const body = (id: string) => concepts.find(concept => concept.id === id)?.body ?? '';
+  assert.match(body('pressure-device-example'), /нижчий.*980 Па.*вищий.*менший/);
+  assert.match(body('stroboscope-example'), /цілому числу обертів.*перевіряють/);
+  assert.match(body('magnetic-direction-example'), /праворуч.*вгору.*⊙.*негативного.*⊗.*паралельна.*нулю/);
+});

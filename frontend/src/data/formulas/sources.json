@@ -505,6 +505,34 @@
       "url": "https://amsi.org.au/teacher_modules/Circle_Geometry.html",
       "status": "fetched",
       "checked": "Primary mathematical relation checked 2026-12-10; this source does not verify Ukrainian grade placement."
+    },
+    {
+      "id": "openstax-pressure-measurement",
+      "title": "OpenStax University Physics, Volume 1: Measuring Pressure",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/14-2-measuring-pressure",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: open manometer and barometer, including positive and negative gauge pressure."
+    },
+    {
+      "id": "iop-stroboscope",
+      "title": "Institute of Physics: Stroboscope introduction",
+      "url": "https://spark.iop.org/stroboscope-introduction",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: stroboscopic illumination and apparently stationary periodic motion."
+    },
+    {
+      "id": "openstax-magnetic-directions",
+      "title": "OpenStax Physics: Magnetic Fields, Field Lines, and Force",
+      "url": "https://openstax.org/books/physics/pages/20-1-magnetic-fields-field-lines-and-force",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: right-hand direction of magnetic force and current-induced field."
+    },
+    {
+      "id": "openstax-stress-strain",
+      "title": "OpenStax College Physics: Elasticity, Stress, and Strain",
+      "url": "https://openstax.org/books/college-physics-ap-courses/pages/5-3-elasticity-stress-and-strain",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: stress–strain slope and limit of proportionality."
     }
   ]
 }

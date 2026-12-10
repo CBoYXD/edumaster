@@ -216,9 +216,11 @@
       ],
       "conceptIds": [
         "measure-instruments",
-        "simple-machines"
+        "simple-machines",
+        "pressure-device-example",
+        "stroboscope-example"
       ],
-      "open": "Several named devices and experimental data interpretation still need explanations or exercises."
+      "open": "Pump, lock, communicating-vessel and additional experimental-data exercises remain open."
     },
     {
       "section": "Mechanics",
@@ -550,9 +552,10 @@
         "p-mag-8"
       ],
       "conceptIds": [
-        "magnetic-induction"
+        "magnetic-induction",
+        "magnetic-direction-example"
       ],
-      "open": "Direction-rule diagrams remain open."
+      "open": "Further conductor and field-direction diagrams remain open."
     },
     {
       "section": "Electrodynamics",
