@@ -16,7 +16,10 @@ import { TOPICS, ALL_TOPIC_IDS } from '../data/topics';
 import { ALL_FORMULAS } from '../data/formulas';
 import type { FormulaItem, SessionType, SrsMap, Subject, WorldMode } from '../types/curriculum';
 import { getTopicMastery } from '../engine/srs';
+import { MasteryMeter } from './MasteryMeter';
+import { FitFormula } from './FitFormula';
 import { MathFormula } from './MathFormula';
+import { Modal } from './Modal';
 
 function pluralFormulas(n: number): string {
   const abs = Math.abs(n) % 100;
@@ -149,58 +152,61 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
       : ALL_FORMULAS.filter((f) => selectedSet.has(f.topicId)).length;
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:py-8">
+    <main className="ui-sheet">
       {/* Header & Search */}
-      <div className="flex flex-col gap-4 border-b border-stone-200 pb-6 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-4 border-b-[3px] border-double border-ink pb-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <span className="text-xs font-mono uppercase tracking-wider text-stone-500">
+          <span className="ui-label !text-accent">
             Повний кодифікатор · 7–11 класи та підготовка до НМТ
           </span>
-          <h1 className="mt-1 font-serif text-3xl font-bold tracking-tight text-stone-900">
+          <h1 className="ui-title mt-1 text-2xl sm:text-3xl lg:text-4xl">
             Навчальна програма та довідник формул
           </h1>
-          <p className="mt-1 text-sm text-stone-600">
+          <p className="mt-1.5 max-w-[70ch] text-sm text-ink-2">
             Оберіть конкретні розділи для точкового тренування, відкрийте картки з поясненнями або
             запустіть загальний мікс з усіх {ALL_FORMULAS.length} формул.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex shrink-0 flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={() => onStartWithTopics(selectedTopicIds, 'training')}
-            className="flex items-center gap-2 rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-sm font-bold text-stone-900 hover:bg-stone-100"
+            className="ui-btn ui-btn-primary"
           >
-            <BookOpen className="h-4 w-4" />
+            <BookOpen className="h-4 w-4" aria-hidden="true" />
             Тренувати ({activeSelectionCount})
           </button>
           <button
             type="button"
             onClick={() => onStartWithTopics(selectedTopicIds, 'timed')}
-            className="flex items-center gap-2 rounded-lg bg-stone-900 px-4 py-2.5 text-sm font-bold text-white hover:bg-stone-800"
+            className="ui-btn ui-btn-secondary"
           >
-            <Play className="h-4 w-4 fill-current" />
+            <Play className="h-4 w-4 fill-current" aria-hidden="true" />
             Забіг на час
           </button>
         </div>
       </div>
 
       {/* Filters + Presets */}
-      <div className="mt-5 space-y-4">
-        <div className="grid gap-3 md:grid-cols-12">
-          <div className="relative md:col-span-5">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+      <div className="mt-4 space-y-3">
+        <div className="grid gap-3 lg:grid-cols-12">
+          <div className="relative lg:col-span-5">
+            <Search
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-2"
+              aria-hidden="true"
+            />
             <input
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Пошук формули, величини чи теми (наприклад: синус, вектор, Ом)..."
+              placeholder="Пошук формули, величини чи теми"
               aria-label="Пошук формули"
-              className="w-full rounded-lg border border-stone-300 bg-white py-2.5 pl-10 pr-4 text-sm text-stone-900 placeholder:text-stone-400 focus:border-stone-800 focus:outline-none"
+              className="ui-input !pl-10"
             />
           </div>
 
-          <div className="flex items-center gap-1 rounded-lg border border-stone-200 bg-white p-1 md:col-span-4">
+          <div role="group" aria-label="Предмет" className="flex gap-1.5 lg:col-span-3">
             {(
               [
                 { id: 'all', label: 'Усі предмети' },
@@ -211,29 +217,23 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
               <button
                 key={item.id}
                 type="button"
+                aria-pressed={subjectFilter === item.id}
                 onClick={() => setSubjectFilter(item.id)}
-                className={`flex-1 rounded-md py-1.5 text-xs font-bold transition-colors ${
-                  subjectFilter === item.id
-                    ? 'bg-stone-900 text-white'
-                    : 'text-stone-600 hover:bg-stone-100'
-                }`}
+                className="ui-choice flex-1 !px-1"
               >
                 {item.label}
               </button>
             ))}
           </div>
 
-          <div className="flex items-center gap-1 rounded-lg border border-stone-200 bg-white p-1 md:col-span-3">
+          <div role="group" aria-label="Клас" className="flex gap-1.5 lg:col-span-4">
             {(['all', 7, 8, 9, 10, 11] as const).map((g) => (
               <button
                 key={String(g)}
                 type="button"
+                aria-pressed={gradeFilter === g}
                 onClick={() => setGradeFilter(g)}
-                className={`flex-1 rounded-md py-1.5 text-xs font-bold transition-colors ${
-                  gradeFilter === g
-                    ? 'bg-amber-500 text-stone-950'
-                    : 'text-stone-600 hover:bg-stone-100'
-                }`}
+                className="ui-choice flex-1 whitespace-nowrap !px-0.5"
               >
                 {g === 'all' ? 'Усі' : `${g} кл`}
               </button>
@@ -242,9 +242,9 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
         </div>
 
         {/* Quick Topic Presets */}
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="flex items-center gap-1 text-xs font-semibold text-stone-500">
-            <Layers className="h-3.5 w-3.5" />
+        <div role="group" aria-label="Швидкі набори" className="flex flex-wrap items-center gap-2">
+          <span className="ui-label flex items-center gap-1">
+            <Layers className="h-3.5 w-3.5" aria-hidden="true" />
             Швидкі набори:
           </span>
           {PRESETS.map((preset) => {
@@ -257,12 +257,9 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
               <button
                 key={preset.label}
                 type="button"
+                aria-pressed={isExact}
                 onClick={() => onChangeSelectedTopics(preset.topicIds)}
-                className={`rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors ${
-                  isExact
-                    ? 'border-stone-900 bg-stone-900 text-white'
-                    : 'border-stone-300 bg-white text-stone-700 hover:border-stone-500'
-                }`}
+                className="ui-choice"
               >
                 {preset.label}
               </button>
@@ -273,21 +270,17 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
 
       {/* Instant Search Results View */}
       {searchResults !== null ? (
-        <section className="mt-6">
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-sm font-bold text-stone-700">
+        <section className="mt-5">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-x-4">
+            <h2 className="ui-heading text-xl" role="status">
               Знайдено формул: {searchResults.length}
             </h2>
-            <button
-              type="button"
-              onClick={() => setSearch('')}
-              className="text-xs font-semibold text-stone-500 hover:text-stone-900"
-            >
+            <button type="button" onClick={() => setSearch('')} className="ui-link">
               Очистити пошук
             </button>
           </div>
           {searchResults.length === 0 ? (
-            <div className="rounded-xl border border-stone-200 bg-white p-8 text-center text-sm text-stone-500">
+            <div className="ui-notice p-8 text-center text-sm">
               За запитом «{search}» формул не знайдено. Спробуйте інше ключове слово.
             </div>
           ) : (
@@ -295,29 +288,24 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
               {searchResults.map((f) => {
                 const mastery = srs[f.id]?.mastery ?? 0;
                 return (
-                  <div
-                    key={f.id}
-                    className="rounded-xl border border-stone-200 bg-white p-4 shadow-xs"
-                  >
+                  <div key={f.id} className="ui-card min-w-0 p-4">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <span className="text-[11px] font-mono uppercase text-stone-500">
+                        <span className="ui-label">
                           {f.topicTitle} · {f.grade} кл.
                         </span>
-                        <h3 className="text-base font-bold text-stone-900">{f.title}</h3>
+                        <h3 className="text-base font-bold">{f.title}</h3>
                       </div>
-                      <span className="font-mono text-xs font-semibold text-stone-500">
-                        {mastery}%
-                      </span>
+                      <span className="font-mono text-xs font-bold">{mastery}%</span>
                     </div>
-                    <div className="my-3 overflow-x-auto rounded-lg bg-stone-50 px-3 py-3 text-center text-lg text-stone-900">
-                      <MathFormula latex={f.latex} displayMode />
+                    <div className="ui-formula ui-formula-wrap my-3 px-3 py-3 text-center text-lg">
+                      <FitFormula latex={f.latex} displayMode />
                     </div>
-                    <p className="text-xs leading-relaxed text-stone-600">{f.intuition}</p>
-                    <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 border-t border-stone-100 pt-2 text-[11px] text-stone-500">
+                    <p className="text-[13px] leading-relaxed text-ink-2">{f.intuition}</p>
+                    <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 border-t border-hair pt-2 text-xs text-ink-2">
                       {f.variables.map((v, idx) => (
                         <span key={idx} className="inline-flex items-baseline gap-1">
-                          <span className="font-semibold text-stone-900">
+                          <span className="font-semibold text-ink">
                             <MathFormula latex={v.symbol} />
                           </span>
                           <span>
@@ -335,20 +323,13 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
         </section>
       ) : (
         /* Structured Branches & 29 Topics Map */
-        <div className="mt-6 space-y-8">
+        <div className="mt-5 space-y-7">
           {branches.map((group) => (
             <section key={group.branch}>
-              <div className="mb-3 flex items-center justify-between border-b border-stone-200/80 pb-2">
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className={`h-2.5 w-2.5 rounded-sm ${
-                      group.subject === 'math' ? 'bg-indigo-600' : 'bg-emerald-600'
-                    }`}
-                  />
-                  <h2 className="font-serif text-xl font-bold text-stone-900">{group.branch}</h2>
-                </div>
-                <span className="text-xs font-mono text-stone-500">
-                  {group.topics.length}{' '}
+              <div className="mb-3 flex flex-wrap items-end justify-between gap-x-3 border-b-2 border-ink pb-1.5">
+                <h2 className="ui-heading text-xl">{group.branch}</h2>
+                <span className="ui-label">
+                  {group.subject === 'math' ? 'Математика' : 'Фізика'} · {group.topics.length}{' '}
                   {group.topics.length === 1
                     ? 'розділ'
                     : group.topics.length < 5
@@ -366,56 +347,48 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                   return (
                     <div
                       key={topic.id}
-                      className={`flex flex-col justify-between rounded-xl border bg-white p-4 transition-all ${
-                        isChecked
-                          ? 'border-stone-900 ring-1 ring-stone-900'
-                          : 'border-stone-200 hover:border-stone-400'
+                      className={`ui-card flex min-w-0 flex-col justify-between p-3.5 ${
+                        isChecked ? '!border-[3px] !border-accent' : ''
                       }`}
                     >
                       <div>
-                        <div className="flex items-start justify-between gap-2">
-                          <button
-                            type="button"
-                            onClick={() => toggleTopic(topic.id)}
-                            aria-pressed={isChecked}
-                            aria-label={`Обрати тему ${topic.title}`}
-                            className="flex items-start gap-2.5 text-left"
-                          >
-                            {isChecked ? (
-                              <CheckSquare className="mt-0.5 h-4 w-4 shrink-0 text-stone-900" />
-                            ) : (
-                              <Square className="mt-0.5 h-4 w-4 shrink-0 text-stone-400" />
-                            )}
-                            <div>
-                              <h3 className="text-sm font-bold leading-snug text-stone-900">
-                                {topic.title}
-                              </h3>
-                              <span className="mt-0.5 block font-mono text-[11px] text-stone-500">
-                                {topic.grades} · {count} {pluralFormulas(count)}
-                              </span>
-                            </div>
-                          </button>
-                          <span className="font-mono text-xs font-bold text-stone-700">
-                            {mastery}%
+                        <button
+                          type="button"
+                          onClick={() => toggleTopic(topic.id)}
+                          aria-pressed={isChecked}
+                          aria-label={`Обрати тему ${topic.title}`}
+                          className="flex min-h-11 w-full cursor-pointer items-start gap-2.5 text-left"
+                        >
+                          {isChecked ? (
+                            <CheckSquare
+                              className="mt-0.5 h-5 w-5 shrink-0 text-accent"
+                              aria-hidden="true"
+                            />
+                          ) : (
+                            <Square
+                              className="mt-0.5 h-5 w-5 shrink-0 text-ink-2"
+                              aria-hidden="true"
+                            />
+                          )}
+                          <span>
+                            <span className="block text-[15px] font-extrabold leading-snug">
+                              <span className={isChecked ? 'ui-mark' : ''}>{topic.title}</span>
+                            </span>
+                            <span className="mt-0.5 block font-mono text-xs text-ink-2">
+                              {topic.grades} · {count} {pluralFormulas(count)}
+                            </span>
                           </span>
-                        </div>
+                        </button>
 
-                        <p className="mt-2.5 text-xs leading-relaxed text-stone-600">
+                        <p className="mt-2 text-[13px] leading-relaxed text-ink-2">
                           {topic.description}
                         </p>
                       </div>
 
-                      <div className="mt-4">
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-stone-100">
-                          <div
-                            className={`h-full rounded-full transition-all ${
-                              group.subject === 'math' ? 'bg-indigo-600' : 'bg-emerald-600'
-                            }`}
-                            style={{ width: `${mastery}%` }}
-                          />
-                        </div>
+                      <div className="mt-3">
+                        <MasteryMeter percent={mastery} />
 
-                        <div className="mt-3 flex items-center justify-between gap-2 pt-1">
+                        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                           <button
                             type="button"
                             onClick={() => {
@@ -423,15 +396,15 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                               setFlashcardIndex(null);
                               setFlashcardFlipped(false);
                             }}
-                            className="flex items-center gap-1 text-xs font-bold text-stone-700 hover:text-stone-950"
+                            className="ui-link"
                           >
                             Довідник і картки
-                            <ChevronRight className="h-3.5 w-3.5" />
+                            <ChevronRight className="h-4 w-4" aria-hidden="true" />
                           </button>
                           <button
                             type="button"
                             onClick={() => onStartWithTopics([topic.id], 'training')}
-                            className="rounded-md bg-stone-100 px-2.5 py-1 text-xs font-bold text-stone-900 hover:bg-stone-200"
+                            className="ui-btn ui-btn-secondary"
                           >
                             Тренувати
                           </button>
@@ -448,216 +421,191 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
 
       {/* Topic Formula Sheet & Flashcards Modal */}
       {openTopic && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Довідник: ${openTopic.title}`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/70 p-4 backdrop-blur-xs"
+        <Modal
+          label={`Довідник: ${openTopic.title}`}
+          onClose={() => setOpenTopicId(null)}
+          className="max-w-4xl"
         >
-          <div className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-stone-200 bg-[#F9F7F3] shadow-2xl">
-            <div className="flex items-start justify-between gap-4 border-b border-stone-200 bg-white px-6 py-4">
-              <div>
-                <div className="font-mono text-xs text-stone-500">
-                  {openTopic.branch} · {openTopic.grades} · {openTopicFormulas.length}{' '}
-                  {pluralFormulas(openTopicFormulas.length)}
-                </div>
-                <h2 className="mt-0.5 font-serif text-2xl font-bold text-stone-900">
-                  {openTopic.title}
-                </h2>
+          <div className="flex items-start justify-between gap-3 border-b-2 border-ink px-4 py-3 sm:px-6">
+            <div>
+              <div className="ui-label">
+                {openTopic.branch} · {openTopic.grades} · {openTopicFormulas.length}{' '}
+                {pluralFormulas(openTopicFormulas.length)}
               </div>
+              <h2 className="ui-heading mt-0.5 text-xl sm:text-2xl">{openTopic.title}</h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => setOpenTopicId(null)}
+              aria-label="Закрити довідник"
+              className="ui-icon-btn"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+
+          {/* Sub-bar: Codex vs Flashcards */}
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-sheet-2 px-4 py-2 sm:px-6">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={() => setOpenTopicId(null)}
-                aria-label="Закрити довідник"
-                className="rounded-lg border border-stone-200 p-2 text-stone-600 hover:bg-stone-100"
+                aria-pressed={flashcardIndex === null}
+                onClick={() => setFlashcardIndex(null)}
+                className="ui-choice"
               >
-                <X className="h-5 w-5" />
+                Усі формули ({openTopicFormulas.length})
+              </button>
+              <button
+                type="button"
+                aria-pressed={flashcardIndex !== null}
+                onClick={() => {
+                  setFlashcardIndex(0);
+                  setFlashcardFlipped(false);
+                }}
+                className="ui-choice"
+              >
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                Флешкартки SRS
               </button>
             </div>
+            <button
+              type="button"
+              onClick={() => {
+                const tid = openTopic.id;
+                setOpenTopicId(null);
+                onStartWithTopics([tid], 'training');
+              }}
+              className="ui-btn ui-btn-primary"
+            >
+              Грати по цій темі
+            </button>
+          </div>
 
-            {/* Sub-bar: Codex vs Flashcards */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 bg-stone-50 px-6 py-2.5">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setFlashcardIndex(null)}
-                  className={`rounded-md px-3 py-1.5 text-xs font-bold ${
-                    flashcardIndex === null
-                      ? 'bg-stone-900 text-white'
-                      : 'text-stone-600 hover:bg-stone-200'
-                  }`}
-                >
-                  Усі формули ({openTopicFormulas.length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setFlashcardIndex(0);
-                    setFlashcardFlipped(false);
-                  }}
-                  className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-bold ${
-                    flashcardIndex !== null
-                      ? 'bg-amber-500 text-stone-950'
-                      : 'text-stone-600 hover:bg-stone-200'
-                  }`}
-                >
-                  <Sparkles className="h-3.5 w-3.5" />
-                  Флешкартки SRS
-                </button>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const tid = openTopic.id;
-                    setOpenTopicId(null);
-                    onStartWithTopics([tid], 'training');
-                  }}
-                  className="rounded-lg bg-stone-900 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-stone-800"
-                >
-                  Грати по цій темі
-                </button>
-              </div>
-            </div>
+          <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
+            {flashcardIndex !== null && openTopicFormulas[flashcardIndex] ? (
+              /* Interactive Flashcard Mode */
+              (() => {
+                const card = openTopicFormulas[flashcardIndex];
+                return (
+                  <div className="mx-auto max-w-xl">
+                    <div className="ui-label mb-2 flex flex-wrap items-center justify-between gap-x-3">
+                      <span>
+                        Картка {flashcardIndex + 1} із {openTopicFormulas.length}
+                      </span>
+                      <span>Опанування: {srs[card.id]?.mastery ?? 0}%</span>
+                    </div>
 
-            <div className="flex-1 overflow-y-auto p-6">
-              {flashcardIndex !== null && openTopicFormulas[flashcardIndex] ? (
-                /* Interactive Flashcard Mode */
-                (() => {
-                  const card = openTopicFormulas[flashcardIndex];
-                  return (
-                    <div className="mx-auto max-w-xl">
-                      <div className="mb-3 flex items-center justify-between text-xs font-mono text-stone-500">
-                        <span>
-                          Картка {flashcardIndex + 1} із {openTopicFormulas.length}
-                        </span>
-                        <span>Опанування: {srs[card.id]?.mastery ?? 0}%</span>
-                      </div>
+                    <button
+                      type="button"
+                      onClick={() => setFlashcardFlipped((v) => !v)}
+                      className="ui-panel flex min-h-[220px] w-full cursor-pointer flex-col items-center justify-center p-4 text-center sm:p-8"
+                    >
+                      {!flashcardFlipped ? (
+                        <>
+                          <span className="ui-label">Згадайте формулу</span>
+                          <h3 className="ui-heading mt-3 text-2xl">{card.title}</h3>
+                          <p className="mt-3 text-sm text-ink-2">{card.detectiveClue}</p>
+                          <span className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-bold text-accent">
+                            <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
+                            Натисніть, щоб перевернути картку
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <span className="ui-label normal-case">{card.title}</span>
+                          <div className="ui-formula ui-formula-wrap my-4 w-full px-3 py-3 text-xl sm:text-2xl">
+                            <FitFormula latex={card.latex} displayMode />
+                          </div>
+                          <p className="text-sm leading-relaxed">{card.intuition}</p>
+                          <div className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-ink-2">
+                            {card.variables.map((v, i) => (
+                              <span key={i} className="inline-flex items-baseline gap-1">
+                                <span className="font-semibold text-ink">
+                                  <MathFormula latex={v.symbol} />
+                                </span>
+                                <span>
+                                  — {v.name}
+                                  {v.unit && v.unit !== '—' ? ` (${v.unit})` : ''}
+                                </span>
+                              </span>
+                            ))}
+                          </div>
+                        </>
+                      )}
+                    </button>
 
+                    <div className="mt-4 grid grid-cols-2 gap-3">
                       <button
                         type="button"
-                        onClick={() => setFlashcardFlipped((v) => !v)}
-                        className="flex min-h-[260px] w-full flex-col items-center justify-center rounded-2xl border-2 border-stone-300 bg-white p-8 text-center shadow-sm transition-colors hover:border-stone-500"
+                        onClick={() => {
+                          onFlashcardReview(card.id, false);
+                          setFlashcardFlipped(false);
+                          setFlashcardIndex((flashcardIndex + 1) % openTopicFormulas.length);
+                        }}
+                        className="ui-btn ui-btn-secondary !border-bad"
                       >
-                        {!flashcardFlipped ? (
-                          <>
-                            <span className="font-mono text-xs uppercase tracking-wider text-stone-400">
-                              Згадайте формулу
-                            </span>
-                            <h3 className="mt-3 font-serif text-2xl font-bold text-stone-900">
-                              {card.title}
-                            </h3>
-                            <p className="mt-3 text-sm text-stone-600">{card.detectiveClue}</p>
-                            <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700">
-                              <RotateCw className="h-3.5 w-3.5" />
-                              Натисніть, щоб перевернути картку
-                            </span>
-                          </>
-                        ) : (
-                          <>
-                            <span className="font-mono text-xs uppercase tracking-wider text-emerald-700">
-                              {card.title}
-                            </span>
-                            <div className="my-4 text-2xl text-stone-950">
-                              <MathFormula latex={card.latex} displayMode />
-                            </div>
-                            <p className="text-sm leading-relaxed text-stone-700">
-                              {card.intuition}
-                            </p>
-                            <div className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-stone-500">
-                              {card.variables.map((v, i) => (
-                                <span key={i} className="inline-flex items-baseline gap-1">
-                                  <span className="font-semibold text-stone-900">
-                                    <MathFormula latex={v.symbol} />
-                                  </span>
-                                  <span>
-                                    — {v.name}
-                                    {v.unit && v.unit !== '—' ? ` (${v.unit})` : ''}
-                                  </span>
-                                </span>
-                              ))}
-                            </div>
-                          </>
-                        )}
+                        <RotateCw className="h-4 w-4 shrink-0 text-bad" aria-hidden="true" />
+                        Повторити пізніше
                       </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onFlashcardReview(card.id, true);
+                          setFlashcardFlipped(false);
+                          setFlashcardIndex((flashcardIndex + 1) % openTopicFormulas.length);
+                        }}
+                        className="ui-btn ui-btn-primary"
+                      >
+                        <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        Пам’ятаю формулу
+                      </button>
+                    </div>
+                  </div>
+                );
+              })()
+            ) : (
+              /* Full Reference List */
+              <div className="grid gap-3 md:grid-cols-2">
+                {openTopicFormulas.map((f) => {
+                  const mastery = srs[f.id]?.mastery ?? 0;
+                  return (
+                    <div key={f.id} className="ui-card min-w-0 p-3.5">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <span className="font-mono text-[11px] text-ink-2">
+                            {f.grade} клас · складність ×{f.difficulty.toFixed(1)}
+                          </span>
+                          <h3 className="text-sm font-bold">{f.title}</h3>
+                        </div>
+                        <span className="font-mono text-xs font-bold">{mastery}%</span>
+                      </div>
 
-                      <div className="mt-5 grid grid-cols-2 gap-3">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            onFlashcardReview(card.id, false);
-                            setFlashcardFlipped(false);
-                            setFlashcardIndex((flashcardIndex + 1) % openTopicFormulas.length);
-                          }}
-                          className="rounded-xl border border-red-200 bg-red-50 py-3 text-sm font-bold text-red-800 hover:bg-red-100"
-                        >
-                          Повторити пізніше
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            onFlashcardReview(card.id, true);
-                            setFlashcardFlipped(false);
-                            setFlashcardIndex((flashcardIndex + 1) % openTopicFormulas.length);
-                          }}
-                          className="flex items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 text-sm font-bold text-white hover:bg-emerald-700"
-                        >
-                          <Check className="h-4 w-4" />
-                          Пам’ятаю формулу
-                        </button>
+                      <div className="ui-formula ui-formula-wrap my-3 px-3 py-3 text-center text-base">
+                        <FitFormula latex={f.latex} displayMode />
+                      </div>
+
+                      <p className="text-[13px] leading-relaxed text-ink-2">{f.intuition}</p>
+
+                      <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 border-t border-hair pt-2 text-xs text-ink-2">
+                        {f.variables.map((v, i) => (
+                          <span key={i} className="inline-flex items-baseline gap-1">
+                            <span className="font-semibold text-ink">
+                              <MathFormula latex={v.symbol} />
+                            </span>
+                            <span>
+                              — {v.name}
+                              {v.unit && v.unit !== '—' ? ` [${v.unit}]` : ''}
+                            </span>
+                          </span>
+                        ))}
                       </div>
                     </div>
                   );
-                })()
-              ) : (
-                /* Full Reference List */
-                <div className="grid gap-4 md:grid-cols-2">
-                  {openTopicFormulas.map((f) => {
-                    const mastery = srs[f.id]?.mastery ?? 0;
-                    return (
-                      <div
-                        key={f.id}
-                        className="rounded-xl border border-stone-200 bg-white p-4 shadow-2xs"
-                      >
-                        <div className="flex items-start justify-between gap-2">
-                          <div>
-                            <span className="font-mono text-[11px] text-stone-400">
-                              {f.grade} клас · складність ×{f.difficulty.toFixed(1)}
-                            </span>
-                            <h3 className="text-sm font-bold text-stone-900">{f.title}</h3>
-                          </div>
-                          <span className="font-mono text-xs font-bold text-stone-600">
-                            {mastery}%
-                          </span>
-                        </div>
-
-                        <div className="my-3 overflow-x-auto rounded-lg bg-stone-50 px-3 py-3 text-center text-base text-stone-950">
-                          <MathFormula latex={f.latex} displayMode />
-                        </div>
-
-                        <p className="text-xs leading-relaxed text-stone-600">{f.intuition}</p>
-
-                        <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 border-t border-stone-100 pt-2 text-[11px] text-stone-500">
-                          {f.variables.map((v, i) => (
-                            <span key={i} className="inline-flex items-baseline gap-1">
-                              <span className="font-semibold text-stone-900">
-                                <MathFormula latex={v.symbol} />
-                              </span>
-                              <span>
-                                — {v.name}
-                                {v.unit && v.unit !== '—' ? ` [${v.unit}]` : ''}
-                              </span>
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
+                })}
+              </div>
+            )}
           </div>
-        </div>
+        </Modal>
       )}
     </main>
   );

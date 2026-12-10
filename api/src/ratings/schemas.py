@@ -1,3 +1,6 @@
+from dataclasses import dataclass
+from uuid import UUID
+
 from src.schemas import WireModel
 
 
@@ -24,3 +27,46 @@ class OfflineResult(WireModel):
     correct_count: int
     answered_count: int
     best_streak: int
+
+
+@dataclass(frozen=True)
+class RankedSeat:
+    """One finished seat as the battle server saw it. Scores are server-derived, never client-reported."""
+
+    user_id: UUID
+    callsign: str
+    team_id: str
+    score: int
+
+
+@dataclass(frozen=True)
+class RankedBattle:
+    room_code: str
+    seed: int
+    format: str
+    host_user_id: UUID | None
+    # None for a draw.
+    winner_team_id: str | None
+    winner_team_name: str
+    top_team_score: int
+    seats: tuple[RankedSeat, ...]
+
+
+@dataclass(frozen=True)
+class SettledSeat:
+    user_id: UUID
+    callsign: str
+    team_id: str
+    score: int
+    rating_delta: int  # the change this match actually made, after the rating floor
+    rating_after: int
+
+
+@dataclass(frozen=True)
+class SettledBattle:
+    """Stored outcome. `created` is False when an earlier settlement of this match already committed."""
+
+    created: bool
+    format: str | None
+    winner_team_id: str | None
+    seats: tuple[SettledSeat, ...]

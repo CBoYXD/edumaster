@@ -1,18 +1,10 @@
 import React, { useState } from 'react';
-import {
-  ArrowRight,
-  Clock,
-  Flame,
-  GraduationCap,
-  Layers,
-  ShieldAlert,
-  Sparkles,
-  Users,
-} from 'lucide-react';
+import { ArrowRight, Check, Users } from 'lucide-react';
 import { WORLD_CONFIGS, WORLD_MAP, TOPICS } from '../data/topics';
 import { ALL_FORMULAS, getFormulasByTopics } from '../data/formulas';
 import type { SessionType, SrsMap, WorldMode } from '../types/curriculum';
-import { getOverallMastery } from '../engine/srs';
+import { getOverallMastery, getTopicMastery } from '../engine/srs';
+import { MasteryMeter } from './MasteryMeter';
 
 interface WorldsHubProps {
   selectedWorld: WorldMode;
@@ -26,31 +18,26 @@ interface WorldsHubProps {
   overallMastery: number;
 }
 
-const SESSION_MODES: Array<{
-  id: SessionType;
-  label: string;
-  desc: string;
-  icon: React.ComponentType<{ className?: string }>;
-}> = [
+const SESSION_MODES: Array<{ id: SessionType; label: string; desc: string }> = [
   {
     id: 'timed',
     label: 'Забіг на час',
     desc: '10 завдань із реальною дією режиму після кожної відповіді + фаза Боса',
-    icon: Clock,
   },
   {
     id: 'training',
     label: 'Тренування SRS',
     desc: 'Повторення слабких формул та інтерактивні дії без обмеження часу',
-    icon: GraduationCap,
   },
   {
     id: 'survival',
     label: 'Виживання',
     desc: 'Нескінченний потік формул і міні-ігор до 3 помилок',
-    icon: ShieldAlert,
   },
 ];
+
+// Above this many chosen topics the per-topic table would push the start button off screen.
+const MAX_TABLE_TOPICS = 5;
 
 export const WorldsHub: React.FC<WorldsHubProps> = ({
   selectedWorld,
@@ -70,246 +57,207 @@ export const WorldsHub: React.FC<WorldsHubProps> = ({
   const activeFormulas = getFormulasByTopics(selectedTopicIds);
   const activeStats = getOverallMastery(activeFormulas, srs);
   const dueCount = activeStats.dueCount + (activeFormulas.length - activeStats.studiedCount);
+  const chosenTopics = TOPICS.filter((t) => selectedTopicIds.includes(t.id));
+  const showTopicTable = !isFullCourse && chosenTopics.length <= MAX_TABLE_TOPICS;
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:py-8">
-      {/* Featured Active World Hero Stage */}
-      <section className="relative overflow-hidden rounded-2xl border border-stone-800 bg-stone-950 text-stone-50 shadow-xl">
-        <div className="absolute inset-0">
-          <img
-            src={activeWorld.image}
-            alt={`Режим ${activeWorld.name}`}
-            className="h-full w-full object-cover object-center opacity-70 transition-opacity duration-500"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-stone-950/95 via-stone-950/75 to-stone-950/25" />
-          <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-transparent to-stone-950/20" />
-        </div>
-
-        <div className="relative z-10 grid gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-end lg:p-10">
-          <div className="lg:col-span-7 space-y-5">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider">
-              <span
-                className="inline-block h-2.5 w-2.5 rounded-full"
-                style={{ backgroundColor: activeWorld.accentHex }}
-              />
-              <span className="text-stone-300">Активний режим · {activeWorld.subtitle}</span>
-              <span className="text-stone-500">|</span>
-              <span className="text-stone-300">{ALL_FORMULAS.length} формул у базі</span>
+    <main className="ui-sheet">
+      {/* On phones the two columns dissolve so the start button comes before the long texts. */}
+      <div className="flex flex-col md:grid md:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] md:gap-x-10">
+        <div className="contents md:block md:min-w-0">
+          <div className="flex items-end justify-between gap-3 border-b-[3px] border-double border-ink pb-3">
+            <div className="min-w-0">
+              <p className="ui-label !text-accent">Активний режим · {activeWorld.subtitle}</p>
+              <h1 className="ui-title mt-1 text-4xl sm:text-5xl xl:text-7xl">{activeWorld.name}</h1>
             </div>
+            <img
+              src={activeWorld.image}
+              alt={`Режим ${activeWorld.name}`}
+              className="h-20 w-20 shrink-0 rotate-2 border-2 border-ink object-cover sm:h-24 sm:w-24 xl:h-32 xl:w-40"
+            />
+          </div>
 
-            <h1 className="font-serif text-4xl font-bold tracking-tight text-white sm:text-5xl">
-              {activeWorld.name}
-            </h1>
-
-            <p className="max-w-xl text-base leading-relaxed text-stone-300">
-              {activeWorld.tagline}
+          <div className="order-2 mt-5 md:mt-3">
+            <p className="max-w-[56ch] text-[15px] leading-relaxed">{activeWorld.tagline}</p>
+            <p className="mt-1 text-sm text-ink-2">
+              Додаткова механіка: {activeWorld.mechanicSecondary}
             </p>
+          </div>
 
-            {/* Mechanics strip */}
-            <div className="grid max-w-xl gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-white/10 bg-black/45 px-4 py-3 backdrop-blur-sm">
-                <div className="text-[11px] font-mono uppercase tracking-wider text-stone-400">
-                  Інтерактивна дія
-                </div>
-                <div className="mt-1 text-sm font-semibold text-white">
-                  {activeWorld.mechanicPrimary}
-                </div>
-              </div>
-              <div className="rounded-xl border border-white/10 bg-black/45 px-4 py-3 backdrop-blur-sm">
-                <div className="text-[11px] font-mono uppercase tracking-wider text-stone-400">
-                  Додаткова механіка
-                </div>
-                <div className="mt-1 text-sm font-semibold text-white">
-                  {activeWorld.mechanicSecondary}
-                </div>
-              </div>
-            </div>
+          <section aria-labelledby="hub-scope" className="contents md:block md:mt-5">
+            <h2 id="hub-scope" className="ui-heading mt-3 text-lg md:mt-0">
+              {isFullCourse
+                ? `Загальний мікс курсу: усі ${TOPICS.length} тем (${ALL_FORMULAS.length} формул)`
+                : `Обрано тем: ${selectedTopicIds.length} (${activeFormulas.length} формул)`}
+            </h2>
 
-            {/* Active Scope Banner */}
-            <div className="flex flex-wrap items-center gap-3 pt-1 text-sm">
-              <div className="flex items-center gap-2 rounded-lg border border-white/15 bg-white/10 px-3 py-1.5 text-stone-100">
-                <Layers className="h-4 w-4 text-amber-400" />
-                <span>
-                  {isFullCourse
-                    ? `Загальний мікс курсу: усі ${TOPICS.length} тем (${ALL_FORMULAS.length} формул)`
-                    : `Обрано тем: ${selectedTopicIds.length} (${activeFormulas.length} формул)`}
-                </span>
+            <div className="order-2 md:order-none">
+            {showTopicTable ? (
+              <table className="mt-2 w-full border-2 border-ink bg-sheet text-left text-[13px] leading-tight md:text-sm">
+                <thead className="ui-label border-b-2 border-ink">
+                  <tr>
+                    <th scope="col" className="px-2.5 py-1 md:py-1.5">
+                      Тема
+                    </th>
+                    <th scope="col" className="px-1 py-1 text-right md:py-1.5">
+                      Формул
+                    </th>
+                    <th scope="col" className="px-2.5 py-1 md:py-1.5">
+                      Опановано
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {chosenTopics.map((topic) => (
+                    <tr key={topic.id} className="border-b border-line">
+                      <th scope="row" className="px-2.5 py-1 font-bold md:py-2">
+                        {topic.title}
+                      </th>
+                      <td className="px-1 py-1 text-right font-mono md:py-2">
+                        {getFormulasByTopics([topic.id]).length}
+                      </td>
+                      <td className="px-2.5 py-1 md:py-2">
+                        <MasteryMeter percent={getTopicMastery(topic.id, ALL_FORMULAS, srs)} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+                <tfoot className="border-t-2 border-ink font-extrabold">
+                  <tr>
+                    <th scope="row" colSpan={2} className="px-2.5 py-1 md:py-2">
+                      Разом
+                    </th>
+                    <td className="px-2.5 py-1 md:py-2">
+                      <MasteryMeter percent={activeStats.percent} />
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            ) : (
+              <div className="mt-2 flex items-center gap-3 text-sm font-bold">
+                <span>Опановано</span>
+                <MasteryMeter percent={activeStats.percent} className="flex-1" />
               </div>
+            )}
+
+            <div className="mt-1 flex flex-wrap items-center gap-x-5 md:mt-2">
+              <p className="w-full font-extrabold text-bad">До повторення: {dueCount}</p>
               {!isFullCourse && (
-                <button
-                  type="button"
-                  onClick={onResetToFullCourse}
-                  className="text-xs font-semibold text-amber-300 underline underline-offset-4 hover:text-amber-200"
-                >
+                <button type="button" onClick={onResetToFullCourse} className="ui-link">
                   Скинути на повний курс
                 </button>
               )}
-              <button
-                type="button"
-                onClick={onOpenCurriculum}
-                className="text-xs font-semibold text-stone-300 underline underline-offset-4 hover:text-white"
-              >
+              <button type="button" onClick={onOpenCurriculum} className="ui-link">
                 Налаштувати теми →
               </button>
             </div>
-          </div>
+            </div>
+          </section>
+        </div>
 
-          {/* Right Launch Control Panel */}
-          <div className="lg:col-span-5">
-            <div className="rounded-xl border border-white/15 bg-stone-950/85 p-5 backdrop-blur-md">
-              <div className="mb-3 flex items-center justify-between">
-                <span className="text-xs font-mono uppercase tracking-wider text-stone-400">
-                  Офлайн-сесія (єдиний офлайн-рейтинг)
-                </span>
-                <span className="text-xs font-medium text-amber-300">
-                  До повторення: {dueCount}
-                </span>
-              </div>
-
-              <div className="space-y-2" role="radiogroup" aria-label="Вибір режиму гри">
-                {SESSION_MODES.map(({ id, label, desc, icon: Icon }) => {
-                  const active = sessionType === id;
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      role="radio"
-                      aria-checked={active}
-                      onClick={() => setSessionType(id)}
-                      className={`flex w-full items-start gap-3 rounded-lg border px-3.5 py-2.5 text-left transition-all ${
-                        active
-                          ? 'border-amber-400 bg-amber-400/15 text-white'
-                          : 'border-white/10 bg-white/5 text-stone-300 hover:border-white/25 hover:bg-white/10'
-                      }`}
+        <div className="contents md:block md:min-w-0 md:border-l-2 md:border-dashed md:border-hair md:pl-8">
+          <div className="order-1 mt-3 md:mt-0">
+            <p className="ui-label mb-1.5">Офлайн-сесія (єдиний офлайн-рейтинг)</p>
+            <div
+              role="radiogroup"
+              aria-label="Вибір режиму гри"
+              className="border-t border-line bg-sheet"
+            >
+              {SESSION_MODES.map(({ id, label, desc }) => {
+                const active = sessionType === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => setSessionType(id)}
+                    className="flex w-full cursor-pointer items-start gap-3 border-b border-line px-2 py-1.5 text-left hover:bg-sheet-2 md:py-2"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center border-2 border-ink"
                     >
-                      <Icon
-                        className={`mt-0.5 h-4 w-4 shrink-0 ${
-                          active ? 'text-amber-400' : 'text-stone-400'
-                        }`}
-                      />
-                      <div>
-                        <div className="text-sm font-bold leading-tight">{label}</div>
-                        <div className="mt-0.5 text-xs text-stone-400">{desc}</div>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+                      {active && <Check className="h-5 w-5 text-accent" strokeWidth={4} />}
+                    </span>
+                    <span>
+                      <span className={`text-[15px] font-extrabold ${active ? 'ui-mark' : ''}`}>
+                        {label}
+                      </span>
+                      <span className="block text-xs leading-snug text-ink-2 md:mt-0.5 md:text-[13px]">
+                        {desc}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
 
-              <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-                <button
-                  type="button"
-                  data-start="true"
-                  onClick={() => onStartSession(selectedWorld, sessionType)}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-bold text-stone-950 transition-transform active:scale-[0.99]"
-                  style={{ backgroundColor: activeWorld.accentHex }}
-                >
-                  Грати у «{activeWorld.name}»
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={onOpenTeamLobby}
-                  className="flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/10 px-4 py-3 text-sm font-semibold text-white hover:bg-white/20"
-                >
-                  <Users className="h-4 w-4" />
-                  Командна гра
-                </button>
-              </div>
+            <div className="mt-3 flex flex-col gap-3 md:mt-4">
+              <button
+                type="button"
+                data-start="true"
+                onClick={() => onStartSession(selectedWorld, sessionType)}
+                className="ui-btn ui-btn-primary min-h-14 w-full !text-base"
+              >
+                Грати у «{activeWorld.name}»
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button type="button" onClick={onOpenTeamLobby} className="ui-btn ui-btn-secondary">
+                <Users className="h-4 w-4" aria-hidden="true" />
+                Командна гра
+              </button>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* 6 Interactive Game Modes Grid */}
-      <section className="mt-8">
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <h2 className="font-serif text-2xl font-bold text-stone-900">
+          <section aria-labelledby="hub-modes" className="order-3 mt-7">
+            <h2 id="hub-modes" className="ui-heading text-xl">
               6 інтерактивних режимів гри
             </h2>
-            <p className="text-sm text-stone-600">
+            <p className="mt-1 text-sm text-ink-2">
               У кожному режимі правильна відповідь відкриває реальну дію: знешкодження бомби, злам
               консолі, збір скарбів або будівництво вежі.
             </p>
-          </div>
-          <div className="flex items-center gap-4 text-xs font-semibold text-stone-600">
-            <span className="flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-amber-600" />
-              Опанування курсу: {overallMastery}%
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Flame className="h-3.5 w-3.5 text-orange-600" />
-              29 розділів (7–11 класи)
-            </span>
-          </div>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {WORLD_CONFIGS.map((world) => {
-            const isSelected = world.id === selectedWorld;
-            return (
-              <button
-                key={world.id}
-                type="button"
-                data-testid={`world-card-${world.id}`}
-                onClick={() => onSelectWorld(world.id)}
-                className={`group relative flex flex-col overflow-hidden rounded-xl border text-left transition-all ${
-                  isSelected
-                    ? 'border-stone-900 bg-stone-900 text-white shadow-lg ring-2 ring-stone-900 ring-offset-2 ring-offset-[#F9F7F3]'
-                    : 'border-stone-200 bg-white text-stone-900 hover:border-stone-400 hover:shadow-md'
-                }`}
-              >
-                <div className="relative h-36 w-full overflow-hidden bg-stone-900">
-                  <img
-                    src={world.image}
-                    alt={world.name}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                    <span className="font-serif text-xl font-bold text-white">{world.name}</span>
-                    <span
-                      className="h-2.5 w-2.5 rounded-full"
-                      style={{ backgroundColor: world.accentHex }}
-                    />
-                  </div>
-                </div>
-
-                <div className="flex flex-1 flex-col justify-between p-4">
-                  <div>
-                    <div
-                      className={`text-xs font-mono uppercase tracking-wider ${
-                        isSelected ? 'text-stone-400' : 'text-stone-500'
+            <ul className="mt-2 grid grid-cols-2 gap-1 xl:grid-cols-1">
+              {WORLD_CONFIGS.map((world) => {
+                const isSelected = world.id === selectedWorld;
+                return (
+                  <li key={world.id}>
+                    <button
+                      type="button"
+                      data-testid={`world-card-${world.id}`}
+                      aria-pressed={isSelected}
+                      onClick={() => onSelectWorld(world.id)}
+                      className={`flex h-full min-h-11 w-full cursor-pointer flex-col items-start justify-center gap-x-2 border-b border-line px-1.5 py-1.5 text-left xl:flex-row xl:items-baseline xl:justify-start ${
+                        isSelected ? 'bg-mark text-on-mark' : 'hover:bg-sheet-2'
                       }`}
                     >
-                      {world.subtitle}
-                    </div>
-                    <p
-                      className={`mt-1.5 text-xs leading-relaxed ${
-                        isSelected ? 'text-stone-300' : 'text-stone-600'
-                      }`}
-                    >
-                      {world.mechanicPrimary} · {world.mechanicSecondary}
-                    </p>
-                  </div>
-
-                  <div
-                    className={`mt-3 flex items-center justify-between border-t pt-2.5 text-xs font-bold ${
-                      isSelected
-                        ? 'border-white/10 text-amber-400'
-                        : 'border-stone-100 text-stone-800'
-                    }`}
-                  >
-                    <span>{isSelected ? 'Обрано для старту' : 'Обрати режим'}</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                  </div>
-                </div>
-              </button>
-            );
-          })}
+                      <span className="ui-heading flex items-center gap-1 text-[17px] xl:whitespace-nowrap">
+                        {isSelected && (
+                          <Check className="h-4 w-4 shrink-0" strokeWidth={4} aria-hidden="true" />
+                        )}
+                        {world.name}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="hidden min-w-3 flex-1 border-b-2 border-dotted border-line xl:block"
+                      />
+                      <span className="text-[13px] leading-snug xl:text-right">
+                        {world.mechanicPrimary}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            {!isFullCourse && (
+              <p className="mt-3 font-mono text-xs text-ink-2">
+                {ALL_FORMULAS.length} формул у базі · Опанування курсу: {overallMastery}%
+              </p>
+            )}
+          </section>
         </div>
-      </section>
+      </div>
     </main>
   );
 };

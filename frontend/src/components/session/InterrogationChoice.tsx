@@ -16,12 +16,12 @@ export const InterrogationChoice: React.FC<InterrogationChoiceProps> = ({
   locked,
   onChoose,
 }) => (
-  <div className="mt-6 space-y-5">
-    <blockquote className="rounded-xl border border-[#D6C6AE] bg-white p-5 font-serif text-lg italic leading-relaxed text-stone-900 shadow-2xs">
+  <div className="mt-4 space-y-4">
+    <blockquote className="ui-card p-4 font-serif text-lg italic leading-relaxed">
       {statement}
     </blockquote>
     {formulaLatex && (
-      <div className="rounded-lg border border-[#D6C6AE] bg-white/70 px-4 py-3 text-center text-lg text-stone-800">
+      <div className="ui-formula ui-formula-wrap px-4 py-3 text-center text-lg">
         <MathFormula latex={formulaLatex} />
       </div>
     )}
@@ -30,7 +30,7 @@ export const InterrogationChoice: React.FC<InterrogationChoiceProps> = ({
         type="button"
         disabled={locked}
         onClick={() => onChoose(false)}
-        className="rounded-xl border-2 border-emerald-700 bg-emerald-700 py-3.5 text-base font-bold uppercase tracking-wider text-white hover:bg-emerald-800 disabled:opacity-50"
+        className="ui-btn ui-btn-secondary min-h-14 !text-base uppercase"
       >
         Правда
       </button>
@@ -38,7 +38,7 @@ export const InterrogationChoice: React.FC<InterrogationChoiceProps> = ({
         type="button"
         disabled={locked}
         onClick={() => onChoose(true)}
-        className="rounded-xl border-2 border-red-700 bg-red-700 py-3.5 text-base font-bold uppercase tracking-wider text-white hover:bg-red-800 disabled:opacity-50"
+        className="ui-btn ui-btn-secondary min-h-14 !border-bad !text-base uppercase"
       >
         Брехня!
       </button>

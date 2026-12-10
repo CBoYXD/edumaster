@@ -10,15 +10,13 @@ from src.ratings import repo
 from src.ratings.constants import (
     DRAW_DELTA,
     DRAW_TEAM_ID,
-    DRAW_TEAM_NAME,
     LOSS_DELTA,
     MAX_ANSWERED,
     MAX_SESSION_SCORE,
     MAX_STREAK,
     WIN_DELTA,
 )
-from src.ratings.schemas import OfflineResult, OfflineStats
-from src.team.schemas import TeamPlayerState, TeamRoomState
+from src.ratings.schemas import OfflineResult, OfflineStats, RankedBattle, SettledBattle, SettledSeat
 
 
 def clamp(value: int, low: int, high: int) -> int:
@@ -40,65 +38,111 @@ async def record_offline_session(session: AsyncSession, user: User, result: Offl
     return OfflineStats.model_validate(row, from_attributes=True)
 
 
-def _parse_uid(uid: str | None) -> UUID | None:
-    try:
-        return UUID(uid) if uid else None
-    except ValueError:
-        return None
+async def record_ranked_match(
+    sessionmaker: async_sessionmaker[AsyncSession], battle: RankedBattle
+) -> SettledBattle:
+    """Commits one finished battle: the match row, one participant row and one rating update per seat.
 
-
-async def record_ranked_match(sessionmaker: async_sessionmaker[AsyncSession], state: TeamRoomState) -> None:
-    """Apply a finished ranked room to online ratings, once per (room code, seed), in one transaction."""
-    if not state.ranked_eligible:
-        return
+    Everything happens in one transaction. A settlement of the same room code and seed is a no-op that returns
+    the stored outcome, so retries and near-simultaneous settlements write each participant exactly once.
+    Any failure rolls the whole transaction back: no match row and no rating change.
+    """
+    draw = battle.winner_team_id is None
     async with sessionmaker() as session, session.begin():
-        # Only real accounts are rated; the first player per account counts.
-        players: dict[UUID, TeamPlayerState] = {}
-        for player in state.players:
-            user_id = _parse_uid(player.uid)
-            if user_id is not None:
-                players.setdefault(user_id, player)
-        host_id = _parse_uid(state.host_uid)
-        known: dict[UUID, User] = {}
-        wanted = set(players) | ({host_id} if host_id else set())
-        if wanted:
-            rows = await session.execute(select(User).where(User.id.in_(wanted)))
-            known = {user.id: user for user in rows.scalars()}
-        users = {user_id: user for user_id, user in known.items() if user_id in players}
-
-        draw = state.winner_team_id is None
-        winner_name = DRAW_TEAM_NAME
-        if state.winner_team_id is not None:
-            winner_name = next(
-                (t.name for t in state.teams if t.id == state.winner_team_id), state.winner_team_id
-            )
-        match_id = (
+        inserted = (
             await session.execute(
                 insert(TeamMatch)
                 .values(
-                    room_code=state.room_code,
-                    world=state.world,
-                    seed=state.seed,
-                    host_user_id=host_id if host_id in known else None,
-                    winner_team_id=DRAW_TEAM_ID if draw else state.winner_team_id,
-                    winner_team_name=winner_name,
-                    team_count=len(state.teams),
-                    player_count=len(state.players),
-                    top_team_score=max((t.score for t in state.teams), default=0),
+                    room_code=battle.room_code,
+                    seed=battle.seed,
+                    format=battle.format,
+                    host_user_id=battle.host_user_id,
+                    winner_team_id=DRAW_TEAM_ID if draw else battle.winner_team_id,
+                    winner_team_name=battle.winner_team_name,
+                    team_count=2,
+                    player_count=len(battle.seats),
+                    top_team_score=battle.top_team_score,
                 )
                 .on_conflict_do_nothing(index_elements=[TeamMatch.room_code, TeamMatch.seed])
                 .returning(TeamMatch.id)
             )
         ).scalar_one_or_none()
-        if match_id is None:
-            return  # Already recorded.
+        if inserted is None:
+            return await _load_settled(session, battle.room_code, battle.seed)
 
-        # Fixed order keeps concurrent matches from deadlocking on shared players.
-        for user_id in sorted(users):
-            player = players[user_id]
-            won = not draw and state.winner_team_id == player.team_id
+        seats = sorted(battle.seats, key=lambda seat: seat.user_id)
+        before = await repo.lock_online_rows(session, [(seat.user_id, seat.callsign) for seat in seats])
+        settled: list[SettledSeat] = []
+        for seat in seats:
+            won = not draw and seat.team_id == battle.winner_team_id
             delta = DRAW_DELTA if draw else WIN_DELTA if won else LOSS_DELTA
-            await repo.add_online_match(
-                session, user_id, users[user_id].callsign, delta=delta, score=player.score, won=won
+            after = await repo.add_online_match(
+                session, seat.user_id, seat.callsign, delta=delta, score=seat.score, won=won
             )
-            session.add(TeamMatchParticipant(match_id=match_id, user_id=user_id))
+            # The starting rating is 1000 for accounts without a row; the rating floor is already in `after`.
+            change = after - before[seat.user_id]
+            session.add(
+                TeamMatchParticipant(
+                    match_id=inserted,
+                    user_id=seat.user_id,
+                    team_id=seat.team_id,
+                    callsign=seat.callsign,
+                    score=seat.score,
+                    rating_delta=change,
+                    rating_after=after,
+                )
+            )
+            settled.append(SettledSeat(seat.user_id, seat.callsign, seat.team_id, seat.score, change, after))
+        return SettledBattle(
+            created=True, format=battle.format, winner_team_id=battle.winner_team_id, seats=tuple(settled)
+        )
+
+
+async def _load_settled(session: AsyncSession, room_code: str, seed: int) -> SettledBattle:
+    match = (
+        await session.execute(
+            select(TeamMatch).where(
+                TeamMatch.room_code == room_code,
+                TeamMatch.seed == seed,
+                TeamMatch.format.is_not(None),
+            )
+        )
+    ).scalar_one()
+    rows = await session.execute(
+        select(TeamMatchParticipant)
+        .where(TeamMatchParticipant.match_id == match.id)
+        .order_by(TeamMatchParticipant.user_id)
+    )
+    seats = tuple(
+        SettledSeat(
+            user_id=row.user_id,
+            callsign=row.callsign or '',
+            team_id=row.team_id or '',
+            score=row.score or 0,
+            rating_delta=row.rating_delta or 0,
+            rating_after=row.rating_after or 0,
+        )
+        for row in rows.scalars()
+    )
+    winner = None if match.winner_team_id == DRAW_TEAM_ID else match.winner_team_id
+    return SettledBattle(created=False, format=match.format, winner_team_id=winner, seats=seats)
+
+
+async def load_settled_battle(
+    sessionmaker: async_sessionmaker[AsyncSession], room_code: str, seed: int, user_id: UUID
+) -> SettledBattle | None:
+    """A committed battle the account took part in, or None (also for unknown or foreign matches)."""
+    async with sessionmaker() as session:
+        participated = await session.scalar(
+            select(TeamMatchParticipant.user_id)
+            .join(TeamMatch, TeamMatch.id == TeamMatchParticipant.match_id)
+            .where(
+                TeamMatch.room_code == room_code,
+                TeamMatch.seed == seed,
+                TeamMatch.format.is_not(None),
+                TeamMatchParticipant.user_id == user_id,
+            )
+        )
+        if participated is None:
+            return None
+        return await _load_settled(session, room_code, seed)

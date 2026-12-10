@@ -1,9 +1,11 @@
-import { useEffect } from 'react';
+import { useCallback } from 'react';
 import type { GameTask } from '../../types/curriculum';
+import { useGameHotkeys } from '../useGameHotkeys';
 import { OPTION_HOTKEYS } from './constants';
 import type { AnswerFeedback, SessionPhase } from './types';
 
 interface UseSessionKeyboardParams {
+  paused: boolean;
   finished: boolean;
   phase: SessionPhase;
   feedback: AnswerFeedback | null;
@@ -16,6 +18,7 @@ interface UseSessionKeyboardParams {
 
 /** Esc exits, Enter/Space skips a wrong answer, 1-4 pick an answer option. */
 export function useSessionKeyboard({
+  paused,
   finished,
   phase,
   feedback,
@@ -25,8 +28,9 @@ export function useSessionKeyboard({
   advanceToNext,
   onSelectOption,
 }: UseSessionKeyboardParams): void {
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
+  const onKeyDown = useCallback(
+    (e: KeyboardEvent) => {
+      if (paused) return;
       if (finished || phase !== 'question') return;
       if (e.key === 'Escape') {
         onExit();
@@ -43,8 +47,8 @@ export function useSessionKeyboard({
           onSelectOption(option.id);
         }
       }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [finished, phase, feedback, task, lives, onExit, advanceToNext, onSelectOption]);
+    },
+    [paused, finished, phase, feedback, task, lives, onExit, advanceToNext, onSelectOption],
+  );
+  useGameHotkeys(onKeyDown);
 }

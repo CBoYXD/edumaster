@@ -12,6 +12,7 @@ import type { ModeActionResult } from './modes/types';
 export type { ModeActionResult } from './modes/types';
 
 interface ModeActionPanelProps {
+  paused: boolean;
   world: WorldMode;
   roundIndex: number;
   seed: number;
@@ -22,6 +23,7 @@ interface ModeActionPanelProps {
 }
 
 export const ModeActionPanel: React.FC<ModeActionPanelProps> = ({
+  paused,
   world,
   roundIndex,
   seed,
@@ -51,15 +53,15 @@ export const ModeActionPanel: React.FC<ModeActionPanelProps> = ({
     );
   }
   if (world === 'treasure') {
-    return <TreasureCatchAction roundIndex={roundIndex} seed={seed} onComplete={onComplete} />;
+    return <TreasureCatchAction paused={paused} roundIndex={roundIndex} seed={seed} onComplete={onComplete} />;
   }
   if (world === 'tower') {
     return (
-      <TowerStackAction towerFloors={towerFloors} roundIndex={roundIndex} onComplete={onComplete} />
+      <TowerStackAction paused={paused} towerFloors={towerFloors} roundIndex={roundIndex} onComplete={onComplete} />
     );
   }
   if (world === 'bureau') {
     return <BureauForensicAction roundIndex={roundIndex} seed={seed} onComplete={onComplete} />;
   }
-  return <AlchemistReactorAction roundIndex={roundIndex} seed={seed} onComplete={onComplete} />;
+  return <AlchemistReactorAction paused={paused} roundIndex={roundIndex} seed={seed} onComplete={onComplete} />;
 };
