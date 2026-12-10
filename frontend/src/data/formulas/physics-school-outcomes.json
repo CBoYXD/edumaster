@@ -667,6 +667,20 @@
       "section": "Light phenomena",
       "pdfPages": [
         37,
+        38
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Straight-line light propagation, shadow and penumbra",
+      "cardIds": [],
+      "conceptIds": [
+        "shadow-penumbra"
+      ]
+    },
+    {
+      "grade": 9,
+      "section": "Light phenomena",
+      "pdfPages": [
+        37,
         38,
         39
       ],

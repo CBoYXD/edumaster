@@ -201,3 +201,10 @@ test('optical explanations distinguish eye correction and real images', () => {
   assert.match(instruments, /дійсне зображення на світлочутливому сенсорі/);
   assert.match(instruments, /об’єктив.*проміжне дійсне/);
 });
+
+test('shadow explanation distinguishes an extended source and diffraction limits', () => {
+  const body = concepts.find(c => c.id === 'shadow-penumbra')!.body;
+  assert.match(body, /протяжного джерела/);
+  assert.match(body, /півтіні/);
+  assert.match(body, /дифракційне розмиття/i);
+});

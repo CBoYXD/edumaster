@@ -757,6 +757,13 @@
       "url": "https://openstax.org/books/university-physics-volume-3/pages/2-8-microscopes-and-telescopes",
       "status": "fetched",
       "checked": "Read 2026-12-10: objective and eyepiece image formation."
+    },
+    {
+      "id": "nasa-shadow-eclipse",
+      "title": "NASA Science: Why Do Eclipses Happen?",
+      "url": "https://science.nasa.gov/eclipses/geometry/",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: umbra and penumbra in an extended-source eclipse."
     }
   ]
 }

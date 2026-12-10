@@ -221,7 +221,8 @@
         "optics-rays",
         "lens-ray-construction",
         "eye-vision",
-        "optical-instruments"
+        "optical-instruments",
+        "shadow-penumbra"
       ],
       "open": "Ray diagrams, instruments and experimental activities remain open."
     },
