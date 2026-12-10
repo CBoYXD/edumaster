@@ -475,3 +475,8 @@ now add a nonzero quantity in the correct unit, so they cannot become true at
 zero motion or at 45°. The three sparse-pool displacement alternatives use
 different nonzero offsets. Other pool-generated alternatives and other cards'
 boundary cases still need independent equivalence review.
+
+The retrieved grade-9 algebra program (PDF pp. 35–36) covers classical
+probability, counting rules and statistical characteristics. This supports
+`m-comb-4` and `m-comb-8`; the complementary-event rule `m-comb-5` follows
+from the classical definition. Placement of `m-vec-12` remains unverified.

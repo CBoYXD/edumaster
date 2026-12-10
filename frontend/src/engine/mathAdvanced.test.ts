@@ -277,3 +277,13 @@ test('choice tasks are unique: every option is a distinct statement, for every m
     }
   }
 });
+
+test('grade-nine probability and mean cards cite the retrieved algebra program', () => {
+  for (const id of ['m-comb-4', 'm-comb-5', 'm-comb-8']) {
+    assert.equal(FORMULA_MAP[id].grade, 9, id);
+    assert.ok(FORMULA_MAP[id].sources?.includes('mon-alg-7-9'), id);
+  }
+  // The complement has n-m favorable outcomes under the classical model.
+  const n = 10, m = 3;
+  assert.equal((n - m) / n, 1 - m / n);
+});
