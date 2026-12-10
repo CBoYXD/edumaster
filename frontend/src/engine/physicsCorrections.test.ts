@@ -35,6 +35,37 @@ test('mechanics variables describe the quantities actually used in inherited rel
   }
 });
 
+test('thermal and electrical variable rows follow their inherited formulas and units', () => {
+  const expected: Record<string, string[]> = {
+    'p-mkt-1': ['\\nu', 'm', 'M', 'N', 'N_A'],
+    'p-mkt-2': ['p', 'm_0', 'n', '\\overline{v^2}', '\\overline{E}_{\\text{к}}'],
+    'p-mkt-3': ['\\overline{E}_{\\text{к}}', 'k', 'T', 'p', 'n'],
+    'p-mkt-4': ['p', 'V', '\\nu', 'R', 'T', 'm', 'M'],
+    'p-mkt-5': ['p_1', 'V_1', 'T_1', 'p_2', 'V_2', 'T_2'],
+    'p-mkt-6': ['\\varphi', 'p', 'p_{\\text{н}}', '\\rho', '\\rho_{\\text{н}}'],
+    'p-th-1': ['Q', 'c', 'm', '\\Delta t'],
+    'p-th-2': ['Q_{\\text{пл}}', 'Q_{\\text{пар}}', 'Q_{\\text{зг}}', '\\lambda', 'L', 'q', 'm'],
+    'p-th-3': ['U', '\\nu', 'R', 'T', 'p', 'V'],
+    'p-th-5': ['\\eta', 'Q_1', 'Q_2', '\\eta_{\\max}', 'T_1', 'T_2'],
+    'p-es-1': ['F', 'k', 'q_1', 'q_2', '\\varepsilon', 'r'],
+    'p-es-2': ['E', 'F', 'q'],
+    'p-es-3': ['\\varphi', 'W_{\\text{п}}', 'q', 'A', 'U', '\\varphi_1', '\\varphi_2'],
+    'p-es-4': ['C', 'q', 'U', '\\varepsilon', '\\varepsilon_0', 'S', 'd'],
+    'p-es-5': ['W', 'C', 'U', 'q'],
+    'p-dc-1': ['I', 'q', 't', 'R', '\\rho', 'l', 'S'],
+    'p-dc-3': ['I', '\\mathcal{E}', 'R', 'r'],
+    'p-dc-4': ['R_{\\text{пар}}', 'R_1', 'R_2'],
+    'p-dc-5': ['P', 'U', 'I', 'R', 'Q', 't'],
+  };
+  for (const [id, symbols] of Object.entries(expected)) {
+    const card = FORMULA_MAP[id];
+    assert.deepEqual(card.variables.map(variable => variable.symbol), symbols, id);
+    assert.ok(card.variables.every(variable => variable.name && variable.unit), id);
+  }
+  assert.equal(FORMULA_MAP['p-es-2'].variables[0].unit, 'Н/Кл');
+  assert.equal(FORMULA_MAP['p-th-3'].variables.find(v => v.symbol === 'T')?.unit, 'К');
+});
+
 const corrected = [
   'p-kin-3', 'p-kin-6', 'p-kin-7', 'p-kin-8', 'p-kin-9', 'p-stat-2', 'p-stat-3', 'p-stat-4', 'p-cons-1', 'p-cons-3', 'p-cons-4',
   'p-cons-6', 'p-osc-2', 'p-osc-3', 'p-mkt-1', 'p-mkt-5', 'p-th-4',
