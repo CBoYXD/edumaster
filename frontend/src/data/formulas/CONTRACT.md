@@ -446,6 +446,9 @@ unchanged and the moves are recorded in the ledger. The adopted grade-9 model
 program covers electromagnetic waves and their speed–frequency relationship,
 so `p-emw-6` is now grade 9. A grade-7 oscillation explanation sits with the
 existing grade-7 period cards, making it reachable through the grade filter.
+The adopted grade-8 program also teaches heat-engine efficiency: `p-th-14`
+provides its general cycle formula and a worked example, distinct from the
+grade-10 Carnot upper bound; the overlapping cards share an answer family.
 
 The inherited-card pass distinguishes Coulomb's constant from permittivity,
 states charge and voltage conventions for capacitance, labels average current,

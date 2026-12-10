@@ -340,6 +340,7 @@
   },
   {
     "id": "p-th-5",
+    "answerFamily": "thermo.engine.efficiency",
     "sources": [
       "nmt-physics-sheet-2026"
     ],
@@ -3914,5 +3915,53 @@
       "connector": "=",
       "conditions": "\\ell_0>0,\\;\\alpha\\approx\\mathrm{const},\\;|\\alpha\\Delta T|\\ll1;\\;\\text{однорідне тіло}"
     }
+  },
+  {
+    "id": "p-th-14",
+    "subject": "physics",
+    "topicId": "phy-thermo",
+    "title": "ККД теплового двигуна",
+    "grade": 8,
+    "difficulty": 1.3,
+    "latex": "\\eta = \\frac{Q_1-|Q_2|}{Q_1}",
+    "lhs": "\\eta",
+    "rhsTokens": [
+      "\\frac{Q_1-|Q_2|}{Q_1}"
+    ],
+    "wrongLatex": "\\eta = \\frac{Q_1-|Q_2|}{Q_1}+1",
+    "errorHint": "ККД — частка отриманої теплоти, перетворена на роботу; одиницю до неї не додають.",
+    "detectiveClue": "Частка теплоти нагрівника, перетворена на роботу двигуном за цикл.",
+    "alchemistIngredients": [
+      "Q_1-|Q_2|",
+      "Q_1"
+    ],
+    "variables": [
+      {
+        "symbol": "\\eta",
+        "name": "ККД як частка одиниці",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "Q_1",
+        "name": "Теплота, отримана від нагрівника",
+        "unit": "Дж"
+      },
+      {
+        "symbol": "|Q_2|",
+        "name": "Модуль теплоти, відданої холодильнику",
+        "unit": "Дж"
+      }
+    ],
+    "intuition": "Наприклад, якщо отримано 100 Дж, а холодильнику віддано 60 Дж, робота становить 40 Дж і ККД дорівнює 0,4 або 40%.",
+    "sources": [
+      "mon-physics-7-9",
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "Q_1>0,\\;0\\le|Q_2|\\le Q_1,\\;\\text{цикл теплового двигуна}"
+    },
+    "answerFamily": "thermo.engine.efficiency"
   }
 ]

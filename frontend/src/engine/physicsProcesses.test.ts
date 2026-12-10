@@ -106,6 +106,20 @@ test('grade-nine current-in-media outcomes follow the adopted program', () => {
   }
 });
 
+test('grade-eight heat-engine efficiency is distinct from the Carnot limit', () => {
+  const engine = FORMULA_MAP['p-th-14'];
+  const carnot = FORMULA_MAP['p-th-5'];
+  assert.equal(engine.grade, 8);
+  assert.ok(engine.sources?.includes('mon-physics-7-9'));
+  assert.equal(engine.answerFamily, carnot.answerFamily);
+  assert.match(engine.relation?.conditions ?? '', /Q_1>0/);
+  assert.equal((100 - 60) / 100, 0.4);
+  for (let seed = 0; seed < 50; seed++) {
+    const task = buildFormulaTask('treasure_quiz', engine, ALL_FORMULAS, createRng(seed), 0);
+    assert.ok(!task.options?.some(option => option.label === carnot.latex), `${seed}`);
+  }
+});
+
 test('mechanics placement distinguishes adopted grade-seven and grade-ten outcomes', () => {
   for (const id of ['p-kin-2', 'p-kin-3', 'p-kin-4', 'p-kin-5', 'p-dyn-1', 'p-dyn-8']) {
     assert.equal(FORMULA_MAP[id].grade, 10, id);
