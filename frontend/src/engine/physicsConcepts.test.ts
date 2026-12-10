@@ -79,6 +79,24 @@ test('the partial NMT outcome inventory resolves every linked card and explanati
   }
 });
 
+test('grouped school outcomes resolve to grade-matched cards and explanations', async () => {
+  const { default: inventory } = await import('../data/formulas/physics-school-outcomes.json');
+  const { default: coverage } = await import('../data/formulas/physics-program-coverage.json');
+  const { FORMULA_MAP } = await import('../data/formulas');
+  assert.equal(inventory.status, 'partial');
+  assert.deepEqual([...new Set(inventory.rows.map(row => row.grade))], [7, 8, 9, 10, 11]);
+  for (const row of inventory.rows) {
+    assert.ok(coverage.school.some(group => group.grade === row.grade && group.section === row.section), row.outcome);
+    assert.ok(sources.sources.some(source => source.id === row.source), row.outcome);
+    assert.ok(row.pdfPages.length && row.pdfPages.every(page => page > 0), row.outcome);
+    assert.ok(row.cardIds.length || row.conceptIds.length || row.open, row.outcome);
+    for (const id of row.cardIds) assert.equal(FORMULA_MAP[id]?.grade, row.grade, `${row.outcome}: ${id}`);
+    for (const id of row.conceptIds) {
+      assert.ok(concepts.find(concept => concept.id === id)?.grades.includes(row.grade), `${row.outcome}: ${id}`);
+    }
+  }
+});
+
 test('worked NMT examples distinguish instantaneous and average motion and nuclear energy', () => {
   const body = (id: string) => concepts.find(concept => concept.id === id)?.body ?? '';
   assert.match(body('instantaneous-velocity-example'), /7 м\/с.*середня.*4 м\/с/);

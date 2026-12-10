@@ -457,6 +457,10 @@ The inherited-card pass distinguishes Coulomb's constant from permittivity,
 states charge and voltage conventions for capacitance, labels average current,
 and corrects the full-circuit short-circuit claim to refer to current magnitude.
 These corrections do not complete the inherited-card audit.
+`physics-school-outcomes.json` adds 56 grouped grade-specific outcomes with
+one-based program PDF pages and links to matching cards or explanations. It is
+an inventory rather than a claim that every laboratory skill or program
+outcome has been audited; the parent sections retain their open notes.
 All 78 inherited physics cards now have explicit checks for the symbols in
 their variable rows, including units and signed quantities where applicable.
 The list is checked against the base IDs; variable coverage alone does not

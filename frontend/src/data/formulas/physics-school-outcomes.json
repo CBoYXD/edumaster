@@ -1,0 +1,1127 @@
+{
+  "status": "partial",
+  "note": "Grouped outcomes transcribed from the adopted programs; laboratory and remaining program outcomes are still being audited. Pages are one-based PDF pages.",
+  "rows": [
+    {
+      "grade": 7,
+      "section": "Measurement and SI",
+      "pdfPages": [
+        18,
+        19
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Science, experiments, models and matter",
+      "cardIds": [
+        "p-meas-1"
+      ],
+      "conceptIds": [
+        "scientific-methods",
+        "diffusion-brownian"
+      ]
+    },
+    {
+      "grade": 7,
+      "section": "Measurement and SI",
+      "pdfPages": [
+        18,
+        19
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Physical quantities, instruments, SI prefixes",
+      "cardIds": [
+        "p-meas-1",
+        "p-meas-4",
+        "p-meas-5",
+        "p-meas-6",
+        "p-meas-7",
+        "p-meas-8",
+        "p-meas-9",
+        "p-meas-10",
+        "p-meas-11",
+        "p-meas-12",
+        "p-meas-13",
+        "p-meas-14",
+        "p-meas-15",
+        "p-meas-16",
+        "p-meas-17",
+        "p-meas-18"
+      ],
+      "conceptIds": [
+        "measure-si",
+        "measure-instruments"
+      ]
+    },
+    {
+      "grade": 7,
+      "section": "Measurement and SI",
+      "pdfPages": [
+        18,
+        19
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Plan and perform measurements, interpret results",
+      "cardIds": [],
+      "conceptIds": [
+        "scientific-methods",
+        "measure-instruments"
+      ],
+      "open": "Hands-on measurement and uncertainty exercises remain open."
+    },
+    {
+      "grade": 7,
+      "section": "Motion, path and oscillation basics",
+      "pdfPages": [
+        20,
+        21
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Reference frame, material point, trajectory, path and displacement",
+      "cardIds": [
+        "p-kin-11"
+      ],
+      "conceptIds": [
+        "motion-frame"
+      ]
+    },
+    {
+      "grade": 7,
+      "section": "Motion, path and oscillation basics",
+      "pdfPages": [
+        20,
+        21
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Speed and average speed",
+      "cardIds": [
+        "p-kin-1",
+        "p-kin-10"
+      ],
+      "conceptIds": [
+        "motion-graphs",
+        "motion-reversal-example"
+      ]
+    },
+    {
+      "grade": 7,
+      "section": "Motion, path and oscillation basics",
+      "pdfPages": [
+        20,
+        21
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Uniform circular motion, period and frequency",
+      "cardIds": [
+        "p-kin-14",
+        "p-kin-15",
+        "p-kin-19"
+      ],
+      "conceptIds": [
+        "oscillation-basics-7"
+      ]
+    },
+    {
+      "grade": 7,
+      "section": "Motion, path and oscillation basics",
+      "pdfPages": [
+        20,
+        21
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Read and construct motion graphs",
+      "cardIds": [],
+      "conceptIds": [
+        "motion-graphs",
+        "motion-reversal-example"
+      ],
+      "open": "Interactive graph construction remains open."
+    },
+    {
+      "grade": 7,
+      "section": "Forces, fluids and momentum",
+      "pdfPages": [
+        21,
+        22,
+        23
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Gravity, elasticity and sliding friction",
+      "cardIds": [
+        "p-dyn-2",
+        "p-dyn-3",
+        "p-dyn-4"
+      ],
+      "conceptIds": [
+        "forces"
+      ]
+    },
+    {
+      "grade": 7,
+      "section": "Forces, fluids and momentum",
+      "pdfPages": [
+        21,
+        22,
+        23
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Mass, density and force equilibrium",
+      "cardIds": [
+        "p-stat-1",
+        "p-stat-6"
+      ],
+      "conceptIds": [
+        "forces"
+      ]
+    },
+    {
+      "grade": 7,
+      "section": "Forces, fluids and momentum",
+      "pdfPages": [
+        21,
+        22,
+        23
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Pressure, Pascal law and hydraulic devices",
+      "cardIds": [
+        "p-stat-3",
+        "p-stat-5",
+        "p-stat-8",
+        "p-stat-9"
+      ],
+      "conceptIds": [
+        "communicating-vessels-example",
+        "suction-pump"
+      ]
+    },
+    {
+      "grade": 7,
+      "section": "Forces, fluids and momentum",
+      "pdfPages": [
+        21,
+        22,
+        23
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Archimedes force and floating",
+      "cardIds": [
+        "p-stat-4",
+        "p-stat-10"
+      ],
+      "conceptIds": [
+        "buoyancy"
+      ]
+    },
+    {
+      "grade": 7,
+      "section": "Forces, fluids and momentum",
+      "pdfPages": [
+        21,
+        22,
+        23
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Momentum conservation in one dimension and reactive motion",
+      "cardIds": [
+        "p-cons-11",
+        "p-cons-12"
+      ],
+      "conceptIds": [
+        "reactive-motion"
+      ]
+    },
+    {
+      "grade": 8,
+      "section": "Moments, work and energy",
+      "pdfPages": [
+        25,
+        26
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Moment, equilibrium and simple machines",
+      "cardIds": [
+        "p-stat-2",
+        "p-stat-7",
+        "p-stat-11"
+      ],
+      "conceptIds": [
+        "simple-machines",
+        "pulley-lever-example"
+      ]
+    },
+    {
+      "grade": 8,
+      "section": "Moments, work and energy",
+      "pdfPages": [
+        25,
+        26
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Mechanical work, power and efficiency",
+      "cardIds": [
+        "p-cons-2",
+        "p-cons-3",
+        "p-cons-6"
+      ],
+      "conceptIds": [
+        "simple-machines"
+      ]
+    },
+    {
+      "grade": 8,
+      "section": "Moments, work and energy",
+      "pdfPages": [
+        25,
+        26
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Kinetic and potential energy and conservation",
+      "cardIds": [
+        "p-cons-4",
+        "p-cons-5",
+        "p-cons-7",
+        "p-ext-3"
+      ],
+      "conceptIds": [
+        "energy"
+      ]
+    },
+    {
+      "grade": 8,
+      "section": "Thermal processes",
+      "pdfPages": [
+        26,
+        27,
+        28
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Internal energy, heat transfer and calorimetry",
+      "cardIds": [
+        "p-th-1",
+        "p-th-6"
+      ],
+      "conceptIds": [
+        "heat-transfer",
+        "states-and-phase"
+      ]
+    },
+    {
+      "grade": 8,
+      "section": "Thermal processes",
+      "pdfPages": [
+        26,
+        27,
+        28
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Melting, vaporization and combustion",
+      "cardIds": [
+        "p-th-2",
+        "p-th-7",
+        "p-th-8",
+        "p-th-9"
+      ],
+      "conceptIds": [
+        "states-and-phase"
+      ]
+    },
+    {
+      "grade": 8,
+      "section": "Thermal processes",
+      "pdfPages": [
+        26,
+        27,
+        28
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Heat engine and efficiency",
+      "cardIds": [
+        "p-th-14"
+      ],
+      "conceptIds": [
+        "heat-engine"
+      ]
+    },
+    {
+      "grade": 8,
+      "section": "Thermal processes",
+      "pdfPages": [
+        26,
+        27,
+        28
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Thermal expansion and modern materials",
+      "cardIds": [
+        "p-th-13"
+      ],
+      "conceptIds": [
+        "modern-materials"
+      ]
+    },
+    {
+      "grade": 8,
+      "section": "Electrical phenomena and circuits",
+      "pdfPages": [
+        28,
+        29,
+        30
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Charge conservation, quantization and Coulomb law",
+      "cardIds": [
+        "p-es-1",
+        "p-es-6",
+        "p-es-9",
+        "p-es-19"
+      ],
+      "conceptIds": [
+        "charge-field"
+      ]
+    },
+    {
+      "grade": 8,
+      "section": "Electrical phenomena and circuits",
+      "pdfPages": [
+        28,
+        29,
+        30
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Current, voltage, resistance and Ohm law",
+      "cardIds": [
+        "p-dc-1",
+        "p-dc-2",
+        "p-dc-8"
+      ],
+      "conceptIds": [
+        "circuit-meters",
+        "electrical-safety"
+      ]
+    },
+    {
+      "grade": 8,
+      "section": "Electrical phenomena and circuits",
+      "pdfPages": [
+        28,
+        29,
+        30
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Series and parallel circuits",
+      "cardIds": [
+        "p-dc-4",
+        "p-dc-10",
+        "p-dc-11",
+        "p-dc-12",
+        "p-dc-13",
+        "p-dc-14"
+      ],
+      "conceptIds": [
+        "circuit-meters"
+      ]
+    },
+    {
+      "grade": 8,
+      "section": "Electrical phenomena and circuits",
+      "pdfPages": [
+        28,
+        29,
+        30
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Electric work, power and heating",
+      "cardIds": [
+        "p-dc-5",
+        "p-dc-6"
+      ],
+      "conceptIds": [
+        "electrical-safety"
+      ]
+    },
+    {
+      "grade": 8,
+      "section": "Electrical phenomena and circuits",
+      "pdfPages": [
+        28,
+        29,
+        30
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Read diagrams and perform circuit measurements",
+      "cardIds": [],
+      "conceptIds": [
+        "circuit-meters",
+        "electrical-safety"
+      ],
+      "open": "Hands-on circuit diagrams and measurements remain open."
+    },
+    {
+      "grade": 9,
+      "section": "Current in different media",
+      "pdfPages": [
+        32,
+        33,
+        34
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Carriers in metals, electrolytes, gases, vacuum and semiconductors",
+      "cardIds": [
+        "p-med-2"
+      ],
+      "conceptIds": [
+        "media-carriers",
+        "media-discharge",
+        "semiconductor-devices",
+        "superconductivity"
+      ]
+    },
+    {
+      "grade": 9,
+      "section": "Current in different media",
+      "pdfPages": [
+        32,
+        33,
+        34
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Temperature dependence and electrolysis",
+      "cardIds": [
+        "p-med-2",
+        "p-med-3",
+        "p-med-4"
+      ],
+      "conceptIds": [
+        "diode-graph-example"
+      ]
+    },
+    {
+      "grade": 9,
+      "section": "Magnetism and induction",
+      "pdfPages": [
+        34,
+        35
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Magnetic fields, Ampere force and induction",
+      "cardIds": [
+        "p-mag-1"
+      ],
+      "conceptIds": [
+        "magnetic-induction",
+        "magnetic-materials",
+        "magnetic-direction-example"
+      ]
+    },
+    {
+      "grade": 9,
+      "section": "Mechanical and electromagnetic waves",
+      "pdfPages": [
+        35,
+        36,
+        37
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Oscillations, frequency, wavelength and wave speed",
+      "cardIds": [
+        "p-osc-1",
+        "p-osc-4",
+        "p-emw-6"
+      ],
+      "conceptIds": [
+        "waves"
+      ]
+    },
+    {
+      "grade": 9,
+      "section": "Mechanical and electromagnetic waves",
+      "pdfPages": [
+        35,
+        36,
+        37
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Sound, infrasound, ultrasound and radio",
+      "cardIds": [],
+      "conceptIds": [
+        "sound-properties",
+        "infra-ultrasound",
+        "radio-principles"
+      ]
+    },
+    {
+      "grade": 9,
+      "section": "Mechanical and electromagnetic waves",
+      "pdfPages": [
+        35,
+        36,
+        37
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Electromagnetic spectrum",
+      "cardIds": [],
+      "conceptIds": [
+        "em-waves",
+        "spectrum-bands"
+      ]
+    },
+    {
+      "grade": 9,
+      "section": "Light phenomena",
+      "pdfPages": [
+        37,
+        38,
+        39
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Reflection, refraction, mirrors and refractive index",
+      "cardIds": [
+        "p-opt-1",
+        "p-opt-5",
+        "p-opt-9"
+      ],
+      "conceptIds": [
+        "optics-rays"
+      ]
+    },
+    {
+      "grade": 9,
+      "section": "Light phenomena",
+      "pdfPages": [
+        37,
+        38,
+        39
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Thin lenses, image construction and magnification",
+      "cardIds": [
+        "p-opt-2",
+        "p-opt-3"
+      ],
+      "conceptIds": [
+        "optics-lens-signs",
+        "lens-ray-construction",
+        "lens-calculation-example"
+      ]
+    },
+    {
+      "grade": 9,
+      "section": "Atoms and nuclei",
+      "pdfPages": [
+        40,
+        41,
+        42
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Nuclear structure, isotopes and radioactive decay",
+      "cardIds": [
+        "p-rq-5"
+      ],
+      "conceptIds": [
+        "nuclear-decay",
+        "isotopes-example"
+      ]
+    },
+    {
+      "grade": 9,
+      "section": "Atoms and nuclei",
+      "pdfPages": [
+        40,
+        41,
+        42
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Ionizing radiation, detectors and dose",
+      "cardIds": [
+        "p-rq-13"
+      ],
+      "conceptIds": [
+        "radiation-detectors",
+        "dosimeter"
+      ]
+    },
+    {
+      "grade": 10,
+      "section": "Mechanics and special relativity",
+      "pdfPages": [
+        15,
+        16
+      ],
+      "source": "mon-physics-10-11",
+      "outcome": "Straight motion, acceleration, graphs and relative velocity",
+      "cardIds": [
+        "p-kin-2",
+        "p-kin-3",
+        "p-kin-4",
+        "p-kin-5",
+        "p-kin-12",
+        "p-kin-13",
+        "p-ext-1"
+      ],
+      "conceptIds": [
+        "motion-graphs",
+        "motion-graph-example",
+        "instantaneous-velocity-example",
+        "motion-reversal-example"
+      ]
+    },
+    {
+      "grade": 10,
+      "section": "Mechanics and special relativity",
+      "pdfPages": [
+        15,
+        16
+      ],
+      "source": "mon-physics-10-11",
+      "outcome": "Free fall, projectile and circular motion",
+      "cardIds": [
+        "p-kin-6",
+        "p-kin-7",
+        "p-kin-8",
+        "p-kin-9",
+        "p-kin-16",
+        "p-kin-17",
+        "p-kin-18"
+      ],
+      "conceptIds": [
+        "motion-frame"
+      ]
+    },
+    {
+      "grade": 10,
+      "section": "Mechanics and special relativity",
+      "pdfPages": [
+        15,
+        16
+      ],
+      "source": "mon-physics-10-11",
+      "outcome": "Newton laws, gravity, friction, orbital and escape speeds",
+      "cardIds": [
+        "p-dyn-1",
+        "p-dyn-5",
+        "p-dyn-6",
+        "p-dyn-7",
+        "p-dyn-8",
+        "p-dyn-9",
+        "p-dyn-10",
+        "p-dyn-11",
+        "p-ext-2"
+      ],
+      "conceptIds": [
+        "forces",
+        "drag-lift"
+      ]
+    },
+    {
+      "grade": 10,
+      "section": "Mechanics and special relativity",
+      "pdfPages": [
+        15,
+        16
+      ],
+      "source": "mon-physics-10-11",
+      "outcome": "Equilibrium, work, momentum and collisions",
+      "cardIds": [
+        "p-cons-1",
+        "p-cons-8",
+        "p-cons-9",
+        "p-cons-10",
+        "p-stat-12"
+      ],
+      "conceptIds": [
+        "equilibrium-types",
+        "collision-types",
+        "reactive-motion"
+      ]
+    },
+    {
+      "grade": 10,
+      "section": "Mechanics and special relativity",
+      "pdfPages": [
+        15,
+        16
+      ],
+      "source": "mon-physics-10-11",
+      "outcome": "Mechanical oscillators, pendulums and harmonic motion",
+      "cardIds": [
+        "p-osc-2",
+        "p-osc-3",
+        "p-osc-5",
+        "p-osc-6",
+        "p-osc-7"
+      ],
+      "conceptIds": [
+        "waves"
+      ]
+    },
+    {
+      "grade": 10,
+      "section": "Mechanics and special relativity",
+      "pdfPages": [
+        17
+      ],
+      "source": "mon-physics-10-11",
+      "outcome": "Relativity, time, length, energy and velocity addition",
+      "cardIds": [
+        "p-ext-7",
+        "p-rq-1",
+        "p-rq-7",
+        "p-rq-8",
+        "p-rq-12",
+        "p-rq-15",
+        "p-rq-16"
+      ],
+      "conceptIds": [
+        "relativity"
+      ]
+    },
+    {
+      "grade": 10,
+      "section": "Molecular physics and thermodynamics",
+      "pdfPages": [
+        17,
+        18
+      ],
+      "source": "mon-physics-10-11",
+      "outcome": "Molecular kinetic model, amount, ideal gas and isoprocesses",
+      "cardIds": [
+        "p-mkt-1",
+        "p-mkt-2",
+        "p-mkt-3",
+        "p-mkt-4",
+        "p-mkt-5",
+        "p-mkt-7",
+        "p-mkt-8",
+        "p-mkt-9",
+        "p-mkt-10",
+        "p-mkt-16",
+        "p-mkt-17",
+        "p-mkt-18",
+        "p-mkt-21"
+      ],
+      "conceptIds": [
+        "thermal-models",
+        "gas-graph-example",
+        "gas-isoprocess-examples",
+        "molecular-beam"
+      ]
+    },
+    {
+      "grade": 10,
+      "section": "Molecular physics and thermodynamics",
+      "pdfPages": [
+        17,
+        18
+      ],
+      "source": "mon-physics-10-11",
+      "outcome": "Vapor, humidity, phase equilibrium and dew point",
+      "cardIds": [
+        "p-mkt-6",
+        "p-mkt-11"
+      ],
+      "conceptIds": [
+        "dew-point",
+        "psychrometer",
+        "phase-triple"
+      ]
+    },
+    {
+      "grade": 10,
+      "section": "Molecular physics and thermodynamics",
+      "pdfPages": [
+        17,
+        18
+      ],
+      "source": "mon-physics-10-11",
+      "outcome": "Surface tension, wetting and capillarity",
+      "cardIds": [
+        "p-mkt-12",
+        "p-mkt-13",
+        "p-mkt-20",
+        "p-mkt-22"
+      ],
+      "conceptIds": [
+        "solid-liquid"
+      ]
+    },
+    {
+      "grade": 10,
+      "section": "Molecular physics and thermodynamics",
+      "pdfPages": [
+        17,
+        18
+      ],
+      "source": "mon-physics-10-11",
+      "outcome": "Elasticity, stress and Young modulus",
+      "cardIds": [
+        "p-mkt-14",
+        "p-mkt-15",
+        "p-mkt-19"
+      ],
+      "conceptIds": [
+        "crystal-anisotropy",
+        "elastic-graph-example",
+        "plasticity-graph"
+      ]
+    },
+    {
+      "grade": 10,
+      "section": "Molecular physics and thermodynamics",
+      "pdfPages": [
+        17,
+        18
+      ],
+      "source": "mon-physics-10-11",
+      "outcome": "First law, work, adiabatic and isothermal processes, heat engines",
+      "cardIds": [
+        "p-th-3",
+        "p-th-4",
+        "p-th-5",
+        "p-th-10",
+        "p-th-11",
+        "p-th-12"
+      ],
+      "conceptIds": [
+        "heat-transfer",
+        "heat-engine",
+        "refrigerator"
+      ]
+    },
+    {
+      "grade": 10,
+      "section": "Electric field and capacitance",
+      "pdfPages": [
+        18,
+        19
+      ],
+      "source": "mon-physics-10-11",
+      "outcome": "Field strength, superposition, dipoles and potential",
+      "cardIds": [
+        "p-es-2",
+        "p-es-3",
+        "p-es-7",
+        "p-es-8",
+        "p-es-10",
+        "p-es-15",
+        "p-es-16",
+        "p-es-17",
+        "p-es-18",
+        "p-es-20"
+      ],
+      "conceptIds": [
+        "charge-field",
+        "dipole-polarization"
+      ]
+    },
+    {
+      "grade": 10,
+      "section": "Electric field and capacitance",
+      "pdfPages": [
+        18,
+        19
+      ],
+      "source": "mon-physics-10-11",
+      "outcome": "Capacitance, energy and capacitor connections",
+      "cardIds": [
+        "p-ext-4",
+        "p-es-4",
+        "p-es-5",
+        "p-es-11",
+        "p-es-12",
+        "p-es-13",
+        "p-es-14"
+      ],
+      "conceptIds": [
+        "charge-field"
+      ]
+    },
+    {
+      "grade": 11,
+      "section": "Electrodynamics",
+      "pdfPages": [
+        20
+      ],
+      "source": "mon-physics-10-11",
+      "outcome": "EMF, full-circuit current, terminal voltage, shunts and meters",
+      "cardIds": [
+        "p-dc-3",
+        "p-dc-7",
+        "p-dc-9",
+        "p-dc-15",
+        "p-dc-16"
+      ],
+      "conceptIds": [
+        "circuit-meters"
+      ]
+    },
+    {
+      "grade": 11,
+      "section": "Electrodynamics",
+      "pdfPages": [
+        20
+      ],
+      "source": "mon-physics-10-11",
+      "outcome": "Current in media and superconductivity",
+      "cardIds": [
+        "p-med-1"
+      ],
+      "conceptIds": [
+        "media-carriers",
+        "media-discharge",
+        "semiconductor-devices",
+        "superconductivity"
+      ]
+    },
+    {
+      "grade": 11,
+      "section": "Electrodynamics",
+      "pdfPages": [
+        20
+      ],
+      "source": "mon-physics-10-11",
+      "outcome": "Magnetic force, flux, dipole moment and solenoid",
+      "cardIds": [
+        "p-mag-2",
+        "p-mag-3",
+        "p-mag-8",
+        "p-mag-9",
+        "p-mag-10",
+        "p-mag-11"
+      ],
+      "conceptIds": [
+        "magnetic-direction-example",
+        "magnetic-materials"
+      ]
+    },
+    {
+      "grade": 11,
+      "section": "Electrodynamics",
+      "pdfPages": [
+        20
+      ],
+      "source": "mon-physics-10-11",
+      "outcome": "Induction, self-induction, inductance and field energy",
+      "cardIds": [
+        "p-mag-4",
+        "p-mag-5",
+        "p-mag-6",
+        "p-mag-7"
+      ],
+      "conceptIds": [
+        "magnetic-induction",
+        "eddy-currents"
+      ]
+    },
+    {
+      "grade": 11,
+      "section": "Electromagnetic oscillations, optics and nuclear physics",
+      "pdfPages": [
+        21
+      ],
+      "source": "mon-physics-10-11",
+      "outcome": "LC oscillations, AC power, impedance and transformers",
+      "cardIds": [
+        "p-emw-1",
+        "p-emw-2",
+        "p-emw-3",
+        "p-emw-4",
+        "p-emw-5",
+        "p-emw-7",
+        "p-emw-8",
+        "p-emw-9",
+        "p-emw-10",
+        "p-ext-5"
+      ],
+      "conceptIds": [
+        "radio-principles",
+        "em-waves"
+      ]
+    },
+    {
+      "grade": 11,
+      "section": "Electromagnetic oscillations, optics and nuclear physics",
+      "pdfPages": [
+        21,
+        22
+      ],
+      "source": "mon-physics-10-11",
+      "outcome": "Interference, diffraction, refraction and polarization",
+      "cardIds": [
+        "p-ext-6",
+        "p-opt-4",
+        "p-opt-6",
+        "p-opt-7",
+        "p-opt-8"
+      ],
+      "conceptIds": [
+        "optics-rays",
+        "optics-wave",
+        "lens-ray-construction",
+        "lens-calculation-example",
+        "spectrum-bands"
+      ]
+    },
+    {
+      "grade": 11,
+      "section": "Electromagnetic oscillations, optics and nuclear physics",
+      "pdfPages": [
+        22,
+        23
+      ],
+      "source": "mon-physics-10-11",
+      "outcome": "Photon energy, photoeffect, de Broglie waves and spectra",
+      "cardIds": [
+        "p-ext-8",
+        "p-rq-2",
+        "p-rq-3",
+        "p-rq-4",
+        "p-rq-9",
+        "p-rq-14"
+      ],
+      "conceptIds": [
+        "photoeffect",
+        "wave-particle-duality",
+        "atom-spectra",
+        "spectral-analysis",
+        "laser",
+        "radiation-pressure"
+      ]
+    },
+    {
+      "grade": 11,
+      "section": "Electromagnetic oscillations, optics and nuclear physics",
+      "pdfPages": [
+        22,
+        23
+      ],
+      "source": "mon-physics-10-11",
+      "outcome": "Nuclear binding, decay, detectors and energy",
+      "cardIds": [
+        "p-rq-6",
+        "p-rq-10",
+        "p-rq-11"
+      ],
+      "conceptIds": [
+        "nuclear-decay",
+        "nuclear-energy",
+        "nuclear-q-example",
+        "half-life-example",
+        "radiation-detectors",
+        "dosimeter"
+      ]
+    },
+    {
+      "grade": 11,
+      "section": "Electromagnetic oscillations, optics and nuclear physics",
+      "pdfPages": [
+        22,
+        23
+      ],
+      "source": "mon-physics-10-11",
+      "outcome": "Elementary particles and fundamental interactions",
+      "cardIds": [],
+      "conceptIds": [
+        "elementary-interactions"
+      ]
+    }
+  ]
+}
