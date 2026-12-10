@@ -533,6 +533,13 @@
       "url": "https://openstax.org/books/college-physics-ap-courses/pages/5-3-elasticity-stress-and-strain",
       "status": "fetched",
       "checked": "Read 2026-12-10: stress–strain slope and limit of proportionality."
+    },
+    {
+      "id": "openstax-trig-difference",
+      "title": "OpenStax Algebra and Trigonometry 2e: Sum and Difference Identities",
+      "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/9-2-sum-and-difference-identities",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: sine difference identity and tangent as sine over cosine imply the cited tangent-difference relation where both cosines are nonzero."
     }
   ]
 }

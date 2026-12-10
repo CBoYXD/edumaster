@@ -41,6 +41,19 @@ test('every math card cites at least one resolvable source', () => {
   }
 });
 
+test('every catalog card cites an accessible source, with derived relations marked separately', () => {
+  for (const card of ALL_FORMULAS) {
+    assert.ok(card.sources?.some(id => {
+      const source = sources.sources.find(item => item.id === id);
+      return source?.status === 'fetched' || source?.status === 'partial';
+    }), card.id);
+  }
+  assert.match(FORMULA_MAP['m-comb-13'].relation?.conditions ?? '', /\\mathbb\{Z\}.*\\mathbb\{Z\}/);
+  for (const id of ['m-comb-13', 'm-ext-12']) {
+    assert.equal(FORMULA_MAP[id].wrongLatex, `${FORMULA_MAP[id].latex}+1`, id);
+  }
+});
+
 test('selected algebra grades follow the retrieved MON program', () => {
   // Printed pages 24, 26, 28 and 31 respectively.
   for (const [id, grade] of Object.entries({

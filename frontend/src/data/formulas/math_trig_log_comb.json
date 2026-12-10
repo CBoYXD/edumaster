@@ -2437,7 +2437,8 @@
   {
     "id": "m-ext-12",
     "sources": [
-      "derived"
+      "derived",
+      "openstax-trig-difference"
     ],
     "subject": "math",
     "topicId": "alg-trig-adv",
@@ -2449,8 +2450,8 @@
     "rhsTokens": [
       "\\frac{\\sin(\\alpha - \\beta)}{\\cos\\alpha \\cos\\beta}"
     ],
-    "wrongLatex": "\\tan\\alpha - \\tan\\beta = \\frac{\\cos(\\alpha - \\beta)}{\\cos\\alpha \\cos\\beta}",
-    "errorHint": "У чисельнику стоїть sin(α − β), а не cos: зведіть до спільного знаменника.",
+    "wrongLatex": "\\tan\\alpha - \\tan\\beta = \\frac{\\sin(\\alpha - \\beta)}{\\cos\\alpha \\cos\\beta}+1",
+    "errorHint": "Зведіть тангенси до спільного знаменника: у чисельнику sin(α − β); зайва одиниця порушує рівність.",
     "detectiveClue": "Табличне співвідношення: різниця тангенсів у вигляді дробу.",
     "alchemistIngredients": [
       "\\frac{\\sin(\\alpha - \\beta)}{\\cos\\alpha \\cos\\beta}"
@@ -2918,7 +2919,8 @@
   {
     "id": "m-comb-13",
     "sources": [
-      "derived"
+      "derived",
+      "openstax-binomial"
     ],
     "subject": "math",
     "topicId": "alg-comb",
@@ -2930,8 +2932,8 @@
     "rhsTokens": [
       "C_n^{n-k}"
     ],
-    "wrongLatex": "C_n^k = C_n^{k+1}",
-    "errorHint": "Вибрати k елементів — те саме, що вибрати n − k елементів, які залишаються\\; C_n^k = C_n^{n−k}.",
+    "wrongLatex": "C_n^k = C_n^{n-k}+1",
+    "errorHint": "Вибрати k елементів — те саме, що вибрати n − k елементів, які залишаються; зайва одиниця порушує рівність.",
     "detectiveClue": "Табличне співвідношення: симетрія біноміальних коефіцієнтів.",
     "alchemistIngredients": [
       "C_n^{n-k}"
@@ -2952,7 +2954,7 @@
     "relation": {
       "kind": "equality",
       "connector": "=",
-      "conditions": "0 \\le k \\le n"
+      "conditions": "n \\in \\mathbb{Z}_{\\ge0},\\; k \\in \\mathbb{Z},\\; 0 \\le k \\le n"
     }
   },
   {
