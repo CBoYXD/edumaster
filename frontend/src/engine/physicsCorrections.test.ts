@@ -66,6 +66,39 @@ test('thermal and electrical variable rows follow their inherited formulas and u
   assert.equal(FORMULA_MAP['p-th-3'].variables.find(v => v.symbol === 'T')?.unit, 'К');
 });
 
+test('magnetism, optics and quantum variable rows match the relations and their conventions', () => {
+  const expected: Record<string, string[]> = {
+    'p-mag-1': ['F_{\\text{А}}', 'B', 'I', 'l', '\\alpha'],
+    'p-mag-2': ['F_{\\text{Л}}', 'q', 'v', 'B', '\\alpha'],
+    'p-mag-3': ['\\Phi', 'B', 'S', '\\alpha'],
+    'p-mag-4': ['\\overline{\\mathcal{E}}_i', '\\Delta\\Phi', '\\Delta t'],
+    'p-mag-5': ['\\overline{\\mathcal{E}}_{\\text{сі}}', 'L', '\\Delta I', '\\Delta t', 'W_{\\text{м}}', 'I'],
+    'p-emw-1': ['T', 'L', 'C'],
+    'p-emw-2': ['I_{\\text{д}}', 'I_{\\max}', 'U_{\\text{д}}', 'U_{\\max}'],
+    'p-emw-3': ['k', 'U_1', 'U_2', 'N_1', 'N_2', 'I_1', 'I_2'],
+    'p-opt-1': ['\\alpha', '\\gamma', 'n_1', 'n_2', 'v_1', 'v_2'],
+    'p-opt-3': ['\\Gamma', 'H', 'h', 'f', 'd'],
+    'p-opt-4': ['d', '\\varphi', 'k', '\\lambda'],
+    'p-rq-1': ['E_0', 'm', 'c'], 'p-rq-2': ['E', 'h', '\\nu', 'c', '\\lambda', 'p'],
+    'p-rq-3': ['h', '\\nu', 'A_{\\text{вих}}', 'E_{\\text{к max}}', 'U_{\\text{з}}'],
+    'p-rq-4': ['h', '\\nu', 'E_n', 'E_k'], 'p-rq-5': ['N', 'N_0', 't', 'T'],
+    'p-rq-6': ['\\Delta m', 'Z', 'A', 'm_p', 'm_n', 'M_{\\text{я}}', 'E_{\\text{зв}}', 'c'],
+    'p-ext-1': ['\\vec v', '\\vec v_1', '\\vec v_2'], 'p-ext-2': ['P', 'm', 'g', 'a_y'],
+    'p-ext-3': ['E_{\\text{к1}}', 'E_{\\text{п1}}', 'E_{\\text{к2}}', 'E_{\\text{п2}}'],
+    'p-ext-4': ['C_{\\text{пар}}', 'C_{\\text{посл}}', 'C_1', 'C_2'],
+    'p-ext-5': ['X_L', 'X_C', '\\omega', 'L', 'C'], 'p-ext-6': ['\\alpha_0', 'n_1', 'n_2'],
+    'p-ext-7': ['p', 'm', 'v', 'c', '\\tau', '\\tau_0'],
+    'p-ext-8': ['\\nu_{\\min}', 'A_{\\text{вих}}', 'h', '\\lambda_{\\max}', 'c'],
+  };
+  for (const [id, symbols] of Object.entries(expected)) {
+    const card = FORMULA_MAP[id];
+    assert.deepEqual(card.variables.map(variable => variable.symbol), symbols, id);
+    assert.ok(card.variables.every(variable => variable.name && variable.unit), id);
+  }
+  assert.equal(FORMULA_MAP['p-mag-3'].variables[0].unit, 'Вб');
+  assert.equal(FORMULA_MAP['p-rq-2'].variables.find(v => v.symbol === 'h')?.unit, 'Дж·с');
+});
+
 const corrected = [
   'p-kin-3', 'p-kin-6', 'p-kin-7', 'p-kin-8', 'p-kin-9', 'p-stat-2', 'p-stat-3', 'p-stat-4', 'p-cons-1', 'p-cons-3', 'p-cons-4',
   'p-cons-6', 'p-osc-2', 'p-osc-3', 'p-mkt-1', 'p-mkt-5', 'p-th-4',
