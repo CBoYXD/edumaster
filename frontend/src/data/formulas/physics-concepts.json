@@ -554,7 +554,8 @@
     "sources": [
       "nmt-physics-syllabus",
       "openstax-motion-graphs"
-    ]
+    ],
+    "diagram": "motion-graph"
   },
   {
     "id": "gas-graph-example",
@@ -567,7 +568,8 @@
     "sources": [
       "nmt-physics-syllabus",
       "openstax-thermo-processes"
-    ]
+    ],
+    "diagram": "gas-graph"
   },
   {
     "id": "lens-ray-construction",

@@ -88,6 +88,46 @@ function LensSignDiagram() {
   );
 }
 
+export function MotionGraphExample() {
+  return (
+    <figure className="my-3">
+      <svg viewBox="0 0 300 180" role="img" aria-label="Графік швидкості: від 2 до 6 метрів за секунду за 2 секунди" className="h-auto w-full">
+        <path d="M45 150 H270 M45 150 V25" fill="none" stroke="currentColor" />
+        <path d="M45 150 L45 115 L250 45 L250 150 Z" fill="#d1fae5" />
+        <path d="M45 115 L250 45" fill="none" stroke="#047857" strokeWidth="3" />
+        <path d="M45 115 H250 M45 45 H250 M250 45 V150" fill="none" stroke="#78716c" strokeDasharray="4 4" />
+        <circle cx="45" cy="115" r="3" fill="#047857" />
+        <circle cx="250" cy="45" r="3" fill="#047857" />
+        <text x="14" y="119" fontSize="12">2</text><text x="14" y="49" fontSize="12">6</text>
+        <text x="42" y="166" fontSize="12">0</text><text x="246" y="166" fontSize="12">2</text>
+        <text x="45" y="16" fontSize="12">v, м/с</text><text x="255" y="176" fontSize="12">t, с</text>
+      </svg>
+      <figcaption className="text-xs leading-relaxed text-stone-700">Площа зафарбованої трапеції — переміщення; нахил прямої — прискорення.</figcaption>
+    </figure>
+  );
+}
+
+export function GasGraphExample() {
+  const points = Array.from({ length: 17 }, (_, i) => {
+    const x = 112.5 + i * 9;
+    return `${x},${150 - 5400 / (x - 45)}`;
+  }).join(' ');
+  return (
+    <figure className="my-3">
+      <svg viewBox="0 0 300 180" role="img" aria-label="Ізотерма ідеального газу: 200 кілопаскалів при 0,5 літра і 100 кілопаскалів при 1 літрі" className="h-auto w-full">
+        <path d="M45 150 H270 M45 150 V25" fill="none" stroke="currentColor" />
+        <polyline points={points} fill="none" stroke="#047857" strokeWidth="3" />
+        <path d="M45 70 H112.5 V150 M45 110 H180 V150" fill="none" stroke="#78716c" strokeDasharray="4 4" />
+        <circle cx="112.5" cy="70" r="3" fill="#047857" /><circle cx="180" cy="110" r="3" fill="#047857" />
+        <text x="9" y="74" fontSize="12">200</text><text x="9" y="114" fontSize="12">100</text>
+        <text x="102" y="166" fontSize="12">0,5</text><text x="177" y="166" fontSize="12">1</text>
+        <text x="45" y="16" fontSize="12">p, кПа</text><text x="250" y="176" fontSize="12">V, л</text>
+      </svg>
+      <figcaption className="text-xs leading-relaxed text-stone-700">На обох позначених точках pV = 100 кПа·л; температура і кількість газу сталі.</figcaption>
+    </figure>
+  );
+}
+
 export function searchFormulas(
   formulas: FormulaItem[],
   query: string,
@@ -647,6 +687,8 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                       <h3 className="text-sm font-bold text-stone-900">{concept.title}</h3>
                       <p className="mt-2 text-sm leading-relaxed text-stone-700">{concept.body}</p>
                       {'diagram' in concept && concept.diagram === 'lens-signs' && <LensSignDiagram />}
+                      {'diagram' in concept && concept.diagram === 'motion-graph' && <MotionGraphExample />}
+                      {'diagram' in concept && concept.diagram === 'gas-graph' && <GasGraphExample />}
                       <FormulaSources formula={concept} />
                     </article>
                   ))}
