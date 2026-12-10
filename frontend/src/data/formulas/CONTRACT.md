@@ -11,7 +11,7 @@ All are optional; the defaults are safe and checked by the validator.
 |---|---|
 | `relation` | `{ kind, connector, conditions? }`. `kind` is one of `equality`, `equivalence`, `inequality`, `implication`, `standalone`. `connector` is the LaTeX drawn between the premise (`lhs`) and the result (`rhsTokens`); `null` only for `standalone`. `conditions` is LaTeX shown with the question. |
 | `dimension` | `2` or `3` for coordinate statements. Any `;`-separated coordinate list in `rhsTokens` must have that many coordinates. |
-| `answerFamily` | Cards with the same value state the same fact under their conditions. A family member is never a distractor for another member, whatever its text. |
+| `answerFamily` | Cards with the same value can state overlapping facts under their conditions. A family member is never a distractor for another member, whatever its text. |
 | `answerScope` | Ukrainian sentence appended to prompts that select an answer, e.g. a time-domain restriction on variables. |
 | `vettedWrong` | Reviewed false statements. Used only when the eligible candidate pool cannot supply enough wrong options. Never used by `find_error`, where every other option must be true. |
 
@@ -353,3 +353,10 @@ and total work, or fluid and body density, are different quantities. The
 buoyancy and efficiency decoys were revised for floating equilibrium and the
 ideal 100% boundary respectively; those limiting cases no longer make the
 specific decoys equal to the target relation.
+
+Answer-family exclusions also cover overlapping general and special cases for
+heat terms, gas laws, LC energy, relativistic energy, charge quantization and
+electric work. The grouped relations need not be identical in every context;
+the shared tag deliberately prevents them from appearing as distractors when
+their stated assumptions overlap. This is a targeted safeguard, not a full
+semantic equivalence audit.

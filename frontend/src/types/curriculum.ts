@@ -75,8 +75,8 @@ export interface FormulaSeed {
   /** Spatial dimension of a coordinate statement; `;`-separated coordinate lists must match it. */
   dimension?: 2 | 3;
   /**
-   * Cards sharing an answerFamily state the same fact under their stated conditions. A family member
-   * is never a distractor for another member, whatever its text.
+   * Cards sharing an answerFamily may overlap under the stated conditions. A family member is
+   * never a distractor for another member, even if the two are not identical in every context.
    */
   answerFamily?: string;
   /** Ukrainian sentence appended to prompts, e.g. a variable restriction for a time-domain answer. */

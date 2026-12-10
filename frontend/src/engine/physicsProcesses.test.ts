@@ -212,3 +212,17 @@ test('buoyancy and efficiency distractors differ in floating and ideal limits', 
   assert.equal(useful / total, 1);
   assert.equal(1 + useful / total, 2);
 });
+
+test('overlapping general and special relations are excluded as distractors', async () => {
+  const { isDistractorCandidate } = await import('./formulaContract');
+  const groups = [
+    ['p-th-2', 'p-th-7', 'p-th-8', 'p-th-9'],
+    ['p-mkt-5', 'p-mkt-16', 'p-mkt-17', 'p-mkt-18'],
+    ['p-emw-5', 'p-emw-8'], ['p-rq-1', 'p-rq-8'], ['p-es-6', 'p-es-19'], ['p-es-3', 'p-dc-6'],
+  ];
+  for (const ids of groups) {
+    for (const id of ids) for (const other of ids) {
+      if (id !== other) assert.equal(isDistractorCandidate(FORMULA_MAP[id], FORMULA_MAP[other]), false, `${id}: ${other}`);
+    }
+  }
+});

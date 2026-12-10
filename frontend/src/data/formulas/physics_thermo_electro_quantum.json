@@ -116,6 +116,7 @@
   },
   {
     "id": "p-mkt-5",
+    "answerFamily": "gas.state",
     "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-mkt",
@@ -215,6 +216,7 @@
   },
   {
     "id": "p-th-2",
+    "answerFamily": "heat.phase.fuel",
     "sources": [
       "nmt-physics-sheet-2026"
     ],
@@ -448,6 +450,7 @@
   },
   {
     "id": "p-es-3",
+    "answerFamily": "electric.work",
     "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-estat",
@@ -1033,6 +1036,7 @@
   },
   {
     "id": "p-rq-1",
+    "answerFamily": "relativity.energy",
     "sources": ["nmt-physics-sheet-2026", "mon-physics-10-11"],
     "subject": "physics",
     "topicId": "phy-rel-q",
@@ -1565,6 +1569,7 @@
   },
   {
     "id": "p-es-6",
+    "answerFamily": "charge.quantization",
     "subject": "physics",
     "topicId": "phy-estat",
     "title": "Квантування заряду",
@@ -1666,6 +1671,7 @@
   },
   {
     "id": "p-dc-6",
+    "answerFamily": "electric.work",
     "subject": "physics",
     "topicId": "phy-dc",
     "title": "Робота електричного струму",
@@ -1841,6 +1847,7 @@
   },
   {
     "id": "p-emw-5",
+    "answerFamily": "lc.energy",
     "subject": "physics",
     "topicId": "phy-emw",
     "title": "Енергія ідеального коливального контуру",
@@ -2015,6 +2022,7 @@
   },
   {
     "id": "p-rq-8",
+    "answerFamily": "relativity.energy",
     "subject": "physics",
     "topicId": "phy-rel-q",
     "title": "Повна енергія в теорії відносності",
@@ -2227,6 +2235,7 @@
   },
   {
     "id": "p-mkt-16",
+    "answerFamily": "gas.state",
     "subject": "physics",
     "topicId": "phy-mkt",
     "title": "Закон Бойля — Маріотта",
@@ -2262,6 +2271,7 @@
   },
   {
     "id": "p-mkt-17",
+    "answerFamily": "gas.state",
     "subject": "physics",
     "topicId": "phy-mkt",
     "title": "Ізобарний процес",
@@ -2297,6 +2307,7 @@
   },
   {
     "id": "p-mkt-18",
+    "answerFamily": "gas.state",
     "subject": "physics",
     "topicId": "phy-mkt",
     "title": "Ізохорний процес",
@@ -2612,6 +2623,7 @@
   },
   {
     "id": "p-th-7",
+    "answerFamily": "heat.phase.fuel",
     "subject": "physics",
     "topicId": "phy-thermo",
     "title": "Теплота плавлення",
@@ -2647,6 +2659,7 @@
   },
   {
     "id": "p-th-8",
+    "answerFamily": "heat.phase.fuel",
     "subject": "physics",
     "topicId": "phy-thermo",
     "title": "Теплота пароутворення",
@@ -2682,6 +2695,7 @@
   },
   {
     "id": "p-th-9",
+    "answerFamily": "heat.phase.fuel",
     "subject": "physics",
     "topicId": "phy-thermo",
     "title": "Теплота згоряння",
@@ -3312,6 +3326,7 @@
   },
   {
     "id": "p-emw-8",
+    "answerFamily": "lc.energy",
     "subject": "physics",
     "topicId": "phy-emw",
     "title": "Енергія ідеального коливального контуру",
@@ -3701,6 +3716,7 @@
   },
   {
     "id": "p-es-19",
+    "answerFamily": "charge.quantization",
     "subject": "physics",
     "topicId": "phy-estat",
     "title": "Знаковий електричний заряд",
