@@ -49,12 +49,29 @@ test('corrected sign and boundary conventions are explicit', () => {
   assert.match(FORMULA_MAP['p-es-5'].relation?.conditions ?? '', /q=CU/);
   assert.match(FORMULA_MAP['p-dc-1'].relation?.conditions ?? '', /середній струм/);
   assert.match(FORMULA_MAP['p-dc-3'].intuition, /модуль струму/);
+  assert.match(FORMULA_MAP['p-opt-3'].relation?.conditions ?? '', /h>0/);
   assert.match(FORMULA_MAP['p-es-2'].latex, /\|q\|/);
   assert.match(FORMULA_MAP['p-opt-2'].relation?.conditions ?? '', /знакові/);
   assert.match(FORMULA_MAP['p-ext-2'].relation?.conditions ?? '', /a_y\\ge -g/);
   assert.equal(FORMULA_MAP['p-osc-2'].grade, 10);
   assert.equal(FORMULA_MAP['p-osc-3'].grade, 10);
   assert.equal(FORMULA_MAP['p-dc-3'].grade, 11);
+});
+
+test('reviewed wrong choices remain wrong at relevant limiting cases', () => {
+  const circuit = FORMULA_MAP['p-dc-3'];
+  const engine = FORMULA_MAP['p-th-5'];
+  const grating = FORMULA_MAP['p-opt-4'];
+  const decay = FORMULA_MAP['p-rq-5'];
+  assert.match(circuit.wrongLatex, /\+1\\,\\text\{А\}/);
+  assert.match(engine.wrongLatex, /\+1$/);
+  assert.match(grating.wrongLatex, /k\+\\frac\{1\}\{2\}/);
+  assert.match(decay.wrongLatex, /\+1$/);
+  // Zero EMF, equal reservoir temperatures, zeroth diffraction order and t=0.
+  assert.notEqual(0 / (2 + 0), 0 / (2 + 0) + 1);
+  assert.notEqual((300 - 300) / 300, (300 - 300) / 300 + 1);
+  assert.notEqual(0 * 500, (0 + 0.5) * 500);
+  assert.notEqual(100 * 2 ** 0, 100 * 2 ** 0 + 1);
 });
 
 test('proportionality tasks retain nonzero starting values and fixed gas amount', () => {

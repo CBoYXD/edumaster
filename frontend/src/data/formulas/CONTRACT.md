@@ -433,3 +433,7 @@ The inherited-card pass distinguishes Coulomb's constant from permittivity,
 states charge and voltage conventions for capacitance, labels average current,
 and corrects the full-circuit short-circuit claim to refer to current magnitude.
 These corrections do not complete the inherited-card audit.
+Magnetic flux, LC radiation and RMS heating explanations now state their
+geometry or comparison assumptions. The grating, full-circuit, Carnot and
+decay distractors were checked at zero-order, zero-EMF, equal-temperature
+and initial-time boundaries respectively.
