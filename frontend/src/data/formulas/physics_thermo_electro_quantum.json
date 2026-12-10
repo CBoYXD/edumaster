@@ -2575,6 +2575,7 @@
   },
   {
     "id": "p-mkt-20",
+    "answerFamily": "capillary.rise",
     "subject": "physics",
     "topicId": "phy-mkt",
     "title": "Капілярне підняття за повного змочування",
@@ -3586,6 +3587,115 @@
       "kind": "equality",
       "connector": "=",
       "conditions": "r>0,\\quad\\varphi(\\infty)=0,\\quad\\text{вакуум}"
+    }
+  },
+  {
+    "id": "p-mkt-22",
+    "subject": "physics",
+    "topicId": "phy-mkt",
+    "title": "Капілярне підняття з крайовим кутом",
+    "grade": 10,
+    "difficulty": 1.2,
+    "latex": "h = \\frac{2\\sigma\\cos\\theta}{\\rho gr}",
+    "lhs": "h",
+    "rhsTokens": [
+      "\\frac{2\\sigma\\cos\\theta}{\\rho gr}"
+    ],
+    "wrongLatex": "h = \\frac{2\\sigma}{\\rho gr\\cos\\theta}",
+    "errorHint": "h — знакова висота відносно поверхні рідини; при θ > 90° рівень у капілярі опускається. Для повного змочування θ=0.",
+    "detectiveClue": "Капілярне підняття з крайовим кутом. h — знакова висота відносно поверхні рідини; при θ > 90° рівень у капілярі опускається. Для повного змочування θ=0.",
+    "alchemistIngredients": [
+      "\\frac{2\\sigma\\cos\\theta}{\\rho gr}"
+    ],
+    "variables": [
+      {
+        "symbol": "h",
+        "name": "Капілярне підняття з крайовим кутом",
+        "unit": "м"
+      }
+    ],
+    "intuition": "h — знакова висота відносно поверхні рідини; при θ > 90° рівень у капілярі опускається. Для повного змочування θ=0.",
+    "sources": [
+      "openstax-capillary",
+      "mon-physics-10-11"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\rho>0,\\quad g>0,\\quad r>0,\\quad 0\\le\\theta\\le\\pi,\\quad\\text{тонка вертикальна трубка}"
+    },
+    "answerFamily": "capillary.rise"
+  },
+  {
+    "id": "p-emw-9",
+    "subject": "physics",
+    "topicId": "phy-emw",
+    "title": "Середня потужність змінного струму",
+    "grade": 11,
+    "difficulty": 1.2,
+    "latex": "P_{\\text{сер}} = U_{\\text{д}}I_{\\text{д}}\\cos\\varphi",
+    "lhs": "P_{\\text{сер}}",
+    "rhsTokens": [
+      "U_{\\text{д}}I_{\\text{д}}\\cos\\varphi"
+    ],
+    "wrongLatex": "P_{\\text{сер}} = U_{\\text{д}}I_{\\text{д}}/\\cos\\varphi",
+    "errorHint": "Для синусоїдального усталеного режиму φ — зсув фаз між напругою і струмом, а Uд та Iд — діючі значення.",
+    "detectiveClue": "Середня потужність змінного струму. Для синусоїдального усталеного режиму φ — зсув фаз між напругою і струмом, а Uд та Iд — діючі значення.",
+    "alchemistIngredients": [
+      "U_{\\text{д}}I_{\\text{д}}\\cos\\varphi"
+    ],
+    "variables": [
+      {
+        "symbol": "P_{\\text{сер}}",
+        "name": "Середня потужність змінного струму",
+        "unit": "Вт"
+      }
+    ],
+    "intuition": "Для синусоїдального усталеного режиму φ — зсув фаз між напругою і струмом, а Uд та Iд — діючі значення.",
+    "sources": [
+      "openstax-ac-power",
+      "mon-physics-10-11"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "U_{\\text{д}},I_{\\text{д}}\\ge0,\\quad\\text{синусоїдальний усталений режим}"
+    }
+  },
+  {
+    "id": "p-emw-10",
+    "subject": "physics",
+    "topicId": "phy-emw",
+    "title": "Резонансна частота послідовного RLC-кола",
+    "grade": 11,
+    "difficulty": 1.2,
+    "latex": "\\omega_0 = \\frac{1}{\\sqrt{LC}}",
+    "lhs": "\\omega_0",
+    "rhsTokens": [
+      "\\frac{1}{\\sqrt{LC}}"
+    ],
+    "wrongLatex": "\\omega_0 = \\sqrt{LC}",
+    "errorHint": "У лінійному послідовному RLC-колі резонанс струму настає, коли індуктивний та ємнісний опори рівні.",
+    "detectiveClue": "Резонансна частота послідовного RLC-кола. У лінійному послідовному RLC-колі резонанс струму настає, коли індуктивний та ємнісний опори рівні.",
+    "alchemistIngredients": [
+      "\\frac{1}{\\sqrt{LC}}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\omega_0",
+        "name": "Резонансна частота послідовного RLC-кола",
+        "unit": "рад/с"
+      }
+    ],
+    "intuition": "У лінійному послідовному RLC-колі резонанс струму настає, коли індуктивний та ємнісний опори рівні.",
+    "sources": [
+      "openstax-rlc",
+      "mon-physics-10-11"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "L>0,\\quad C>0,\\quad\\text{послідовне RLC-коло}"
     }
   }
 ]

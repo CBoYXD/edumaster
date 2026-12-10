@@ -165,3 +165,10 @@ test('special cases name physical signs, boundaries and sources', () => {
   assert.match(FORMULA_MAP['p-es-18'].intuition, /заряду зі знаком/);
   assert.ok(FORMULA_MAP['p-es-18'].sources?.includes('openstax-potential'));
 });
+
+test('capillary and AC models state their limiting conditions', () => {
+  assert.equal(FORMULA_MAP['p-mkt-20'].answerFamily, FORMULA_MAP['p-mkt-22'].answerFamily);
+  assert.match(FORMULA_MAP['p-mkt-22'].intuition, /опускається/);
+  assert.match(FORMULA_MAP['p-emw-9'].intuition, /діючі значення/);
+  assert.match(FORMULA_MAP['p-emw-10'].relation!.conditions!, /L>0.*C>0/);
+});

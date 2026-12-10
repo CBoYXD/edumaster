@@ -204,6 +204,27 @@
       "url": "https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy",
       "status": "fetched",
       "checked": "Relation and assumptions checked 2026-12-10."
+    },
+    {
+      "id": "openstax-capillary",
+      "title": "OpenStax College Physics 2e: Surface Tension and Capillary Action",
+      "url": "https://openstax.org/books/college-physics-2e/pages/11-8-cohesion-and-adhesion-in-liquids-surface-tension-and-capillary-action",
+      "status": "fetched",
+      "checked": "Model and relation checked 2026-12-10."
+    },
+    {
+      "id": "openstax-ac-power",
+      "title": "OpenStax University Physics, Volume 2: Power in an AC Circuit",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/15-4-power-in-an-ac-circuit",
+      "status": "fetched",
+      "checked": "Model and relation checked 2026-12-10."
+    },
+    {
+      "id": "openstax-rlc",
+      "title": "OpenStax College Physics: RLC Series AC Circuits",
+      "url": "https://openstax.org/books/college-physics/pages/23-12-rlc-series-ac-circuits",
+      "status": "fetched",
+      "checked": "Model and relation checked 2026-12-10."
     }
   ]
 }

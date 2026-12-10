@@ -318,3 +318,8 @@ Five additional relations cover floating equilibrium (`p-stat-10`), particle
 concentration (`p-mkt-21`), adiabatic and isothermal first-law cases
 (`p-th-11`–`p-th-12`) and point-charge potential (`p-es-18`). Each lists its
 model or sign conventions and a checked source.
+
+`p-mkt-22` supplies the signed capillary-height relation for a general contact
+angle; it shares an answer family with the fully wetting case. `p-emw-9` and
+`p-emw-10` add sinusoidal average power and series-RLC resonance with their
+model assumptions.
