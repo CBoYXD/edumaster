@@ -596,6 +596,27 @@
       "url": "https://openstax.org/books/university-physics-volume-3/pages/6-5-de-broglies-matter-waves",
       "status": "fetched",
       "checked": "Read 2026-12-10: wavelength and momentum for matter waves, including relativistic momentum."
+    },
+    {
+      "id": "cern-standard-model",
+      "title": "CERN: The Standard Model",
+      "url": "https://home.cern/science/physics/standard-model/",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: quarks, leptons, bosons and the four fundamental interactions."
+    },
+    {
+      "id": "openstax-wave-particle",
+      "title": "OpenStax University Physics, Volume 3: Wave–Particle Duality",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/6-6-wave-particle-duality",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: wave and particle manifestations for matter and radiation."
+    },
+    {
+      "id": "iaea-dosimeter",
+      "title": "IAEA: Workplace Monitoring for Radiation and Contamination",
+      "url": "https://www-pub.iaea.org/MTCD/Publications/PDF/PRTM-1r1_web.pdf",
+      "status": "fetched",
+      "checked": "Read 2026-12-10, PDF p. 14: dosimeters and cumulative exposure."
     }
   ]
 }

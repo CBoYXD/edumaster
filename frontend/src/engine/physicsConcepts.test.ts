@@ -110,3 +110,11 @@ test('motion, gas and measurement examples retain their numerical and model boun
   assert.match(body('suction-pump'), /19 600 Па.*10,3 м/);
   assert.match(body('psychrometer'), /належної вентиляції.*таблицею.*не визначає/);
 });
+
+test('standard-level quantum concepts distinguish composite particles and dose units', () => {
+  const body = (id: string) => concepts.find(concept => concept.id === id)?.body ?? '';
+  assert.match(body('elementary-interactions'), /Протон і нейтрон.*не є елементарними/);
+  assert.match(body('elementary-interactions'), /чотири|сильну, електромагнітну, слабку та гравітаційну/);
+  assert.match(body('wave-particle-duality'), /дифракційну.*окремими подіями/);
+  assert.match(body('dosimeter'), /1 Гр = 1 Дж\/кг.*не можна ототожнювати/);
+});

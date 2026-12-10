@@ -224,7 +224,8 @@
       "conceptIds": [
         "nuclear-decay",
         "radiation-detectors",
-        "isotopes-example"
+        "isotopes-example",
+        "dosimeter"
       ],
       "open": "Activity, reaction exercises and nuclear applications need review."
     },
@@ -384,7 +385,10 @@
         "lens-ray-construction",
         "spectral-analysis",
         "isotopes-example",
-        "radiation-pressure-experiment"
+        "radiation-pressure-experiment",
+        "elementary-interactions",
+        "wave-particle-duality",
+        "dosimeter"
       ],
       "open": "Detailed ray diagrams, nuclear-reaction exercises and laboratory outcomes remain open."
     }
