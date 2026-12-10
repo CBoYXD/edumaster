@@ -12,10 +12,20 @@ const pageOne = [
   'p-stat-7', 'p-stat-8',
 ];
 
-test('first-page additions have stable distinct IDs, registered topics, sources and valid LaTeX', () => {
-  assert.equal(new Set(pageOne).size, pageOne.length);
+const laterPages = [
+  'p-cons-7', 'p-cons-8', 'p-cons-9', 'p-cons-10',
+  'p-mkt-7', 'p-mkt-8', 'p-mkt-9', 'p-mkt-10', 'p-mkt-11', 'p-mkt-12',
+  'p-mkt-13', 'p-mkt-14', 'p-mkt-15', 'p-th-6', 'p-es-6', 'p-es-7',
+  'p-es-8', 'p-dc-6', 'p-dc-7', 'p-mag-6', 'p-mag-7', 'p-osc-6',
+  'p-osc-7', 'p-emw-4', 'p-emw-5', 'p-opt-5', 'p-opt-6', 'p-opt-7',
+  'p-rq-7', 'p-rq-8', 'p-rq-9',
+];
+
+test('sheet additions have stable distinct IDs, registered topics, sources and valid LaTeX', () => {
+  const additions = [...pageOne, ...laterPages];
+  assert.equal(new Set(additions).size, additions.length);
   assert.ok(sources.sources.some((s) => s.id === 'nmt-physics-sheet-2026'));
-  for (const id of pageOne) {
+  for (const id of additions) {
     const card = FORMULA_MAP[id];
     assert.ok(card, id);
     assert.equal(card.subject, 'physics', id);

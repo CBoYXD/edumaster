@@ -1073,5 +1073,860 @@
       { "symbol": "\\Delta m", "name": "Дефект мас", "unit": "кг / а.о.м." }
     ],
     "intuition": "Різниця мас при утворенні ядра виділяється у вигляді енергії Δm·c²."
+  },
+  {
+    "id": "p-mkt-7",
+    "subject": "physics",
+    "topicId": "phy-mkt",
+    "title": "Молярна маса та маса молекули",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "M = m_0N_A",
+    "lhs": "M",
+    "rhsTokens": [
+      "m_0N_A"
+    ],
+    "wrongLatex": "M = m_0/N_A",
+    "errorHint": "Молярна маса дорівнює масі однієї молекули, помноженій на сталу Авогадро.",
+    "detectiveClue": "Молярна маса та маса молекули. Молярна маса дорівнює масі однієї молекули, помноженій на сталу Авогадро.",
+    "alchemistIngredients": [
+      "m_0N_A"
+    ],
+    "variables": [
+      {
+        "symbol": "M",
+        "name": "Молярна маса та маса молекули",
+        "unit": "кг/моль"
+      }
+    ],
+    "intuition": "Молярна маса дорівнює масі однієї молекули, помноженій на сталу Авогадро.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ]
+  },
+  {
+    "id": "p-mkt-8",
+    "subject": "physics",
+    "topicId": "phy-mkt",
+    "title": "Середня кінетична енергія молекули",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\overline{E}_{\\text{к}} = \\frac{m_0\\overline{v^2}}{2}",
+    "lhs": "\\overline{E}_{\\text{к}}",
+    "rhsTokens": [
+      "\\frac{m_0\\overline{v^2}}{2}"
+    ],
+    "wrongLatex": "\\overline{E}_{\\text{к}} = m_0\\overline{v^2}",
+    "errorHint": "Спочатку усереднюють квадрат швидкості молекул, а не саму швидкість.",
+    "detectiveClue": "Середня кінетична енергія молекули. Спочатку усереднюють квадрат швидкості молекул, а не саму швидкість.",
+    "alchemistIngredients": [
+      "\\frac{m_0\\overline{v^2}}{2}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\overline{E}_{\\text{к}}",
+        "name": "Середня кінетична енергія молекули",
+        "unit": "Дж"
+      }
+    ],
+    "intuition": "Спочатку усереднюють квадрат швидкості молекул, а не саму швидкість.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ]
+  },
+  {
+    "id": "p-mkt-9",
+    "subject": "physics",
+    "topicId": "phy-mkt",
+    "title": "Середня квадратична швидкість",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "v_{\\text{кв}} = \\sqrt{\\overline{v^2}}",
+    "lhs": "v_{\\text{кв}}",
+    "rhsTokens": [
+      "\\sqrt{\\overline{v^2}}"
+    ],
+    "wrongLatex": "v_{\\text{кв}} = \\overline{v^2}",
+    "errorHint": "Корінь із середнього квадрата модуля швидкості має одиниці швидкості.",
+    "detectiveClue": "Середня квадратична швидкість. Корінь із середнього квадрата модуля швидкості має одиниці швидкості.",
+    "alchemistIngredients": [
+      "\\sqrt{\\overline{v^2}}"
+    ],
+    "variables": [
+      {
+        "symbol": "v_{\\text{кв}}",
+        "name": "Середня квадратична швидкість",
+        "unit": "м/с"
+      }
+    ],
+    "intuition": "Корінь із середнього квадрата модуля швидкості має одиниці швидкості.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ]
+  },
+  {
+    "id": "p-mkt-10",
+    "subject": "physics",
+    "topicId": "phy-mkt",
+    "title": "Температура за шкалою Кельвіна",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "T = t+273.15",
+    "lhs": "T",
+    "rhsTokens": [
+      "t+273.15"
+    ],
+    "wrongLatex": "T = t-273.15",
+    "errorHint": "t виміряно у градусах Цельсія, T — у кельвінах. На аркуші НМТ використано шкільне наближення 273.",
+    "detectiveClue": "Температура за шкалою Кельвіна. t виміряно у градусах Цельсія, T — у кельвінах. На аркуші НМТ використано шкільне наближення 273.",
+    "alchemistIngredients": [
+      "t+273.15"
+    ],
+    "variables": [
+      {
+        "symbol": "T",
+        "name": "Температура за шкалою Кельвіна",
+        "unit": "К"
+      }
+    ],
+    "intuition": "t виміряно у градусах Цельсія, T — у кельвінах. На аркуші НМТ використано шкільне наближення 273.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "t\\ge -273.15"
+    }
+  },
+  {
+    "id": "p-mkt-11",
+    "subject": "physics",
+    "topicId": "phy-mkt",
+    "title": "Абсолютна вологість",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\rho_{\\text{п}} = \\frac{m_{\\text{п}}}{V}",
+    "lhs": "\\rho_{\\text{п}}",
+    "rhsTokens": [
+      "\\frac{m_{\\text{п}}}{V}"
+    ],
+    "wrongLatex": "\\rho_{\\text{п}} = m_{\\text{п}}V",
+    "errorHint": "Абсолютна вологість — маса водяної пари в одиниці об’єму повітря.",
+    "detectiveClue": "Абсолютна вологість. Абсолютна вологість — маса водяної пари в одиниці об’єму повітря.",
+    "alchemistIngredients": [
+      "\\frac{m_{\\text{п}}}{V}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\rho_{\\text{п}}",
+        "name": "Абсолютна вологість",
+        "unit": "кг/м³"
+      }
+    ],
+    "intuition": "Абсолютна вологість — маса водяної пари в одиниці об’єму повітря.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "V>0"
+    }
+  },
+  {
+    "id": "p-mkt-12",
+    "subject": "physics",
+    "topicId": "phy-mkt",
+    "title": "Поверхневий натяг через силу",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\sigma = \\frac{F}{l}",
+    "lhs": "\\sigma",
+    "rhsTokens": [
+      "\\frac{F}{l}"
+    ],
+    "wrongLatex": "\\sigma = F l",
+    "errorHint": "Для однієї межі рідини сила поверхневого натягу поділена на довжину лінії контакту.",
+    "detectiveClue": "Поверхневий натяг через силу. Для однієї межі рідини сила поверхневого натягу поділена на довжину лінії контакту.",
+    "alchemistIngredients": [
+      "\\frac{F}{l}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\sigma",
+        "name": "Поверхневий натяг через силу",
+        "unit": "Н/м"
+      }
+    ],
+    "intuition": "Для однієї межі рідини сила поверхневого натягу поділена на довжину лінії контакту.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "l>0"
+    }
+  },
+  {
+    "id": "p-mkt-13",
+    "subject": "physics",
+    "topicId": "phy-mkt",
+    "title": "Поверхневий натяг через енергію",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\sigma = \\frac{\\Delta W}{\\Delta S}",
+    "lhs": "\\sigma",
+    "rhsTokens": [
+      "\\frac{\\Delta W}{\\Delta S}"
+    ],
+    "wrongLatex": "\\sigma = \\Delta W\\Delta S",
+    "errorHint": "За сталого поверхневого натягу робота утворення поверхні ділиться на приріст площі.",
+    "detectiveClue": "Поверхневий натяг через енергію. За сталого поверхневого натягу робота утворення поверхні ділиться на приріст площі.",
+    "alchemistIngredients": [
+      "\\frac{\\Delta W}{\\Delta S}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\sigma",
+        "name": "Поверхневий натяг через енергію",
+        "unit": "Дж/м²"
+      }
+    ],
+    "intuition": "За сталого поверхневого натягу робота утворення поверхні ділиться на приріст площі.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\Delta S>0"
+    }
+  },
+  {
+    "id": "p-mkt-14",
+    "subject": "physics",
+    "topicId": "phy-mkt",
+    "title": "Механічне напруження",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\sigma = \\frac{F}{S}",
+    "lhs": "\\sigma",
+    "rhsTokens": [
+      "\\frac{F}{S}"
+    ],
+    "wrongLatex": "\\sigma = F S",
+    "errorHint": "Нормальне напруження — модуль перпендикулярної сили на площу поперечного перерізу.",
+    "detectiveClue": "Механічне напруження. Нормальне напруження — модуль перпендикулярної сили на площу поперечного перерізу.",
+    "alchemistIngredients": [
+      "\\frac{F}{S}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\sigma",
+        "name": "Механічне напруження",
+        "unit": "Па"
+      }
+    ],
+    "intuition": "Нормальне напруження — модуль перпендикулярної сили на площу поперечного перерізу.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "S>0"
+    }
+  },
+  {
+    "id": "p-mkt-15",
+    "subject": "physics",
+    "topicId": "phy-mkt",
+    "title": "Відносна деформація",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\varepsilon = \\frac{\\Delta l}{l_0}",
+    "lhs": "\\varepsilon",
+    "rhsTokens": [
+      "\\frac{\\Delta l}{l_0}"
+    ],
+    "wrongLatex": "\\varepsilon = \\Delta l l_0",
+    "errorHint": "Відносне видовження має знак: для стискання воно від’ємне.",
+    "detectiveClue": "Відносна деформація. Відносне видовження має знак: для стискання воно від’ємне.",
+    "alchemistIngredients": [
+      "\\frac{\\Delta l}{l_0}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\varepsilon",
+        "name": "Відносна деформація",
+        "unit": "безрозмірна"
+      }
+    ],
+    "intuition": "Відносне видовження має знак: для стискання воно від’ємне.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "l_0>0"
+    }
+  },
+  {
+    "id": "p-th-6",
+    "subject": "physics",
+    "topicId": "phy-thermo",
+    "title": "Рівняння теплового балансу",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "\\sum_i Q_i = 0",
+    "lhs": "\\sum_i Q_i",
+    "rhsTokens": [
+      "0"
+    ],
+    "wrongLatex": "\\sum_i Q_i = 1",
+    "errorHint": "Теплота, отримана тілами, додатна; віддана — від’ємна. Сума обмінів у теплоізольованій системі нульова.",
+    "detectiveClue": "Рівняння теплового балансу. Теплота, отримана тілами, додатна; віддана — від’ємна. Сума обмінів у теплоізольованій системі нульова.",
+    "alchemistIngredients": [
+      "0"
+    ],
+    "variables": [
+      {
+        "symbol": "\\sum_i Q_i",
+        "name": "Рівняння теплового балансу",
+        "unit": "Дж"
+      }
+    ],
+    "intuition": "Теплота, отримана тілами, додатна; віддана — від’ємна. Сума обмінів у теплоізольованій системі нульова.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\text{теплоізольована система}"
+    }
+  },
+  {
+    "id": "p-es-6",
+    "subject": "physics",
+    "topicId": "phy-estat",
+    "title": "Квантування заряду",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "|q| = N|e|",
+    "lhs": "|q|",
+    "rhsTokens": [
+      "N|e|"
+    ],
+    "wrongLatex": "|q| = |e|/N",
+    "errorHint": "N — ціле число елементарних зарядів; знак самого заряду залежить від їх надлишку чи нестачі.",
+    "detectiveClue": "Квантування заряду. N — ціле число елементарних зарядів; знак самого заряду залежить від їх надлишку чи нестачі.",
+    "alchemistIngredients": [
+      "N|e|"
+    ],
+    "variables": [
+      {
+        "symbol": "|q|",
+        "name": "Квантування заряду",
+        "unit": "Кл"
+      }
+    ],
+    "intuition": "N — ціле число елементарних зарядів; знак самого заряду залежить від їх надлишку чи нестачі.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "N\\in\\mathbb{Z}_{\\ge 0}"
+    }
+  },
+  {
+    "id": "p-es-7",
+    "subject": "physics",
+    "topicId": "phy-estat",
+    "title": "Принцип суперпозиції електричних полів",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\vec E = \\sum_i\\vec E_i",
+    "lhs": "\\vec E",
+    "rhsTokens": [
+      "\\sum_i\\vec E_i"
+    ],
+    "wrongLatex": "\\vec E = \\sum_i |\\vec E_i|",
+    "errorHint": "Напруженості полів додаються векторно; протилежні поля можуть взаємно компенсуватися.",
+    "detectiveClue": "Принцип суперпозиції електричних полів. Напруженості полів додаються векторно; протилежні поля можуть взаємно компенсуватися.",
+    "alchemistIngredients": [
+      "\\sum_i\\vec E_i"
+    ],
+    "variables": [
+      {
+        "symbol": "\\vec E",
+        "name": "Принцип суперпозиції електричних полів",
+        "unit": "Н/Кл"
+      }
+    ],
+    "intuition": "Напруженості полів додаються векторно; протилежні поля можуть взаємно компенсуватися.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ]
+  },
+  {
+    "id": "p-es-8",
+    "subject": "physics",
+    "topicId": "phy-estat",
+    "title": "Потенціальна енергія двох точкових зарядів",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "W_{\\text{п}} = k\\frac{qQ}{r}",
+    "lhs": "W_{\\text{п}}",
+    "rhsTokens": [
+      "k\\frac{qQ}{r}"
+    ],
+    "wrongLatex": "W_{\\text{п}} = k\\frac{|qQ|}{r}",
+    "errorHint": "У вакуумі за нульової енергії на нескінченності добуток знакових зарядів визначає знак енергії.",
+    "detectiveClue": "Потенціальна енергія двох точкових зарядів. У вакуумі за нульової енергії на нескінченності добуток знакових зарядів визначає знак енергії.",
+    "alchemistIngredients": [
+      "k\\frac{qQ}{r}"
+    ],
+    "variables": [
+      {
+        "symbol": "W_{\\text{п}}",
+        "name": "Потенціальна енергія двох точкових зарядів",
+        "unit": "Дж"
+      }
+    ],
+    "intuition": "У вакуумі за нульової енергії на нескінченності добуток знакових зарядів визначає знак енергії.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "r>0"
+    }
+  },
+  {
+    "id": "p-dc-6",
+    "subject": "physics",
+    "topicId": "phy-dc",
+    "title": "Робота електричного струму",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "A = UIt",
+    "lhs": "A",
+    "rhsTokens": [
+      "UIt"
+    ],
+    "wrongLatex": "A = UI/t",
+    "errorHint": "За сталих напруги та сили струму робота дорівнює потужності, помноженій на час.",
+    "detectiveClue": "Робота електричного струму. За сталих напруги та сили струму робота дорівнює потужності, помноженій на час.",
+    "alchemistIngredients": [
+      "UIt"
+    ],
+    "variables": [
+      {
+        "symbol": "A",
+        "name": "Робота електричного струму",
+        "unit": "Дж"
+      }
+    ],
+    "intuition": "За сталих напруги та сили струму робота дорівнює потужності, помноженій на час.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "U,I=\\text{const},\\quad t\\ge 0"
+    }
+  },
+  {
+    "id": "p-dc-7",
+    "subject": "physics",
+    "topicId": "phy-dc",
+    "title": "Напруга на затискачах джерела",
+    "grade": 11,
+    "difficulty": 1.1,
+    "latex": "U = \\mathcal{E}-Ir",
+    "lhs": "U",
+    "rhsTokens": [
+      "\\mathcal{E}-Ir"
+    ],
+    "wrongLatex": "U = \\mathcal{E}+Ir",
+    "errorHint": "Джерело віддає струм у зовнішнє коло; частина ЕРС припадає на внутрішній опір r.",
+    "detectiveClue": "Напруга на затискачах джерела. Джерело віддає струм у зовнішнє коло; частина ЕРС припадає на внутрішній опір r.",
+    "alchemistIngredients": [
+      "\\mathcal{E}-Ir"
+    ],
+    "variables": [
+      {
+        "symbol": "U",
+        "name": "Напруга на затискачах джерела",
+        "unit": "В"
+      }
+    ],
+    "intuition": "Джерело віддає струм у зовнішнє коло; частина ЕРС припадає на внутрішній опір r.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "I\\ge 0"
+    }
+  },
+  {
+    "id": "p-mag-6",
+    "subject": "physics",
+    "topicId": "phy-mag",
+    "title": "ЕРС рухомого провідника",
+    "grade": 11,
+    "difficulty": 1.1,
+    "latex": "|\\mathcal E| = B l v\\sin\\alpha",
+    "lhs": "|\\mathcal E|",
+    "rhsTokens": [
+      "B l v\\sin\\alpha"
+    ],
+    "wrongLatex": "|\\mathcal E| = B l v\\cos\\alpha",
+    "errorHint": "Прямий провідник довжини l перпендикулярний до площини векторів швидкості та індукції; α — кут між ними.",
+    "detectiveClue": "ЕРС рухомого провідника. Прямий провідник довжини l перпендикулярний до площини векторів швидкості та індукції; α — кут між ними.",
+    "alchemistIngredients": [
+      "B l v\\sin\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "|\\mathcal E|",
+        "name": "ЕРС рухомого провідника",
+        "unit": "В"
+      }
+    ],
+    "intuition": "Прямий провідник довжини l перпендикулярний до площини векторів швидкості та індукції; α — кут між ними.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "B,l,v\\ge 0"
+    }
+  },
+  {
+    "id": "p-mag-7",
+    "subject": "physics",
+    "topicId": "phy-mag",
+    "title": "Потокозчеплення лінійної котушки",
+    "grade": 11,
+    "difficulty": 1.1,
+    "latex": "N\\Phi = LI",
+    "lhs": "N\\Phi",
+    "rhsTokens": [
+      "LI"
+    ],
+    "wrongLatex": "N\\Phi = L/I",
+    "errorHint": "Для лінійної котушки добуток числа витків і потоку через один виток дорівнює LI.",
+    "detectiveClue": "Потокозчеплення лінійної котушки. Для лінійної котушки добуток числа витків і потоку через один виток дорівнює LI.",
+    "alchemistIngredients": [
+      "LI"
+    ],
+    "variables": [
+      {
+        "symbol": "N\\Phi",
+        "name": "Потокозчеплення лінійної котушки",
+        "unit": "Вб"
+      }
+    ],
+    "intuition": "Для лінійної котушки добуток числа витків і потоку через один виток дорівнює LI.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "L=\\text{const}"
+    }
+  },
+  {
+    "id": "p-emw-4",
+    "subject": "physics",
+    "topicId": "phy-emw",
+    "title": "Максимальний струм у коливальному контурі",
+    "grade": 11,
+    "difficulty": 1.1,
+    "latex": "I_{\\max} = \\omega q_{\\max}",
+    "lhs": "I_{\\max}",
+    "rhsTokens": [
+      "\\omega q_{\\max}"
+    ],
+    "wrongLatex": "I_{\\max} = q_{\\max}/\\omega",
+    "errorHint": "Для гармонічних коливань заряду амплітуда струму дорівнює амплітуді заряду, помноженій на циклічну частоту.",
+    "detectiveClue": "Максимальний струм у коливальному контурі. Для гармонічних коливань заряду амплітуда струму дорівнює амплітуді заряду, помноженій на циклічну частоту.",
+    "alchemistIngredients": [
+      "\\omega q_{\\max}"
+    ],
+    "variables": [
+      {
+        "symbol": "I_{\\max}",
+        "name": "Максимальний струм у коливальному контурі",
+        "unit": "А"
+      }
+    ],
+    "intuition": "Для гармонічних коливань заряду амплітуда струму дорівнює амплітуді заряду, помноженій на циклічну частоту.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\omega>0"
+    }
+  },
+  {
+    "id": "p-emw-5",
+    "subject": "physics",
+    "topicId": "phy-emw",
+    "title": "Енергія ідеального коливального контуру",
+    "grade": 11,
+    "difficulty": 1.1,
+    "latex": "W = W_{\\text{ел}}+W_{\\text{м}}",
+    "lhs": "W",
+    "rhsTokens": [
+      "W_{\\text{ел}}+W_{\\text{м}}"
+    ],
+    "wrongLatex": "W = W_{\\text{ел}}-W_{\\text{м}}",
+    "errorHint": "В ідеальному LC-контурі сума електричної та магнітної енергій стала.",
+    "detectiveClue": "Енергія ідеального коливального контуру. В ідеальному LC-контурі сума електричної та магнітної енергій стала.",
+    "alchemistIngredients": [
+      "W_{\\text{ел}}+W_{\\text{м}}"
+    ],
+    "variables": [
+      {
+        "symbol": "W",
+        "name": "Енергія ідеального коливального контуру",
+        "unit": "Дж"
+      }
+    ],
+    "intuition": "В ідеальному LC-контурі сума електричної та магнітної енергій стала.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "R=0"
+    }
+  },
+  {
+    "id": "p-opt-5",
+    "subject": "physics",
+    "topicId": "phy-opt",
+    "title": "Абсолютний показник заломлення",
+    "grade": 9,
+    "difficulty": 1.1,
+    "latex": "n = \\frac{c}{v}",
+    "lhs": "n",
+    "rhsTokens": [
+      "\\frac{c}{v}"
+    ],
+    "wrongLatex": "n = \\frac{v}{c}",
+    "errorHint": "c — швидкість світла у вакуумі, v — фазова швидкість світла у середовищі.",
+    "detectiveClue": "Абсолютний показник заломлення. c — швидкість світла у вакуумі, v — фазова швидкість світла у середовищі.",
+    "alchemistIngredients": [
+      "\\frac{c}{v}"
+    ],
+    "variables": [
+      {
+        "symbol": "n",
+        "name": "Абсолютний показник заломлення",
+        "unit": "безрозмірний"
+      }
+    ],
+    "intuition": "c — швидкість світла у вакуумі, v — фазова швидкість світла у середовищі.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "v>0"
+    }
+  },
+  {
+    "id": "p-opt-6",
+    "subject": "physics",
+    "topicId": "phy-opt",
+    "title": "Інтерференційний максимум",
+    "grade": 11,
+    "difficulty": 1.1,
+    "latex": "\\Delta d = k\\lambda",
+    "lhs": "\\Delta d",
+    "rhsTokens": [
+      "k\\lambda"
+    ],
+    "wrongLatex": "\\Delta d = (2k+1)\\frac{\\lambda}{2}",
+    "errorHint": "Для когерентних джерел з однаковою початковою фазою максимум відповідає цілому числу довжин хвиль різниці ходу.",
+    "detectiveClue": "Інтерференційний максимум. Для когерентних джерел з однаковою початковою фазою максимум відповідає цілому числу довжин хвиль різниці ходу.",
+    "alchemistIngredients": [
+      "k\\lambda"
+    ],
+    "variables": [
+      {
+        "symbol": "\\Delta d",
+        "name": "Інтерференційний максимум",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Для когерентних джерел з однаковою початковою фазою максимум відповідає цілому числу довжин хвиль різниці ходу.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "k\\in\\mathbb Z,\\quad\\lambda>0"
+    }
+  },
+  {
+    "id": "p-opt-7",
+    "subject": "physics",
+    "topicId": "phy-opt",
+    "title": "Інтерференційний мінімум",
+    "grade": 11,
+    "difficulty": 1.1,
+    "latex": "\\Delta d = (2k+1)\\frac{\\lambda}{2}",
+    "lhs": "\\Delta d",
+    "rhsTokens": [
+      "(2k+1)\\frac{\\lambda}{2}"
+    ],
+    "wrongLatex": "\\Delta d = k\\lambda",
+    "errorHint": "Для когерентних джерел з однаковою початковою фазою мінімум відповідає непарному числу півхвиль різниці ходу.",
+    "detectiveClue": "Інтерференційний мінімум. Для когерентних джерел з однаковою початковою фазою мінімум відповідає непарному числу півхвиль різниці ходу.",
+    "alchemistIngredients": [
+      "(2k+1)\\frac{\\lambda}{2}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\Delta d",
+        "name": "Інтерференційний мінімум",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Для когерентних джерел з однаковою початковою фазою мінімум відповідає непарному числу півхвиль різниці ходу.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "k\\in\\mathbb Z,\\quad\\lambda>0"
+    }
+  },
+  {
+    "id": "p-rq-7",
+    "subject": "physics",
+    "topicId": "phy-rel-q",
+    "title": "Релятивістське додавання швидкостей",
+    "grade": 11,
+    "difficulty": 1.1,
+    "latex": "w = \\frac{u+v}{1+uv/c^2}",
+    "lhs": "w",
+    "rhsTokens": [
+      "\\frac{u+v}{1+uv/c^2}"
+    ],
+    "wrongLatex": "w = u+v",
+    "errorHint": "Для колінеарних знакових швидкостей u і v знаменник враховує перетворення часу та координати.",
+    "detectiveClue": "Релятивістське додавання швидкостей. Для колінеарних знакових швидкостей u і v знаменник враховує перетворення часу та координати.",
+    "alchemistIngredients": [
+      "\\frac{u+v}{1+uv/c^2}"
+    ],
+    "variables": [
+      {
+        "symbol": "w",
+        "name": "Релятивістське додавання швидкостей",
+        "unit": "м/с"
+      }
+    ],
+    "intuition": "Для колінеарних знакових швидкостей u і v знаменник враховує перетворення часу та координати.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "|u|<c,\\quad |v|<c"
+    }
+  },
+  {
+    "id": "p-rq-8",
+    "subject": "physics",
+    "topicId": "phy-rel-q",
+    "title": "Повна енергія в теорії відносності",
+    "grade": 11,
+    "difficulty": 1.1,
+    "latex": "E = \\frac{mc^2}{\\sqrt{1-v^2/c^2}}",
+    "lhs": "E",
+    "rhsTokens": [
+      "\\frac{mc^2}{\\sqrt{1-v^2/c^2}}"
+    ],
+    "wrongLatex": "E = mc^2\\sqrt{1-v^2/c^2}",
+    "errorHint": "m — інваріантна маса; при v=0 повна енергія переходить в енергію спокою mc².",
+    "detectiveClue": "Повна енергія в теорії відносності. m — інваріантна маса; при v=0 повна енергія переходить в енергію спокою mc².",
+    "alchemistIngredients": [
+      "\\frac{mc^2}{\\sqrt{1-v^2/c^2}}"
+    ],
+    "variables": [
+      {
+        "symbol": "E",
+        "name": "Повна енергія в теорії відносності",
+        "unit": "Дж"
+      }
+    ],
+    "intuition": "m — інваріантна маса; при v=0 повна енергія переходить в енергію спокою mc².",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "m>0,\\quad 0\\le v<c"
+    }
+  },
+  {
+    "id": "p-rq-9",
+    "subject": "physics",
+    "topicId": "phy-rel-q",
+    "title": "Затримувальна напруга фотоефекту",
+    "grade": 11,
+    "difficulty": 1.1,
+    "latex": "E_{\\text{к max}} = |e|U_{\\text{з}}",
+    "lhs": "E_{\\text{к max}}",
+    "rhsTokens": [
+      "|e|U_{\\text{з}}"
+    ],
+    "wrongLatex": "E_{\\text{к max}} = |e|/U_{\\text{з}}",
+    "errorHint": "Максимальна кінетична енергія електронів дорівнює модулю заряду електрона, помноженому на затримувальну напругу.",
+    "detectiveClue": "Затримувальна напруга фотоефекту. Максимальна кінетична енергія електронів дорівнює модулю заряду електрона, помноженому на затримувальну напругу.",
+    "alchemistIngredients": [
+      "|e|U_{\\text{з}}"
+    ],
+    "variables": [
+      {
+        "symbol": "E_{\\text{к max}}",
+        "name": "Затримувальна напруга фотоефекту",
+        "unit": "Дж"
+      }
+    ],
+    "intuition": "Максимальна кінетична енергія електронів дорівнює модулю заряду електрона, помноженому на затримувальну напругу.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "U_{\\text{з}}\\ge 0"
+    }
   }
 ]

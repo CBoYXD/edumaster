@@ -185,7 +185,5 @@ The 2026 physics reference sheet was inspected visually on page 1. Cards
 `p-kin-10`–`p-kin-18`, `p-dyn-7`–`p-dyn-8` and `p-stat-6`–`p-stat-8` add
 missing relations from that page; `physicsSheet.test.ts` checks their links and
 rendering. The sheet does not assign school grades, so the grades of these new
-cards require verification against the adopted programs. The remaining pages,
-complete row mapping, inherited-card source audit and integration checks remain
-open. Source metadata applies to the added relations, not a claim that the
+cards require verification against the adopted programs. All four pages have now been visually inspected, and 31 further sheet relations were added. Complete row mapping, inherited-card source audit and integration checks remain open. Source metadata applies to the added relations, not a claim that the
 whole catalog has been audited.

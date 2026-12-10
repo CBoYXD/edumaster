@@ -1315,5 +1315,200 @@
       "connector": "=",
       "conditions": "S>0"
     }
+  },
+  {
+    "id": "p-cons-7",
+    "subject": "physics",
+    "topicId": "phy-cons",
+    "title": "Повна механічна енергія",
+    "grade": 9,
+    "difficulty": 1.1,
+    "latex": "E = E_{\\text{к}}+E_{\\text{п}}",
+    "lhs": "E",
+    "rhsTokens": [
+      "E_{\\text{к}}+E_{\\text{п}}"
+    ],
+    "wrongLatex": "E = E_{\\text{к}}-E_{\\text{п}}",
+    "errorHint": "Механічна енергія є сумою кінетичної та потенціальної енергій.",
+    "detectiveClue": "Повна механічна енергія. Механічна енергія є сумою кінетичної та потенціальної енергій.",
+    "alchemistIngredients": [
+      "E_{\\text{к}}+E_{\\text{п}}"
+    ],
+    "variables": [
+      {
+        "symbol": "E",
+        "name": "Повна механічна енергія",
+        "unit": "Дж"
+      }
+    ],
+    "intuition": "Механічна енергія є сумою кінетичної та потенціальної енергій.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ]
+  },
+  {
+    "id": "p-cons-8",
+    "subject": "physics",
+    "topicId": "phy-cons",
+    "title": "Теорема про кінетичну енергію",
+    "grade": 9,
+    "difficulty": 1.1,
+    "latex": "A_{\\text{рівн}} = \\Delta E_{\\text{к}}",
+    "lhs": "A_{\\text{рівн}}",
+    "rhsTokens": [
+      "\\Delta E_{\\text{к}}"
+    ],
+    "wrongLatex": "A_{\\text{рівн}} = -\\Delta E_{\\text{к}}",
+    "errorHint": "Робота рівнодійної всіх сил дорівнює зміні кінетичної енергії; при гальмуванні вона від’ємна.",
+    "detectiveClue": "Теорема про кінетичну енергію. Робота рівнодійної всіх сил дорівнює зміні кінетичної енергії; при гальмуванні вона від’ємна.",
+    "alchemistIngredients": [
+      "\\Delta E_{\\text{к}}"
+    ],
+    "variables": [
+      {
+        "symbol": "A_{\\text{рівн}}",
+        "name": "Теорема про кінетичну енергію",
+        "unit": "Дж"
+      }
+    ],
+    "intuition": "Робота рівнодійної всіх сил дорівнює зміні кінетичної енергії; при гальмуванні вона від’ємна.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ]
+  },
+  {
+    "id": "p-cons-9",
+    "subject": "physics",
+    "topicId": "phy-cons",
+    "title": "Закон збереження імпульсу",
+    "grade": 9,
+    "difficulty": 1.1,
+    "latex": "\\sum_i\\vec p_{i,\\text{до}} = \\sum_i\\vec p_{i,\\text{після}}",
+    "lhs": "\\sum_i\\vec p_{i,\\text{до}}",
+    "rhsTokens": [
+      "\\sum_i\\vec p_{i,\\text{після}}"
+    ],
+    "wrongLatex": "\\sum_i\\vec p_{i,\\text{до}} = -\\sum_i\\vec p_{i,\\text{після}}",
+    "errorHint": "Векторний сумарний імпульс замкненої системи зберігається, зокрема при непружному зіткненні.",
+    "detectiveClue": "Закон збереження імпульсу. Векторний сумарний імпульс замкненої системи зберігається, зокрема при непружному зіткненні.",
+    "alchemistIngredients": [
+      "\\sum_i\\vec p_{i,\\text{після}}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\sum_i\\vec p_{i,\\text{до}}",
+        "name": "Закон збереження імпульсу",
+        "unit": "кг·м/с"
+      }
+    ],
+    "intuition": "Векторний сумарний імпульс замкненої системи зберігається, зокрема при непружному зіткненні.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\vec F_{\\text{зовн}}=\\vec 0"
+    }
+  },
+  {
+    "id": "p-cons-10",
+    "subject": "physics",
+    "topicId": "phy-cons",
+    "title": "Миттєва потужність сили",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "P = \\vec F\\cdot\\vec v",
+    "lhs": "P",
+    "rhsTokens": [
+      "\\vec F\\cdot\\vec v"
+    ],
+    "wrongLatex": "P = F/v",
+    "errorHint": "Скалярний добуток враховує кут між силою та швидкістю; потужність може бути від’ємною.",
+    "detectiveClue": "Миттєва потужність сили. Скалярний добуток враховує кут між силою та швидкістю; потужність може бути від’ємною.",
+    "alchemistIngredients": [
+      "\\vec F\\cdot\\vec v"
+    ],
+    "variables": [
+      {
+        "symbol": "P",
+        "name": "Миттєва потужність сили",
+        "unit": "Вт"
+      }
+    ],
+    "intuition": "Скалярний добуток враховує кут між силою та швидкістю; потужність може бути від’ємною.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ]
+  },
+  {
+    "id": "p-osc-6",
+    "subject": "physics",
+    "topicId": "phy-osc",
+    "title": "Гармонічне коливання",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "x = A\\cos(\\omega t+\\varphi_0)",
+    "lhs": "x",
+    "rhsTokens": [
+      "A\\cos(\\omega t+\\varphi_0)"
+    ],
+    "wrongLatex": "x = A\\cos(\\omega+t+\\varphi_0)",
+    "errorHint": "Фаза коливання дорівнює ωt+φ₀; при нульовій амплітуді зміщення дорівнює нулю.",
+    "detectiveClue": "Гармонічне коливання. Фаза коливання дорівнює ωt+φ₀; при нульовій амплітуді зміщення дорівнює нулю.",
+    "alchemistIngredients": [
+      "A\\cos(\\omega t+\\varphi_0)"
+    ],
+    "variables": [
+      {
+        "symbol": "x",
+        "name": "Гармонічне коливання",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Фаза коливання дорівнює ωt+φ₀; при нульовій амплітуді зміщення дорівнює нулю.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "A\\ge 0,\\quad\\omega>0"
+    }
+  },
+  {
+    "id": "p-osc-7",
+    "subject": "physics",
+    "topicId": "phy-osc",
+    "title": "Прискорення гармонічного коливання",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "a = -\\omega^2 x",
+    "lhs": "a",
+    "rhsTokens": [
+      "-\\omega^2 x"
+    ],
+    "wrongLatex": "a = \\omega^2 x",
+    "errorHint": "Прискорення напрямлене до положення рівноваги і дорівнює нулю при x=0.",
+    "detectiveClue": "Прискорення гармонічного коливання. Прискорення напрямлене до положення рівноваги і дорівнює нулю при x=0.",
+    "alchemistIngredients": [
+      "-\\omega^2 x"
+    ],
+    "variables": [
+      {
+        "symbol": "a",
+        "name": "Прискорення гармонічного коливання",
+        "unit": "м/с²"
+      }
+    ],
+    "intuition": "Прискорення напрямлене до положення рівноваги і дорівнює нулю при x=0.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\omega>0"
+    }
   }
 ]
