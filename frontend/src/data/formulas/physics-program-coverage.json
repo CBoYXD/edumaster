@@ -70,7 +70,8 @@
         "p-cons-5",
         "p-cons-6",
         "p-cons-7",
-        "p-ext-3"
+        "p-ext-3",
+        "p-stat-11"
       ],
       "conceptIds": [
         "energy",
@@ -88,7 +89,8 @@
         "p-th-6",
         "p-th-7",
         "p-th-8",
-        "p-th-9"
+        "p-th-9",
+        "p-th-13"
       ],
       "conceptIds": [
         "heat-transfer"
@@ -215,7 +217,8 @@
         "p-rq-7",
         "p-rq-8",
         "p-rq-12",
-        "p-ext-7"
+        "p-ext-7",
+        "p-stat-12"
       ],
       "conceptIds": [
         "motion-graphs",

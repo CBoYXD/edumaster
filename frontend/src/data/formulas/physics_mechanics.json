@@ -2144,5 +2144,104 @@
       "kind": "equality",
       "connector": "="
     }
+  },
+  {
+    "id": "p-stat-11",
+    "subject": "physics",
+    "topicId": "phy-stat",
+    "title": "Ідеальна похила площина: робота",
+    "grade": 8,
+    "difficulty": 1.3,
+    "latex": "F\\ell = mgh",
+    "lhs": "F\\ell",
+    "rhsTokens": [
+      "mgh"
+    ],
+    "wrongLatex": "F\\ell = mgh+mg\\ell",
+    "errorHint": "В ідеальному механізмі робота прикладеної сили Fℓ дорівнює приросту потенціальної енергії mgh.",
+    "detectiveClue": "Тіло рівномірно підіймають без тертя вздовж похилої площини довжиною ℓ на висоту h; сила напрямлена вздовж площини.",
+    "alchemistIngredients": [
+      "mgh"
+    ],
+    "variables": [
+      {
+        "symbol": "F",
+        "name": "Прикладена сила",
+        "unit": "Н"
+      },
+      {
+        "symbol": "\\ell",
+        "name": "Довжина площини",
+        "unit": "м"
+      },
+      {
+        "symbol": "h",
+        "name": "Висота підйому",
+        "unit": "м"
+      },
+      {
+        "symbol": "m",
+        "name": "Маса тіла",
+        "unit": "кг"
+      }
+    ],
+    "intuition": "Виграш у силі супроводжується відповідним збільшенням шляху; робота в ідеальному механізмі не виграється.",
+    "sources": [
+      "mon-physics-7-9",
+      "openstax-simple-machines"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "m>0,\\;g>0,\\;\\ell>0,\\;0\\le h\\le\\ell;\\;\\text{без тертя, рівномірний рух, сила вздовж площини}"
+    },
+    "answerFamily": "mechanics.incline.ideal"
+  },
+  {
+    "id": "p-stat-12",
+    "subject": "physics",
+    "topicId": "phy-stat",
+    "title": "Сила на ідеальній похилій площині",
+    "grade": 10,
+    "difficulty": 1.4,
+    "latex": "F = mg\\sin\\alpha",
+    "lhs": "F",
+    "rhsTokens": [
+      "mg\\sin\\alpha"
+    ],
+    "wrongLatex": "F = mg(1+\\sin\\alpha)",
+    "errorHint": "Уздовж площини прикладена сила врівноважує лише проєкцію сили тяжіння mg sin α; додавати ще mg не потрібно.",
+    "detectiveClue": "Яка сила паралельно площині потрібна для рівномірного підйому тіла без тертя, якщо кут площини з горизонтом α?",
+    "alchemistIngredients": [
+      "mg\\sin\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "F",
+        "name": "Прикладена сила вздовж площини",
+        "unit": "Н"
+      },
+      {
+        "symbol": "m",
+        "name": "Маса тіла",
+        "unit": "кг"
+      },
+      {
+        "symbol": "\\alpha",
+        "name": "Кут площини з горизонтом",
+        "unit": "рад або °"
+      }
+    ],
+    "intuition": "Сила тяжіння має проєкцію mg sin α уздовж площини; нормальну складову врівноважує реакція опори.",
+    "sources": [
+      "mon-physics-10-11",
+      "openstax-inclined-plane"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "m>0,\\;g>0,\\;0\\le\\alpha\\le\\pi/2;\\;\\text{без тертя, рівномірний рух, сила вздовж площини}"
+    },
+    "answerFamily": "mechanics.incline.ideal"
   }
 ]

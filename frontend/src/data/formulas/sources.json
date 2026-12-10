@@ -302,6 +302,27 @@
       "url": "https://openstax.org/books/university-physics-volume-3/pages/8-6-lasers",
       "status": "fetched",
       "checked": "Explanation checked 2026-12-10."
+    },
+    {
+      "id": "openstax-inclined-plane",
+      "title": "OpenStax Physics: Inclined Planes",
+      "url": "https://openstax.org/books/physics/pages/5-4-inclined-planes",
+      "status": "fetched",
+      "checked": "Inclined-plane force decomposition checked 2026-12-10."
+    },
+    {
+      "id": "openstax-simple-machines",
+      "title": "OpenStax Physics: Simple Machines",
+      "url": "https://openstax.org/books/physics/pages/9-3-simple-machines",
+      "status": "fetched",
+      "checked": "Ideal work and inclined-plane mechanical advantage checked 2026-12-10."
+    },
+    {
+      "id": "openstax-thermal-expansion",
+      "title": "OpenStax College Physics 2e: Thermal Expansion",
+      "url": "https://openstax.org/books/college-physics-2e/pages/13-2-thermal-expansion-of-solids-and-liquids",
+      "status": "fetched",
+      "checked": "Small-temperature-change linear approximation checked 2026-12-10."
     }
   ]
 }

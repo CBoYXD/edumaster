@@ -401,3 +401,8 @@ The later explanatory pass adds dew point and engines, plasma and
 semiconductors, superconductivity, magnetic materials, infrasound and
 ultrasound, light pressure, atomic spectra, lasers and nuclear energy. Graph,
 apparatus and experiment exercises remain open where the inventory says so.
+
+`p-stat-11` and `p-stat-12` add the ideal inclined plane's work and force
+relations, with force direction and friction assumptions. `p-th-13` adds a
+linear approximation for thermal expansion as grade-8 enrichment alongside
+the model program's qualitative thermal-expansion outcome.

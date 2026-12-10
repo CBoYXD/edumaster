@@ -3858,5 +3858,60 @@
       "connector": "=",
       "conditions": "I_g>0,\\quad R_g>0,\\quad U\\ge I_gR_g"
     }
+  },
+  {
+    "id": "p-th-13",
+    "subject": "physics",
+    "topicId": "phy-thermo",
+    "title": "Лінійне теплове розширення",
+    "grade": 8,
+    "difficulty": 1.3,
+    "latex": "\\Delta\\ell = \\alpha\\ell_0\\Delta T",
+    "lhs": "\\Delta\\ell",
+    "rhsTokens": [
+      "\\alpha",
+      "\\ell_0",
+      "\\Delta T"
+    ],
+    "wrongLatex": "\\Delta\\ell = \\alpha\\ell_0\\Delta T+\\ell_0",
+    "errorHint": "До зміни довжини не додають початкову довжину: Δℓ = αℓ₀ΔT; повна довжина ℓ = ℓ₀ + Δℓ.",
+    "detectiveClue": "Наближена зміна довжини однорідного тіла при невеликій зміні температури.",
+    "alchemistIngredients": [
+      "\\alpha",
+      "\\ell_0",
+      "\\Delta T"
+    ],
+    "variables": [
+      {
+        "symbol": "\\Delta\\ell",
+        "name": "Зміна довжини",
+        "unit": "м"
+      },
+      {
+        "symbol": "\\ell_0",
+        "name": "Початкова довжина",
+        "unit": "м"
+      },
+      {
+        "symbol": "\\alpha",
+        "name": "Коефіцієнт лінійного розширення",
+        "unit": "К⁻¹"
+      },
+      {
+        "symbol": "\\Delta T",
+        "name": "Зміна температури",
+        "unit": "К або °C"
+      }
+    ],
+    "intuition": "Це лінійне наближення: коефіцієнт вважають сталим у невеликому температурному інтервалі; ΔT може бути від’ємною.",
+    "sources": [
+      "mon-physics-7-9",
+      "openstax-thermal-expansion"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\ell_0>0,\\;\\alpha\\approx\\mathrm{const},\\;|\\alpha\\Delta T|\\ll1;\\;\\text{однорідне тіло}"
+    }
   }
 ]
