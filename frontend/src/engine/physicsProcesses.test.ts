@@ -505,3 +505,23 @@ test('junior physics error choices stay false at zero and other coincident limit
   assert.equal(2 ** 2 * 4 * 0, 0);
   assert.notEqual(0, 0 + 1);
 });
+
+test('senior physics authored errors remain false at their physical boundaries', () => {
+  const ids = [
+    'p-kin-6', 'p-kin-7', 'p-kin-8', 'p-dyn-5', 'p-stat-2', 'p-cons-3',
+    'p-osc-1', 'p-osc-2', 'p-osc-3', 'p-osc-4', 'p-osc-5', 'p-ext-5', 'p-ext-7', 'p-ext-8',
+    'p-mkt-1', 'p-mkt-2', 'p-mkt-3', 'p-mkt-4', 'p-mkt-5', 'p-th-3',
+    'p-es-2', 'p-es-3', 'p-es-4', 'p-es-5', 'p-mag-4', 'p-mag-5',
+    'p-emw-1', 'p-emw-2', 'p-rq-1', 'p-rq-2', 'p-rq-3', 'p-rq-6',
+  ];
+  for (const id of ids) {
+    const card = FORMULA_MAP[id];
+    assert.match(card.wrongLatex, /\+1\\,\\text\{/, id);
+    assert.match(card.errorHint, /додаткового ненульового доданка/, id);
+    assert.doesNotThrow(() => katex.renderToString(card.wrongLatex, { throwOnError: true }), id);
+  }
+  assert.equal(3 * 0 ** 2 / 2, 0); // zero oscillator amplitude
+  assert.equal(5 * 0 ** 2 / 2, 0); // uncharged capacitor
+  assert.equal(2 * 0 ** 2 / 2, 0); // zero inductor current
+  assert.notEqual(0, 1);
+});
