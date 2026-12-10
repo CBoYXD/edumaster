@@ -21,6 +21,7 @@ import { getTopicMastery } from '../engine/srs';
 import { MasteryMeter } from './MasteryMeter';
 import { FitFormula, fitInlineSegments } from './FitFormula';
 import { MathConditions, MathFormula } from './MathFormula';
+import { referenceFormulaLayout } from './referenceFormulaLayout';
 import { Modal } from './Modal';
 
 function pluralFormulas(n: number): string {
@@ -454,7 +455,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                       <span className="font-mono text-xs font-bold">{mastery}%</span>
                     </div>
                     <div className="ui-formula ui-formula-wrap my-3 px-3 py-3 text-center text-lg">
-                      <FitFormula latex={f.latex} displayMode />
+                      <FitFormula latex={f.latex} visualLatex={referenceFormulaLayout(f)} displayMode />
                     </div>
                     <FormulaConditions formula={f} />
                     <p className="text-[13px] leading-relaxed text-ink-2">{f.intuition}</p>
@@ -693,7 +694,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                         <>
                           <span className="ui-label normal-case">{card.title}</span>
                           <div className="ui-formula ui-formula-wrap my-4 w-full px-3 py-3 text-xl sm:text-2xl">
-                            <FitFormula latex={card.latex} displayMode />
+                            <FitFormula latex={card.latex} visualLatex={referenceFormulaLayout(card)} displayMode />
                           </div>
                           <FormulaConditions formula={card} />
                           <p className="text-sm leading-relaxed">{card.intuition}</p>
@@ -762,8 +763,8 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                         <span className="font-mono text-xs font-bold">{mastery}%</span>
                       </div>
 
-                      <div className="ui-formula ui-formula-wrap my-3 px-3 py-3 text-center text-base">
-                        <FitFormula latex={f.latex} displayMode />
+                      <div className="ui-formula ui-formula-wrap my-3 px-3 py-3 text-center text-lg">
+                        <FitFormula latex={f.latex} visualLatex={referenceFormulaLayout(f)} displayMode />
                       </div>
 
                       <FormulaConditions formula={f} />

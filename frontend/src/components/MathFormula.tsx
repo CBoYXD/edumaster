@@ -6,14 +6,16 @@ export { splitConditionLatex } from '../engine/conditionLatex';
 
 interface MathFormulaProps {
   latex: string;
+  visualLatex?: string;
   displayMode?: boolean;
   className?: string;
 }
 
 export const MathFormula: React.FC<MathFormulaProps> = React.memo(
-  ({ latex, displayMode = false, className = '' }) => {
+  ({ latex, visualLatex, displayMode = false, className = '' }) => {
     const htmlParts = useMemo(() => {
-      const parts = displayMode ? splitDisplayLatex(latex) : [latex];
+      const shown = visualLatex ?? latex;
+      const parts = displayMode ? splitDisplayLatex(shown) : [shown];
       return parts.map(part => {
         try {
           return katex.renderToString(part, {
@@ -26,10 +28,10 @@ export const MathFormula: React.FC<MathFormulaProps> = React.memo(
           return part;
         }
       });
-    }, [latex, displayMode]);
+    }, [latex, visualLatex, displayMode]);
 
     const fullMathml = useMemo(() => {
-      if (htmlParts.length <= 1) return '';
+      if (htmlParts.length <= 1 && (!visualLatex || visualLatex === latex)) return '';
       try {
         return katex.renderToString(latex, {
           displayMode: true,
@@ -41,9 +43,9 @@ export const MathFormula: React.FC<MathFormulaProps> = React.memo(
       } catch {
         return '';
       }
-    }, [latex, htmlParts]);
+    }, [latex, visualLatex, htmlParts]);
 
-    if (htmlParts.length > 1) {
+    if (htmlParts.length > 1 || (visualLatex && visualLatex !== latex)) {
       return (
         <span className={`inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 ${className}`}>
           <span className="sr-only" dangerouslySetInnerHTML={{ __html: fullMathml }} />

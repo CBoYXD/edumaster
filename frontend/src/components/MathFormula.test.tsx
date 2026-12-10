@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import katex from 'katex';
-import { ALL_FORMULAS } from '../data/formulas';
+import { ALL_FORMULAS, FORMULA_MAP } from '../data/formulas';
 import { MathFormula, splitConditionLatex } from './MathFormula';
+import { referenceFormulaLayout } from './referenceFormulaLayout';
 import { splitDisplayLatex } from '../engine/conditionLatex';
 
 test('condition clauses wrap at top-level separators without splitting grouped text', () => {
@@ -38,6 +39,23 @@ test('wrapped display retains the complete accessible formula', () => {
   const html = renderToStaticMarkup(createElement(MathFormula, { latex, displayMode: true }));
   assert.match(html, /aria-hidden="true"/);
   assert.ok(html.includes(`<annotation encoding="application/x-tex">${latex}</annotation>`));
+});
+
+test('multiline reference layouts render and keep the original accessible formula', () => {
+  for (const id of ['m-vec-4', 'm-vec-10']) {
+    const card = FORMULA_MAP[id];
+    const visualLatex = referenceFormulaLayout(card);
+    assert.ok(visualLatex, `missing layout for ${id}`);
+    assert.doesNotThrow(() => katex.renderToString(visualLatex, { throwOnError: true }));
+    const html = renderToStaticMarkup(createElement(MathFormula, {
+      latex: card.latex, visualLatex, displayMode: true,
+    }));
+    const canonical = katex.renderToString(card.latex, { displayMode: true, output: 'mathml', throwOnError: false, strict: false, trust: false });
+    assert.ok(html.includes(canonical), `${id} must expose the original math`);
+    assert.match(html, /aria-hidden="true"/);
+    assert.equal(referenceFormulaLayout({ id, latex: `${card.latex}+1` }), undefined);
+  }
+  assert.equal(referenceFormulaLayout({ id: 'unknown', latex: 'x=y' }), undefined);
 });
 
 test('every catalog condition remains renderable when wrapped into clauses', () => {

@@ -33,16 +33,14 @@ function fitToWidth(box: HTMLSpanElement | null) {
   if (!segments.length) return;
 
   const fit = () => {
-    box.style.fontSize = '';
-    // KaTeX spacing does not scale exactly with the font, so measure again after shrinking.
-    let scale = 1;
-    for (let pass = 0; pass < 4; pass++) {
-      const ratio = Math.min(1, ...segments.map((segment) =>
-        segment.scrollWidth > segment.clientWidth ? (segment.clientWidth - 1) / segment.scrollWidth : 1,
-      ));
-      if (ratio === 1) break;
-      scale *= ratio;
-      box.style.fontSize = `${scale}em`;
+    for (const segment of segments) {
+      segment.style.fontSize = '';
+      // KaTeX spacing does not scale exactly with the font, so measure again after shrinking.
+      let scale = 1;
+      for (let pass = 0; pass < 4 && segment.scrollWidth > segment.clientWidth; pass++) {
+        scale *= (segment.clientWidth - 1) / segment.scrollWidth;
+        segment.style.fontSize = `${scale}em`;
+      }
     }
   };
 
@@ -70,13 +68,14 @@ export function fitInlineSegments(box: HTMLDivElement | null) {
  * A formula that is never cut at the edge of its box. It wraps where KaTeX allows a break; a part
  * that cannot break (a long root or fraction) is scaled down to the width there is.
  */
-export const FitFormula: React.FC<{ latex: string; displayMode?: boolean }> = ({
+export const FitFormula: React.FC<{ latex: string; displayMode?: boolean; visualLatex?: string }> = ({
   latex,
   displayMode,
+  visualLatex,
 }) => (
   // Keyed by the formula, so that a new one is measured afresh.
-  <span key={latex} ref={fitToWidth} className="block w-full">
+  <span key={`${latex}:${visualLatex ?? ''}`} ref={fitToWidth} className="block w-full">
     {/* The side padding holds the 2px KaTeX hangs past a trailing subscript. */}
-    <MathFormula latex={latex} displayMode={displayMode} className="px-[3px]" />
+    <MathFormula latex={latex} visualLatex={visualLatex} displayMode={displayMode} className="px-[3px]" />
   </span>
 );
