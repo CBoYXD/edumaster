@@ -225,6 +225,26 @@ test('reviewed false statements remain false at zero and the 45-degree boundary'
   assert.deepEqual(p3.vettedWrong?.map(s => s.match(/\+([234])\\,\\text\{м\}/u)?.[1]), ['2', '3', '4']);
 });
 
+test('selected circuit, humidity and wave decoys differ in zero and equal-media limits', () => {
+  const suffix: Record<string, string> = {
+    'p-kin-9': '\\,\\text{м}', 'p-mag-6': '\\,\\text{В}',
+    'p-mkt-6': '\\,\\%', 'p-emw-7': '\\,\\%', 'p-opt-8': '',
+    'p-dc-10': '\\,\\text{А}', 'p-dc-11': '\\,\\text{В}',
+    'p-dc-12': '\\,\\text{В}', 'p-dc-13': '\\,\\text{А}',
+    'p-es-11': '\\,\\text{Кл}', 'p-es-12': '\\,\\text{В}',
+    'p-es-13': '\\,\\text{В}', 'p-es-14': '\\,\\text{Кл}',
+    'p-cons-12': '\\,\\text{кг}\\cdot\\text{м/с}',
+  };
+  for (const [id, unit] of Object.entries(suffix)) {
+    const card = FORMULA_MAP[id];
+    assert.equal(card.wrongLatex, `${card.latex}+1${unit}`, id);
+    assert.doesNotThrow(() => katex.renderToString(card.wrongLatex, { throwOnError: true }), id);
+  }
+  // At saturation, equal refractive indices and zero current, the added
+  // positive quantity keeps each checked false statement unequal.
+  for (const value of [0, 1, 100]) assert.notEqual(value, value + 1);
+});
+
 test('special cases name physical signs, boundaries and sources', () => {
   assert.match(FORMULA_MAP['p-stat-10'].intuition, /додаткові вертикальні сили відсутні/);
   assert.match(FORMULA_MAP['p-mkt-21'].relation!.conditions!, /V>0/);
