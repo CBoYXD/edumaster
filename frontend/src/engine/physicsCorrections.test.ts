@@ -138,7 +138,7 @@ test('physical model conditions include the boundaries used by the listed relati
     'p-dyn-5': [/неперекривні/],
     'p-stat-3': [/нерухома однорідна рідина/],
     'p-mkt-5': [/\\nu>0/, /V_1,V_2>0/, /T_1,T_2>0/],
-    'p-mkt-6': [/ідеальна пара/, /однакової температури/],
+    'p-mkt-6': [/ідеальна пара/, /однакова температура/],
     'p-th-5': [/0\\le\|Q_2\|\\le Q_1/, /0<T_2\\le T_1/],
     'p-rq-6': [/A,Z\\in\\mathbb Z/],
   };
