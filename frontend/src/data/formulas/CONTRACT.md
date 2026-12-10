@@ -513,3 +513,8 @@ weight and weightlessness (PDF pp. 22–23).
 collinear-force calculations, including equal opposing forces. They share an
 answer family with the general vector resultant `p-dyn-7` so overlapping
 relations are not offered as distractors.
+
+The adopted grade-9 model program explicitly includes radioactive activity,
+its formula and units (PDF pp. 40–41). The added activity card `p-rq-10` is
+therefore placed in grade 9 and linked to that program; its stable ID is
+unchanged. The separate half-life relation remains in the senior group.

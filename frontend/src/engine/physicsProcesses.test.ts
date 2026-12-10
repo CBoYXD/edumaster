@@ -15,7 +15,8 @@ test('new process and radioactivity cards expose renderable conditions and their
     const card = FORMULA_MAP[id];
     assert.ok(card, id);
     assert.ok(card.sources?.length, id);
-    assert.ok(card.sources.every(source => sources.sources.some(s => s.id === source && s.status === 'fetched')), id);
+    assert.ok(card.sources.every(source => sources.sources.some(s => s.id === source && s.status !== 'unverified')), id);
+    assert.ok(card.sources.some(source => sources.sources.some(s => s.id === source && s.status === 'fetched')), id);
     for (const latex of [card.latex, card.wrongLatex, card.relation?.conditions]) {
       assert.ok(latex, id);
       assert.doesNotThrow(() => katex.renderToString(latex, { throwOnError: true }), `${id}: ${latex}`);
@@ -614,4 +615,11 @@ test('photoelectric energy and stopping voltage state emission and threshold con
   const work = 2, photon = 2;
   assert.equal(photon - work, 0); // threshold limit
   assert.ok(1 < work); // below threshold the emitted-electron formula does not apply
+});
+
+test('radioactive activity is available in the adopted grade-nine program', () => {
+  const activity = FORMULA_MAP['p-rq-10'];
+  assert.equal(activity.grade, 9);
+  assert.ok(activity.sources?.includes('mon-physics-7-9'));
+  assert.ok(activity.sources?.includes('openstax-radioactive-decay'));
 });

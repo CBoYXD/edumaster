@@ -232,7 +232,8 @@
       "source": "mon-physics-7-9",
       "cardIds": [
         "p-rq-5",
-        "p-rq-13"
+        "p-rq-13",
+        "p-rq-10"
       ],
       "conceptIds": [
         "nuclear-decay",

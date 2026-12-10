@@ -744,7 +744,8 @@
       "source": "mon-physics-7-9",
       "outcome": "Nuclear structure, isotopes and radioactive decay",
       "cardIds": [
-        "p-rq-5"
+        "p-rq-5",
+        "p-rq-10"
       ],
       "conceptIds": [
         "nuclear-decay",
@@ -1227,7 +1228,6 @@
       "outcome": "Nuclear binding, decay, detectors and energy",
       "cardIds": [
         "p-rq-6",
-        "p-rq-10",
         "p-rq-11"
       ],
       "conceptIds": [

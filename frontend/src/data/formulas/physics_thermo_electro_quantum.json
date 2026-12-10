@@ -2516,7 +2516,7 @@
     "subject": "physics",
     "topicId": "phy-rel-q",
     "title": "Активність радіонукліда",
-    "grade": 11,
+    "grade": 9,
     "difficulty": 1.1,
     "latex": "A = \\lambda N",
     "lhs": "A",
@@ -2548,7 +2548,8 @@
     ],
     "intuition": "Активність дорівнює середній кількості розпадів за одиницю часу; бекерель — один розпад за секунду. Тут N — число нерозпадених ядер, λ — стала розпаду.",
     "sources": [
-      "openstax-radioactive-decay"
+      "openstax-radioactive-decay",
+      "mon-physics-7-9"
     ],
     "relation": {
       "kind": "equality",
