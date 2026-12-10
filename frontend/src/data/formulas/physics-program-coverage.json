@@ -182,7 +182,8 @@
       ],
       "conceptIds": [
         "magnetic-induction",
-        "magnetic-materials"
+        "magnetic-materials",
+        "earth-magnetic-compass"
       ],
       "open": "Field diagrams, vector direction rules and experimental outcomes remain open."
     },

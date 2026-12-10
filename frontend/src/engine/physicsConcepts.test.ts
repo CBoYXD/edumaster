@@ -185,3 +185,10 @@ test('Earth–Moon example distinguishes sidereal and phase periods', () => {
   assert.match(body, /29,5 доби/);
   assert.match(body, /системи відліку/);
 });
+
+test('magnet and compass explanation distinguishes geographic and magnetic directions', () => {
+  const body = concepts.find(c => c.id === 'earth-magnetic-compass')!.body;
+  assert.match(body, /однойменні полюси магнітів відштовхуються/i);
+  assert.match(body, /замикаються всередині магніту/);
+  assert.match(body, /відрізнятися від географічної півночі/);
+});

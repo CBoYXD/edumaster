@@ -586,6 +586,20 @@
         35
       ],
       "source": "mon-physics-7-9",
+      "outcome": "Permanent magnets, magnetic field and Earth’s magnetic field",
+      "cardIds": [],
+      "conceptIds": [
+        "earth-magnetic-compass"
+      ]
+    },
+    {
+      "grade": 9,
+      "section": "Magnetism and induction",
+      "pdfPages": [
+        34,
+        35
+      ],
+      "source": "mon-physics-7-9",
       "outcome": "Magnetic fields, Ampere force and induction",
       "cardIds": [
         "p-mag-1"
