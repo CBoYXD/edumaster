@@ -122,34 +122,29 @@ export const TreasureCatchAction: React.FC<{
   const timeLeftSec = Math.max(0, (TREASURE_ROUND_MS - elapsedMs) / 1000);
 
   return (
-    <div
-      data-testid="mode-action-treasure"
-      className="mt-5 rounded-2xl border-2 border-amber-400/70 bg-[#140F07] p-4 text-amber-50 shadow-2xl"
-    >
+    <div data-testid="mode-action-treasure" className="ui-card mt-5 p-3 sm:p-4">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
-        <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase text-amber-400">
-          <Coins className="h-4 w-4" />
+        <div className="ui-label flex items-center gap-2">
+          <Coins className="h-4 w-4 shrink-0" />
           СКАРБНИЧКА ВІДКРИТА · НАТИСКАЙТЕ НА СКАРБИ (АБО КЛАВІШІ 1–5)
         </div>
         <div className="flex items-center gap-3 font-mono text-xs font-bold">
-          <span className="text-emerald-300">БАНК: +{vaultGold}</span>
-          <span className="text-amber-300">КОМБО ×{combo}</span>
-          <span className="rounded bg-amber-500 px-2 py-0.5 text-stone-950">
-            {timeLeftSec.toFixed(1)} с
-          </span>
+          <span className="text-good">БАНК: +{vaultGold}</span>
+          <span>КОМБО ×{combo}</span>
+          <span className="ui-mark py-0.5 tabular-nums">{timeLeftSec.toFixed(1)} с</span>
         </div>
       </div>
 
       {/* Live Falling Treasure Vault Arena */}
-      <div className="relative h-64 w-full overflow-hidden rounded-xl border border-amber-500/35 bg-gradient-to-b from-[#1D1508] via-[#261B0A] to-[#120C04]">
+      <div className="relative h-64 w-full overflow-hidden border border-line bg-sheet-2">
         {/* 5 subtle lane guides */}
         <div className="pointer-events-none absolute inset-0 grid grid-cols-5">
           {[1, 2, 3, 4, 5].map((num) => (
             <div
               key={num}
-              className="flex flex-col justify-end border-r border-amber-500/10 pb-2 text-center last:border-r-0"
+              className="flex flex-col justify-end border-r border-hair pb-2 text-center last:border-r-0"
             >
-              <span className="font-mono text-[10px] font-bold text-amber-400/40">[{num}]</span>
+              <span className="font-mono text-xs font-bold text-ink-2">[{num}]</span>
             </div>
           ))}
         </div>
@@ -169,36 +164,34 @@ export const TreasureCatchAction: React.FC<{
                 top: `${item.yPct}%`,
                 transform: 'translate(-50%, -50%)',
               }}
-              className={`absolute flex h-12 w-12 items-center justify-center rounded-xl border-2 shadow-lg transition-transform active:scale-90 ${
+              className={`absolute flex h-12 w-12 items-center justify-center rounded-[var(--ui-radius)] transition-transform active:scale-90 ${
                 item.isTrap
-                  ? 'border-red-500 bg-red-950/90 text-red-300 hover:scale-105'
-                  : 'border-amber-300 bg-amber-900/90 text-amber-200 hover:scale-110'
+                  ? 'border-[3px] border-dashed border-bad bg-sheet text-bad hover:scale-105'
+                  : 'border-2 border-ink bg-mark text-on-mark hover:scale-110'
               }`}
             >
-              {item.kind === 'coin' && <Coins className="h-6 w-6 text-yellow-300" />}
-              {item.kind === 'emerald' && <Gem className="h-6 w-6 text-emerald-400" />}
-              {item.kind === 'chest' && <Zap className="h-6 w-6 text-amber-300" />}
-              {item.kind === 'crown' && <Crown className="h-6 w-6 text-yellow-400" />}
-              {item.kind === 'bomb' && <Bomb className="h-6 w-6 text-red-400" />}
-              {item.kind === 'boot' && <AlertTriangle className="h-5 w-5 text-stone-300" />}
+              {item.kind === 'coin' && <Coins className="h-6 w-6" />}
+              {item.kind === 'emerald' && <Gem className="h-6 w-6" />}
+              {item.kind === 'chest' && <Zap className="h-6 w-6" />}
+              {item.kind === 'crown' && <Crown className="h-6 w-6" />}
+              {item.kind === 'bomb' && <Bomb className="h-6 w-6" />}
+              {item.kind === 'boot' && <AlertTriangle className="h-5 w-5" />}
             </button>
           );
         })}
 
         {lastPop && (
-          <div className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 rounded-lg bg-black/75 px-3 py-1 font-mono text-xs font-bold text-amber-300">
+          <div className="ui-tag ui-tag-solid pointer-events-none absolute left-1/2 top-3 w-max max-w-[calc(100%-1rem)] -translate-x-1/2 font-mono">
             {lastPop}
           </div>
         )}
       </div>
 
-      <div className="mt-3 flex items-center justify-between text-xs text-amber-200/80">
-        <span>Ловіть монети, смарагди й корони — оминайте червоні пастки!</span>
-        <button
-          type="button"
-          onClick={finishWave}
-          className="rounded-lg border border-amber-400/40 px-3 py-1 font-bold text-amber-200 hover:bg-amber-400/15"
-        >
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span className="text-ink-2">
+          Ловіть монети, смарагди й корони — оминайте червоні пастки!
+        </span>
+        <button type="button" onClick={finishWave} className="ui-btn ui-btn-secondary">
           Забрати скарби ({caughtCount})
         </button>
       </div>
