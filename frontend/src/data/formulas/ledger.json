@@ -1,152 +1,2215 @@
 {
-  "schema": 2,
-  "$comment": "Coverage ledger for the formula catalog. `fixed` lists corrections made in steps 1 and 2, each covered by tests. `openValidationIssues` must equal the output of validateFormulaSeeds exactly (checked by formulaContract.test.ts). `addedCardIds` lists the IDs step 2 added to the foundation files (checked by foundations.test.ts). `sourceCoverage` maps each step-2 checklist row to its cards and marks rows handed forward. `openCoverage` is work later stages own (status open); `closedCoverage` is what step 2 finished (status closed). None of this is a completion claim for the catalog.",
+  "schema": 3,
+  "$comment": "Coverage ledger for the formula catalog. `fixed` lists corrections made in steps 1–3, each covered by tests. `openValidationIssues` must equal validateFormulaSeeds output exactly (formulaContract.test.ts); step 3 clears every math issue, so only physics entries remain. `addedCardIds` lists the IDs added to the foundation files in steps 2–3 (foundations.test.ts). `gradeChanges` lists every grade change since the step-2 commit (fixtures/formula-grades.step2.json; mathAdvanced.test.ts). `sourceCoverage` maps each checklist row to its cards and marks rows handed forward or beyond the program. `nmtMatching` maps the six NMT 2026 sections to topics. `referenceSheet` maps the NMT reference sheet rows to cards. `physicsHandoff` lists what the physics stage inherits. None of this is a completion claim for the catalog.",
   "fixed": [
-    { "formulaId": "m-fsu-9", "step": 1, "correction": "Equivalence: premise, ⇔ and result; b, d ≠ 0 stated; no inserted equals sign." },
-    { "formulaId": "m-fsu-11", "step": 1, "correction": "Inequality ≥ only; premise without an equals sign; a, b ≥ 0 stated." },
-    { "formulaId": "m-trig-a23", "step": 1, "correction": "sin x = a implies x = … with k ∈ ℤ and |a| ≤ 1 stated." },
-    { "formulaId": "m-trig-a24", "step": 1, "correction": "cos x = a implies x = … with k ∈ ℤ and |a| ≤ 1 stated." },
-    { "formulaId": "m-trig-a25", "step": 1, "correction": "tan x = a implies x = … with k ∈ ℤ; no restriction on a." },
-    { "formulaId": "m-vec-5", "step": 1, "correction": "Dimension fixed to 2D: result and wrong candidate both have two coordinates." },
-    { "formulaId": "m-vec-6", "step": 1, "correction": "Parallelism stated as ∃k with nonzero vectors; zero-vector convention in the intuition; the dot-product decoy is an explicit wrong criterion." },
-    { "formulaId": "m-vec-9", "step": 1, "correction": "Perpendicularity: ⇔ for nonzero vectors; 3D dimension recorded." },
-    { "formulaId": "p-kin-3", "step": 1, "correction": "Displacement answer family shared with p-kin-4/5/8; time-domain scope sentence; constant-acceleration condition; vetted wrong fallbacks." },
-    { "formulaId": "p-kin-4", "step": 1, "correction": "Joined to the displacement answer family; a ≠ 0 and constant-a conditions." },
-    { "formulaId": "p-kin-5", "step": 1, "correction": "Joined to the displacement answer family; constant-a condition." },
-    { "formulaId": "p-kin-8", "step": 1, "correction": "Joined to the displacement answer family; v₀ = 0 and constant g conditions." },
-
-    { "formulaId": "m-pow-2", "step": 2, "correction": "Relation '=' with a ≠ 0 stated (negative exponents need a nonzero base)." },
-    { "formulaId": "m-pow-5", "step": 2, "correction": "a ≠ 0 stated for a⁻ⁿ = 1/aⁿ." },
-    { "formulaId": "m-pow-6", "step": 2, "correction": "a ≠ 0 and b ≠ 0 stated for (a/b)⁻ⁿ = (b/a)ⁿ." },
-    { "formulaId": "m-pow-8", "step": 2, "correction": "a ≥ 0 and b ≥ 0 stated for √(ab) = √a·√b." },
-    { "formulaId": "m-pow-9", "step": 2, "correction": "a ≥ 0 and b > 0 stated for √(a/b) = √a/√b." },
-    { "formulaId": "m-quad-2", "step": 2, "correction": "a ≠ 0 and D ≥ 0 stated for the root formula." },
-    { "formulaId": "m-quad-3", "step": 2, "correction": "b = 2k stated: the D/4 form holds only for even b." },
-    { "formulaId": "m-quad-4", "step": 2, "correction": "a ≠ 0 and D ≥ 0 stated for the sum of roots." },
-    { "formulaId": "m-quad-5", "step": 2, "correction": "a ≠ 0 and D ≥ 0 stated for the product of roots." },
-    { "formulaId": "m-quad-6", "step": 2, "correction": "a ≠ 0 and real roots stated for the factorization." },
-    { "formulaId": "m-quad-7", "step": 2, "correction": "a ≠ 0 stated for the vertex abscissa." },
-    { "formulaId": "m-quad-8", "step": 2, "correction": "a ≠ 0 stated for the vertex ordinate." },
-    { "formulaId": "m-quad-9", "step": 2, "correction": "x₂ ≠ x₁ stated: the slope is undefined for a vertical line." },
-    { "formulaId": "m-quad-10", "step": 2, "correction": "Split: this card is the perpendicular-slope product for non-vertical lines only. The parallel rule is m-quad-19 and the horizontal/vertical pair is m-quad-20 (spec: math_algebra_7_9.json:660)." },
-    { "formulaId": "m-prog-2", "step": 2, "correction": "Arithmetic progression stated (characteristic property)." },
-    { "formulaId": "m-prog-6", "step": 2, "correction": "Geometric progression with nonzero terms stated." },
-    { "formulaId": "m-prog-7", "step": 2, "correction": "q ≠ 1 stated. The q = 1 branch is m-prog-9." },
-    { "formulaId": "m-prog-8", "step": 2, "correction": "|q| < 1 stated for the infinite sum." },
-    { "formulaId": "m-tri-2", "step": 2, "correction": "Right triangle and c as hypotenuse stated for the Pythagorean relation." },
-    { "formulaId": "m-tri-4", "step": 2, "correction": "a, b as legs of a right triangle stated for S = ½ab." },
-    { "formulaId": "m-tri-9", "step": 2, "correction": "Equilateral triangle with side a stated for S and h." },
-    { "formulaId": "m-tri-10", "step": 2, "correction": "Equilateral triangle with side a stated for R and r." },
-    { "formulaId": "m-tri-11", "step": 2, "correction": "Right triangle with hypotenuse c stated for R = c/2 and r = (a+b−c)/2." },
-    { "formulaId": "m-tri-14", "step": 2, "correction": "Right triangle with altitude to the hypotenuse stated; a_c, b_c are hypotenuse segments." },
-    { "formulaId": "m-tri-15", "step": 2, "correction": "Bisector segments defined: a₁ lies next to side a, b₁ next to side b." },
-    { "formulaId": "m-tri-17", "step": 2, "correction": "Similar figures with ratio k stated." },
-    { "formulaId": "m-quad-g1", "step": 2, "correction": "Rectangle stated for P = 2(a + b) and S = ab." },
-    { "formulaId": "m-quad-g2", "step": 2, "correction": "Square with side a stated." },
-    { "formulaId": "m-quad-g3", "step": 2, "correction": "Parallelogram with angle α between sides a and b stated." },
-    { "formulaId": "m-quad-g4", "step": 2, "correction": "Parallelogram stated for the diagonal identity." },
-    { "formulaId": "m-quad-g5", "step": 2, "correction": "Rhombus with side a and angle α stated." },
-    { "formulaId": "m-quad-g6", "step": 2, "correction": "Trapezoid with bases a, b and height h stated." },
-    { "formulaId": "m-quad-g7", "step": 2, "correction": "Convex quadrilateral and φ between diagonals stated." },
-    { "formulaId": "m-quad-g8", "step": 2, "correction": "Split: now the tangential rule (a + c = b + d) with its condition. The cyclic angle rule is m-quad-g12." },
-    { "formulaId": "m-quad-g9", "step": 2, "correction": "Convex n-gon with n ≥ 3 stated." },
-    { "formulaId": "m-quad-g10", "step": 2, "correction": "Regular n-gon with R the circumradius stated." },
-    { "formulaId": "m-quad-g11", "step": 2, "correction": "Regular hexagon with side a stated." },
-    { "formulaId": "m-circ-3", "step": 2, "correction": "R > r stated for the annulus." },
-    { "formulaId": "m-circ-6", "step": 2, "correction": "α is the central angle in radians." },
-    { "formulaId": "m-circ-7", "step": 2, "correction": "β is the inscribed angle on arc AB." },
-    { "formulaId": "m-circ-8", "step": 2, "correction": "Chords AB and CD meet inside the circle at E." },
-    { "formulaId": "m-circ-9", "step": 2, "correction": "AK tangent, AC secant, B the nearer intersection point." },
-    { "formulaId": "m-vec-2", "step": 2, "correction": "Latex now states the three coordinate equalities; it was relation-implicit (openValidationIssues entry removed)." }
+    {
+      "formulaId": "m-fsu-9",
+      "step": 1,
+      "correction": "Equivalence: premise, ⇔ and result; b, d ≠ 0 stated; no inserted equals sign."
+    },
+    {
+      "formulaId": "m-fsu-11",
+      "step": 1,
+      "correction": "Inequality ≥ only; premise without an equals sign; a, b ≥ 0 stated."
+    },
+    {
+      "formulaId": "m-trig-a23",
+      "step": 1,
+      "correction": "sin x = a implies x = … with k ∈ ℤ and |a| ≤ 1 stated."
+    },
+    {
+      "formulaId": "m-trig-a24",
+      "step": 1,
+      "correction": "cos x = a implies x = … with k ∈ ℤ and |a| ≤ 1 stated."
+    },
+    {
+      "formulaId": "m-trig-a25",
+      "step": 1,
+      "correction": "tan x = a implies x = … with k ∈ ℤ; no restriction on a."
+    },
+    {
+      "formulaId": "m-vec-5",
+      "step": 1,
+      "correction": "Dimension fixed to 2D: result and wrong candidate both have two coordinates."
+    },
+    {
+      "formulaId": "m-vec-6",
+      "step": 1,
+      "correction": "Parallelism stated as ∃k with nonzero vectors; zero-vector convention in the intuition; the dot-product decoy is an explicit wrong criterion."
+    },
+    {
+      "formulaId": "m-vec-9",
+      "step": 1,
+      "correction": "Perpendicularity: ⇔ for nonzero vectors; 3D dimension recorded."
+    },
+    {
+      "formulaId": "p-kin-3",
+      "step": 1,
+      "correction": "Displacement answer family shared with p-kin-4/5/8; time-domain scope sentence; constant-acceleration condition; vetted wrong fallbacks."
+    },
+    {
+      "formulaId": "p-kin-4",
+      "step": 1,
+      "correction": "Joined to the displacement answer family; a ≠ 0 and constant-a conditions."
+    },
+    {
+      "formulaId": "p-kin-5",
+      "step": 1,
+      "correction": "Joined to the displacement answer family; constant-a condition."
+    },
+    {
+      "formulaId": "p-kin-8",
+      "step": 1,
+      "correction": "Joined to the displacement answer family; v₀ = 0 and constant g conditions."
+    },
+    {
+      "formulaId": "m-pow-2",
+      "step": 2,
+      "correction": "Relation '=' with a ≠ 0 stated (negative exponents need a nonzero base)."
+    },
+    {
+      "formulaId": "m-pow-5",
+      "step": 2,
+      "correction": "a ≠ 0 stated for a⁻ⁿ = 1/aⁿ."
+    },
+    {
+      "formulaId": "m-pow-6",
+      "step": 2,
+      "correction": "a ≠ 0 and b ≠ 0 stated for (a/b)⁻ⁿ = (b/a)ⁿ."
+    },
+    {
+      "formulaId": "m-pow-8",
+      "step": 2,
+      "correction": "a ≥ 0 and b ≥ 0 stated for √(ab) = √a·√b."
+    },
+    {
+      "formulaId": "m-pow-9",
+      "step": 2,
+      "correction": "a ≥ 0 and b > 0 stated for √(a/b) = √a/√b."
+    },
+    {
+      "formulaId": "m-quad-2",
+      "step": 2,
+      "correction": "a ≠ 0 and D ≥ 0 stated for the root formula."
+    },
+    {
+      "formulaId": "m-quad-3",
+      "step": 2,
+      "correction": "b = 2k stated: the D/4 form holds only for even b."
+    },
+    {
+      "formulaId": "m-quad-4",
+      "step": 2,
+      "correction": "a ≠ 0 and D ≥ 0 stated for the sum of roots."
+    },
+    {
+      "formulaId": "m-quad-5",
+      "step": 2,
+      "correction": "a ≠ 0 and D ≥ 0 stated for the product of roots."
+    },
+    {
+      "formulaId": "m-quad-6",
+      "step": 2,
+      "correction": "a ≠ 0 and real roots stated for the factorization."
+    },
+    {
+      "formulaId": "m-quad-7",
+      "step": 2,
+      "correction": "a ≠ 0 stated for the vertex abscissa."
+    },
+    {
+      "formulaId": "m-quad-8",
+      "step": 2,
+      "correction": "a ≠ 0 stated for the vertex ordinate."
+    },
+    {
+      "formulaId": "m-quad-9",
+      "step": 2,
+      "correction": "x₂ ≠ x₁ stated: the slope is undefined for a vertical line."
+    },
+    {
+      "formulaId": "m-quad-10",
+      "step": 2,
+      "correction": "Split: this card is the perpendicular-slope product for non-vertical lines only. The parallel rule is m-quad-19 and the horizontal/vertical pair is m-quad-20 (spec: math_algebra_7_9.json:660)."
+    },
+    {
+      "formulaId": "m-prog-2",
+      "step": 2,
+      "correction": "Arithmetic progression stated (characteristic property)."
+    },
+    {
+      "formulaId": "m-prog-6",
+      "step": 2,
+      "correction": "Geometric progression with nonzero terms stated."
+    },
+    {
+      "formulaId": "m-prog-7",
+      "step": 2,
+      "correction": "q ≠ 1 stated. The q = 1 branch is m-prog-9."
+    },
+    {
+      "formulaId": "m-prog-8",
+      "step": 2,
+      "correction": "|q| < 1 stated for the infinite sum."
+    },
+    {
+      "formulaId": "m-tri-2",
+      "step": 2,
+      "correction": "Right triangle and c as hypotenuse stated for the Pythagorean relation."
+    },
+    {
+      "formulaId": "m-tri-4",
+      "step": 2,
+      "correction": "a, b as legs of a right triangle stated for S = ½ab."
+    },
+    {
+      "formulaId": "m-tri-9",
+      "step": 2,
+      "correction": "Equilateral triangle with side a stated for S and h."
+    },
+    {
+      "formulaId": "m-tri-10",
+      "step": 2,
+      "correction": "Equilateral triangle with side a stated for R and r."
+    },
+    {
+      "formulaId": "m-tri-11",
+      "step": 2,
+      "correction": "Right triangle with hypotenuse c stated for R = c/2 and r = (a+b−c)/2."
+    },
+    {
+      "formulaId": "m-tri-14",
+      "step": 2,
+      "correction": "Right triangle with altitude to the hypotenuse stated; a_c, b_c are hypotenuse segments."
+    },
+    {
+      "formulaId": "m-tri-15",
+      "step": 2,
+      "correction": "Bisector segments defined: a₁ lies next to side a, b₁ next to side b."
+    },
+    {
+      "formulaId": "m-tri-17",
+      "step": 2,
+      "correction": "Similar figures with ratio k stated."
+    },
+    {
+      "formulaId": "m-quad-g1",
+      "step": 2,
+      "correction": "Rectangle stated for P = 2(a + b) and S = ab."
+    },
+    {
+      "formulaId": "m-quad-g2",
+      "step": 2,
+      "correction": "Square with side a stated."
+    },
+    {
+      "formulaId": "m-quad-g3",
+      "step": 2,
+      "correction": "Parallelogram with angle α between sides a and b stated."
+    },
+    {
+      "formulaId": "m-quad-g4",
+      "step": 2,
+      "correction": "Parallelogram stated for the diagonal identity."
+    },
+    {
+      "formulaId": "m-quad-g5",
+      "step": 2,
+      "correction": "Rhombus with side a and angle α stated."
+    },
+    {
+      "formulaId": "m-quad-g6",
+      "step": 2,
+      "correction": "Trapezoid with bases a, b and height h stated."
+    },
+    {
+      "formulaId": "m-quad-g7",
+      "step": 2,
+      "correction": "Convex quadrilateral and φ between diagonals stated."
+    },
+    {
+      "formulaId": "m-quad-g8",
+      "step": 2,
+      "correction": "Split: now the tangential rule (a + c = b + d) with its condition. The cyclic angle rule is m-quad-g12."
+    },
+    {
+      "formulaId": "m-quad-g9",
+      "step": 2,
+      "correction": "Convex n-gon with n ≥ 3 stated."
+    },
+    {
+      "formulaId": "m-quad-g10",
+      "step": 2,
+      "correction": "Regular n-gon with R the circumradius stated."
+    },
+    {
+      "formulaId": "m-quad-g11",
+      "step": 2,
+      "correction": "Regular hexagon with side a stated."
+    },
+    {
+      "formulaId": "m-circ-3",
+      "step": 2,
+      "correction": "R > r stated for the annulus."
+    },
+    {
+      "formulaId": "m-circ-6",
+      "step": 2,
+      "correction": "α is the central angle in radians."
+    },
+    {
+      "formulaId": "m-circ-7",
+      "step": 2,
+      "correction": "β is the inscribed angle on arc AB."
+    },
+    {
+      "formulaId": "m-circ-8",
+      "step": 2,
+      "correction": "Chords AB and CD meet inside the circle at E."
+    },
+    {
+      "formulaId": "m-circ-9",
+      "step": 2,
+      "correction": "AK tangent, AC secant, B the nearer intersection point."
+    },
+    {
+      "formulaId": "m-vec-2",
+      "step": 2,
+      "correction": "Latex now states the three coordinate equalities; it was relation-implicit (openValidationIssues entry removed)."
+    },
+    {
+      "formulaId": "m-trig-a13",
+      "step": 3,
+      "correction": "Token equals the latex (open issue cleared); α ≠ π + 2πk stated."
+    },
+    {
+      "formulaId": "m-trig-b8",
+      "step": 3,
+      "correction": "Quadrant argument restricted to acute α; the identity is stated for all α (spec 304–308)."
+    },
+    {
+      "formulaId": "m-trig-b9",
+      "step": 3,
+      "correction": "Quadrant argument restricted to acute α; identity for all α; check values added (spec 321–325)."
+    },
+    {
+      "formulaId": "m-trig-b10",
+      "step": 3,
+      "correction": "Quadrant argument restricted to acute α (spec 338–342)."
+    },
+    {
+      "formulaId": "m-trig-b11",
+      "step": 3,
+      "correction": "The III-quadrant mnemonic restricted to acute α (spec 355–359)."
+    },
+    {
+      "formulaId": "m-trig-b12",
+      "step": 3,
+      "correction": "α ≠ πk stated for tg(π/2 + α) = −ctg α; quadrant mnemonic restricted (spec 372–376)."
+    },
+    {
+      "formulaId": "m-trig-a5",
+      "step": 3,
+      "correction": "Domain conditions cos α, cos β, cos(α+β) ≠ 0 stated."
+    },
+    {
+      "formulaId": "m-trig-a6",
+      "step": 3,
+      "correction": "Domain conditions cos α, cos β, cos(α−β) ≠ 0 stated."
+    },
+    {
+      "formulaId": "m-trig-a10",
+      "step": 3,
+      "correction": "Condition cos α ≠ 0 and cos 2α ≠ 0 stated."
+    },
+    {
+      "formulaId": "m-trig-a12",
+      "step": 3,
+      "correction": "α ≠ πk stated: both forms need sin α ≠ 0 and 1 + cos α ≠ 0 (spec boundary tests)."
+    },
+    {
+      "formulaId": "m-trig-b2",
+      "step": 3,
+      "correction": "Conditions cos α ≠ 0 and sin α ≠ 0 stated for tg and ctg."
+    },
+    {
+      "formulaId": "m-trig-b3",
+      "step": 3,
+      "correction": "Conditions stated for α ≠ πk/2 (product tg·ctg)."
+    },
+    {
+      "formulaId": "m-trig-b4",
+      "step": 3,
+      "correction": "Condition cos α ≠ 0 stated (1 + tg²α)."
+    },
+    {
+      "formulaId": "m-trig-b5",
+      "step": 3,
+      "correction": "Condition sin α ≠ 0 stated (1 + ctg²α)."
+    },
+    {
+      "formulaId": "m-log-1",
+      "step": 3,
+      "correction": "Conditions a > 0, a ≠ 1, b > 0 stated."
+    },
+    {
+      "formulaId": "m-log-2",
+      "step": 3,
+      "correction": "Conditions a > 0, a ≠ 1 stated."
+    },
+    {
+      "formulaId": "m-log-3",
+      "step": 3,
+      "correction": "Conditions x > 0, y > 0 stated."
+    },
+    {
+      "formulaId": "m-log-4",
+      "step": 3,
+      "correction": "Conditions x > 0, y > 0 stated."
+    },
+    {
+      "formulaId": "m-log-5",
+      "step": 3,
+      "correction": "Condition b > 0 stated."
+    },
+    {
+      "formulaId": "m-log-6",
+      "step": 3,
+      "correction": "Conditions a > 0, a ≠ 1, k ≠ 0, b > 0 stated."
+    },
+    {
+      "formulaId": "m-log-7",
+      "step": 3,
+      "correction": "Conditions for the change of base (c > 0, c ≠ 1) stated."
+    },
+    {
+      "formulaId": "m-log-8",
+      "step": 3,
+      "correction": "Conditions a, b > 0, a ≠ 1, b ≠ 1 stated (reciprocal log: log_b a ≠ 0)."
+    },
+    {
+      "formulaId": "m-log-9",
+      "step": 3,
+      "correction": "Conditions a, b, c > 0, c ≠ 1 stated."
+    },
+    {
+      "formulaId": "m-comb-4",
+      "step": 3,
+      "correction": "Equal likelihood of the outcomes stated as a condition."
+    },
+    {
+      "formulaId": "m-comb-6",
+      "step": 3,
+      "correction": "Answer family prob-addition joins m-comb-6 and its disjoint special case m-comb-12."
+    },
+    {
+      "formulaId": "m-comb-7",
+      "step": 3,
+      "correction": "Conditions 0 ≤ p ≤ 1, 0 ≤ k ≤ n and independence of trials stated."
+    },
+    {
+      "formulaId": "m-der-2",
+      "step": 3,
+      "correction": "Condition x > 0 stated for the power rule (domain)."
+    },
+    {
+      "formulaId": "m-der-3",
+      "step": 3,
+      "correction": "Condition x > 0 stated for (√x)′ (x = 0 is outside the domain; spec boundary x = 0)."
+    },
+    {
+      "formulaId": "m-der-4",
+      "step": 3,
+      "correction": "Condition x ≠ 0 stated for (1/x)′."
+    },
+    {
+      "formulaId": "m-der-6",
+      "step": 3,
+      "correction": "Condition a > 0 stated; family der-exp with m-der-5 (a = e case)."
+    },
+    {
+      "formulaId": "m-der-7",
+      "step": 3,
+      "correction": "Condition x > 0; family der-log with m-der-8."
+    },
+    {
+      "formulaId": "m-der-8",
+      "step": 3,
+      "correction": "Conditions x > 0, a > 0, a ≠ 1 stated (a = 1 makes ln a = 0)."
+    },
+    {
+      "formulaId": "m-der-9",
+      "step": 3,
+      "correction": "Error hint rewritten: the sign of (sin x)′ and the sign of ∫sin x dx are separated."
+    },
+    {
+      "formulaId": "m-der-11",
+      "step": 3,
+      "correction": "Condition cos x ≠ 0 stated for (tg x)′."
+    },
+    {
+      "formulaId": "m-der-12",
+      "step": 3,
+      "correction": "Condition sin x ≠ 0 stated for (ctg x)′."
+    },
+    {
+      "formulaId": "m-der-13",
+      "step": 3,
+      "correction": "Differentiability of u, v stated for the product rule."
+    },
+    {
+      "formulaId": "m-der-14",
+      "step": 3,
+      "correction": "Condition v ≠ 0 and differentiability stated for the quotient rule."
+    },
+    {
+      "formulaId": "m-der-15",
+      "step": 3,
+      "correction": "Differentiability conditions for the chain rule stated."
+    },
+    {
+      "formulaId": "m-der-16",
+      "step": 3,
+      "correction": "Differentiability at x₀ stated for the tangent equation."
+    },
+    {
+      "formulaId": "m-int-1",
+      "step": 3,
+      "correction": "Conditions n ≠ −1 and the domain of xⁿ stated."
+    },
+    {
+      "formulaId": "m-int-2",
+      "step": 3,
+      "correction": "Interval condition: ln|x| + C on each of (−∞; 0) and (0; +∞); spec boundary x = 0 excluded."
+    },
+    {
+      "formulaId": "m-int-3",
+      "step": 3,
+      "correction": "Condition x > 0 stated for 1/√x."
+    },
+    {
+      "formulaId": "m-int-4",
+      "step": 3,
+      "correction": "a > 0, a ≠ 1 stated (a = 1 makes 1/ln a undefined; spec boundary math_calculus.json:367); family int-exp with m-int-14."
+    },
+    {
+      "formulaId": "m-int-7",
+      "step": 3,
+      "correction": "Intervals on which cos x ≠ 0 or sin x ≠ 0 stated for the two primitives."
+    },
+    {
+      "formulaId": "m-int-8",
+      "step": 3,
+      "correction": "Condition k ≠ 0 stated."
+    },
+    {
+      "formulaId": "m-int-9",
+      "step": 3,
+      "correction": "Continuity of f on [a; b] stated for Newton–Leibniz."
+    },
+    {
+      "formulaId": "m-int-10",
+      "step": 3,
+      "correction": "f ≥ g on [a; b] stated for the area between graphs."
+    },
+    {
+      "formulaId": "m-int-11",
+      "step": 3,
+      "correction": "Continuity of f stated for the volume of a solid of revolution."
+    },
+    {
+      "formulaId": "m-ext-5",
+      "step": 3,
+      "correction": "Token equals the latex; the card states only the sum (the difference is now m-ext-12)."
+    },
+    {
+      "formulaId": "m-ext-6",
+      "step": 3,
+      "correction": "Auxiliary phase defined: cos φ = a/√(a²+b²), sin φ = b/√(a²+b²); (a, b) ≠ (0, 0) and the zero case stated."
+    },
+    {
+      "formulaId": "m-ext-7",
+      "step": 3,
+      "correction": "Condition |x| < 1 for (arcsin x)′."
+    },
+    {
+      "formulaId": "m-ext-8",
+      "step": 3,
+      "correction": "Condition |x| < 1 for the arcsin primitive."
+    },
+    {
+      "formulaId": "m-ext-9",
+      "step": 3,
+      "correction": "Condition (A, B, C) ≠ 0 stated for the plane normal."
+    },
+    {
+      "formulaId": "m-ext-1",
+      "step": 3,
+      "correction": "Quadrant mnemonic restricted to acute α; identity for all α; grade 10 (trig reduction)."
+    },
+    {
+      "formulaId": "m-ext-2",
+      "step": 3,
+      "correction": "Quadrant mnemonic restricted to acute α; identity for all α."
+    },
+    {
+      "formulaId": "m-ext-11",
+      "step": 3,
+      "correction": "Condition 0 ≤ k ≤ n stated for Pascal’s rule."
+    },
+    {
+      "formulaId": "m-ext-10",
+      "step": 3,
+      "correction": "Grade 8 placement recorded as unverified (7–9 geometry program not retrieved); sources set."
+    },
+    {
+      "formulaId": "m-vec-1",
+      "step": 3,
+      "correction": "Statement is 3D (dimension 3); grade moved to 11; the 2D sibling is m-vec-13."
+    },
+    {
+      "formulaId": "m-vec-2",
+      "step": 3,
+      "correction": "Statement is 3D (dimension 3); grade moved to 11; the 2D sibling is m-vec-14."
+    },
+    {
+      "formulaId": "m-vec-3",
+      "step": 3,
+      "correction": "Statement is 3D (dimension 3); grade moved to 11; the 2D sibling is m-vec-15."
+    },
+    {
+      "formulaId": "m-vec-4",
+      "step": 3,
+      "correction": "Statement is 3D (dimension 3); grade moved to 11; the 2D sibling is m-vec-16."
+    },
+    {
+      "formulaId": "m-vec-8",
+      "step": 3,
+      "correction": "Statement is 3D (dimension 3); grade moved to 11; the 2D sibling is m-vec-17."
+    },
+    {
+      "formulaId": "m-vec-9",
+      "step": 3,
+      "correction": "Statement is 3D (dimension 3); grade moved to 11; the 2D sibling is m-vec-18."
+    },
+    {
+      "formulaId": "m-vec-10",
+      "step": 3,
+      "correction": "Token equals the latex (open issue cleared); 3D (dimension 3); grade 11; 2D sibling m-vec-19."
+    },
+    {
+      "formulaId": "m-vec-11",
+      "step": 3,
+      "correction": "Split: circle only (2D, grade 9); the sphere is m-vec-20 (3D, grade 11)."
+    },
+    {
+      "formulaId": "m-vec-12",
+      "step": 3,
+      "correction": "Condition (A; B) ≠ (0; 0) stated; placement kept at grade 10 (no program line; recorded as unverified)."
+    },
+    {
+      "formulaId": "m-str-2",
+      "step": 3,
+      "correction": "Token equals the latex (open issue cleared): 2Rh."
+    },
+    {
+      "formulaId": "m-stp-3",
+      "step": 3,
+      "correction": "Typo fixed in the variable name (Площа основи)."
+    },
+    {
+      "formulaId": "m-stp-6",
+      "step": 3,
+      "correction": "Condition: regular pyramid (apothem l) stated."
+    },
+    {
+      "formulaId": "m-stp-9",
+      "step": 3,
+      "correction": "Condition: convex polyhedron stated for Euler’s relation."
+    }
   ],
   "addedCardIds": [
-    "m-num-1", "m-num-2", "m-num-3", "m-num-4", "m-num-5",
-    "m-lin-1", "m-lin-2", "m-lin-3", "m-lin-4", "m-lin-5", "m-lin-6", "m-lin-7", "m-lin-8", "m-lin-9", "m-lin-10", "m-lin-11",
-    "m-quad-11", "m-quad-12", "m-quad-13", "m-quad-14", "m-quad-15", "m-quad-16", "m-quad-17", "m-quad-18", "m-quad-19", "m-quad-20",
-    "m-rat-1", "m-rat-2",
-    "m-ineq-1", "m-ineq-2", "m-ineq-3", "m-ineq-4",
-    "m-fun-1", "m-fun-2", "m-fun-3", "m-fun-4", "m-fun-5", "m-fun-6", "m-fun-7",
+    "m-num-1",
+    "m-num-2",
+    "m-num-3",
+    "m-num-4",
+    "m-num-5",
+    "m-lin-1",
+    "m-lin-2",
+    "m-lin-3",
+    "m-lin-4",
+    "m-lin-5",
+    "m-lin-6",
+    "m-lin-7",
+    "m-lin-8",
+    "m-lin-9",
+    "m-lin-10",
+    "m-lin-11",
+    "m-quad-11",
+    "m-quad-12",
+    "m-quad-13",
+    "m-quad-14",
+    "m-quad-15",
+    "m-quad-16",
+    "m-quad-17",
+    "m-quad-18",
+    "m-quad-19",
+    "m-quad-20",
+    "m-rat-1",
+    "m-rat-2",
+    "m-ineq-1",
+    "m-ineq-2",
+    "m-ineq-3",
+    "m-ineq-4",
+    "m-fun-1",
+    "m-fun-2",
+    "m-fun-3",
+    "m-fun-4",
+    "m-fun-5",
+    "m-fun-6",
+    "m-fun-7",
     "m-prog-9",
-    "m-pow-14", "m-pow-15", "m-pow-16", "m-pow-17", "m-pow-18",
-    "m-stat-1", "m-stat-2", "m-stat-3", "m-stat-4", "m-stat-5", "m-stat-6",
-    "m-ang-1", "m-ang-2", "m-ang-3", "m-ang-4", "m-ang-5", "m-ang-6", "m-ang-7", "m-ang-8",
-    "m-tri-18", "m-tri-19", "m-tri-20", "m-tri-21", "m-tri-22", "m-tri-23", "m-tri-24", "m-tri-25", "m-tri-26", "m-tri-27", "m-tri-28", "m-tri-29", "m-tri-30",
-    "m-quad-g12", "m-quad-g13", "m-quad-g14",
-    "m-circ-10", "m-circ-11",
-    "m-tr-1", "m-tr-2", "m-tr-3", "m-tr-4", "m-tr-5", "m-tr-6"
+    "m-pow-14",
+    "m-pow-15",
+    "m-pow-16",
+    "m-pow-17",
+    "m-pow-18",
+    "m-stat-1",
+    "m-stat-2",
+    "m-stat-3",
+    "m-stat-4",
+    "m-stat-5",
+    "m-stat-6",
+    "m-ang-1",
+    "m-ang-2",
+    "m-ang-3",
+    "m-ang-4",
+    "m-ang-5",
+    "m-ang-6",
+    "m-ang-7",
+    "m-ang-8",
+    "m-tri-18",
+    "m-tri-19",
+    "m-tri-20",
+    "m-tri-21",
+    "m-tri-22",
+    "m-tri-23",
+    "m-tri-24",
+    "m-tri-25",
+    "m-tri-26",
+    "m-tri-27",
+    "m-tri-28",
+    "m-tri-29",
+    "m-tri-30",
+    "m-quad-g12",
+    "m-quad-g13",
+    "m-quad-g14",
+    "m-circ-10",
+    "m-circ-11",
+    "m-tr-1",
+    "m-tr-2",
+    "m-tr-3",
+    "m-tr-4",
+    "m-tr-5",
+    "m-tr-6",
+    "m-vec-13",
+    "m-vec-14",
+    "m-vec-15",
+    "m-vec-16",
+    "m-vec-17",
+    "m-vec-18",
+    "m-vec-19"
   ],
   "topicChanges": [
-    { "topicId": "alg-comb", "change": "The variance/standard-deviation claim is removed from the description (no card supports it). Grade-9 statistics cards m-stat-1..6 are added under this topic." },
-    { "topicId": "alg-num", "change": "New topic: fractions, standard form, percent and reverse percent." },
-    { "topicId": "alg-linear", "change": "New topic: linear equations, direct proportion, y = kx + b, linear systems and the line–circle system." },
-    { "topicId": "alg-rat", "change": "New topic: rational expressions and equations, inequality rules, sign charts." },
-    { "topicId": "alg-func", "change": "New topic: domain and range of y = k/x, √x, |x| and quadratic functions." },
-    { "topicId": "geo-angles", "change": "New topic: angles, parallel lines, triangle angle sum and exterior angle." },
-    { "topicId": "geo-transf", "change": "New topic: coordinate transformations (translation, symmetries, rotation by 90°, homothety at the origin). Diagrams are deferred." }
+    {
+      "topicId": "alg-comb",
+      "change": "The variance/standard-deviation claim is removed from the description (no card supports it). Grade-9 statistics cards m-stat-1..6 are added under this topic."
+    },
+    {
+      "topicId": "alg-num",
+      "change": "New topic: fractions, standard form, percent and reverse percent."
+    },
+    {
+      "topicId": "alg-linear",
+      "change": "New topic: linear equations, direct proportion, y = kx + b, linear systems and the line–circle system."
+    },
+    {
+      "topicId": "alg-rat",
+      "change": "New topic: rational expressions and equations, inequality rules, sign charts."
+    },
+    {
+      "topicId": "alg-func",
+      "change": "New topic: domain and range of y = k/x, √x, |x| and quadratic functions."
+    },
+    {
+      "topicId": "geo-angles",
+      "change": "New topic: angles, parallel lines, triangle angle sum and exterior angle."
+    },
+    {
+      "topicId": "geo-transf",
+      "change": "New topic: coordinate transformations (translation, symmetries, rotation by 90°, homothety at the origin). Diagrams are deferred."
+    },
+    {
+      "topicId": "alg-log",
+      "change": "Step 3: grades 11 (standard program Тема 3). Description now includes exponential equations and inequalities."
+    },
+    {
+      "topicId": "alg-deriv",
+      "change": "Step 3: grades 11 (standard program Тема 4); sum, difference, constant multiple, monotonicity and extremum cards added."
+    },
+    {
+      "topicId": "alg-fn10",
+      "change": "Step 3: NEW grade-10 topic: domains of tg and ctg, ranges, parity, composition, inverse, arcsin(sin x), equations with roots."
+    },
+    {
+      "topicId": "geo-space",
+      "change": "Step 3: NEW grade-10 topic: parallelism, perpendicularity, three perpendiculars, skew lines, projections, distances."
+    },
+    {
+      "topicId": "geo-stereo-poly",
+      "change": "Step 3: grades 11 (standard program Тема 4); the grade-10 polyhedron cards moved."
+    },
+    {
+      "topicId": "alg-trig-base",
+      "change": "Step 3: description now matches the cards (reductions, periods, special angles)."
+    },
+    {
+      "topicId": "alg-trig-adv",
+      "change": "Step 3: description now includes the general solutions for sin, cos, tg and ctg."
+    },
+    {
+      "topicId": "alg-comb",
+      "change": "Step 3: rules of sum and product, independent and incompatible events, symmetry of C; description updated."
+    },
+    {
+      "topicId": "geo-stereo-round",
+      "change": "Step 3: the spherical sector (V = 2πR²h/3) and the axial and parallel sections are now cards."
+    }
+  ],
+  "gradeChanges": [
+    {
+      "formulaId": "m-comb-1",
+      "from": 9,
+      "to": 11,
+      "reason": "Permutations are in the program’s bracketed grade-11 combinatorics section (Тема 6) — grade 11."
+    },
+    {
+      "formulaId": "m-der-1",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11, Тема 4 (похідна) — grade 11."
+    },
+    {
+      "formulaId": "m-der-10",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11, Тема 4 (похідна) — grade 11."
+    },
+    {
+      "formulaId": "m-der-11",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11, Тема 4 (похідна) — grade 11."
+    },
+    {
+      "formulaId": "m-der-12",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11, Тема 4 (похідна) — grade 11."
+    },
+    {
+      "formulaId": "m-der-13",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11, Тема 4 (похідна) — grade 11."
+    },
+    {
+      "formulaId": "m-der-14",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11, Тема 4 (похідна) — grade 11."
+    },
+    {
+      "formulaId": "m-der-15",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11, Тема 4 (похідна) — grade 11."
+    },
+    {
+      "formulaId": "m-der-16",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11, Тема 4 (похідна) — grade 11."
+    },
+    {
+      "formulaId": "m-der-17",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11, Тема 4 (похідна) — grade 11."
+    },
+    {
+      "formulaId": "m-der-2",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11, Тема 4 (похідна) — grade 11."
+    },
+    {
+      "formulaId": "m-der-3",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11, Тема 4 (похідна) — grade 11."
+    },
+    {
+      "formulaId": "m-der-4",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11, Тема 4 (похідна) — grade 11."
+    },
+    {
+      "formulaId": "m-der-9",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11, Тема 4 (похідна) — grade 11."
+    },
+    {
+      "formulaId": "m-log-1",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11, Тема 3 (логарифмічна функція) — grade 11."
+    },
+    {
+      "formulaId": "m-log-2",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11, Тема 3 (логарифмічна функція) — grade 11."
+    },
+    {
+      "formulaId": "m-log-3",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11, Тема 3 (логарифмічна функція) — grade 11."
+    },
+    {
+      "formulaId": "m-log-4",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11, Тема 3 (логарифмічна функція) — grade 11."
+    },
+    {
+      "formulaId": "m-log-5",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11, Тема 3 (логарифмічна функція) — grade 11."
+    },
+    {
+      "formulaId": "m-log-6",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11, Тема 3 (логарифмічна функція) — grade 11."
+    },
+    {
+      "formulaId": "m-log-7",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11, Тема 3 (логарифмічна функція) — grade 11."
+    },
+    {
+      "formulaId": "m-log-8",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11, Тема 3 (логарифмічна функція) — grade 11."
+    },
+    {
+      "formulaId": "m-stp-1",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11 geometry, Тема 4 (геометричні тіла) — grade 11."
+    },
+    {
+      "formulaId": "m-stp-2",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11 geometry, Тема 4 (геометричні тіла) — grade 11."
+    },
+    {
+      "formulaId": "m-stp-3",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11 geometry, Тема 4 (геометричні тіла) — grade 11."
+    },
+    {
+      "formulaId": "m-stp-4",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11 geometry, Тема 4 (геометричні тіла) — grade 11."
+    },
+    {
+      "formulaId": "m-stp-5",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11 geometry, Тема 4 (геометричні тіла) — grade 11."
+    },
+    {
+      "formulaId": "m-stp-6",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11 geometry, Тема 4 (геометричні тіла) — grade 11."
+    },
+    {
+      "formulaId": "m-stp-9",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11 geometry, Тема 4 (геометричні тіла) — grade 11."
+    },
+    {
+      "formulaId": "m-trig-a20",
+      "from": 11,
+      "to": 10,
+      "reason": "Product formulas are consequences of the addition formulas (program 10 grade, Тема 2) — grade 10."
+    },
+    {
+      "formulaId": "m-trig-a21",
+      "from": 11,
+      "to": 10,
+      "reason": "Product formulas are consequences of the addition formulas (program 10 grade, Тема 2) — grade 10."
+    },
+    {
+      "formulaId": "m-trig-a22",
+      "from": 11,
+      "to": 10,
+      "reason": "Product formulas are consequences of the addition formulas (program 10 grade, Тема 2) — grade 10."
+    },
+    {
+      "formulaId": "m-vec-1",
+      "from": 9,
+      "to": 11,
+      "reason": "Standard program 10–11, geometry Тема 3 (прямокутні координати в просторі) — grade 11; the card is a 3D statement."
+    },
+    {
+      "formulaId": "m-vec-10",
+      "from": 10,
+      "to": 11,
+      "reason": "Standard program 10–11, geometry Тема 3 (прямокутні координати в просторі) — grade 11; the card is a 3D statement."
+    },
+    {
+      "formulaId": "m-vec-2",
+      "from": 9,
+      "to": 11,
+      "reason": "Standard program 10–11, geometry Тема 3 (прямокутні координати в просторі) — grade 11; the card is a 3D statement."
+    },
+    {
+      "formulaId": "m-vec-3",
+      "from": 9,
+      "to": 11,
+      "reason": "Standard program 10–11, geometry Тема 3 (прямокутні координати в просторі) — grade 11; the card is a 3D statement."
+    },
+    {
+      "formulaId": "m-vec-4",
+      "from": 9,
+      "to": 11,
+      "reason": "Standard program 10–11, geometry Тема 3 (прямокутні координати в просторі) — grade 11; the card is a 3D statement."
+    },
+    {
+      "formulaId": "m-vec-8",
+      "from": 9,
+      "to": 11,
+      "reason": "Standard program 10–11, geometry Тема 3 (прямокутні координати в просторі) — grade 11; the card is a 3D statement."
+    },
+    {
+      "formulaId": "m-vec-9",
+      "from": 9,
+      "to": 11,
+      "reason": "Standard program 10–11, geometry Тема 3 (прямокутні координати в просторі) — grade 11; the card is a 3D statement."
+    }
   ],
   "openValidationIssues": [
-    { "formulaId": "m-trig-a13", "code": "token-not-in-latex", "note": "Right-hand token and latex differ in notation (α/2 versus fraction form). Owner: advanced-math-nmt." },
-    { "formulaId": "m-vec-10", "code": "token-not-in-latex", "note": "Token and latex differ in the norm notation. Senior vectors; owner: advanced-math-nmt." },
-    { "formulaId": "m-str-2", "code": "token-not-in-latex", "note": "Bare \\cdot token is not written that way in the latex. Owner: advanced-math-nmt." },
-    { "formulaId": "p-dc-4", "code": "token-not-in-latex", "note": "Token and latex differ in the fraction layout. Owner: physics-and-integration." },
-    { "formulaId": "p-opt-2", "code": "token-not-in-latex", "note": "Bare + token is not present in the latex. Owner: physics-and-integration." },
-    { "formulaId": "p-rq-3", "code": "token-not-in-latex", "note": "Subscript text differs between token and latex. Owner: physics-and-integration." },
-    { "formulaId": "p-rq-5", "code": "token-not-in-latex", "note": "Exponent layout differs between token and latex. Owner: physics-and-integration." },
-    { "formulaId": "m-ext-5", "code": "token-not-in-latex", "note": "Token and latex differ in the trigonometric fraction layout. Owner: advanced-math-nmt." },
-    { "formulaId": "p-ext-7", "code": "token-not-in-latex", "note": "Token and latex differ in the square-root layout. Owner: physics-and-integration." }
+    {
+      "formulaId": "p-dc-4",
+      "code": "token-not-in-latex",
+      "note": "Token and latex differ in the fraction layout. Owner: physics-and-integration."
+    },
+    {
+      "formulaId": "p-opt-2",
+      "code": "token-not-in-latex",
+      "note": "Bare + token is not present in the latex. Owner: physics-and-integration."
+    },
+    {
+      "formulaId": "p-rq-3",
+      "code": "token-not-in-latex",
+      "note": "Subscript text differs between token and latex. Owner: physics-and-integration."
+    },
+    {
+      "formulaId": "p-rq-5",
+      "code": "token-not-in-latex",
+      "note": "Exponent layout differs between token and latex. Owner: physics-and-integration."
+    },
+    {
+      "formulaId": "p-ext-7",
+      "code": "token-not-in-latex",
+      "note": "Token and latex differ in the square-root layout. Owner: physics-and-integration."
+    }
   ],
   "sourceCoverage": [
-    { "row": "7: fraction addition and division with domain rules", "status": "covered", "cardIds": ["m-num-1", "m-num-2"] },
-    { "row": "7: standard form of a number", "status": "covered", "cardIds": ["m-num-3"] },
-    { "row": "7: shares and percentages, including reverse percentage", "status": "covered", "cardIds": ["m-num-4", "m-num-5"] },
-    { "row": "7: direct proportionality and y = kx + b as main cards", "status": "covered", "cardIds": ["m-lin-1", "m-lin-2"] },
-    { "row": "7: ax + b = 0 with the a ≠ 0 and a = 0 branches", "status": "covered", "cardIds": ["m-lin-3", "m-lin-4", "m-lin-5"] },
-    { "row": "7–9: linear systems by substitution and elimination", "status": "covered", "cardIds": ["m-lin-6", "m-lin-7"] },
-    { "row": "7–9: zero, one and infinitely many solutions", "status": "covered", "cardIds": ["m-lin-8", "m-lin-9", "m-lin-10"] },
-    { "row": "NMT sheet: natural power definition, a⁰ = 1 (a ≠ 0), (a/b)ⁿ = aⁿ/bⁿ, piecewise |a|", "status": "covered", "cardIds": ["m-pow-14", "m-pow-15", "m-pow-16", "m-pow-17", "m-pow-18"] },
-    { "row": "7–8: complementary, supplementary and vertical angles", "status": "covered", "cardIds": ["m-ang-1", "m-ang-2", "m-ang-3"] },
-    { "row": "7–8: triangle angle sum and exterior angle", "status": "covered", "cardIds": ["m-ang-4", "m-ang-5"] },
-    { "row": "7–8: parallel-line angle relationships", "status": "covered", "cardIds": ["m-ang-6", "m-ang-7", "m-ang-8"] },
-    { "row": "7–8: triangle inequality", "status": "covered", "cardIds": ["m-tri-18"] },
-    { "row": "7–8: triangle congruence criteria", "status": "covered", "cardIds": ["m-tri-19", "m-tri-20", "m-tri-21"] },
-    { "row": "8: similarity criteria", "status": "covered", "cardIds": ["m-tri-22", "m-tri-23"] },
-    { "row": "8: isosceles triangle properties", "status": "covered", "cardIds": ["m-tri-24", "m-tri-25"] },
-    { "row": "8: Thales and proportional segments", "status": "covered", "cardIds": ["m-tri-26"] },
-    { "row": "8: right triangle sin, cos and tan", "status": "covered", "cardIds": ["m-tri-27", "m-tri-28", "m-tri-29"] },
-    { "row": "8: median to the hypotenuse equals c/2", "status": "covered", "cardIds": ["m-tri-30"] },
-    { "row": "8: tangent perpendicular to radius; equal tangent lengths", "status": "covered", "cardIds": ["m-circ-10", "m-circ-11"] },
-    { "row": "8–9: rational expression cancellation with exclusions; rational equations with excluded zeros", "status": "covered", "cardIds": ["m-rat-1", "m-rat-2"] },
-    { "row": "8–9: x² = a cases; full root counts; completing the square", "status": "covered", "cardIds": ["m-quad-11", "m-quad-12", "m-quad-13", "m-quad-14", "m-quad-15", "m-quad-16"] },
-    { "row": "8–9: domain and range of y = k/x, y = √x, y = |x|, y = ax² + bx + c", "status": "covered", "cardIds": ["m-fun-1", "m-fun-2", "m-fun-3", "m-fun-4", "m-fun-5", "m-fun-6", "m-fun-7"] },
-    { "row": "8–9: inequality sign reversal; interval systems; quadratic and rational sign charts", "status": "covered", "cardIds": ["m-ineq-1", "m-ineq-2", "m-ineq-3", "m-ineq-4"] },
-    { "row": "8–9: two-variable nonlinear system (line and circle)", "status": "covered", "cardIds": ["m-lin-11"] },
-    { "row": "8–9: translation, mirror and central symmetry, rotation, homothety (coordinates)", "status": "covered", "cardIds": ["m-tr-1", "m-tr-2", "m-tr-3", "m-tr-4", "m-tr-5", "m-tr-6"], "note": "Diagrams are deferred: no diagram card type exists." },
-    { "row": "8: inscribed quadrilateral, opposite angles sum to 180° (split from m-quad-g8)", "status": "covered", "cardIds": ["m-quad-g12"] },
-    { "row": "8–9: regular n-gon perimeter and area P·r/2", "status": "covered", "cardIds": ["m-quad-g13", "m-quad-g14"] },
-    { "row": "8–9: standalone Ax + By + C = 0 and the parallel-slope rule", "status": "covered", "cardIds": ["m-quad-17", "m-quad-18", "m-quad-19", "m-quad-20"], "note": "The horizontal/vertical pair is m-quad-20; the perpendicular product is m-quad-10." },
-    { "row": "9: frequencies, relative frequencies, weighted mean, median, mode, range", "status": "covered", "cardIds": ["m-stat-1", "m-stat-2", "m-stat-3", "m-stat-4", "m-stat-5", "m-stat-6"], "note": "The frequency chart is a diagram and is deferred." },
-    { "row": "9: progression q = 1 branch S_n = n·b₁", "status": "covered", "cardIds": ["m-prog-9"] },
-    { "row": "9–11: variance and standard deviation claim in topics.ts", "status": "claim-removed", "cardIds": [], "note": "No card supports it; the description no longer promises it. Enrichment, if wanted, is a later stage." },
-    { "row": "9–11: sum and product counting rules; P(A∩B) = P(A)P(B); disjoint addition rule", "status": "handed-forward", "cardIds": [], "stage": "advanced-math-nmt", "note": "Senior sweep. Not duplicated in step 2." },
-    { "row": "10–11: vectors (m-vec-10 cos φ, m-vec-12 distance point–line)", "status": "handed-forward", "cardIds": ["m-vec-10", "m-vec-12"], "stage": "advanced-math-nmt", "note": "Senior sweep. Sources not set." },
-    { "row": "Existing grade-7–9 foundation cards (algebra, geometry, grade-9 vectors)", "status": "audited", "cardIds": ["m-fsu-1", "m-fsu-11", "m-pow-1", "m-quad-1", "m-prog-1", "m-tri-1", "m-quad-g1", "m-circ-1", "m-vec-1", "m-vec-11"], "note": "Every card in the step-2 files has a sources entry (sources.json). Grade placement is unverified (MON programs not retrieved)." }
+    {
+      "row": "7: fraction addition and division with domain rules",
+      "status": "covered",
+      "cardIds": [
+        "m-num-1",
+        "m-num-2"
+      ]
+    },
+    {
+      "row": "7: standard form of a number",
+      "status": "covered",
+      "cardIds": [
+        "m-num-3"
+      ]
+    },
+    {
+      "row": "7: shares and percentages, including reverse percentage",
+      "status": "covered",
+      "cardIds": [
+        "m-num-4",
+        "m-num-5"
+      ]
+    },
+    {
+      "row": "7: direct proportionality and y = kx + b as main cards",
+      "status": "covered",
+      "cardIds": [
+        "m-lin-1",
+        "m-lin-2"
+      ]
+    },
+    {
+      "row": "7: ax + b = 0 with the a ≠ 0 and a = 0 branches",
+      "status": "covered",
+      "cardIds": [
+        "m-lin-3",
+        "m-lin-4",
+        "m-lin-5"
+      ]
+    },
+    {
+      "row": "7–9: linear systems by substitution and elimination",
+      "status": "covered",
+      "cardIds": [
+        "m-lin-6",
+        "m-lin-7"
+      ]
+    },
+    {
+      "row": "7–9: zero, one and infinitely many solutions",
+      "status": "covered",
+      "cardIds": [
+        "m-lin-8",
+        "m-lin-9",
+        "m-lin-10"
+      ]
+    },
+    {
+      "row": "NMT sheet: natural power definition, a⁰ = 1 (a ≠ 0), (a/b)ⁿ = aⁿ/bⁿ, piecewise |a|",
+      "status": "covered",
+      "cardIds": [
+        "m-pow-14",
+        "m-pow-15",
+        "m-pow-16",
+        "m-pow-17",
+        "m-pow-18"
+      ]
+    },
+    {
+      "row": "7–8: complementary, supplementary and vertical angles",
+      "status": "covered",
+      "cardIds": [
+        "m-ang-1",
+        "m-ang-2",
+        "m-ang-3"
+      ]
+    },
+    {
+      "row": "7–8: triangle angle sum and exterior angle",
+      "status": "covered",
+      "cardIds": [
+        "m-ang-4",
+        "m-ang-5"
+      ]
+    },
+    {
+      "row": "7–8: parallel-line angle relationships",
+      "status": "covered",
+      "cardIds": [
+        "m-ang-6",
+        "m-ang-7",
+        "m-ang-8"
+      ]
+    },
+    {
+      "row": "7–8: triangle inequality",
+      "status": "covered",
+      "cardIds": [
+        "m-tri-18"
+      ]
+    },
+    {
+      "row": "7–8: triangle congruence criteria",
+      "status": "covered",
+      "cardIds": [
+        "m-tri-19",
+        "m-tri-20",
+        "m-tri-21"
+      ]
+    },
+    {
+      "row": "8: similarity criteria",
+      "status": "covered",
+      "cardIds": [
+        "m-tri-22",
+        "m-tri-23"
+      ]
+    },
+    {
+      "row": "8: isosceles triangle properties",
+      "status": "covered",
+      "cardIds": [
+        "m-tri-24",
+        "m-tri-25"
+      ]
+    },
+    {
+      "row": "8: Thales and proportional segments",
+      "status": "covered",
+      "cardIds": [
+        "m-tri-26"
+      ]
+    },
+    {
+      "row": "8: right triangle sin, cos and tan",
+      "status": "covered",
+      "cardIds": [
+        "m-tri-27",
+        "m-tri-28",
+        "m-tri-29"
+      ]
+    },
+    {
+      "row": "8: median to the hypotenuse equals c/2",
+      "status": "covered",
+      "cardIds": [
+        "m-tri-30"
+      ]
+    },
+    {
+      "row": "8: tangent perpendicular to radius; equal tangent lengths",
+      "status": "covered",
+      "cardIds": [
+        "m-circ-10",
+        "m-circ-11"
+      ]
+    },
+    {
+      "row": "8–9: rational expression cancellation with exclusions; rational equations with excluded zeros",
+      "status": "covered",
+      "cardIds": [
+        "m-rat-1",
+        "m-rat-2"
+      ]
+    },
+    {
+      "row": "8–9: x² = a cases; full root counts; completing the square",
+      "status": "covered",
+      "cardIds": [
+        "m-quad-11",
+        "m-quad-12",
+        "m-quad-13",
+        "m-quad-14",
+        "m-quad-15",
+        "m-quad-16"
+      ]
+    },
+    {
+      "row": "8–9: domain and range of y = k/x, y = √x, y = |x|, y = ax² + bx + c",
+      "status": "covered",
+      "cardIds": [
+        "m-fun-1",
+        "m-fun-2",
+        "m-fun-3",
+        "m-fun-4",
+        "m-fun-5",
+        "m-fun-6",
+        "m-fun-7"
+      ]
+    },
+    {
+      "row": "8–9: inequality sign reversal; interval systems; quadratic and rational sign charts",
+      "status": "covered",
+      "cardIds": [
+        "m-ineq-1",
+        "m-ineq-2",
+        "m-ineq-3",
+        "m-ineq-4"
+      ]
+    },
+    {
+      "row": "8–9: two-variable nonlinear system (line and circle)",
+      "status": "covered",
+      "cardIds": [
+        "m-lin-11"
+      ]
+    },
+    {
+      "row": "8–9: translation, mirror and central symmetry, rotation, homothety (coordinates)",
+      "status": "covered",
+      "cardIds": [
+        "m-tr-1",
+        "m-tr-2",
+        "m-tr-3",
+        "m-tr-4",
+        "m-tr-5",
+        "m-tr-6"
+      ],
+      "note": "Diagrams are deferred: no diagram card type exists."
+    },
+    {
+      "row": "8: inscribed quadrilateral, opposite angles sum to 180° (split from m-quad-g8)",
+      "status": "covered",
+      "cardIds": [
+        "m-quad-g12"
+      ]
+    },
+    {
+      "row": "8–9: regular n-gon perimeter and area P·r/2",
+      "status": "covered",
+      "cardIds": [
+        "m-quad-g13",
+        "m-quad-g14"
+      ]
+    },
+    {
+      "row": "8–9: standalone Ax + By + C = 0 and the parallel-slope rule",
+      "status": "covered",
+      "cardIds": [
+        "m-quad-17",
+        "m-quad-18",
+        "m-quad-19",
+        "m-quad-20"
+      ],
+      "note": "The horizontal/vertical pair is m-quad-20; the perpendicular product is m-quad-10."
+    },
+    {
+      "row": "9: frequencies, relative frequencies, weighted mean, median, mode, range",
+      "status": "covered",
+      "cardIds": [
+        "m-stat-1",
+        "m-stat-2",
+        "m-stat-3",
+        "m-stat-4",
+        "m-stat-5",
+        "m-stat-6"
+      ],
+      "note": "The frequency chart is a diagram and is deferred."
+    },
+    {
+      "row": "9: progression q = 1 branch S_n = n·b₁",
+      "status": "covered",
+      "cardIds": [
+        "m-prog-9"
+      ]
+    },
+    {
+      "row": "9–11: variance and standard deviation claim in topics.ts",
+      "status": "claim-removed",
+      "cardIds": [],
+      "note": "No card supports it; the description no longer promises it. Enrichment, if wanted, is a later stage."
+    },
+    {
+      "row": "9–11: sum and product counting rules; P(A∩B) = P(A)P(B); disjoint addition rule",
+      "status": "covered",
+      "cardIds": [
+        "m-comb-9",
+        "m-comb-10",
+        "m-comb-11",
+        "m-comb-12",
+        "m-comb-6"
+      ],
+      "note": "Covered in step 3 (advanced-math-nmt). Disjoint addition and independent products are separate cards."
+    },
+    {
+      "row": "10–11: vectors (m-vec-10 cos φ, m-vec-12 distance point–line)",
+      "status": "covered",
+      "cardIds": [
+        "m-vec-10",
+        "m-vec-12",
+        "m-vec-19"
+      ],
+      "note": "Covered in step 3: cos φ in 2D and 3D; distance point–line with a stated condition."
+    },
+    {
+      "row": "Existing grade-7–9 foundation cards (algebra, geometry, grade-9 vectors)",
+      "status": "audited",
+      "cardIds": [
+        "m-fsu-1",
+        "m-fsu-11",
+        "m-pow-1",
+        "m-quad-1",
+        "m-prog-1",
+        "m-tri-1",
+        "m-quad-g1",
+        "m-circ-1",
+        "m-vec-1",
+        "m-vec-11"
+      ],
+      "note": "Every card in the step-2 files has a sources entry. Grade placement of the 7–9 cards is unverified (MON 7–9 programs not retrieved). The 3D vector cards moved to grade 11 in step 3."
+    },
+    {
+      "row": "9: plane coordinates, midpoint, length, distance, scalar product, perpendicularity, cos φ (2D siblings of the 3D cards)",
+      "status": "covered",
+      "cardIds": [
+        "m-vec-13",
+        "m-vec-14",
+        "m-vec-15",
+        "m-vec-16",
+        "m-vec-17",
+        "m-vec-18",
+        "m-vec-19"
+      ],
+      "note": "Step 3 split: 3D statements moved to grade 11; these are the plane versions for grade 9."
+    },
+    {
+      "row": "10–11: logarithmic and exponential equations and inequalities (a^x = a^b; log_a x = b; same-base inequalities with a > 1 and 0 < a < 1)",
+      "status": "covered",
+      "cardIds": [
+        "m-exp-1",
+        "m-exp-2",
+        "m-exp-3",
+        "m-exp-4",
+        "m-exp-5",
+        "m-exp-6"
+      ],
+      "note": "Domain (u, v > 0) is stated as a condition, separate from the solution."
+    },
+    {
+      "row": "10–11: logarithm properties and change of base (grade 11, standard program Тема 3)",
+      "status": "covered",
+      "cardIds": [
+        "m-log-1",
+        "m-log-2",
+        "m-log-3",
+        "m-log-4",
+        "m-log-5",
+        "m-log-6",
+        "m-log-7",
+        "m-log-8",
+        "m-log-9"
+      ],
+      "note": "Grades moved from 10 to 11 (eight cards); conditions stated."
+    },
+    {
+      "row": "10: functions — domains of tg and ctg, range of sin, parity, composition, inverse, arcsin(sin x)",
+      "status": "covered",
+      "cardIds": [
+        "m-fn10-1",
+        "m-fn10-2",
+        "m-fn10-3",
+        "m-fn10-4",
+        "m-fn10-5",
+        "m-fn10-6",
+        "m-fn10-7",
+        "m-fn10-8"
+      ],
+      "note": "Grade 10 (program Тема 1 “Функції, їхні властивості та графіки”)."
+    },
+    {
+      "row": "10: equations with roots (domain and extraneous roots); x² = a",
+      "status": "covered",
+      "cardIds": [
+        "m-root-1",
+        "m-root-2"
+      ],
+      "note": "The root equivalence carries g(x) ≥ 0."
+    },
+    {
+      "row": "10: periods of sin, cos, tg, ctg; sin(α + 2πk) = sin α",
+      "status": "covered",
+      "cardIds": [
+        "m-trig-p1",
+        "m-trig-p2",
+        "m-trig-b20"
+      ],
+      "note": "Periods stated with the domain of tg."
+    },
+    {
+      "row": "10: tg(π − α) = −tg α, sin(π/2 + α) = cos α, tg(π/2 − α), tg(−α), 3π/2 forms, ctg(π/2 + α)",
+      "status": "covered",
+      "cardIds": [
+        "m-trig-b13",
+        "m-trig-b14",
+        "m-trig-b15",
+        "m-trig-b16",
+        "m-trig-b17",
+        "m-trig-b18",
+        "m-trig-b19"
+      ],
+      "note": "NMT sheet formulas tg(180° − α), sin(90° + α), tg(90° + α) are covered by these cards."
+    },
+    {
+      "row": "10: special-angle table (π/6, π/3, π/4 values)",
+      "status": "covered",
+      "cardIds": [
+        "m-trig-t1",
+        "m-trig-t2",
+        "m-trig-t3",
+        "m-trig-t4"
+      ],
+      "note": "The table has more entries (0, π/2, π, 3π/2 and the cos/tg rows). Only these four are cards; the rest are deferred as trivially covered by the reductions."
+    },
+    {
+      "row": "10: cot x = a (general solution with arcctg)",
+      "status": "covered",
+      "cardIds": [
+        "m-trig-a26"
+      ],
+      "note": "k ∈ ℤ and the period π."
+    },
+    {
+      "row": "11: derivative — sum, difference, constant multiple; monotonicity; extremum necessary condition; maximum on a segment; chain rule for sin(kx + b)",
+      "status": "covered",
+      "cardIds": [
+        "m-der-18",
+        "m-der-19",
+        "m-der-20",
+        "m-der-21",
+        "m-der-22",
+        "m-der-23",
+        "m-der-24"
+      ],
+      "note": "Sign-table and critical-point rules are stated as implications with conditions."
+    },
+    {
+      "row": "11: primitives of 0, 1, eˣ; primitive of a sum and of a constant multiple; primitive of sin(kx + b)",
+      "status": "covered",
+      "cardIds": [
+        "m-int-12",
+        "m-int-13",
+        "m-int-14",
+        "m-int-15",
+        "m-int-16",
+        "m-int-17"
+      ],
+      "note": "eˣ is shared with m-int-4 (family int-exp)."
+    },
+    {
+      "row": "11: sum and product rules; P(A ∩ B) = P(A)P(B) for independent events; disjoint addition; symmetry of C",
+      "status": "covered",
+      "cardIds": [
+        "m-comb-9",
+        "m-comb-10",
+        "m-comb-11",
+        "m-comb-12",
+        "m-comb-13"
+      ],
+      "note": "Permutations: m-comb-1 (grade 11)."
+    },
+    {
+      "row": "10: space incidence — parallel line and plane, parallel and perpendicular planes, three perpendiculars, perpendicular plane criterion, transitivity, skew lines, projections, distances",
+      "status": "covered",
+      "cardIds": [
+        "m-sp-1",
+        "m-sp-2",
+        "m-sp-3",
+        "m-sp-4",
+        "m-sp-5",
+        "m-sp-6",
+        "m-sp-7",
+        "m-sp-8",
+        "m-sp-9",
+        "m-sp-10"
+      ],
+      "note": "Diagrams are deferred (no diagram card type); the description is in errorHint and intuition."
+    },
+    {
+      "row": "11: 3D coordinates — sphere equation, plane distance, angle between a line and a plane (sin φ), between planes, between lines; plane equation",
+      "status": "covered",
+      "cardIds": [
+        "m-vec-20",
+        "m-vsp-1",
+        "m-vsp-2",
+        "m-vsp-3",
+        "m-vsp-4",
+        "m-ext-9"
+      ],
+      "note": "Sphere equation split from m-vec-11 (3D)."
+    },
+    {
+      "row": "11: stereometry — cone slant height, axial and parallel sections, sphere section, spherical sector",
+      "status": "covered",
+      "cardIds": [
+        "m-str-10",
+        "m-str-11",
+        "m-str-12",
+        "m-str-13",
+        "m-str-14",
+        "m-str-15"
+      ],
+      "note": "The spherical-sector promise in topics.ts now has its card (m-str-11)."
+    },
+    {
+      "row": "11: polyhedra and bodies placement (Тема 4 of the standard program)",
+      "status": "covered",
+      "cardIds": [
+        "m-stp-1",
+        "m-stp-2",
+        "m-stp-3",
+        "m-stp-4",
+        "m-stp-5",
+        "m-stp-6",
+        "m-stp-7",
+        "m-stp-8",
+        "m-stp-9"
+      ],
+      "note": "Grade-10 polyhedron cards moved to grade 11."
+    },
+    {
+      "row": "10–11: triple-angle, universal substitution, product-to-sum, sum of tangents (beyond the NMT sheet)",
+      "status": "beyond-program",
+      "cardIds": [
+        "m-trig-a13",
+        "m-trig-a14",
+        "m-trig-a15",
+        "m-trig-a20",
+        "m-trig-a21",
+        "m-trig-a22",
+        "m-ext-5",
+        "m-ext-12"
+      ],
+      "note": "Not in the sheet; the product formulas are program consequences (grade 10). Kept, not part of the NMT match."
+    },
+    {
+      "row": "Card inventory, topic alg-comb: cards not named in the rows above",
+      "status": "covered",
+      "cardIds": [
+        "m-comb-1",
+        "m-comb-2",
+        "m-comb-3",
+        "m-comb-4",
+        "m-comb-5",
+        "m-comb-7",
+        "m-comb-8",
+        "m-ext-11"
+      ],
+      "note": "Each card has resolvable sources (mathAdvanced.test.ts) and validates clean (formulaContract.test.ts). The row names the topic group only; per-card claims are in fixed[] and gradeChanges[]."
+    },
+    {
+      "row": "Card inventory, topic alg-deriv: cards not named in the rows above",
+      "status": "covered",
+      "cardIds": [
+        "m-der-1",
+        "m-der-10",
+        "m-der-11",
+        "m-der-12",
+        "m-der-13",
+        "m-der-14",
+        "m-der-15",
+        "m-der-16",
+        "m-der-17",
+        "m-der-2",
+        "m-der-3",
+        "m-der-4",
+        "m-der-5",
+        "m-der-6",
+        "m-der-7",
+        "m-der-8",
+        "m-der-9",
+        "m-ext-7"
+      ],
+      "note": "Each card has resolvable sources (mathAdvanced.test.ts) and validates clean (formulaContract.test.ts). The row names the topic group only; per-card claims are in fixed[] and gradeChanges[]."
+    },
+    {
+      "row": "Card inventory, topic alg-fsu: cards not named in the rows above",
+      "status": "covered",
+      "cardIds": [
+        "m-fsu-10",
+        "m-fsu-2",
+        "m-fsu-3",
+        "m-fsu-4",
+        "m-fsu-5",
+        "m-fsu-6",
+        "m-fsu-7",
+        "m-fsu-8",
+        "m-fsu-9"
+      ],
+      "note": "Each card has resolvable sources (mathAdvanced.test.ts) and validates clean (formulaContract.test.ts). The row names the topic group only; per-card claims are in fixed[] and gradeChanges[]."
+    },
+    {
+      "row": "Card inventory, topic alg-integ: cards not named in the rows above",
+      "status": "covered",
+      "cardIds": [
+        "m-ext-8",
+        "m-int-1",
+        "m-int-10",
+        "m-int-11",
+        "m-int-2",
+        "m-int-3",
+        "m-int-4",
+        "m-int-5",
+        "m-int-6",
+        "m-int-7",
+        "m-int-8",
+        "m-int-9"
+      ],
+      "note": "Each card has resolvable sources (mathAdvanced.test.ts) and validates clean (formulaContract.test.ts). The row names the topic group only; per-card claims are in fixed[] and gradeChanges[]."
+    },
+    {
+      "row": "Card inventory, topic alg-powers: cards not named in the rows above",
+      "status": "covered",
+      "cardIds": [
+        "m-pow-10",
+        "m-pow-11",
+        "m-pow-12",
+        "m-pow-13",
+        "m-pow-2",
+        "m-pow-3",
+        "m-pow-4",
+        "m-pow-5",
+        "m-pow-6",
+        "m-pow-7",
+        "m-pow-8",
+        "m-pow-9"
+      ],
+      "note": "Each card has resolvable sources (mathAdvanced.test.ts) and validates clean (formulaContract.test.ts). The row names the topic group only; per-card claims are in fixed[] and gradeChanges[]."
+    },
+    {
+      "row": "Card inventory, topic alg-prog: cards not named in the rows above",
+      "status": "covered",
+      "cardIds": [
+        "m-prog-2",
+        "m-prog-3",
+        "m-prog-4",
+        "m-prog-5",
+        "m-prog-6",
+        "m-prog-7",
+        "m-prog-8"
+      ],
+      "note": "Each card has resolvable sources (mathAdvanced.test.ts) and validates clean (formulaContract.test.ts). The row names the topic group only; per-card claims are in fixed[] and gradeChanges[]."
+    },
+    {
+      "row": "Card inventory, topic alg-quad: cards not named in the rows above",
+      "status": "covered",
+      "cardIds": [
+        "m-quad-10",
+        "m-quad-2",
+        "m-quad-3",
+        "m-quad-4",
+        "m-quad-5",
+        "m-quad-6",
+        "m-quad-7",
+        "m-quad-8",
+        "m-quad-9"
+      ],
+      "note": "Each card has resolvable sources (mathAdvanced.test.ts) and validates clean (formulaContract.test.ts). The row names the topic group only; per-card claims are in fixed[] and gradeChanges[]."
+    },
+    {
+      "row": "Card inventory, topic alg-trig-adv: cards not named in the rows above",
+      "status": "covered",
+      "cardIds": [
+        "m-ext-4",
+        "m-ext-6",
+        "m-trig-a1",
+        "m-trig-a10",
+        "m-trig-a11",
+        "m-trig-a12",
+        "m-trig-a16",
+        "m-trig-a17",
+        "m-trig-a18",
+        "m-trig-a19",
+        "m-trig-a2",
+        "m-trig-a23",
+        "m-trig-a24",
+        "m-trig-a25",
+        "m-trig-a3",
+        "m-trig-a4",
+        "m-trig-a5",
+        "m-trig-a6",
+        "m-trig-a7",
+        "m-trig-a8",
+        "m-trig-a9"
+      ],
+      "note": "Each card has resolvable sources (mathAdvanced.test.ts) and validates clean (formulaContract.test.ts). The row names the topic group only; per-card claims are in fixed[] and gradeChanges[]."
+    },
+    {
+      "row": "Card inventory, topic alg-trig-base: cards not named in the rows above",
+      "status": "covered",
+      "cardIds": [
+        "m-ext-1",
+        "m-ext-2",
+        "m-ext-3",
+        "m-trig-b1",
+        "m-trig-b10",
+        "m-trig-b11",
+        "m-trig-b12",
+        "m-trig-b2",
+        "m-trig-b3",
+        "m-trig-b4",
+        "m-trig-b5",
+        "m-trig-b6",
+        "m-trig-b7",
+        "m-trig-b8",
+        "m-trig-b9"
+      ],
+      "note": "Each card has resolvable sources (mathAdvanced.test.ts) and validates clean (formulaContract.test.ts). The row names the topic group only; per-card claims are in fixed[] and gradeChanges[]."
+    },
+    {
+      "row": "Card inventory, topic geo-circ: cards not named in the rows above",
+      "status": "covered",
+      "cardIds": [
+        "m-circ-2",
+        "m-circ-3",
+        "m-circ-4",
+        "m-circ-5",
+        "m-circ-6",
+        "m-circ-7",
+        "m-circ-8",
+        "m-circ-9"
+      ],
+      "note": "Each card has resolvable sources (mathAdvanced.test.ts) and validates clean (formulaContract.test.ts). The row names the topic group only; per-card claims are in fixed[] and gradeChanges[]."
+    },
+    {
+      "row": "Card inventory, topic geo-quad: cards not named in the rows above",
+      "status": "covered",
+      "cardIds": [
+        "m-quad-g10",
+        "m-quad-g11",
+        "m-quad-g2",
+        "m-quad-g3",
+        "m-quad-g4",
+        "m-quad-g5",
+        "m-quad-g6",
+        "m-quad-g7",
+        "m-quad-g8",
+        "m-quad-g9"
+      ],
+      "note": "Each card has resolvable sources (mathAdvanced.test.ts) and validates clean (formulaContract.test.ts). The row names the topic group only; per-card claims are in fixed[] and gradeChanges[]."
+    },
+    {
+      "row": "Card inventory, topic geo-stereo-round: cards not named in the rows above",
+      "status": "covered",
+      "cardIds": [
+        "m-str-1",
+        "m-str-2",
+        "m-str-3",
+        "m-str-4",
+        "m-str-5",
+        "m-str-6",
+        "m-str-7",
+        "m-str-8",
+        "m-str-9"
+      ],
+      "note": "Each card has resolvable sources (mathAdvanced.test.ts) and validates clean (formulaContract.test.ts). The row names the topic group only; per-card claims are in fixed[] and gradeChanges[]."
+    },
+    {
+      "row": "Card inventory, topic geo-tri: cards not named in the rows above",
+      "status": "covered",
+      "cardIds": [
+        "m-ext-10",
+        "m-tri-10",
+        "m-tri-11",
+        "m-tri-12",
+        "m-tri-13",
+        "m-tri-14",
+        "m-tri-15",
+        "m-tri-16",
+        "m-tri-17",
+        "m-tri-2",
+        "m-tri-3",
+        "m-tri-4",
+        "m-tri-5",
+        "m-tri-6",
+        "m-tri-7",
+        "m-tri-8",
+        "m-tri-9"
+      ],
+      "note": "Each card has resolvable sources (mathAdvanced.test.ts) and validates clean (formulaContract.test.ts). The row names the topic group only; per-card claims are in fixed[] and gradeChanges[]."
+    },
+    {
+      "row": "Card inventory, topic geo-vec: cards not named in the rows above",
+      "status": "covered",
+      "cardIds": [
+        "m-vec-2",
+        "m-vec-3",
+        "m-vec-4",
+        "m-vec-5",
+        "m-vec-6",
+        "m-vec-7",
+        "m-vec-8",
+        "m-vec-9"
+      ],
+      "note": "Each card has resolvable sources (mathAdvanced.test.ts) and validates clean (formulaContract.test.ts). The row names the topic group only; per-card claims are in fixed[] and gradeChanges[]."
+    }
   ],
   "closedCoverage": [
-    { "area": "Math foundations grade 7: fractions, standard form, percent and reverse percent, direct proportion, y = kx + b, ax + b = 0 branches, linear systems, zero and natural power, power of a quotient, piecewise |a|", "stage": "math-foundations", "status": "closed" },
-    { "area": "Grade 7–8 geometry: angles, parallel lines, triangle criteria, similarity, isosceles, Thales, right-triangle trigonometry, median to hypotenuse, tangents", "stage": "math-foundations", "status": "closed" },
-    { "area": "Grade 8–9: rational expressions and equations, inequality rules, sign charts, x² = a, root counts, completing the square, domain and range, nonlinear system, transformations, regular polygon area with inscribed circle, line equation and parallel rule", "stage": "math-foundations", "status": "closed" },
-    { "area": "Grade 9 statistics (frequencies, weighted mean, median, mode, range) and the progression q = 1 branch", "stage": "math-foundations", "status": "closed" }
+    {
+      "area": "Math foundations grade 7: fractions, standard form, percent and reverse percent, direct proportion, y = kx + b, ax + b = 0 branches, linear systems, zero and natural power, power of a quotient, piecewise |a|",
+      "stage": "math-foundations",
+      "status": "closed"
+    },
+    {
+      "area": "Grade 7–8 geometry: angles, parallel lines, triangle criteria, similarity, isosceles, Thales, right-triangle trigonometry, median to hypotenuse, tangents",
+      "stage": "math-foundations",
+      "status": "closed"
+    },
+    {
+      "area": "Grade 8–9: rational expressions and equations, inequality rules, sign charts, x² = a, root counts, completing the square, domain and range, nonlinear system, transformations, regular polygon area with inscribed circle, line equation and parallel rule",
+      "stage": "math-foundations",
+      "status": "closed"
+    },
+    {
+      "area": "Grade 9 statistics (frequencies, weighted mean, median, mode, range) and the progression q = 1 branch",
+      "stage": "math-foundations",
+      "status": "closed"
+    },
+    {
+      "area": "Step 3, senior: logarithms and exponentials (grade 11), trig reductions and periods (grade 10), special angles, cot x = a, functions and roots (grade 10), derivatives and primitives (grade 11), counting and probability rules, space incidence (grade 10), stereometry and 3D vectors (grade 11), plane siblings (grade 9)",
+      "stage": "advanced-math-nmt",
+      "status": "closed"
+    }
   ],
   "openCoverage": [
-    { "area": "Senior counting and probability (10–11): sum and product rules, P(A∩B) = P(A)P(B) for independent events, disjoint addition rule, permutation and combination items", "stage": "advanced-math-nmt", "status": "open" },
-    { "area": "Vectors 10–11 (m-vec-10, m-vec-12) and stereometry cards: sources not set; m-vec-10 token and latex differ", "stage": "advanced-math-nmt", "status": "open" },
-    { "area": "Stereometry (11): cone slant-height relation, axial and parallel sections, sphere section r² = R² − d², the spherical sector claim in topics.ts (geo-stereo-round), and grade-9 3D cards tagged separately from 2D", "stage": "advanced-math-nmt", "status": "open" },
-    { "area": "Functions and trigonometry (10): domain, range, parity, period, graph transforms, composition and inverse, equations with roots, unit-circle table, tg(π − α), sin(π/2 + α), cot x = a", "stage": "advanced-math-nmt", "status": "open" },
-    { "area": "Exponential, logarithmic and calculus items (10–11): aˣ = aᵇ, logₐx = b, same-base inequalities, derivative rules, primitives of 0, 1, eˣ and sums", "stage": "advanced-math-nmt", "status": "open" },
-    { "area": "Math explanation and domain corrections outside step 2: quadrant mnemonics (math_trig_log_comb.json), auxiliary phase (extra_curriculum_deep.json), boundary cases in math_calculus.json and math_trig_log_comb.json", "stage": "advanced-math-nmt", "status": "open" },
-    { "area": "Physics missing topics and wrong records outside the drills", "stage": "physics-and-integration", "status": "open" },
-    { "area": "Source access: MON algebra and geometry 7–9 programs not retrieved (HTTP 403 from the work host). Grade placement of all step-2 cards is unverified until the program text is read.", "stage": "open-access", "status": "open" },
-    { "area": "Diagrams: parallel lines, tangents, transformations, frequency chart, cone and sphere sections. No diagram card type exists; cards carry the description in intuition.", "stage": "deferred", "status": "open" },
-    { "area": "Source metadata (sources field) for cards outside the step-2 files", "stage": "all", "status": "open" }
-  ]
+    {
+      "area": "Source access: MON 7–9 algebra and geometry programs and the official MON index for 10–11 (HTTP 403). Grade placement of step-2 and step-3 cards was checked against the mirror copy of the 10–11 standard program only; the 7–9 placement is unverified.",
+      "stage": "open-access",
+      "status": "open"
+    },
+    {
+      "area": "NMT 2026 subtopic list: the scope page gives the six section headings only; the program page and the specification PDF contain no content list (format only). The mapping in nmtMatching uses the headings.",
+      "stage": "open-access",
+      "status": "open"
+    },
+    {
+      "area": "Diagrams: symmetry, rotation and homothety; parallel-line and tangent figures; the frequency chart; cone and sphere section views; orthogonal views. No diagram card type exists; cards carry the description in intuition or errorHint.",
+      "stage": "deferred",
+      "status": "open"
+    },
+    {
+      "area": "Alternate and profile tracks, specialty courses, standalone astronomy, grade 12, future NMT editions: not in the catalog (deferred by the specification).",
+      "stage": "deferred",
+      "status": "open"
+    },
+    {
+      "area": "Placement of m-vec-12 (distance point–line, grade 10) and of the grade-9 combinatorics and probability cards (m-comb-4, m-comb-5, m-comb-8): no program line settles the grade; the 7–9 program was not retrieved.",
+      "stage": "open-access",
+      "status": "open"
+    },
+    {
+      "area": "Physics: missing topics, wrong records, physics sources, physics tests and the physics reference-sheet check (handed to the physics-and-integration stage, see physicsHandoff).",
+      "stage": "physics-and-integration",
+      "status": "open"
+    },
+    {
+      "area": "Validation issues p-dc-4, p-opt-2, p-rq-3, p-rq-5, p-ext-7 (physics token/latex mismatches).",
+      "stage": "physics-and-integration",
+      "status": "open"
+    }
+  ],
+  "nmtMatching": [
+    {
+      "section": "Числа і вирази",
+      "topicIds": [
+        "alg-num",
+        "alg-fsu",
+        "alg-powers",
+        "alg-prog",
+        "alg-trig-base",
+        "alg-log"
+      ],
+      "note": "Fractions, percent, powers and roots, progressions, logarithmic identities."
+    },
+    {
+      "section": "Рівняння, нерівності і їх системи",
+      "topicIds": [
+        "alg-linear",
+        "alg-quad",
+        "alg-rat",
+        "alg-trig-adv",
+        "alg-fn10",
+        "alg-log"
+      ],
+      "note": "Linear, quadratic and rational equations, inequalities, systems, trig and log equations, roots."
+    },
+    {
+      "section": "Функції",
+      "topicIds": [
+        "alg-func",
+        "alg-fn10",
+        "alg-trig-base",
+        "alg-log",
+        "alg-deriv",
+        "alg-integ"
+      ],
+      "note": "Domain, range, parity, periods, composition and inverse; the derivative and primitive sections are not named in the six headings and are mapped here by the reference sheet."
+    },
+    {
+      "section": "Елементи комбінаторики, початки теорії ймовірностей та елементи математичної статистики",
+      "topicIds": [
+        "alg-comb"
+      ],
+      "note": "Counting rules, permutations, placements, combinations, probability, statistics."
+    },
+    {
+      "section": "Планіметрія",
+      "topicIds": [
+        "geo-angles",
+        "geo-tri",
+        "geo-quad",
+        "geo-circ",
+        "geo-transf"
+      ],
+      "note": "Angles, triangles, quadrilaterals, circles, coordinate transformations."
+    },
+    {
+      "section": "Стереометрія",
+      "topicIds": [
+        "geo-vec",
+        "geo-space",
+        "geo-stereo-poly",
+        "geo-stereo-round"
+      ],
+      "note": "Vectors and coordinates, incidence, polyhedra, bodies of revolution."
+    }
+  ],
+  "referenceSheet": [
+    {
+      "row": "Таблиця квадратів від 10 до 49",
+      "cardIds": [],
+      "note": "Numeric lookup table (no formula). No card by design."
+    },
+    {
+      "row": "Формули скороченого множення: a² − b² = (a − b)(a + b); (a + b)²; (a − b)²",
+      "cardIds": [
+        "m-fsu-1",
+        "m-fsu-2",
+        "m-fsu-3"
+      ]
+    },
+    {
+      "row": "Квадратне рівняння: D = b² − 4ac; корені x₁, x₂; ax² + bx + c = a(x − x₁)(x − x₂)",
+      "cardIds": [
+        "m-quad-1",
+        "m-quad-2",
+        "m-quad-6"
+      ],
+      "note": "Vieta’s relations (m-quad-4, m-quad-5) are not on the sheet; they are kept as cards."
+    },
+    {
+      "row": "Модуль числа: |a| = a при a ≥ 0; −a при a < 0",
+      "cardIds": [
+        "m-pow-17",
+        "m-pow-18"
+      ]
+    },
+    {
+      "row": "Степені: a¹ = a, aⁿ, a⁰ = 1 (a ≠ 0), a⁻ⁿ = 1/aⁿ, aᵐ·aⁿ, aᵐ/aⁿ, (aᵐ)ⁿ, (ab)ⁿ, (a/b)ⁿ, aᵐ/ⁿ",
+      "cardIds": [
+        "m-pow-14",
+        "m-pow-15",
+        "m-pow-5",
+        "m-pow-1",
+        "m-pow-2",
+        "m-pow-3",
+        "m-pow-4",
+        "m-pow-16",
+        "m-pow-7"
+      ],
+      "note": "Negative power of a fraction (m-pow-6) is not on the sheet."
+    },
+    {
+      "row": "Логарифми: a^(logₐb) = b; logₐa = 1; logₐ1 = 0; logₐ(bc); logₐ(b/c); logₐbⁿ; logₐᵏb = (1/k)·logₐb",
+      "cardIds": [
+        "m-log-1",
+        "m-log-2",
+        "m-log-3",
+        "m-log-4",
+        "m-log-5",
+        "m-log-6"
+      ],
+      "note": "Change of base (m-log-7) is not on the sheet; m-log-8 and m-log-9 are beyond it."
+    },
+    {
+      "row": "Арифметична прогресія: aₙ = a₁ + d(n − 1); Sₙ = (a₁ + aₙ)/2 · n",
+      "cardIds": [
+        "m-prog-1",
+        "m-prog-3"
+      ],
+      "note": "The sum through a₁ and d (m-prog-4) is not on the sheet."
+    },
+    {
+      "row": "Геометрична прогресія: bₙ = b₁qⁿ⁻¹; Sₙ = b₁(qⁿ − 1)/(q − 1), q ≠ 1",
+      "cardIds": [
+        "m-prog-5",
+        "m-prog-7"
+      ],
+      "note": "The infinite sum (m-prog-8) and q = 1 (m-prog-9) are not on the sheet."
+    },
+    {
+      "row": "Теорія ймовірностей: P(A) = k/n",
+      "cardIds": [
+        "m-comb-4"
+      ]
+    },
+    {
+      "row": "Комбінаторика: Pₙ = n!; Aₙᵏ = n!/(n − k)!; Cₙᵏ = n!/(k!(n − k)!)",
+      "cardIds": [
+        "m-comb-1",
+        "m-comb-2",
+        "m-comb-3"
+      ],
+      "note": "Binomial theorem and Pascal’s rule are not on the sheet (m-ext-11, m-comb-13)."
+    },
+    {
+      "row": "Похідна: (C)′ = 0; x′ = 1; (xⁿ)′ = nxⁿ⁻¹; (√x)′ = 1/(2√x); (eˣ)′ = eˣ; (ln x)′ = 1/x; (sin x)′; (cos x)′; (tg x)′; (u ± v)′; (uv)′; (u/v)′; (Cu)′",
+      "cardIds": [
+        "m-der-1",
+        "m-der-2",
+        "m-der-3",
+        "m-der-5",
+        "m-der-7",
+        "m-der-9",
+        "m-der-10",
+        "m-der-11",
+        "m-der-13",
+        "m-der-14",
+        "m-der-18",
+        "m-der-19",
+        "m-der-20"
+      ],
+      "note": "The chain rule (m-der-15), (aˣ)′, (logₐx)′, (ctg x)′ and (1/x)′ are not on the sheet."
+    },
+    {
+      "row": "Первісна: ∫0 = C; ∫1 = x + C; ∫xⁿ (n ≠ −1); ∫1/x = ln x + C; ∫eˣ; ∫sin x; ∫cos x; ∫1/cos²x = tg x + C; формула Ньютона — Лейбніца",
+      "cardIds": [
+        "m-int-12",
+        "m-int-13",
+        "m-int-1",
+        "m-int-2",
+        "m-int-14",
+        "m-int-5",
+        "m-int-6",
+        "m-int-7",
+        "m-int-9"
+      ],
+      "note": "Not on the sheet: ∫aˣ (m-int-4), ∫1/√x (m-int-3), the sum and constant-factor rules (m-int-15, m-int-16), ∫sin(kx + b) (m-int-17)."
+    },
+    {
+      "row": "Тригонометрія: sin²α + cos²α = 1; tg α = sin α / cos α; 1 + tg²α = 1/cos²α",
+      "cardIds": [
+        "m-trig-b1",
+        "m-trig-b2",
+        "m-trig-b4"
+      ]
+    },
+    {
+      "row": "Тригонометрія: sin 2α = 2sin α cos α; cos 2α = cos²α − sin²α",
+      "cardIds": [
+        "m-trig-a7",
+        "m-trig-a8"
+      ],
+      "note": "Sum and difference formulas (m-trig-a1–a6) are not on the sheet."
+    },
+    {
+      "row": "Тригонометрія, зведення: sin(90° + α) = cos α; cos(90° + α) = −sin α; sin(180° − α) = sin α; cos(180° − α) = −cos α; tg(90° + α) = −ctg α; tg(180° − α) = −tg α",
+      "cardIds": [
+        "m-trig-b14",
+        "m-trig-b9",
+        "m-trig-b10",
+        "m-trig-b12",
+        "m-trig-b13"
+      ],
+      "note": "The other reduction cards (b8, b11, b15–b19 and ext-1–3) are beyond the sheet."
+    },
+    {
+      "row": "Таблиця значень тригонометричних функцій (0°, 30°, 45°, 60°, 90°, 180°, 270°, 360°)",
+      "cardIds": [
+        "m-trig-t1",
+        "m-trig-t2",
+        "m-trig-t3",
+        "m-trig-t4"
+      ],
+      "note": "Partial: 4 of the 24 table cells are cards (sin π/6, cos π/3, tg π/4, sin π/3). The other cells are not separate cards."
+    },
+    {
+      "row": "Трикутники: P = a + b + c; p = (a + b + c)/2; c² = a² + b² − 2ab cos γ; a/sin α = 2R; S = ½ a hₐ; S = ½ ab sin γ; S = √(p(p−a)(p−b)(p−c))",
+      "cardIds": [
+        "m-tri-1",
+        "m-tri-2",
+        "m-tri-3",
+        "m-tri-5",
+        "m-tri-6",
+        "m-tri-12",
+        "m-tri-13"
+      ],
+      "note": "The pdftotext extraction of this block is readable; the cards match the formulas on the sheet."
+    },
+    {
+      "row": "Прямокутний трикутник: a² + b² = c²; sin, cos, tg гострого кута",
+      "cardIds": [
+        "m-tri-2",
+        "m-tri-27",
+        "m-tri-28",
+        "m-tri-29"
+      ],
+      "note": "The right-triangle definitions block is partly garbled in the extraction: check the rendered PDF before relying on this row."
+    },
+    {
+      "row": "Чотирикутники: паралелограм S = ab sin γ = a·hₐ; прямокутник S = ab; ромб S = ½d₁d₂; трапеція S = (a + b)/2 · h",
+      "cardIds": [
+        "m-quad-g1",
+        "m-quad-g3",
+        "m-quad-g5",
+        "m-quad-g6"
+      ]
+    },
+    {
+      "row": "Коло: L = 2πR; круг S = πR²; рівняння кола (x − x₀)² + (y − y₀)² = R²",
+      "cardIds": [
+        "m-circ-1",
+        "m-circ-2",
+        "m-vec-11"
+      ]
+    },
+    {
+      "row": "Об’ємні фігури: призма V = Sосн·H, Sб = Pосн·H; піраміда V = ⅓Sосн·H, Sб = ½P·m; циліндр V = πR²H, Sб = 2πRH; конус V = ⅓πR²H, Sб = πRL; куля V = 4/3 πR³; сфера S = 4πR²",
+      "cardIds": [
+        "m-stp-3",
+        "m-stp-4",
+        "m-stp-5",
+        "m-stp-6",
+        "m-str-1",
+        "m-str-2",
+        "m-str-3",
+        "m-str-4",
+        "m-str-6",
+        "m-str-7"
+      ]
+    },
+    {
+      "row": "Координати та вектори: M(x₀, y₀, z₀) — середина; AB(x₂ − x₁, y₂ − y₁, z₂ − z₁); |AB| = √(…); a·b = a₁b₁ + a₂b₂ + a₃b₃; a·b = |a||b|cos φ",
+      "cardIds": [
+        "m-vec-2",
+        "m-vec-1",
+        "m-vec-4",
+        "m-vec-8",
+        "m-vec-7"
+      ],
+      "note": "The sheet shows the 3D forms; the 2D siblings (m-vec-13–19) are for grade 9 and are not on the sheet."
+    }
+  ],
+  "physicsHandoff": {
+    "stage": "physics-and-integration",
+    "inherits": [
+      "The physics catalog and its tests (the math-only checks in mathAdvanced.test.ts exclude physics).",
+      "Validation issues p-dc-4, p-opt-2, p-rq-3, p-rq-5, p-ext-7 (openValidationIssues).",
+      "The sources field for physics cards (no physics card has sources yet).",
+      "The physics program and reference-sheet rows of the spec (physics tables) and their card mapping.",
+      "The same ledger rules: explicit relations, families for shared facts, and grade placement checked against the program."
+    ]
+  }
 }

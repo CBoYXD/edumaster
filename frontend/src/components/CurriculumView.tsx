@@ -63,6 +63,7 @@ const PRESETS: Array<{ label: string; topicIds: string[] }> = [
       'geo-circ',
       'geo-transf',
       'geo-vec',
+      'geo-space',
       'geo-stereo-poly',
       'geo-stereo-round',
     ],

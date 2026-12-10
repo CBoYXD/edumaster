@@ -14,15 +14,14 @@ import { answerKey, premiseLatex, resolveRelation } from './formulaContract';
 import { getTopicMastery, updateSrsRecord } from './srs';
 import { generateSessionTasks } from './taskGenerator';
 
-/** Grade-9 vector cards are in step 2's scope; grade 10 vector cards belong to the senior sweep. */
-const VECTOR_FOUNDATION_IDS = new Set([
-  'm-vec-1', 'm-vec-2', 'm-vec-3', 'm-vec-4', 'm-vec-5', 'm-vec-6', 'm-vec-7', 'm-vec-8', 'm-vec-9', 'm-vec-11',
-]);
-
+/**
+ * Grade-9 vector cards are the foundation scope. Step 3 moved the 3D statements to grade 11 and
+ * added their grade-9 plane siblings, so the scope is selected by grade, not by a fixed id list.
+ */
 const FOUNDATION: FormulaSeed[] = [
   ...(algebra as FormulaSeed[]),
   ...(geometry as FormulaSeed[]),
-  ...((vectors as FormulaSeed[]).filter((c) => VECTOR_FOUNDATION_IDS.has(c.id))),
+  ...((vectors as FormulaSeed[]).filter((c) => c.grade === 9)),
 ];
 
 const NEW_TOPICS = ['alg-num', 'alg-linear', 'alg-rat', 'alg-func', 'geo-angles', 'geo-transf'];
@@ -102,7 +101,7 @@ test('ledger: added ids equal the new foundation ids, and each is listed in a co
 });
 
 test('ledger: source coverage rows point at real cards and carry a valid status', () => {
-  const allowed = new Set(['covered', 'claim-removed', 'handed-forward', 'audited']);
+  const allowed = new Set(['covered', 'claim-removed', 'handed-forward', 'audited', 'beyond-program']);
   for (const row of ledger.sourceCoverage) {
     assert.ok(allowed.has(row.status), `row status ${row.status}: ${row.row}`);
     for (const id of row.cardIds) {
@@ -110,7 +109,9 @@ test('ledger: source coverage rows point at real cards and carry a valid status'
     }
     if (row.status === 'covered') assert.ok(row.cardIds.length > 0, `covered row without cards: ${row.row}`);
     if (row.status === 'claim-removed') assert.equal(row.cardIds.length, 0, row.row);
-    if (row.status === 'handed-forward') assert.ok(row.stage && row.stage.length > 0, row.row);
+    // `stage` is optional on rows (JSON import types it per-row), so read it through a narrow view.
+    const stage = (row as { stage?: string }).stage;
+    if (row.status === 'handed-forward') assert.ok(stage && stage.length > 0, row.row);
   }
 });
 

@@ -1,0 +1,168 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import { ALL_FORMULAS, FORMULA_MAP, getFormulasByTopics } from '../data/formulas';
+import { TOPIC_MAP } from '../data/topics';
+import ledger from '../data/formulas/ledger.json';
+import sources from '../data/formulas/sources.json';
+import gradesStep2 from './fixtures/formula-grades.step2.json';
+import { answerKey } from './formulaContract';
+import { getTopicMastery } from './srs';
+import { generateSessionTasks } from './taskGenerator';
+
+/** Math cards only: the physics catalog is handed to the physics stage. */
+const MATH = ALL_FORMULAS.filter((f) => f.subject === 'math');
+const SOURCE_IDS = new Set(sources.sources.map((s) => s.id));
+
+/** Topics whose content the standard program (rівень стандарту) places in grade 11. */
+const GRADE_11_TOPICS = ['alg-log', 'alg-deriv', 'alg-integ', 'geo-stereo-poly', 'geo-stereo-round'];
+
+/** Senior and NMT topics that step 3 completes. */
+const SENIOR_TOPICS = [
+  'alg-fn10',
+  'alg-log',
+  'alg-trig-base',
+  'alg-trig-adv',
+  'alg-deriv',
+  'alg-integ',
+  'alg-comb',
+  'geo-vec',
+  'geo-space',
+  'geo-stereo-poly',
+  'geo-stereo-round',
+];
+
+test('every math card cites at least one resolvable source', () => {
+  for (const card of MATH) {
+    assert.ok(card.sources && card.sources.length > 0, `unsourced math card ${card.id}`);
+    for (const id of card.sources ?? []) {
+      assert.ok(SOURCE_IDS.has(id), `${card.id} cites unknown source ${id}`);
+    }
+  }
+});
+
+test('grade placement: standard-program topics for grades 10–11 are grade 11 where the program places them there', () => {
+  for (const topicId of GRADE_11_TOPICS) {
+    for (const card of MATH.filter((f) => f.topicId === topicId)) {
+      assert.equal(card.grade, 11, `${card.id} (${topicId}) is grade ${card.grade}, program places it in grade 11`);
+    }
+  }
+  for (const card of MATH.filter((f) => f.topicId === 'geo-space' || f.topicId === 'alg-fn10')) {
+    assert.equal(card.grade, 10, `${card.id} is grade ${card.grade}`);
+  }
+});
+
+test('grade changes since step 2 are exactly the ones recorded in the ledger', () => {
+  const current = new Map(ALL_FORMULAS.map((f) => [f.id, f.grade]));
+  const changed: string[] = [];
+  for (const [id, from] of Object.entries(gradesStep2.grades)) {
+    const to = current.get(id);
+    assert.ok(to !== undefined, `base card ${id} was removed`);
+    if (to !== from) changed.push(`${id}:${from}->${to}`);
+  }
+  const recorded = ledger.gradeChanges.map((g) => `${g.formulaId}:${g.from}->${g.to}`);
+  assert.deepEqual([...changed].sort(), [...recorded].sort(), 'grade changes differ from ledger.gradeChanges');
+  for (const g of ledger.gradeChanges) {
+    assert.ok(g.reason.length > 0, `${g.formulaId} has no reason`);
+  }
+});
+
+test('3D coordinate cards are grade 11 (space coordinates are in the program’s grade-11 section)', () => {
+  for (const card of MATH) {
+    if (card.dimension === 3) {
+      assert.ok(card.grade >= 11, `${card.id} is a 3D card at grade ${card.grade}`);
+    }
+  }
+  for (const card of MATH.filter((f) => f.dimension === 2)) {
+    assert.equal(card.grade, 9, `${card.id} is a 2D card at grade ${card.grade}`);
+  }
+});
+
+test('boundary conditions are stated where the statement fails at the boundary', () => {
+  const conditionOf = (id: string) => FORMULA_MAP[id]?.relation?.conditions ?? '';
+  assert.ok(conditionOf('m-int-4').includes('a \\ne 1'), 'a^x integral needs a ≠ 1 (ln a = 0 at a = 1)');
+  assert.ok(conditionOf('m-int-2').includes('x \\ne 0'), '1/x needs x ≠ 0');
+  assert.ok(conditionOf('m-der-3').includes('x > 0'), '√x needs x > 0');
+  assert.ok(conditionOf('m-log-6').includes('k \\ne 0'), 'log base a^k needs k ≠ 0');
+  assert.ok(conditionOf('m-log-8').includes('b \\ne 1'), 'reciprocal log needs b ≠ 1');
+  assert.ok(conditionOf('m-trig-a10').includes('\\cos 2\\alpha'), 'tg 2α needs cos 2α ≠ 0');
+  assert.ok(conditionOf('m-ext-6').includes('(a;\\; b) \\ne (0;\\; 0)'), 'the auxiliary phase needs (a, b) ≠ (0, 0)');
+  assert.ok(conditionOf('m-str-14').includes('d \\le R'), 'sphere section needs d ≤ R');
+});
+
+test('quadrant mnemonics name the acute angle; the identity itself is stated for all α', () => {
+  for (const id of ['m-trig-b8', 'm-trig-b9', 'm-trig-b10', 'm-trig-b11', 'm-ext-1', 'm-ext-2']) {
+    const card = FORMULA_MAP[id];
+    assert.ok(card, `missing ${id}`);
+    assert.ok(/для всіх α|для гострого α/.test(card.errorHint), `${id} hint must state its domain`);
+  }
+});
+
+test('family tags join the pairs that state one fact under different conditions', () => {
+  assert.equal(FORMULA_MAP['m-comb-6']?.answerFamily, FORMULA_MAP['m-comb-12']?.answerFamily);
+  assert.equal(FORMULA_MAP['m-int-4']?.answerFamily, FORMULA_MAP['m-int-14']?.answerFamily);
+  assert.equal(FORMULA_MAP['m-der-5']?.answerFamily, FORMULA_MAP['m-der-6']?.answerFamily);
+});
+
+test('senior and NMT topics are registered and have cards', () => {
+  for (const topicId of SENIOR_TOPICS) {
+    assert.ok(TOPIC_MAP[topicId], `topic ${topicId} is not registered`);
+    assert.ok(getFormulasByTopics([topicId]).length > 0, `topic ${topicId} has no cards`);
+  }
+});
+
+test('NMT matching: every NMT section names registered topics that have cards', () => {
+  assert.equal(ledger.nmtMatching.length, 6, 'the 2026 scope has six sections');
+  for (const section of ledger.nmtMatching) {
+    assert.ok(section.topicIds.length > 0, `${section.section} has no topics`);
+    for (const topicId of section.topicIds) {
+      assert.ok(TOPIC_MAP[topicId], `${section.section} names unknown topic ${topicId}`);
+      assert.ok(getFormulasByTopics([topicId]).length > 0, `${section.section}: ${topicId} has no cards`);
+    }
+  }
+});
+
+test('reference sheet: every row maps to real cards, and a row without cards names its reason', () => {
+  for (const row of ledger.referenceSheet) {
+    for (const id of row.cardIds) {
+      assert.ok(FORMULA_MAP[id], `${row.row}: unknown card ${id}`);
+    }
+    if (row.cardIds.length === 0) {
+      assert.ok(row.note && row.note.length > 0, `${row.row} has no cards and no note`);
+    }
+  }
+});
+
+test('SRS: cards added in step 3 start with no record and no mastery', () => {
+  for (const topicId of ['alg-fn10', 'geo-space']) {
+    assert.equal(getTopicMastery(topicId, ALL_FORMULAS, {}), 0, `${topicId} starts above zero`);
+  }
+});
+
+test('choice tasks are unique: every option is a distinct statement, for every math topic and several seeds', () => {
+  const mathTopics = [...new Set(MATH.map((f) => f.topicId))];
+  for (const topicId of mathTopics) {
+    for (const seed of [1, 2, 3]) {
+      const tasks = generateSessionTasks({
+        world: 'bureau',
+        sessionType: 'training',
+        topicIds: [topicId],
+        srs: {},
+        seed,
+      });
+      for (const task of tasks) {
+        if (!task.options || task.options.length === 0) continue;
+        const keys = task.options.map((o) => answerKey(o.label));
+        assert.equal(
+          new Set(keys).size,
+          keys.length,
+          `${topicId} seed ${seed} task ${task.id}: two options state the same thing`,
+        );
+        assert.ok(
+          task.options.some((o) => o.id === task.correctOptionId),
+          `${topicId} seed ${seed} task ${task.id}: the correct option is missing`,
+        );
+      }
+    }
+  }
+});

@@ -1,4 +1,4 @@
-# Formula catalog contract (step 1)
+# Formula catalog contract (steps 1–3)
 
 This file is the hand-over for the next catalog stages. It describes the rules the code enforces
 and what is still open. It is not a completion claim for the catalog.
@@ -36,6 +36,53 @@ grade placement of every step-2 card is unverified too.
 - Stable IDs: step 2 adds IDs and removes none. `ledger.addedCardIds` lists the new ones.
 - `ledger.sourceCoverage` maps each checklist row to its cards. Rows that belong to the senior
   sweep are `handed-forward` with a stage, not duplicated as cards.
+
+## Step 3 coverage (advanced mathematics: grades 10–11 and NMT sections)
+
+- Grades follow the standard program for grades 10–11 (copy read 2026-12-10). Logarithms,
+  derivatives, primitives and integrals, the 3D coordinate cards and the polyhedra and bodies are
+  grade 11; trig reductions, periods, functions, roots and space incidence are grade 10. The
+  committed step-2 grades are in `frontend/src/engine/fixtures/formula-grades.step2.json`;
+  `ledger.gradeChanges` lists all 39 changes against it, and `mathAdvanced.test.ts` requires that
+  list to match.
+- New topics: `alg-fn10` (grade 10: functions and roots) and `geo-space` (grade 10: incidence in
+  space). `alg-log`, `alg-deriv` and `geo-stereo-poly` moved to grade 11.
+- New cards: `m-trig-b13`–`b20`, `m-trig-p1`–`p2`, `m-trig-t1`–`t4`, `m-trig-a26`, `m-exp-1`–`6`,
+  `m-comb-9`–`13`, `m-fn10-1`–`8`, `m-root-1`–`2`, `m-der-18`–`24`, `m-int-12`–`17`,
+  `m-vec-13`–`20`, `m-str-10`–`15`, `m-sp-1`–`10`, `m-vsp-1`–`4`, `m-ext-12`. The IDs `m-vec-13`–`19`
+  are the grade-9 plane siblings of the 3D cards `m-vec-1`–`4`, `m-vec-8`–`10`; `m-vec-11` is the
+  circle only, and the sphere is `m-vec-20`.
+- Every math card now has `sources` (`foundations.test.ts` checks the grade-9 foundations;
+  `mathAdvanced.test.ts` checks every math card) and a non-empty `variables` list (`engine.test.ts`
+  requires it for every card).
+- `ledger.nmtMatching` maps the six NMT 2026 sections to topics.
+  `ledger.referenceSheet` maps the rows of the NMT reference sheet (`nmt-ref-sheet`, the 2022 file)
+  to cards; a row with no card carries a note. The sheet text was read with `pdftotext`, which
+  garbles the right-triangle block, so that row is marked for a check against the rendered PDF.
+- `ledger.sourceCoverage` now names every math card in at least one row. The triple-angle and
+  product-to-sum rows are `beyond-program` (not on the NMT sheet); the cards stay in the catalog.
+
+## Step 3 known limits
+
+- The grade-7–9 program is `unverified` (HTTP 403). The grade of every 7–9 card, of the grade-9
+  counting cards (`m-comb-4`, `m-comb-5`, `m-comb-8`) and of `m-vec-12` (grade 10, no program
+  line) is unverified. `ledger.openCoverage` names them.
+- The NMT 2026 page gives six section headings only. The topic lists in `nmtMatching` are a mapping
+  by this catalog, not a published subtopic list.
+- The 2022 reference sheet has no fractions, percents, linear systems, inequalities, functions,
+  tangents or transformations. Those sections are matched by topic, not by the sheet.
+- Diagrams (space figures and sections, the frequency chart) have no card type. Their description is
+  in `intuition`.
+- The sheet's trig value table has 24 cells; `m-trig-t1`–`t4` cover four of them.
+
+## Physics handoff (step 3 → physics-and-integration stage)
+
+- Five validator issues remain open and belong to physics: `p-dc-4`, `p-opt-2`, `p-rq-3`, `p-rq-5`,
+  `p-ext-7` (`ledger.openValidationIssues`). Step 3 cleared the math ones (`m-trig-a13`, `m-vec-10`,
+  `m-str-2`, `m-ext-5`).
+- None of the 78 physics cards has a `sources` field yet. `mathAdvanced.test.ts` filters to math and
+  does not check physics.
+- `ledger.physicsHandoff` lists what the physics stage inherits.
 
 ## Known limits (step 2)
 
@@ -87,11 +134,19 @@ until it is fixed or added to the ledger with a note.
 SRS records are keyed by these IDs, so a test requires every base ID to stay present. Later stages
 may add IDs; they must not remove or rename one.
 
-## Ledger (`frontend/src/data/formulas/ledger.json`)
+## Ledger (`frontend/src/data/formulas/ledger.json`, schema 3)
 
-- `fixed`: corrections made in step 1, each covered by tests.
-- `openValidationIssues`: validator findings not yet resolved (see the ledger file).
+- `fixed`: corrections made in steps 1–3, each covered by tests.
+- `openValidationIssues`: validator findings not yet resolved. After step 3 only physics entries remain.
+- `addedCardIds`: IDs added in steps 2–3 (`foundations.test.ts` requires the grade-9 foundations to match).
+- `topicChanges`: topic grade, description and new-topic changes.
+- `gradeChanges`: every grade change since the step-2 commit, with a reason (`mathAdvanced.test.ts`).
+- `sourceCoverage`: checklist rows mapped to cards; statuses `covered`, `claim-removed`,
+  `handed-forward`, `audited`, `beyond-program`.
+- `nmtMatching`: the six NMT 2026 sections mapped to topics. `referenceSheet`: rows of the reference
+  sheet mapped to cards.
 - `openCoverage`: catalog work owned by later stages. Each entry names its stage.
+- `physicsHandoff`: what the physics stage inherits.
 
 ## Known limits
 

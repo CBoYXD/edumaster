@@ -4,153 +4,303 @@
     "subject": "math",
     "topicId": "alg-log",
     "title": "Основна логарифмічна тотожність",
-    "grade": 10,
+    "grade": 11,
     "difficulty": 1.4,
     "latex": "a^{\\log_a b} = b",
     "lhs": "a^{\\log_a b}",
-    "rhsTokens": ["b"],
+    "rhsTokens": [
+      "b"
+    ],
     "wrongLatex": "a^{\\log_a b} = a",
     "errorHint": "Результат дорівнює підлогарифмічному виразу b, а не основі a.",
     "detectiveClue": "Показникова функція та логарифм за однаковою основою взаємно обернені.",
-    "alchemistIngredients": ["a", "\\log_a b", "b"],
-    "variables": [
-      { "symbol": "a", "name": "Основа (a > 0, a ≠ 1)", "unit": "безрозм." },
-      { "symbol": "b", "name": "Аргумент (b > 0)", "unit": "безрозм." }
+    "alchemistIngredients": [
+      "a",
+      "\\log_a b",
+      "b"
     ],
-    "intuition": "Логарифм — це саме той степінь, до якого треба піднести a, щоб отримати b."
+    "variables": [
+      {
+        "symbol": "a",
+        "name": "Основа (a > 0, a ≠ 1)",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "b",
+        "name": "Аргумент (b > 0)",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Логарифм — це саме той степінь, до якого треба піднести a, щоб отримати b.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a > 0,\\; a \\ne 1,\\; b > 0"
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-log-2",
     "subject": "math",
     "topicId": "alg-log",
     "title": "Логарифм одиниці та основи",
-    "grade": 10,
+    "grade": 11,
     "difficulty": 1.1,
     "latex": "\\log_a 1 = 0, \\quad \\log_a a = 1",
     "lhs": "\\log_a 1",
-    "rhsTokens": ["0"],
+    "rhsTokens": [
+      "0"
+    ],
     "wrongLatex": "\\log_a 1 = 1",
     "errorHint": "Будь-яке додатне число в нульовому степені дорівнює 1, отже log_a(1) = 0.",
     "detectiveClue": "Базові табличні значення логарифма для будь-якої допустимої основи.",
-    "alchemistIngredients": ["0", "1"],
-    "variables": [
-      { "symbol": "a", "name": "Основа (a > 0, a ≠ 1)", "unit": "безрозм." }
+    "alchemistIngredients": [
+      "0",
+      "1"
     ],
-    "intuition": "a⁰ = 1 та a¹ = a."
+    "variables": [
+      {
+        "symbol": "a",
+        "name": "Основа (a > 0, a ≠ 1)",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "a⁰ = 1 та a¹ = a.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a > 0,\\; a \\ne 1"
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-log-3",
     "subject": "math",
     "topicId": "alg-log",
     "title": "Логарифм добутку",
-    "grade": 10,
+    "grade": 11,
     "difficulty": 1.4,
     "latex": "\\log_a(xy) = \\log_a x + \\log_a y",
     "lhs": "\\log_a(xy)",
-    "rhsTokens": ["\\log_a x", "+", "\\log_a y"],
+    "rhsTokens": [
+      "\\log_a x",
+      "+",
+      "\\log_a y"
+    ],
     "wrongLatex": "\\log_a(xy) = \\log_a x \\cdot \\log_a y",
     "errorHint": "Логарифм добутку дорівнює сумі логарифмів, а не їх добутку.",
     "detectiveClue": "Перетворення множення всередині логарифма на додавання (x > 0, y > 0).",
-    "alchemistIngredients": ["\\log_a x", "+", "\\log_a y"],
-    "variables": [
-      { "symbol": "x, y", "name": "Додатні множники", "unit": "безрозм." }
+    "alchemistIngredients": [
+      "\\log_a x",
+      "+",
+      "\\log_a y"
     ],
-    "intuition": "Логарифм — це показник степеня, а при множенні степенів показники додаються."
+    "variables": [
+      {
+        "symbol": "x, y",
+        "name": "Додатні множники",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Логарифм — це показник степеня, а при множенні степенів показники додаються.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "x > 0,\\; y > 0"
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-log-4",
     "subject": "math",
     "topicId": "alg-log",
     "title": "Логарифм частки",
-    "grade": 10,
+    "grade": 11,
     "difficulty": 1.4,
     "latex": "\\log_a\\left(\\frac{x}{y}\\right) = \\log_a x - \\log_a y",
     "lhs": "\\log_a(x/y)",
-    "rhsTokens": ["\\log_a x", "-", "\\log_a y"],
+    "rhsTokens": [
+      "\\log_a x",
+      "-",
+      "\\log_a y"
+    ],
     "wrongLatex": "\\log_a\\left(\\frac{x}{y}\\right) = \\frac{\\log_a x}{\\log_a y}",
     "errorHint": "Логарифм дробу дорівнює різниці логарифмів, а не їх частці.",
     "detectiveClue": "Ділення аргументів логарифма замінюється відніманням.",
-    "alchemistIngredients": ["\\log_a x", "-", "\\log_a y"],
-    "variables": [
-      { "symbol": "x, y", "name": "Додатні аргументи", "unit": "безрозм." }
+    "alchemistIngredients": [
+      "\\log_a x",
+      "-",
+      "\\log_a y"
     ],
-    "intuition": "При діленні степенів їх показники віднімаються."
+    "variables": [
+      {
+        "symbol": "x, y",
+        "name": "Додатні аргументи",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "При діленні степенів їх показники віднімаються.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "x > 0,\\; y > 0"
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-log-5",
     "subject": "math",
     "topicId": "alg-log",
     "title": "Логарифм степеня аргументу",
-    "grade": 10,
+    "grade": 11,
     "difficulty": 1.5,
     "latex": "\\log_a(b^k) = k \\cdot \\log_a b",
     "lhs": "\\log_a(b^k)",
-    "rhsTokens": ["k", "\\cdot", "\\log_a b"],
+    "rhsTokens": [
+      "k",
+      "\\cdot",
+      "\\log_a b"
+    ],
     "wrongLatex": "\\log_a(b^k) = \\frac{1}{k} \\log_a b",
     "errorHint": "Показник аргументу виноситься в чисельник як k (1/k виноситься з основи).",
     "detectiveClue": "Винесення показника степеня підлогарифмічного числа перед логарифмом.",
-    "alchemistIngredients": ["k", "\\log_a b"],
-    "variables": [
-      { "symbol": "k", "name": "Показник степеня", "unit": "безрозм." }
+    "alchemistIngredients": [
+      "k",
+      "\\log_a b"
     ],
-    "intuition": "Показник аргументу «стрибає» вперед звичайним множником."
+    "variables": [
+      {
+        "symbol": "k",
+        "name": "Показник степеня",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Показник аргументу «стрибає» вперед звичайним множником.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "b > 0"
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-log-6",
     "subject": "math",
     "topicId": "alg-log",
     "title": "Винесення степеня з основи логарифма",
-    "grade": 10,
+    "grade": 11,
     "difficulty": 1.7,
     "latex": "\\log_{a^k} b = \\frac{1}{k} \\log_a b",
     "lhs": "\\log_{a^k} b",
-    "rhsTokens": ["\\frac{1}{k}", "\\log_a b"],
+    "rhsTokens": [
+      "\\frac{1}{k}",
+      "\\log_a b"
+    ],
     "wrongLatex": "\\log_{a^k} b = k \\log_a b",
     "errorHint": "Показник основи виноситься перевернутим — у знаменник 1/k.",
     "detectiveClue": "Основа логарифма піднесена до степеня k — як винести k наперед?",
-    "alchemistIngredients": ["\\frac{1}{k}", "\\log_a b"],
-    "variables": [
-      { "symbol": "k", "name": "Ненульовий показник основи", "unit": "безрозм." }
+    "alchemistIngredients": [
+      "\\frac{1}{k}",
+      "\\log_a b"
     ],
-    "intuition": "Основа записана «внизу», тому її степінь виноситься вниз — у знаменник."
+    "variables": [
+      {
+        "symbol": "k",
+        "name": "Ненульовий показник основи",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Основа записана «внизу», тому її степінь виноситься вниз — у знаменник.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a > 0,\\; a \\ne 1,\\; k \\ne 0,\\; b > 0"
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-log-7",
     "subject": "math",
     "topicId": "alg-log",
     "title": "Формула переходу до нової основи",
-    "grade": 10,
+    "grade": 11,
     "difficulty": 1.8,
     "latex": "\\log_a b = \\frac{\\log_c b}{\\log_c a}",
     "lhs": "\\log_a b",
-    "rhsTokens": ["\\frac{\\log_c b}{\\log_c a}"],
+    "rhsTokens": [
+      "\\frac{\\log_c b}{\\log_c a}"
+    ],
     "wrongLatex": "\\log_a b = \\frac{\\log_c a}{\\log_c b}",
     "errorHint": "Стара основа a переходить у знаменник, а аргумент b — у чисельник.",
     "detectiveClue": "Заміна незручної основи логарифма a на будь-яку нову основу c.",
-    "alchemistIngredients": ["\\log_c b", "\\log_c a"],
-    "variables": [
-      { "symbol": "c", "name": "Нова основа (c > 0, c ≠ 1)", "unit": "безрозм." }
+    "alchemistIngredients": [
+      "\\log_c b",
+      "\\log_c a"
     ],
-    "intuition": "У записі log_a(b) буква b стоїть вище — вона йде в чисельник, а a — в знаменник."
+    "variables": [
+      {
+        "symbol": "c",
+        "name": "Нова основа (c > 0, c ≠ 1)",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "У записі log_a(b) буква b стоїть вище — вона йде в чисельник, а a — в знаменник.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a > 0,\\; a \\ne 1,\\; b > 0,\\; c > 0,\\; c \\ne 1"
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-log-8",
     "subject": "math",
     "topicId": "alg-log",
     "title": "Перестановка основи та аргументу логарифма",
-    "grade": 10,
+    "grade": 11,
     "difficulty": 1.6,
     "latex": "\\log_a b = \\frac{1}{\\log_b a}",
     "lhs": "\\log_a b",
-    "rhsTokens": ["\\frac{1}{\\log_b a}"],
+    "rhsTokens": [
+      "\\frac{1}{\\log_b a}"
+    ],
     "wrongLatex": "\\log_a b = -\\log_b a",
     "errorHint": "При обміні a і b логарифм стає оберненим дробом (1 / log_b a), а не протилежним за знаком.",
     "detectiveClue": "Швидкий обмін місцями основи й аргументу логарифма.",
-    "alchemistIngredients": ["1", "\\log_b a"],
-    "variables": [
-      { "symbol": "a, b", "name": "Додатні числа ≠ 1", "unit": "безрозм." }
+    "alchemistIngredients": [
+      "1",
+      "\\log_b a"
     ],
-    "intuition": "Добуток log_a(b) · log_b(a) завжди дорівнює 1."
+    "variables": [
+      {
+        "symbol": "a, b",
+        "name": "Додатні числа ≠ 1",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Добуток log_a(b) · log_b(a) завжди дорівнює 1.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a > 0,\\; b > 0,\\; a \\ne 1,\\; b \\ne 1"
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-log-9",
@@ -161,15 +311,32 @@
     "difficulty": 1.9,
     "latex": "a^{\\log_c b} = b^{\\log_c a}",
     "lhs": "a^{\\log_c b}",
-    "rhsTokens": ["b^{\\log_c a}"],
+    "rhsTokens": [
+      "b^{\\log_c a}"
+    ],
     "wrongLatex": "a^{\\log_c b} = c^{\\log_a b}",
     "errorHint": "Місцями можна міняти лише нижню основу a та аргумент логарифма b; основа c не змінюється.",
     "detectiveClue": "Трюк для розв’язування складних показниково-логарифмічних рівнянь.",
-    "alchemistIngredients": ["b", "\\log_c a"],
-    "variables": [
-      { "symbol": "a, b, c", "name": "Додатні числа (c ≠ 1)", "unit": "безрозм." }
+    "alchemistIngredients": [
+      "b",
+      "\\log_c a"
     ],
-    "intuition": "Прологарифмуйте обидві частини за основою c — отримаєте log_c(b)·log_c(a) = log_c(a)·log_c(b)."
+    "variables": [
+      {
+        "symbol": "a, b, c",
+        "name": "Додатні числа (c ≠ 1)",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Прологарифмуйте обидві частини за основою c — отримаєте log_c(b)·log_c(a) = log_c(a)·log_c(b).",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a > 0,\\; b > 0,\\; c > 0,\\; c \\ne 1"
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-b1",
@@ -180,13 +347,27 @@
     "difficulty": 1.0,
     "latex": "\\sin^2\\alpha + \\cos^2\\alpha = 1",
     "lhs": "\\sin^2\\alpha + \\cos^2\\alpha",
-    "rhsTokens": ["1"],
+    "rhsTokens": [
+      "1"
+    ],
     "wrongLatex": "\\sin^2\\alpha - \\cos^2\\alpha = 1",
     "errorHint": "Стоїть знак «+»: це теорема Піфагора на одиничному колі.",
     "detectiveClue": "Фундаментальний зв’язок між синусом і косинусом одного кута.",
-    "alchemistIngredients": ["\\sin^2\\alpha", "\\cos^2\\alpha"],
-    "variables": [{ "symbol": "\\alpha", "name": "Кут", "unit": "рад / °" }],
-    "intuition": "Координати точки на колі радіуса 1 задовольняють x² + y² = 1."
+    "alchemistIngredients": [
+      "\\sin^2\\alpha",
+      "\\cos^2\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут",
+        "unit": "рад / °"
+      }
+    ],
+    "intuition": "Координати точки на колі радіуса 1 задовольняють x² + y² = 1.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-b2",
@@ -197,13 +378,32 @@
     "difficulty": 1.0,
     "latex": "\\tan\\alpha = \\frac{\\sin\\alpha}{\\cos\\alpha}, \\quad \\cot\\alpha = \\frac{\\cos\\alpha}{\\sin\\alpha}",
     "lhs": "\\tan\\alpha",
-    "rhsTokens": ["\\frac{\\sin\\alpha}{\\cos\\alpha}"],
+    "rhsTokens": [
+      "\\frac{\\sin\\alpha}{\\cos\\alpha}"
+    ],
     "wrongLatex": "\\tan\\alpha = \\frac{\\cos\\alpha}{\\sin\\alpha}",
     "errorHint": "Тангенс — це відношення синуса до косинуса, а косинус на синус — це котангенс.",
     "detectiveClue": "Вираження тангенса через базові тригонометричні функції.",
-    "alchemistIngredients": ["\\sin\\alpha", "\\cos\\alpha"],
-    "variables": [{ "symbol": "\\alpha", "name": "Кут", "unit": "рад" }],
-    "intuition": "tg α = sin α / cos α, а добуток tg α · ctg α = 1."
+    "alchemistIngredients": [
+      "\\sin\\alpha",
+      "\\cos\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "tg α = sin α / cos α, а добуток tg α · ctg α = 1.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\cos\\alpha \\ne 0,\\; \\sin\\alpha \\ne 0"
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-b3",
@@ -214,13 +414,32 @@
     "difficulty": 1.1,
     "latex": "\\tan\\alpha \\cdot \\cot\\alpha = 1",
     "lhs": "\\tan\\alpha \\cdot \\cot\\alpha",
-    "rhsTokens": ["1"],
+    "rhsTokens": [
+      "1"
+    ],
     "wrongLatex": "\\tan\\alpha + \\cot\\alpha = 1",
     "errorHint": "Одиниці дорівнює саме добуток tg α · ctg α, а не сума.",
     "detectiveClue": "Взаємно обернений зв’язок між тангенсом і котангенсом одного кута.",
-    "alchemistIngredients": ["\\tan\\alpha", "\\cot\\alpha"],
-    "variables": [{ "symbol": "\\alpha", "name": "Кут (α ≠ πk/2)", "unit": "рад" }],
-    "intuition": "(sin α / cos α) · (cos α / sin α) = 1."
+    "alchemistIngredients": [
+      "\\tan\\alpha",
+      "\\cot\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут (α ≠ πk/2)",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "(sin α / cos α) · (cos α / sin α) = 1.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\alpha \\ne \\frac{\\pi k}{2},\\; k \\in \\mathbb{Z}"
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-b4",
@@ -231,13 +450,32 @@
     "difficulty": 1.4,
     "latex": "1 + \\tan^2\\alpha = \\frac{1}{\\cos^2\\alpha}",
     "lhs": "1 + \\tan^2\\alpha",
-    "rhsTokens": ["\\frac{1}{\\cos^2\\alpha}"],
+    "rhsTokens": [
+      "\\frac{1}{\\cos^2\\alpha}"
+    ],
     "wrongLatex": "1 + \\tan^2\\alpha = \\frac{1}{\\sin^2\\alpha}",
     "errorHint": "Оскільки tg α = sin/cos, у знаменнику стоїть cos²α.",
     "detectiveClue": "Знаходження cos²α напряму через відомий tg α.",
-    "alchemistIngredients": ["1", "\\cos^2\\alpha"],
-    "variables": [{ "symbol": "\\alpha", "name": "Кут (cos α ≠ 0)", "unit": "рад" }],
-    "intuition": "Поділіть sin²α + cos²α = 1 на cos²α."
+    "alchemistIngredients": [
+      "1",
+      "\\cos^2\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут (cos α ≠ 0)",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Поділіть sin²α + cos²α = 1 на cos²α.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\cos\\alpha \\ne 0"
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-b5",
@@ -248,13 +486,32 @@
     "difficulty": 1.4,
     "latex": "1 + \\cot^2\\alpha = \\frac{1}{\\sin^2\\alpha}",
     "lhs": "1 + \\cot^2\\alpha",
-    "rhsTokens": ["\\frac{1}{\\sin^2\\alpha}"],
+    "rhsTokens": [
+      "\\frac{1}{\\sin^2\\alpha}"
+    ],
     "wrongLatex": "1 + \\cot^2\\alpha = \\frac{1}{\\cos^2\\alpha}",
     "errorHint": "Оскільки ctg α = cos/sin, у знаменнику стоїть sin²α.",
     "detectiveClue": "Знаходження sin²α безпосередньо через ctg α.",
-    "alchemistIngredients": ["1", "\\sin^2\\alpha"],
-    "variables": [{ "symbol": "\\alpha", "name": "Кут (sin α ≠ 0)", "unit": "рад" }],
-    "intuition": "Поділіть sin²α + cos²α = 1 на sin²α."
+    "alchemistIngredients": [
+      "1",
+      "\\sin^2\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут (sin α ≠ 0)",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Поділіть sin²α + cos²α = 1 на sin²α.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\sin\\alpha \\ne 0"
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-b6",
@@ -265,13 +522,26 @@
     "difficulty": 1.1,
     "latex": "\\cos(-\\alpha) = \\cos\\alpha, \\quad \\sin(-\\alpha) = -\\sin\\alpha",
     "lhs": "\\cos(-\\alpha)",
-    "rhsTokens": ["\\cos\\alpha"],
+    "rhsTokens": [
+      "\\cos\\alpha"
+    ],
     "wrongLatex": "\\cos(-\\alpha) = -\\cos\\alpha",
     "errorHint": "Косинус — єдина парна основна тригонометрична функція, вона «поглинає» мінус.",
     "detectiveClue": "Звільнення від від’ємного кута всередині синуса та косинуса.",
-    "alchemistIngredients": ["\\cos\\alpha"],
-    "variables": [{ "symbol": "\\alpha", "name": "Кут", "unit": "рад" }],
-    "intuition": "Косинус «з’їдає» мінус, а синус, тангенс і котангенс виносять мінус наперед."
+    "alchemistIngredients": [
+      "\\cos\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Косинус «з’їдає» мінус, а синус, тангенс і котангенс виносять мінус наперед.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-b7",
@@ -282,13 +552,30 @@
     "difficulty": 1.1,
     "latex": "\\alpha_{\\text{рад}} = \\alpha^\\circ \\cdot \\frac{\\pi}{180^\\circ}",
     "lhs": "\\alpha_{\\text{рад}}",
-    "rhsTokens": ["\\alpha^\\circ", "\\cdot", "\\frac{\\pi}{180^\\circ}"],
+    "rhsTokens": [
+      "\\alpha^\\circ",
+      "\\cdot",
+      "\\frac{\\pi}{180^\\circ}"
+    ],
     "wrongLatex": "\\alpha_{\\text{рад}} = \\alpha^\\circ \\cdot \\frac{180^\\circ}{\\pi}",
     "errorHint": "180° = π рад, тому градуси множимо на π/180°.",
     "detectiveClue": "Перехід від градусної міри кута до радіанної.",
-    "alchemistIngredients": ["\\alpha^\\circ", "\\pi", "180^\\circ"],
-    "variables": [{ "symbol": "\\alpha^\\circ", "name": "Кут у градусах", "unit": "°" }],
-    "intuition": "Повний розгорнутий кут 180° дорівнює π радіан."
+    "alchemistIngredients": [
+      "\\alpha^\\circ",
+      "\\pi",
+      "180^\\circ"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha^\\circ",
+        "name": "Кут у градусах",
+        "unit": "°"
+      }
+    ],
+    "intuition": "Повний розгорнутий кут 180° дорівнює π радіан.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-b8",
@@ -299,13 +586,30 @@
     "difficulty": 1.3,
     "latex": "\\sin\\left(\\frac{\\pi}{2} - \\alpha\\right) = \\cos\\alpha",
     "lhs": "\\sin(\\frac{\\pi}{2} - \\alpha)",
-    "rhsTokens": ["\\cos\\alpha"],
+    "rhsTokens": [
+      "\\cos\\alpha"
+    ],
     "wrongLatex": "\\sin\\left(\\frac{\\pi}{2} - \\alpha\\right) = -\\cos\\alpha",
-    "errorHint": "Кут π/2 − α лежить у I чверті, де синус додатний.",
+    "errorHint": "Формула справджується для всіх α\\; міркування про I чверть стосується лише гострого α.",
     "detectiveClue": "Синус доповняльного гострого кута в прямокутному трикутнику.",
-    "alchemistIngredients": ["\\cos\\alpha"],
-    "variables": [{ "symbol": "\\alpha", "name": "Кут", "unit": "рад" }],
-    "intuition": "Вертикальний діаметр (π/2) змінює функцію на кофункцію; у I чверті знак «+»."
+    "alchemistIngredients": [
+      "\\cos\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Синус доповняльного кута дорівнює косинусу (перевірка при α = 30°: sin 60° = cos 30°).",
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-b9",
@@ -316,13 +620,32 @@
     "difficulty": 1.4,
     "latex": "\\cos\\left(\\frac{\\pi}{2} + \\alpha\\right) = -\\sin\\alpha",
     "lhs": "\\cos(\\frac{\\pi}{2} + \\alpha)",
-    "rhsTokens": ["-", "\\sin\\alpha"],
+    "rhsTokens": [
+      "-",
+      "\\sin\\alpha"
+    ],
     "wrongLatex": "\\cos\\left(\\frac{\\pi}{2} + \\alpha\\right) = \\sin\\alpha",
-    "errorHint": "Кут π/2 + α потрапляє в II чверть, де початковий косинус від’ємний!",
+    "errorHint": "Формула справджується для всіх α\\; для гострого α кут π/2 + α лежить у II чверті, де cos < 0.",
     "detectiveClue": "Зведення косинуса при переході через 90° у другу чверть.",
-    "alchemistIngredients": ["-", "\\sin\\alpha"],
-    "variables": [{ "symbol": "\\alpha", "name": "Кут", "unit": "рад" }],
-    "intuition": "Знак завжди визначаємо за ПОЧАТКОВОЮ функцією (cos у II чверті < 0)."
+    "alchemistIngredients": [
+      "-",
+      "\\sin\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Перевірка при α = 30°: cos 120° = −½ = −sin 30°. Знак визначаємо для гострого α.",
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-b10",
@@ -333,13 +656,32 @@
     "difficulty": 1.3,
     "latex": "\\sin(\\pi - \\alpha) = \\sin\\alpha, \\quad \\cos(\\pi - \\alpha) = -\\cos\\alpha",
     "lhs": "\\cos(\\pi - \\alpha)",
-    "rhsTokens": ["-", "\\cos\\alpha"],
+    "rhsTokens": [
+      "-",
+      "\\cos\\alpha"
+    ],
     "wrongLatex": "\\cos(\\pi - \\alpha) = \\cos\\alpha",
-    "errorHint": "Косинус суміжного тупого кута протилежний за знаком: cos(180° − α) = −cos α.",
+    "errorHint": "Формула справджується для всіх α\\; для гострого α кут π − α лежить у II чверті.",
     "detectiveClue": "Зв’язок косинусів суміжних кутів (важливо для теореми косинусів!).",
-    "alchemistIngredients": ["-", "\\cos\\alpha"],
-    "variables": [{ "symbol": "\\alpha", "name": "Кут", "unit": "рад" }],
-    "intuition": "Горизонтальна вісь π не змінює назву функції; у II чверті синус «+», косинус «−»."
+    "alchemistIngredients": [
+      "-",
+      "\\cos\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Горизонтальна вісь π не змінює назву функції\\; знаки — для гострого α (cos 150° = −cos 30°).",
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-b11",
@@ -350,13 +692,32 @@
     "difficulty": 1.5,
     "latex": "\\sin\\left(\\frac{3\\pi}{2} - \\alpha\\right) = -\\cos\\alpha",
     "lhs": "\\sin(\\frac{3\\pi}{2} - \\alpha)",
-    "rhsTokens": ["-", "\\cos\\alpha"],
+    "rhsTokens": [
+      "-",
+      "\\cos\\alpha"
+    ],
     "wrongLatex": "\\sin\\left(\\frac{3\\pi}{2} - \\alpha\\right) = \\cos\\alpha",
-    "errorHint": "3π/2 − α лежить у III чверті, де синус від’ємний, а 3π/2 змінює sin на cos.",
+    "errorHint": "Формула справджується для всіх α\\; для гострого α кут 3π/2 − α лежить у III чверті, де sin < 0.",
     "detectiveClue": "Зведення синуса через нижню точку 270° у третю чверть.",
-    "alchemistIngredients": ["-", "\\cos\\alpha"],
-    "variables": [{ "symbol": "\\alpha", "name": "Кут", "unit": "рад" }],
-    "intuition": "3π/2 — вертикальна вісь (міняємо на cos), III чверть дає знак «−»."
+    "alchemistIngredients": [
+      "-",
+      "\\cos\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "3π/2 змінює назву sin на cos (перевірка при α = 30°: sin 240° = −cos 30°).",
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-b12",
@@ -367,13 +728,33 @@
     "difficulty": 1.5,
     "latex": "\\tan\\left(\\frac{\\pi}{2} + \\alpha\\right) = -\\cot\\alpha",
     "lhs": "\\tan(\\frac{\\pi}{2} + \\alpha)",
-    "rhsTokens": ["-", "\\cot\\alpha"],
+    "rhsTokens": [
+      "-",
+      "\\cot\\alpha"
+    ],
     "wrongLatex": "\\tan\\left(\\frac{\\pi}{2} + \\alpha\\right) = \\cot\\alpha",
-    "errorHint": "У II чверті тангенс від’ємний, а через π/2 він переходить у котангенс.",
+    "errorHint": "Формула справджується там, де tg(π/2 + α) визначений (α ≠ πk)\\; міркування про знак — для гострого α.",
     "detectiveClue": "Зведення тангенса при додаванні 90°.",
-    "alchemistIngredients": ["-", "\\cot\\alpha"],
-    "variables": [{ "symbol": "\\alpha", "name": "Кут", "unit": "рад" }],
-    "intuition": "π/2 змінює tg на ctg; у II чверті tg < 0."
+    "alchemistIngredients": [
+      "-",
+      "\\cot\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "π/2 змінює tg на ctg (перевірка при α = 30°: tg 120° = −√3 = −ctg 30°).",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\alpha \\ne \\pi k,\\; k \\in \\mathbb{Z}"
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-a1",
@@ -384,13 +765,30 @@
     "difficulty": 1.6,
     "latex": "\\sin(\\alpha + \\beta) = \\sin\\alpha\\cos\\beta + \\cos\\alpha\\sin\\beta",
     "lhs": "\\sin(\\alpha + \\beta)",
-    "rhsTokens": ["\\sin\\alpha\\cos\\beta", "+", "\\cos\\alpha\\sin\\beta"],
+    "rhsTokens": [
+      "\\sin\\alpha\\cos\\beta",
+      "+",
+      "\\cos\\alpha\\sin\\beta"
+    ],
     "wrongLatex": "\\sin(\\alpha + \\beta) = \\sin\\alpha\\cos\\beta - \\cos\\alpha\\sin\\beta",
     "errorHint": "У синуса знак зберігається: для суми кутів стоїть «+».",
     "detectiveClue": "Розкладання синуса суми двох кутів.",
-    "alchemistIngredients": ["\\sin\\alpha\\cos\\beta", "+", "\\cos\\alpha\\sin\\beta"],
-    "variables": [{ "symbol": "\\alpha, \\beta", "name": "Кути", "unit": "рад" }],
-    "intuition": "Синус чергує функції (sin·cos + cos·sin) і зберігає знак."
+    "alchemistIngredients": [
+      "\\sin\\alpha\\cos\\beta",
+      "+",
+      "\\cos\\alpha\\sin\\beta"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha, \\beta",
+        "name": "Кути",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Синус чергує функції (sin·cos + cos·sin) і зберігає знак.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-a2",
@@ -401,13 +799,30 @@
     "difficulty": 1.6,
     "latex": "\\sin(\\alpha - \\beta) = \\sin\\alpha\\cos\\beta - \\cos\\alpha\\sin\\beta",
     "lhs": "\\sin(\\alpha - \\beta)",
-    "rhsTokens": ["\\sin\\alpha\\cos\\beta", "-", "\\cos\\alpha\\sin\\beta"],
+    "rhsTokens": [
+      "\\sin\\alpha\\cos\\beta",
+      "-",
+      "\\cos\\alpha\\sin\\beta"
+    ],
     "wrongLatex": "\\sin(\\alpha - \\beta) = \\sin\\alpha\\sin\\beta - \\cos\\alpha\\cos\\beta",
     "errorHint": "У формулі синуса функції завжди змішані: sin·cos − cos·sin.",
     "detectiveClue": "Точне обчислення sin 15° як sin(45° − 30°).",
-    "alchemistIngredients": ["\\sin\\alpha\\cos\\beta", "-", "\\cos\\alpha\\sin\\beta"],
-    "variables": [{ "symbol": "\\alpha, \\beta", "name": "Кути", "unit": "рад" }],
-    "intuition": "Знак між добутками збігається зі знаком у дужках."
+    "alchemistIngredients": [
+      "\\sin\\alpha\\cos\\beta",
+      "-",
+      "\\cos\\alpha\\sin\\beta"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha, \\beta",
+        "name": "Кути",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Знак між добутками збігається зі знаком у дужках.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-a3",
@@ -418,13 +833,30 @@
     "difficulty": 1.6,
     "latex": "\\cos(\\alpha + \\beta) = \\cos\\alpha\\cos\\beta - \\sin\\alpha\\sin\\beta",
     "lhs": "\\cos(\\alpha + \\beta)",
-    "rhsTokens": ["\\cos\\alpha\\cos\\beta", "-", "\\sin\\alpha\\sin\\beta"],
+    "rhsTokens": [
+      "\\cos\\alpha\\cos\\beta",
+      "-",
+      "\\sin\\alpha\\sin\\beta"
+    ],
     "wrongLatex": "\\cos(\\alpha + \\beta) = \\cos\\alpha\\cos\\beta + \\sin\\alpha\\sin\\beta",
     "errorHint": "У косинуса знак змінюється на протилежний: для суми стоїть мінус!",
     "detectiveClue": "Розкладання косинуса суми кутів на однойменні пари.",
-    "alchemistIngredients": ["\\cos\\alpha\\cos\\beta", "-", "\\sin\\alpha\\sin\\beta"],
-    "variables": [{ "symbol": "\\alpha, \\beta", "name": "Кути", "unit": "рад" }],
-    "intuition": "Косинус групує однойменні (cos·cos і sin·sin) та перевертає знак."
+    "alchemistIngredients": [
+      "\\cos\\alpha\\cos\\beta",
+      "-",
+      "\\sin\\alpha\\sin\\beta"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha, \\beta",
+        "name": "Кути",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Косинус групує однойменні (cos·cos і sin·sin) та перевертає знак.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-a4",
@@ -435,13 +867,30 @@
     "difficulty": 1.6,
     "latex": "\\cos(\\alpha - \\beta) = \\cos\\alpha\\cos\\beta + \\sin\\alpha\\sin\\beta",
     "lhs": "\\cos(\\alpha - \\beta)",
-    "rhsTokens": ["\\cos\\alpha\\cos\\beta", "+", "\\sin\\alpha\\sin\\beta"],
+    "rhsTokens": [
+      "\\cos\\alpha\\cos\\beta",
+      "+",
+      "\\sin\\alpha\\sin\\beta"
+    ],
     "wrongLatex": "\\cos(\\alpha - \\beta) = \\cos\\alpha\\cos\\beta - \\sin\\alpha\\sin\\beta",
     "errorHint": "Для різниці кутів у формулі косинуса стоїть знак «+».",
     "detectiveClue": "Розкладання косинуса різниці кутів.",
-    "alchemistIngredients": ["\\cos\\alpha\\cos\\beta", "+", "\\sin\\alpha\\sin\\beta"],
-    "variables": [{ "symbol": "\\alpha, \\beta", "name": "Кути", "unit": "рад" }],
-    "intuition": "Мінус у дужках косинуса перетворюється на плюс у формулі."
+    "alchemistIngredients": [
+      "\\cos\\alpha\\cos\\beta",
+      "+",
+      "\\sin\\alpha\\sin\\beta"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha, \\beta",
+        "name": "Кути",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Мінус у дужках косинуса перетворюється на плюс у формулі.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-a5",
@@ -452,13 +901,32 @@
     "difficulty": 1.8,
     "latex": "\\tan(\\alpha + \\beta) = \\frac{\\tan\\alpha + \\tan\\beta}{1 - \\tan\\alpha\\tan\\beta}",
     "lhs": "\\tan(\\alpha + \\beta)",
-    "rhsTokens": ["\\frac{\\tan\\alpha + \\tan\\beta}{1 - \\tan\\alpha\\tan\\beta}"],
+    "rhsTokens": [
+      "\\frac{\\tan\\alpha + \\tan\\beta}{1 - \\tan\\alpha\\tan\\beta}"
+    ],
     "wrongLatex": "\\tan(\\alpha + \\beta) = \\frac{\\tan\\alpha + \\tan\\beta}{1 + \\tan\\alpha\\tan\\beta}",
     "errorHint": "У знаменанику знак протилежний до чисельника: для суми стоїть 1 − tg α tg β.",
     "detectiveClue": "Обчислення tg(α + β) без переходу до синусів і косинусів.",
-    "alchemistIngredients": ["\\tan\\alpha + \\tan\\beta", "1 - \\tan\\alpha\\tan\\beta"],
-    "variables": [{ "symbol": "\\alpha, \\beta", "name": "Кути", "unit": "рад" }],
-    "intuition": "Чисельник зберігає знак, знаменатель бере протилежний."
+    "alchemistIngredients": [
+      "\\tan\\alpha + \\tan\\beta",
+      "1 - \\tan\\alpha\\tan\\beta"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha, \\beta",
+        "name": "Кути",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Чисельник зберігає знак, знаменатель бере протилежний.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\cos\\alpha \\ne 0,\\; \\cos\\beta \\ne 0,\\; \\cos(\\alpha + \\beta) \\ne 0"
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-a6",
@@ -469,13 +937,32 @@
     "difficulty": 1.8,
     "latex": "\\tan(\\alpha - \\beta) = \\frac{\\tan\\alpha - \\tan\\beta}{1 + \\tan\\alpha\\tan\\beta}",
     "lhs": "\\tan(\\alpha - \\beta)",
-    "rhsTokens": ["\\frac{\\tan\\alpha - \\tan\\beta}{1 + \\tan\\alpha\\tan\\beta}"],
+    "rhsTokens": [
+      "\\frac{\\tan\\alpha - \\tan\\beta}{1 + \\tan\\alpha\\tan\\beta}"
+    ],
     "wrongLatex": "\\tan(\\alpha - \\beta) = \\frac{\\tan\\alpha - \\tan\\beta}{1 - \\tan\\alpha\\tan\\beta}",
     "errorHint": "Для різниці в чисельнику мінус, а в знаменанику плюс: 1 + tg α tg β.",
     "detectiveClue": "Знаходження кута між двома прямими за їхніми кутовими коефіцієнтами.",
-    "alchemistIngredients": ["\\tan\\alpha - \\tan\\beta", "1 + \\tan\\alpha\\tan\\beta"],
-    "variables": [{ "symbol": "\\alpha, \\beta", "name": "Кути", "unit": "рад" }],
-    "intuition": "Знак у чисельнику «−», отже в знаменанику «+»."
+    "alchemistIngredients": [
+      "\\tan\\alpha - \\tan\\beta",
+      "1 + \\tan\\alpha\\tan\\beta"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha, \\beta",
+        "name": "Кути",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Знак у чисельнику «−», отже в знаменанику «+».",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\cos\\alpha \\ne 0,\\; \\cos\\beta \\ne 0,\\; \\cos(\\alpha - \\beta) \\ne 0"
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-a7",
@@ -486,13 +973,30 @@
     "difficulty": 1.3,
     "latex": "\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha",
     "lhs": "\\sin 2\\alpha",
-    "rhsTokens": ["2", "\\sin\\alpha", "\\cos\\alpha"],
+    "rhsTokens": [
+      "2",
+      "\\sin\\alpha",
+      "\\cos\\alpha"
+    ],
     "wrongLatex": "\\sin 2\\alpha = \\sin\\alpha\\cos\\alpha",
     "errorHint": "Не забудьте коефіцієнт 2 перед sin α · cos α.",
     "detectiveClue": "Ключова формула НМТ: перехід від sin 2α до одинарного кута.",
-    "alchemistIngredients": ["2", "\\sin\\alpha", "\\cos\\alpha"],
-    "variables": [{ "symbol": "\\alpha", "name": "Кут", "unit": "рад" }],
-    "intuition": "Підставте β = α у формулу синуса суми."
+    "alchemistIngredients": [
+      "2",
+      "\\sin\\alpha",
+      "\\cos\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Підставте β = α у формулу синуса суми.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-a8",
@@ -503,13 +1007,30 @@
     "difficulty": 1.4,
     "latex": "\\cos 2\\alpha = \\cos^2\\alpha - \\sin^2\\alpha",
     "lhs": "\\cos 2\\alpha",
-    "rhsTokens": ["\\cos^2\\alpha", "-", "\\sin^2\\alpha"],
+    "rhsTokens": [
+      "\\cos^2\\alpha",
+      "-",
+      "\\sin^2\\alpha"
+    ],
     "wrongLatex": "\\cos 2\\alpha = \\sin^2\\alpha - \\cos^2\\alpha",
     "errorHint": "Першим стоїть cos²α (перевірка при α = 0: cos 0 = 1).",
     "detectiveClue": "Різниця квадратів косинуса й синуса одинарного кута.",
-    "alchemistIngredients": ["\\cos^2\\alpha", "-", "\\sin^2\\alpha"],
-    "variables": [{ "symbol": "\\alpha", "name": "Кут", "unit": "рад" }],
-    "intuition": "Підставте β = α у формулу cos(α + β)."
+    "alchemistIngredients": [
+      "\\cos^2\\alpha",
+      "-",
+      "\\sin^2\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Підставте β = α у формулу cos(α + β).",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-a9",
@@ -520,13 +1041,29 @@
     "difficulty": 1.5,
     "latex": "\\cos 2\\alpha = 2\\cos^2\\alpha - 1 = 1 - 2\\sin^2\\alpha",
     "lhs": "\\cos 2\\alpha",
-    "rhsTokens": ["2\\cos^2\\alpha", "-", "1"],
+    "rhsTokens": [
+      "2\\cos^2\\alpha",
+      "-",
+      "1"
+    ],
     "wrongLatex": "\\cos 2\\alpha = 1 - 2\\cos^2\\alpha",
     "errorHint": "Правильно: 2cos²α − 1 або 1 − 2sin²α (при α = 0 має виходити +1).",
     "detectiveClue": "Зведення рівняння з cos 2x і cos x до квадратного рівняння.",
-    "alchemistIngredients": ["2\\cos^2\\alpha", "-1"],
-    "variables": [{ "symbol": "\\alpha", "name": "Кут", "unit": "рад" }],
-    "intuition": "Замініть sin²α = 1 − cos²α або cos²α = 1 − sin²α в основній формулі."
+    "alchemistIngredients": [
+      "2\\cos^2\\alpha",
+      "-1"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Замініть sin²α = 1 − cos²α або cos²α = 1 − sin²α в основній формулі.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-a10",
@@ -537,13 +1074,32 @@
     "difficulty": 1.8,
     "latex": "\\tan 2\\alpha = \\frac{2\\tan\\alpha}{1 - \\tan^2\\alpha}",
     "lhs": "\\tan 2\\alpha",
-    "rhsTokens": ["\\frac{2\\tan\\alpha}{1 - \\tan^2\\alpha}"],
+    "rhsTokens": [
+      "\\frac{2\\tan\\alpha}{1 - \\tan^2\\alpha}"
+    ],
     "wrongLatex": "\\tan 2\\alpha = \\frac{2\\tan\\alpha}{1 + \\tan^2\\alpha}",
     "errorHint": "З плюсом у знаменанику виходить sin 2α, а для tg 2α потрібен мінус: 1 − tg²α.",
     "detectiveClue": "Вираження tg 2α виключно через tg α.",
-    "alchemistIngredients": ["2\\tan\\alpha", "1 - \\tan^2\\alpha"],
-    "variables": [{ "symbol": "\\alpha", "name": "Кут", "unit": "рад" }],
-    "intuition": "Частинний випадок tg(α + β) при β = α."
+    "alchemistIngredients": [
+      "2\\tan\\alpha",
+      "1 - \\tan^2\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Частинний випадок tg(α + β) при β = α.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\cos\\alpha \\ne 0,\\; \\cos 2\\alpha \\ne 0"
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-a11",
@@ -554,13 +1110,27 @@
     "difficulty": 1.7,
     "latex": "\\sin^2\\alpha = \\frac{1 - \\cos 2\\alpha}{2}, \\quad \\cos^2\\alpha = \\frac{1 + \\cos 2\\alpha}{2}",
     "lhs": "\\sin^2\\alpha",
-    "rhsTokens": ["\\frac{1 - \\cos 2\\alpha}{2}"],
+    "rhsTokens": [
+      "\\frac{1 - \\cos 2\\alpha}{2}"
+    ],
     "wrongLatex": "\\sin^2\\alpha = \\frac{1 + \\cos 2\\alpha}{2}",
     "errorHint": "У sin²α в чисельнику мінус (перевірка при α = 0: (1 − 1)/2 = 0), у cos²α — плюс.",
     "detectiveClue": "Перехід від квадрата синуса або косинуса до першого степеня косинуса подвійного кута.",
-    "alchemistIngredients": ["1 - \\cos 2\\alpha", "2"],
-    "variables": [{ "symbol": "\\alpha", "name": "Кут", "unit": "рад" }],
-    "intuition": "Виводяться за один крок із cos 2α = 1 − 2sin²α та cos 2α = 2cos²α − 1."
+    "alchemistIngredients": [
+      "1 - \\cos 2\\alpha",
+      "2"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Виводяться за один крок із cos 2α = 1 − 2sin²α та cos 2α = 2cos²α − 1.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-a12",
@@ -571,13 +1141,32 @@
     "difficulty": 2.0,
     "latex": "\\tan\\frac{\\alpha}{2} = \\frac{1 - \\cos\\alpha}{\\sin\\alpha} = \\frac{\\sin\\alpha}{1 + \\cos\\alpha}",
     "lhs": "\\tan\\frac{\\alpha}{2}",
-    "rhsTokens": ["\\frac{1 - \\cos\\alpha}{\\sin\\alpha}"],
+    "rhsTokens": [
+      "\\frac{1 - \\cos\\alpha}{\\sin\\alpha}"
+    ],
     "wrongLatex": "\\tan\\frac{\\alpha}{2} = \\frac{1 + \\cos\\alpha}{\\sin\\alpha}",
     "errorHint": "(1 + cos α)/sin α — це ctg(α/2), а для tg(α/2) у чисельнику мінус: (1 − cos α)/sin α.",
     "detectiveClue": "Раціональне вираження тангенса половинного кута без знака квадратного кореня.",
-    "alchemistIngredients": ["1 - \\cos\\alpha", "\\sin\\alpha"],
-    "variables": [{ "symbol": "\\alpha", "name": "Кут", "unit": "рад" }],
-    "intuition": "Замініть 1 − cos α = 2sin²(α/2) та sin α = 2sin(α/2)cos(α/2) — двійки й синус скоротяться."
+    "alchemistIngredients": [
+      "1 - \\cos\\alpha",
+      "\\sin\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Замініть 1 − cos α = 2sin²(α/2) та sin α = 2sin(α/2)cos(α/2) — двійки й синус скоротяться.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\alpha \\ne \\pi k,\\; k \\in \\mathbb{Z}"
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-a13",
@@ -588,13 +1177,32 @@
     "difficulty": 2.2,
     "latex": "\\sin\\alpha = \\frac{2\\tan\\frac{\\alpha}{2}}{1 + \\tan^2\\frac{\\alpha}{2}}, \\quad \\cos\\alpha = \\frac{1 - \\tan^2\\frac{\\alpha}{2}}{1 + \\tan^2\\frac{\\alpha}{2}}",
     "lhs": "\\sin\\alpha",
-    "rhsTokens": ["\\frac{2\\tan(\\alpha/2)}{1 + \\tan^2(\\alpha/2)}"],
+    "rhsTokens": [
+      "\\frac{2\\tan\\frac{\\alpha}{2}}{1 + \\tan^2\\frac{\\alpha}{2}}"
+    ],
     "wrongLatex": "\\sin\\alpha = \\frac{2\\tan\\frac{\\alpha}{2}}{1 - \\tan^2\\frac{\\alpha}{2}}",
     "errorHint": "З мінусом у знаменанику виходить tg α, а для sin α і cos α у знаменанику завжди стоїть плюс!",
     "detectiveClue": "Вираження всіх функцій кута α через єдину змінну t = tg(α/2).",
-    "alchemistIngredients": ["2t", "1 + t^2"],
-    "variables": [{ "symbol": "\\alpha", "name": "Кут (α ≠ π + 2πk)", "unit": "рад" }],
-    "intuition": "У знаменнику завжди 1 + t², бо це 1/cos²(α/2)."
+    "alchemistIngredients": [
+      "2t",
+      "1 + t^2"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут (α ≠ π + 2πk)",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "У знаменнику завжди 1 + t², бо це 1/cos²(α/2).",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\alpha \\ne \\pi + 2\\pi k,\\; k \\in \\mathbb{Z}"
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-a14",
@@ -605,13 +1213,29 @@
     "difficulty": 2.2,
     "latex": "\\sin 3\\alpha = 3\\sin\\alpha - 4\\sin^3\\alpha",
     "lhs": "\\sin 3\\alpha",
-    "rhsTokens": ["3\\sin\\alpha", "-", "4\\sin^3\\alpha"],
+    "rhsTokens": [
+      "3\\sin\\alpha",
+      "-",
+      "4\\sin^3\\alpha"
+    ],
     "wrongLatex": "\\sin 3\\alpha = 4\\sin^3\\alpha - 3\\sin\\alpha",
     "errorHint": "4x³ − 3x — це формула для cos 3α, а для sin 3α навпаки: 3sin α − 4sin³α.",
     "detectiveClue": "Зведення sin 3α до многочлена третього степеня від sin α.",
-    "alchemistIngredients": ["3\\sin\\alpha", "-4\\sin^3\\alpha"],
-    "variables": [{ "symbol": "\\alpha", "name": "Кут", "unit": "рад" }],
-    "intuition": "Перевірка при α = 90°: sin 270° = −1 і 3·1 − 4·1 = −1."
+    "alchemistIngredients": [
+      "3\\sin\\alpha",
+      "-4\\sin^3\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Перевірка при α = 90°: sin 270° = −1 і 3·1 − 4·1 = −1.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-a15",
@@ -622,13 +1246,29 @@
     "difficulty": 2.2,
     "latex": "\\cos 3\\alpha = 4\\cos^3\\alpha - 3\\cos\\alpha",
     "lhs": "\\cos 3\\alpha",
-    "rhsTokens": ["4\\cos^3\\alpha", "-", "3\\cos\\alpha"],
+    "rhsTokens": [
+      "4\\cos^3\\alpha",
+      "-",
+      "3\\cos\\alpha"
+    ],
     "wrongLatex": "\\cos 3\\alpha = 3\\cos\\alpha - 4\\cos^3\\alpha",
     "errorHint": "Перевірка при α = 0: cos 0 = 1, а 4·1 − 3·1 = +1.",
     "detectiveClue": "Розкладання cos 3α виключно через cos α.",
-    "alchemistIngredients": ["4\\cos^3\\alpha", "-3\\cos\\alpha"],
-    "variables": [{ "symbol": "\\alpha", "name": "Кут", "unit": "рад" }],
-    "intuition": "Куб стоїть першим із коефіцієнтом 4, від нього віднімаємо 3 cos α."
+    "alchemistIngredients": [
+      "4\\cos^3\\alpha",
+      "-3\\cos\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Куб стоїть першим із коефіцієнтом 4, від нього віднімаємо 3 cos α.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-a16",
@@ -639,13 +1279,30 @@
     "difficulty": 1.9,
     "latex": "\\sin\\alpha + \\sin\\beta = 2\\sin\\frac{\\alpha+\\beta}{2}\\cos\\frac{\\alpha-\\beta}{2}",
     "lhs": "\\sin\\alpha + \\sin\\beta",
-    "rhsTokens": ["2", "\\sin\\frac{\\alpha+\\beta}{2}", "\\cos\\frac{\\alpha-\\beta}{2}"],
+    "rhsTokens": [
+      "2",
+      "\\sin\\frac{\\alpha+\\beta}{2}",
+      "\\cos\\frac{\\alpha-\\beta}{2}"
+    ],
     "wrongLatex": "\\sin\\alpha + \\sin\\beta = 2\\cos\\frac{\\alpha+\\beta}{2}\\sin\\frac{\\alpha-\\beta}{2}",
     "errorHint": "У сумі синусів півсума стоїть під синусом, а піврізниця — під косинусом.",
     "detectiveClue": "Перетворення суми двох синусів на добуток для розкладу рівняння на множники.",
-    "alchemistIngredients": ["2", "\\sin\\frac{\\alpha+\\beta}{2}", "\\cos\\frac{\\alpha-\\beta}{2}"],
-    "variables": [{ "symbol": "\\alpha, \\beta", "name": "Кути", "unit": "рад" }],
-    "intuition": "Першим іде синус півсуми, другим — косинус піврізниці."
+    "alchemistIngredients": [
+      "2",
+      "\\sin\\frac{\\alpha+\\beta}{2}",
+      "\\cos\\frac{\\alpha-\\beta}{2}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha, \\beta",
+        "name": "Кути",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Першим іде синус півсуми, другим — косинус піврізниці.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-a17",
@@ -656,13 +1313,30 @@
     "difficulty": 1.9,
     "latex": "\\sin\\alpha - \\sin\\beta = 2\\sin\\frac{\\alpha-\\beta}{2}\\cos\\frac{\\alpha+\\beta}{2}",
     "lhs": "\\sin\\alpha - \\sin\\beta",
-    "rhsTokens": ["2", "\\sin\\frac{\\alpha-\\beta}{2}", "\\cos\\frac{\\alpha+\\beta}{2}"],
+    "rhsTokens": [
+      "2",
+      "\\sin\\frac{\\alpha-\\beta}{2}",
+      "\\cos\\frac{\\alpha+\\beta}{2}"
+    ],
     "wrongLatex": "\\sin\\alpha - \\sin\\beta = 2\\sin\\frac{\\alpha+\\beta}{2}\\cos\\frac{\\alpha-\\beta}{2}",
     "errorHint": "У різниці синусів під синусом стоїть піврізниця (α − β)/2!",
     "detectiveClue": "Перетворення різниці синусів у добуток.",
-    "alchemistIngredients": ["2", "\\sin\\frac{\\alpha-\\beta}{2}", "\\cos\\frac{\\alpha+\\beta}{2}"],
-    "variables": [{ "symbol": "\\alpha, \\beta", "name": "Кути", "unit": "рад" }],
-    "intuition": "Перевірка при α = β: sin(0) = 0, отже піврізниця має бути саме в синусі."
+    "alchemistIngredients": [
+      "2",
+      "\\sin\\frac{\\alpha-\\beta}{2}",
+      "\\cos\\frac{\\alpha+\\beta}{2}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha, \\beta",
+        "name": "Кути",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Перевірка при α = β: sin(0) = 0, отже піврізниця має бути саме в синусі.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-a18",
@@ -673,13 +1347,30 @@
     "difficulty": 1.9,
     "latex": "\\cos\\alpha + \\cos\\beta = 2\\cos\\frac{\\alpha+\\beta}{2}\\cos\\frac{\\alpha-\\beta}{2}",
     "lhs": "\\cos\\alpha + \\cos\\beta",
-    "rhsTokens": ["2", "\\cos\\frac{\\alpha+\\beta}{2}", "\\cos\\frac{\\alpha-\\beta}{2}"],
+    "rhsTokens": [
+      "2",
+      "\\cos\\frac{\\alpha+\\beta}{2}",
+      "\\cos\\frac{\\alpha-\\beta}{2}"
+    ],
     "wrongLatex": "\\cos\\alpha + \\cos\\beta = -2\\sin\\frac{\\alpha+\\beta}{2}\\sin\\frac{\\alpha-\\beta}{2}",
     "errorHint": "−2 sin·sin — це різниця косинусів, а сума косинусів дає 2 cos·cos.",
     "detectiveClue": "Перетворення суми двох косинусів на добуток.",
-    "alchemistIngredients": ["2", "\\cos\\frac{\\alpha+\\beta}{2}", "\\cos\\frac{\\alpha-\\beta}{2}"],
-    "variables": [{ "symbol": "\\alpha, \\beta", "name": "Кути", "unit": "рад" }],
-    "intuition": "Сума косинусів складається лише з косинусів."
+    "alchemistIngredients": [
+      "2",
+      "\\cos\\frac{\\alpha+\\beta}{2}",
+      "\\cos\\frac{\\alpha-\\beta}{2}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha, \\beta",
+        "name": "Кути",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Сума косинусів складається лише з косинусів.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-a19",
@@ -690,64 +1381,129 @@
     "difficulty": 2.1,
     "latex": "\\cos\\alpha - \\cos\\beta = -2\\sin\\frac{\\alpha+\\beta}{2}\\sin\\frac{\\alpha-\\beta}{2}",
     "lhs": "\\cos\\alpha - \\cos\\beta",
-    "rhsTokens": ["-2", "\\sin\\frac{\\alpha+\\beta}{2}", "\\sin\\frac{\\alpha-\\beta}{2}"],
+    "rhsTokens": [
+      "-2",
+      "\\sin\\frac{\\alpha+\\beta}{2}",
+      "\\sin\\frac{\\alpha-\\beta}{2}"
+    ],
     "wrongLatex": "\\cos\\alpha - \\cos\\beta = 2\\sin\\frac{\\alpha+\\beta}{2}\\sin\\frac{\\alpha-\\beta}{2}",
     "errorHint": "У різниці косинусів обов’язково стоїть мінус спереду: −2 sin·sin!",
     "detectiveClue": "Найпідступніша тригонометрична формула — різниця двох косинусів.",
-    "alchemistIngredients": ["-2", "\\sin\\frac{\\alpha+\\beta}{2}", "\\sin\\frac{\\alpha-\\beta}{2}"],
-    "variables": [{ "symbol": "\\alpha, \\beta", "name": "Кути", "unit": "рад" }],
-    "intuition": "При α = 0, β = π/2: cos 0 − cos(π/2) = 1 > 0, а sin(−π/4) < 0, тому потрібен мінус."
+    "alchemistIngredients": [
+      "-2",
+      "\\sin\\frac{\\alpha+\\beta}{2}",
+      "\\sin\\frac{\\alpha-\\beta}{2}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha, \\beta",
+        "name": "Кути",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "При α = 0, β = π/2: cos 0 − cos(π/2) = 1 > 0, а sin(−π/4) < 0, тому потрібен мінус.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-a20",
     "subject": "math",
     "topicId": "alg-trig-adv",
     "title": "Добуток синуса на косинус у суму",
-    "grade": 11,
+    "grade": 10,
     "difficulty": 2.1,
     "latex": "\\sin\\alpha\\cos\\beta = \\frac{1}{2}\\left(\\sin(\\alpha+\\beta) + \\sin(\\alpha-\\beta)\\right)",
     "lhs": "\\sin\\alpha\\cos\\beta",
-    "rhsTokens": ["\\frac{1}{2}", "\\left(\\sin(\\alpha+\\beta) + \\sin(\\alpha-\\beta)\\right)"],
+    "rhsTokens": [
+      "\\frac{1}{2}",
+      "\\left(\\sin(\\alpha+\\beta) + \\sin(\\alpha-\\beta)\\right)"
+    ],
     "wrongLatex": "\\sin\\alpha\\cos\\beta = \\frac{1}{2}\\left(\\cos(\\alpha+\\beta) + \\cos(\\alpha-\\beta)\\right)",
     "errorHint": "Добуток різних функцій (sin·cos) розкладається у півсуму синусів.",
     "detectiveClue": "Перетворення добутку sin α · cos β у суму для спрощення або інтегрування.",
-    "alchemistIngredients": ["\\frac{1}{2}", "\\sin(\\alpha+\\beta)", "\\sin(\\alpha-\\beta)"],
-    "variables": [{ "symbol": "\\alpha, \\beta", "name": "Кути", "unit": "рад" }],
-    "intuition": "Додайте формули sin(α + β) і sin(α − β) та поділіть навпіл."
+    "alchemistIngredients": [
+      "\\frac{1}{2}",
+      "\\sin(\\alpha+\\beta)",
+      "\\sin(\\alpha-\\beta)"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha, \\beta",
+        "name": "Кути",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Додайте формули sin(α + β) і sin(α − β) та поділіть навпіл.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-a21",
     "subject": "math",
     "topicId": "alg-trig-adv",
     "title": "Добуток косинусів у суму",
-    "grade": 11,
+    "grade": 10,
     "difficulty": 2.1,
     "latex": "\\cos\\alpha\\cos\\beta = \\frac{1}{2}\\left(\\cos(\\alpha-\\beta) + \\cos(\\alpha+\\beta)\\right)",
     "lhs": "\\cos\\alpha\\cos\\beta",
-    "rhsTokens": ["\\frac{1}{2}", "\\left(\\cos(\\alpha-\\beta) + \\cos(\\alpha+\\beta)\\right)"],
+    "rhsTokens": [
+      "\\frac{1}{2}",
+      "\\left(\\cos(\\alpha-\\beta) + \\cos(\\alpha+\\beta)\\right)"
+    ],
     "wrongLatex": "\\cos\\alpha\\cos\\beta = \\frac{1}{2}\\left(\\cos(\\alpha-\\beta) - \\cos(\\alpha+\\beta)\\right)",
     "errorHint": "Із мінусом виходить sin α · sin β, а для cos α · cos β стоїть плюс.",
     "detectiveClue": "Перетворення добутку двох косинусів у півсуму косинусів.",
-    "alchemistIngredients": ["\\frac{1}{2}", "\\cos(\\alpha-\\beta)", "\\cos(\\alpha+\\beta)"],
-    "variables": [{ "symbol": "\\alpha, \\beta", "name": "Кути", "unit": "рад" }],
-    "intuition": "Додайте формули cos(α − β) і cos(α + β) та поділіть на 2."
+    "alchemistIngredients": [
+      "\\frac{1}{2}",
+      "\\cos(\\alpha-\\beta)",
+      "\\cos(\\alpha+\\beta)"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha, \\beta",
+        "name": "Кути",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Додайте формули cos(α − β) і cos(α + β) та поділіть на 2.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-a22",
     "subject": "math",
     "topicId": "alg-trig-adv",
     "title": "Добуток синусів у різницю косинусів",
-    "grade": 11,
+    "grade": 10,
     "difficulty": 2.2,
     "latex": "\\sin\\alpha\\sin\\beta = \\frac{1}{2}\\left(\\cos(\\alpha-\\beta) - \\cos(\\alpha+\\beta)\\right)",
     "lhs": "\\sin\\alpha\\sin\\beta",
-    "rhsTokens": ["\\frac{1}{2}", "\\left(\\cos(\\alpha-\\beta) - \\cos(\\alpha+\\beta)\\right)"],
+    "rhsTokens": [
+      "\\frac{1}{2}",
+      "\\left(\\cos(\\alpha-\\beta) - \\cos(\\alpha+\\beta)\\right)"
+    ],
     "wrongLatex": "\\sin\\alpha\\sin\\beta = \\frac{1}{2}\\left(\\cos(\\alpha+\\beta) - \\cos(\\alpha-\\beta)\\right)",
     "errorHint": "Першим іде cos(α − β), від якого віднімають cos(α + β) (перевірка при α = β: (1 − cos 2α)/2 = sin²α).",
     "detectiveClue": "Перетворення добутку двох синусів у піврізницю косинусів.",
-    "alchemistIngredients": ["\\frac{1}{2}", "\\cos(\\alpha-\\beta)", "-\\cos(\\alpha+\\beta)"],
-    "variables": [{ "symbol": "\\alpha, \\beta", "name": "Кути", "unit": "рад" }],
-    "intuition": "Відніміть cos(α + β) від cos(α − β) і поділіть навпіл."
+    "alchemistIngredients": [
+      "\\frac{1}{2}",
+      "\\cos(\\alpha-\\beta)",
+      "-\\cos(\\alpha+\\beta)"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha, \\beta",
+        "name": "Кути",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Відніміть cos(α + β) від cos(α − β) і поділіть навпіл.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-a23",
@@ -758,14 +1514,35 @@
     "difficulty": 1.6,
     "latex": "\\sin x = a \\Rightarrow x = (-1)^k \\arcsin a + \\pi k, \\quad k \\in \\mathbb{Z}",
     "lhs": "\\sin x = a",
-    "rhsTokens": ["(-1)^k \\arcsin a", "+", "\\pi k"],
-    "relation": { "kind": "implication", "connector": "\\Rightarrow x =", "conditions": "|a| \\le 1,\\; k \\in \\mathbb{Z}" },
+    "rhsTokens": [
+      "(-1)^k \\arcsin a",
+      "+",
+      "\\pi k"
+    ],
+    "relation": {
+      "kind": "implication",
+      "connector": "\\Rightarrow x =",
+      "conditions": "|a| \\le 1,\\; k \\in \\mathbb{Z}"
+    },
     "wrongLatex": "\\sin x = a \\Rightarrow x = \\pm \\arcsin a + 2\\pi k, \\quad k \\in \\mathbb{Z}",
     "errorHint": "± ... + 2πk — це формула для cos x = a; для синуса використовується (−1)^k arcsin a + πk.",
     "detectiveClue": "Повна серія коренів найпростішого рівняння з синусом при |a| ≤ 1.",
-    "alchemistIngredients": ["(-1)^k", "\\arcsin a", "\\pi k"],
-    "variables": [{ "symbol": "a", "name": "Значення синуса (|a| ≤ 1)", "unit": "безрозм." }],
-    "intuition": "Об’єднує дві серії на колі: arcsin a + 2πn та (π − arcsin a) + 2πn."
+    "alchemistIngredients": [
+      "(-1)^k",
+      "\\arcsin a",
+      "\\pi k"
+    ],
+    "variables": [
+      {
+        "symbol": "a",
+        "name": "Значення синуса (|a| ≤ 1)",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Об’єднує дві серії на колі: arcsin a + 2πn та (π − arcsin a) + 2πn.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-a24",
@@ -776,14 +1553,35 @@
     "difficulty": 1.5,
     "latex": "\\cos x = a \\Rightarrow x = \\pm \\arccos a + 2\\pi k, \\quad k \\in \\mathbb{Z}",
     "lhs": "\\cos x = a",
-    "rhsTokens": ["\\pm \\arccos a", "+", "2\\pi k"],
-    "relation": { "kind": "implication", "connector": "\\Rightarrow x =", "conditions": "|a| \\le 1,\\; k \\in \\mathbb{Z}" },
+    "rhsTokens": [
+      "\\pm \\arccos a",
+      "+",
+      "2\\pi k"
+    ],
+    "relation": {
+      "kind": "implication",
+      "connector": "\\Rightarrow x =",
+      "conditions": "|a| \\le 1,\\; k \\in \\mathbb{Z}"
+    },
     "wrongLatex": "\\cos x = a \\Rightarrow x = \\pm \\arccos a + \\pi k, \\quad k \\in \\mathbb{Z}",
     "errorHint": "Період косинуса дорівнює 2π, тому додається саме +2πk.",
     "detectiveClue": "Повна серія коренів найпростішого рівняння з косинусом при |a| ≤ 1.",
-    "alchemistIngredients": ["\\pm", "\\arccos a", "2\\pi k"],
-    "variables": [{ "symbol": "a", "name": "Значення косинуса (|a| ≤ 1)", "unit": "безрозм." }],
-    "intuition": "Дві симетричні відносно осі Ox точки на колі повторюються через кожен повний оберт 2π."
+    "alchemistIngredients": [
+      "\\pm",
+      "\\arccos a",
+      "2\\pi k"
+    ],
+    "variables": [
+      {
+        "symbol": "a",
+        "name": "Значення косинуса (|a| ≤ 1)",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Дві симетричні відносно осі Ox точки на колі повторюються через кожен повний оберт 2π.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-trig-a25",
@@ -794,31 +1592,64 @@
     "difficulty": 1.4,
     "latex": "\\tan x = a \\Rightarrow x = \\arctan a + \\pi k, \\quad k \\in \\mathbb{Z}",
     "lhs": "\\tan x = a",
-    "rhsTokens": ["\\arctan a", "+", "\\pi k"],
-    "relation": { "kind": "implication", "connector": "\\Rightarrow x =", "conditions": "k \\in \\mathbb{Z}" },
+    "rhsTokens": [
+      "\\arctan a",
+      "+",
+      "\\pi k"
+    ],
+    "relation": {
+      "kind": "implication",
+      "connector": "\\Rightarrow x =",
+      "conditions": "k \\in \\mathbb{Z}"
+    },
     "wrongLatex": "\\tan x = a \\Rightarrow x = \\arctan a + 2\\pi k, \\quad k \\in \\mathbb{Z}",
     "errorHint": "Найменший додатний період тангенса і котангенса дорівнює π, тому +πk.",
     "detectiveClue": "Розв’язання рівняння tg x = a для будь-якого дійсного числа a.",
-    "alchemistIngredients": ["\\arctan a", "\\pi k"],
-    "variables": [{ "symbol": "a", "name": "Будь-яке дійсне число", "unit": "безрозм." }],
-    "intuition": "Дві діаметрально протилежні точки кола мають однаковий тангенс, тому крок дорівнює π."
+    "alchemistIngredients": [
+      "\\arctan a",
+      "\\pi k"
+    ],
+    "variables": [
+      {
+        "symbol": "a",
+        "name": "Будь-яке дійсне число",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Дві діаметрально протилежні точки кола мають однаковий тангенс, тому крок дорівнює π.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-comb-1",
     "subject": "math",
     "topicId": "alg-comb",
     "title": "Кількість перестановок",
-    "grade": 9,
+    "grade": 11,
     "difficulty": 1.2,
     "latex": "P_n = n!",
     "lhs": "P_n",
-    "rhsTokens": ["n!"],
+    "rhsTokens": [
+      "n!"
+    ],
     "wrongLatex": "P_n = n^2",
     "errorHint": "Кількість способів упорядкувати n різних елементів дорівнює факторіалу n! = 1·2·…·n.",
     "detectiveClue": "Скількома способами можна розставити n різних книжок на полиці?",
-    "alchemistIngredients": ["n!"],
-    "variables": [{ "symbol": "n", "name": "Кількість елементів", "unit": "шт." }],
-    "intuition": "На 1-ше місце n варіантів, на 2-ге — (n−1), і так до 1."
+    "alchemistIngredients": [
+      "n!"
+    ],
+    "variables": [
+      {
+        "symbol": "n",
+        "name": "Кількість елементів",
+        "unit": "шт."
+      }
+    ],
+    "intuition": "На 1-ше місце n варіантів, на 2-ге — (n−1), і так до 1.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-comb-2",
@@ -829,16 +1660,32 @@
     "difficulty": 1.6,
     "latex": "A_n^k = \\frac{n!}{(n - k)!}",
     "lhs": "A_n^k",
-    "rhsTokens": ["\\frac{n!}{(n - k)!}"],
+    "rhsTokens": [
+      "\\frac{n!}{(n - k)!}"
+    ],
     "wrongLatex": "A_n^k = \\frac{n!}{k!}",
     "errorHint": "У знаменнику стоїть (n − k)!, щоб скоротити зайві нижні множники.",
     "detectiveClue": "Вибір k елементів із n, коли порядок елементів має значення (наприклад, 1–2–3 місця).",
-    "alchemistIngredients": ["n!", "(n-k)!"],
-    "variables": [
-      { "symbol": "n", "name": "Усього елементів", "unit": "шт." },
-      { "symbol": "k", "name": "Розмір упорядкованої вибірки", "unit": "шт." }
+    "alchemistIngredients": [
+      "n!",
+      "(n-k)!"
     ],
-    "intuition": "Добуток k послідовних спадних множників, починаючи з n."
+    "variables": [
+      {
+        "symbol": "n",
+        "name": "Усього елементів",
+        "unit": "шт."
+      },
+      {
+        "symbol": "k",
+        "name": "Розмір упорядкованої вибірки",
+        "unit": "шт."
+      }
+    ],
+    "intuition": "Добуток k послідовних спадних множників, починаючи з n.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-comb-3",
@@ -849,16 +1696,33 @@
     "difficulty": 1.7,
     "latex": "C_n^k = \\frac{n!}{k!(n - k)!}",
     "lhs": "C_n^k",
-    "rhsTokens": ["\\frac{n!}{k!(n - k)!}"],
+    "rhsTokens": [
+      "\\frac{n!}{k!(n - k)!}"
+    ],
     "wrongLatex": "C_n^k = \\frac{n!}{(n - k)!}",
     "errorHint": "Без ділення на k! виходять розміщення (з урахуванням порядку), а не комбінації.",
     "detectiveClue": "Вибір команди з k осіб серед n кандидатів, де порядок не важливий.",
-    "alchemistIngredients": ["n!", "k!", "(n-k)!"],
-    "variables": [
-      { "symbol": "n", "name": "Усього елементів", "unit": "шт." },
-      { "symbol": "k", "name": "Розмір групи", "unit": "шт." }
+    "alchemistIngredients": [
+      "n!",
+      "k!",
+      "(n-k)!"
     ],
-    "intuition": "Ділимо кількість розміщень на k! — кількість перестановок усередині обраної групи."
+    "variables": [
+      {
+        "symbol": "n",
+        "name": "Усього елементів",
+        "unit": "шт."
+      },
+      {
+        "symbol": "k",
+        "name": "Розмір групи",
+        "unit": "шт."
+      }
+    ],
+    "intuition": "Ділимо кількість розміщень на k! — кількість перестановок усередині обраної групи.",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-comb-4",
@@ -869,16 +1733,37 @@
     "difficulty": 1.0,
     "latex": "P(A) = \\frac{m}{n}",
     "lhs": "P(A)",
-    "rhsTokens": ["\\frac{m}{n}"],
+    "rhsTokens": [
+      "\\frac{m}{n}"
+    ],
     "wrongLatex": "P(A) = \\frac{n}{m}",
     "errorHint": "Ймовірність не може перевищувати 1: ділимо сприятливі випадки m на загальну кількість n.",
     "detectiveClue": "Оцінка шансу події при рівноможливих елементарних наслідках.",
-    "alchemistIngredients": ["m", "n"],
-    "variables": [
-      { "symbol": "m", "name": "Сприятливі наслідки", "unit": "шт." },
-      { "symbol": "n", "name": "Усі можливі наслідки", "unit": "шт." }
+    "alchemistIngredients": [
+      "m",
+      "n"
     ],
-    "intuition": "Частка «потрібних» результатів серед усіх можливих."
+    "variables": [
+      {
+        "symbol": "m",
+        "name": "Сприятливі наслідки",
+        "unit": "шт."
+      },
+      {
+        "symbol": "n",
+        "name": "Усі можливі наслідки",
+        "unit": "шт."
+      }
+    ],
+    "intuition": "Частка «потрібних» результатів серед усіх можливих.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\text{рівноймовірні наслідки}"
+    },
+    "sources": [
+      "mon-alg-7-9"
+    ]
   },
   {
     "id": "m-comb-5",
@@ -889,13 +1774,30 @@
     "difficulty": 1.0,
     "latex": "P(\\overline{A}) = 1 - P(A)",
     "lhs": "P(\\overline{A})",
-    "rhsTokens": ["1", "-", "P(A)"],
+    "rhsTokens": [
+      "1",
+      "-",
+      "P(A)"
+    ],
     "wrongLatex": "P(\\overline{A}) = \\frac{1}{P(A)}",
     "errorHint": "Сума ймовірностей події та її заперечення дорівнює 1, тому P(¬A) = 1 − P(A).",
     "detectiveClue": "Шанс того, що подія A НЕ відбудеться.",
-    "alchemistIngredients": ["1", "-", "P(A)"],
-    "variables": [{ "symbol": "P(A)", "name": "Ймовірність події A", "unit": "безрозм." }],
-    "intuition": "Або подія трапиться, або ні — разом це 100% (одиниця)."
+    "alchemistIngredients": [
+      "1",
+      "-",
+      "P(A)"
+    ],
+    "variables": [
+      {
+        "symbol": "P(A)",
+        "name": "Ймовірність події A",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Або подія трапиться, або ні — разом це 100% (одиниця).",
+    "sources": [
+      "mon-alg-7-9"
+    ]
   },
   {
     "id": "m-comb-6",
@@ -906,15 +1808,33 @@
     "difficulty": 1.6,
     "latex": "P(A \\cup B) = P(A) + P(B) - P(A \\cap B)",
     "lhs": "P(A \\cup B)",
-    "rhsTokens": ["P(A)", "+", "P(B)", "-", "P(A \\cap B)"],
+    "rhsTokens": [
+      "P(A)",
+      "+",
+      "P(B)",
+      "-",
+      "P(A \\cap B)"
+    ],
     "wrongLatex": "P(A \\cup B) = P(A) + P(B)",
     "errorHint": "Для сумісних подій спільну частину P(A ∩ B) враховано двічі, її треба відняти.",
     "detectiveClue": "Ймовірність того, що відбудеться хоча б одна з двох сумісних подій.",
-    "alchemistIngredients": ["P(A)", "P(B)", "-P(A \\cap B)"],
-    "variables": [
-      { "symbol": "P(A \\cap B)", "name": "Ймовірність одночасного настання", "unit": "безрозм." }
+    "alchemistIngredients": [
+      "P(A)",
+      "P(B)",
+      "-P(A \\cap B)"
     ],
-    "intuition": "Два кола Ейлера, що перекриваються: спільний перетин віднімаємо один раз."
+    "variables": [
+      {
+        "symbol": "P(A \\cap B)",
+        "name": "Ймовірність одночасного настання",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Два кола Ейлера, що перекриваються: спільний перетин віднімаємо один раз.",
+    "answerFamily": "prob-addition",
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-comb-7",
@@ -925,16 +1845,40 @@
     "difficulty": 2.2,
     "latex": "P_n(k) = C_n^k p^k (1 - p)^{n - k}",
     "lhs": "P_n(k)",
-    "rhsTokens": ["C_n^k", "p^k", "(1 - p)^{n-k}"],
+    "rhsTokens": [
+      "C_n^k",
+      "p^k",
+      "(1 - p)^{n-k}"
+    ],
     "wrongLatex": "P_n(k) = p^k (1 - p)^{n - k}",
     "errorHint": "Обов’язковий множник C_n^k, що враховує всі способи розміщення k успіхів серед n дослідів.",
     "detectiveClue": "Ймовірність рівно k успіхів у серії з n незалежних випробувань із шансом p.",
-    "alchemistIngredients": ["C_n^k", "p^k", "(1-p)^{n-k}"],
-    "variables": [
-      { "symbol": "p", "name": "Ймовірність успіху в одному досліді", "unit": "безрозм." },
-      { "symbol": "k", "name": "Кількість успіхів із n дослідів", "unit": "шт." }
+    "alchemistIngredients": [
+      "C_n^k",
+      "p^k",
+      "(1-p)^{n-k}"
     ],
-    "intuition": "k успіхів (pᵏ), (n−k) невдач ((1−p)^{n−k}) у будь-якому з C_n^k порядків."
+    "variables": [
+      {
+        "symbol": "p",
+        "name": "Ймовірність успіху в одному досліді",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "k",
+        "name": "Кількість успіхів із n дослідів",
+        "unit": "шт."
+      }
+    ],
+    "intuition": "k успіхів (pᵏ), (n−k) невдач ((1−p)^{n−k}) у будь-якому з C_n^k порядків.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "0 \\le p \\le 1,\\; 0 \\le k \\le n,\\; \\text{досліди незалежні}"
+    },
+    "sources": [
+      "mon-std-10-11"
+    ]
   },
   {
     "id": "m-comb-8",
@@ -945,15 +1889,1463 @@
     "difficulty": 1.0,
     "latex": "\\bar{x} = \\frac{x_1 + x_2 + \\dots + x_n}{n}",
     "lhs": "\\bar{x}",
-    "rhsTokens": ["\\frac{x_1 + x_2 + \\dots + x_n}{n}"],
+    "rhsTokens": [
+      "\\frac{x_1 + x_2 + \\dots + x_n}{n}"
+    ],
     "wrongLatex": "\\bar{x} = \\frac{x_1 + x_n}{n}",
     "errorHint": "У чисельнику стоїть сума ВСІХ n елементів вибірки, поділена на їх кількість n.",
     "detectiveClue": "Основна статистична міра центральної тенденції вибірки даних.",
-    "alchemistIngredients": ["\\sum x_i", "n"],
-    "variables": [
-      { "symbol": "\\bar{x}", "name": "Вибіркове середнє", "unit": "безрозм." },
-      { "symbol": "n", "name": "Обсяг вибірки", "unit": "шт." }
+    "alchemistIngredients": [
+      "\\sum x_i",
+      "n"
     ],
-    "intuition": "Додаємо всі спостереження і ділимо порівну між ними."
+    "variables": [
+      {
+        "symbol": "\\bar{x}",
+        "name": "Вибіркове середнє",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "n",
+        "name": "Обсяг вибірки",
+        "unit": "шт."
+      }
+    ],
+    "intuition": "Додаємо всі спостереження і ділимо порівну між ними.",
+    "sources": [
+      "mon-alg-7-9"
+    ]
+  },
+  {
+    "id": "m-trig-b13",
+    "sources": [
+      "mon-std-10-11",
+      "nmt-ref-sheet"
+    ],
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Тангенс доповняльного кута: tg(π − α)",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "\\tan(\\pi - \\alpha) = -\\tan\\alpha",
+    "lhs": "\\tan(\\pi - \\alpha)",
+    "rhsTokens": [
+      "-\\tan\\alpha"
+    ],
+    "wrongLatex": "\\tan(\\pi - \\alpha) = \\tan\\alpha",
+    "errorHint": "Тангенс суміжного кута протилежний за знаком: tg(180° − α) = −tg α.",
+    "detectiveClue": "Табличне співвідношення: тангенс доповняльного кута: tg(π − α).",
+    "alchemistIngredients": [
+      "-\\tan\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут α",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Горизонтальна вісь π не змінює назву\\; знак − (перевірка при α = 30°: tg 150° = −tg 30°).",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\alpha \\ne \\frac{\\pi}{2} + \\pi k"
+    }
+  },
+  {
+    "id": "m-trig-b14",
+    "sources": [
+      "mon-std-10-11",
+      "nmt-ref-sheet"
+    ],
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Синус π/2 + α дорівнює cos α",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "\\sin\\left(\\frac{\\pi}{2} + \\alpha\\right) = \\cos\\alpha",
+    "lhs": "\\sin\\left(\\frac{\\pi}{2} + \\alpha\\right)",
+    "rhsTokens": [
+      "\\cos\\alpha"
+    ],
+    "wrongLatex": "\\sin\\left(\\frac{\\pi}{2} + \\alpha\\right) = -\\cos\\alpha",
+    "errorHint": "Тут знак + : sin(90° + α) = cos α, а мінус з’являється у cos(90° + α) = −sin α.",
+    "detectiveClue": "Табличне співвідношення: синус π/2 + α дорівнює cos α.",
+    "alchemistIngredients": [
+      "\\cos\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут α",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Формула справджується для всіх α (перевірка при α = 30°: sin 120° = cos 30°)."
+  },
+  {
+    "id": "m-trig-b15",
+    "sources": [
+      "mon-std-10-11",
+      "nmt-ref-sheet"
+    ],
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Тангенс π/2 − α дорівнює ctg α",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "\\tan\\left(\\frac{\\pi}{2} - \\alpha\\right) = \\cot\\alpha",
+    "lhs": "\\tan\\left(\\frac{\\pi}{2} - \\alpha\\right)",
+    "rhsTokens": [
+      "\\cot\\alpha"
+    ],
+    "wrongLatex": "\\tan\\left(\\frac{\\pi}{2} - \\alpha\\right) = -\\cot\\alpha",
+    "errorHint": "Кофункції: tg(π/2 − α) = ctg α (знак + для гострого α).",
+    "detectiveClue": "Табличне співвідношення: тангенс π/2 − α дорівнює ctg α.",
+    "alchemistIngredients": [
+      "\\cot\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут α",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Перевірка при α = 30°: tg 60° = ctg 30° = √3.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\alpha \\ne \\pi k,\\; k \\in \\mathbb{Z}"
+    }
+  },
+  {
+    "id": "m-trig-b16",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Непарність тангенса",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "\\tan(-\\alpha) = -\\tan\\alpha",
+    "lhs": "\\tan(-\\alpha)",
+    "rhsTokens": [
+      "-\\tan\\alpha"
+    ],
+    "wrongLatex": "\\tan(-\\alpha) = \\tan\\alpha",
+    "errorHint": "Тангенс — непарна функція: tg(−α) = −tg α.",
+    "detectiveClue": "Табличне співвідношення: непарність тангенса.",
+    "alchemistIngredients": [
+      "-\\tan\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут α",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Тангенс = sin/cos\\; при зміні знаку кута синус змінює знак, косинус — ні.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\cos\\alpha \\ne 0"
+    }
+  },
+  {
+    "id": "m-trig-b17",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Синус 3π/2 + α дорівнює −cos α",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "\\sin\\left(\\frac{3\\pi}{2} + \\alpha\\right) = -\\cos\\alpha",
+    "lhs": "\\sin\\left(\\frac{3\\pi}{2} + \\alpha\\right)",
+    "rhsTokens": [
+      "-\\cos\\alpha"
+    ],
+    "wrongLatex": "\\sin\\left(\\frac{3\\pi}{2} + \\alpha\\right) = \\cos\\alpha",
+    "errorHint": "Для всіх α: sin(3π/2 + α) = −cos α\\; перевірка при α = 0: sin(3π/2) = −1.",
+    "detectiveClue": "Табличне співвідношення: синус 3π/2 + α дорівнює −cos α.",
+    "alchemistIngredients": [
+      "-\\cos\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут α",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "3π/2 змінює sin на cos\\; знак — з перевірки при α = 0."
+  },
+  {
+    "id": "m-trig-b18",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Косинус 3π/2 − α дорівнює −sin α",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "\\cos\\left(\\frac{3\\pi}{2} - \\alpha\\right) = -\\sin\\alpha",
+    "lhs": "\\cos\\left(\\frac{3\\pi}{2} - \\alpha\\right)",
+    "rhsTokens": [
+      "-\\sin\\alpha"
+    ],
+    "wrongLatex": "\\cos\\left(\\frac{3\\pi}{2} - \\alpha\\right) = \\sin\\alpha",
+    "errorHint": "Для всіх α\\; перевірка при α = 0: cos(3π/2) = 0 = −sin 0.",
+    "detectiveClue": "Табличне співвідношення: косинус 3π/2 − α дорівнює −sin α.",
+    "alchemistIngredients": [
+      "-\\sin\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут α",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Перевірка при α = π/2: cos π = −1 = −sin(π/2)."
+  },
+  {
+    "id": "m-trig-b19",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Котангенс π/2 + α дорівнює −tg α",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "\\cot\\left(\\frac{\\pi}{2} + \\alpha\\right) = -\\tan\\alpha",
+    "lhs": "\\cot\\left(\\frac{\\pi}{2} + \\alpha\\right)",
+    "rhsTokens": [
+      "-\\tan\\alpha"
+    ],
+    "wrongLatex": "\\cot\\left(\\frac{\\pi}{2} + \\alpha\\right) = \\tan\\alpha",
+    "errorHint": "Котангенс при зсуві на π/2 переходить у −tg\\; мінус обов’язковий.",
+    "detectiveClue": "Табличне співвідношення: котангенс π/2 + α дорівнює −tg α.",
+    "alchemistIngredients": [
+      "-\\tan\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут α",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Перевірка при α = 30°: ctg 120° = −1/√3 = −tg 30°.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\alpha \\ne \\pi k,\\; k \\in \\mathbb{Z}"
+    }
+  },
+  {
+    "id": "m-trig-b20",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Періодичність синуса: sin(α + 2πk) = sin α",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "\\sin(\\alpha + 2\\pi k) = \\sin\\alpha",
+    "lhs": "\\sin(\\alpha + 2\\pi k)",
+    "rhsTokens": [
+      "\\sin\\alpha"
+    ],
+    "wrongLatex": "\\sin(\\alpha + 2\\pi k) = \\sin\\alpha + 2\\pi k",
+    "errorHint": "Період sin дорівнює 2π, тому додавання 2πk не змінює значення\\; праворуч лишається sin α.",
+    "detectiveClue": "Табличне співвідношення: періодичність синуса: sin(α + 2πk) = sin α.",
+    "alchemistIngredients": [
+      "\\sin\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут α",
+        "unit": "рад"
+      },
+      {
+        "symbol": "k",
+        "name": "Ціле число k (k ∈ ℤ)",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Повні оберти не змінюють положення точки на колі.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "k \\in \\mathbb{Z}"
+    }
+  },
+  {
+    "id": "m-trig-p1",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Найменший період синуса й косинуса",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "T(\\sin x) = T(\\cos x) = 2\\pi",
+    "lhs": "T(\\sin x)",
+    "rhsTokens": [
+      "2\\pi"
+    ],
+    "wrongLatex": "T(\\sin x) = \\pi",
+    "errorHint": "Синус і косинус повторюються через повний оберт 2π, а не через π.",
+    "detectiveClue": "Табличне співвідношення: найменший період синуса й косинуса.",
+    "alchemistIngredients": [
+      "2\\pi"
+    ],
+    "variables": [
+      {
+        "symbol": "T",
+        "name": "Найменший додатний період T",
+        "unit": "рад"
+      },
+      {
+        "symbol": "x",
+        "name": "Незалежна змінна x",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Період sin і cos — 2π\\; період tg і ctg — π (наступна картка)."
+  },
+  {
+    "id": "m-trig-p2",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Найменший період тангенса й котангенса",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "T(\\tan x) = T(\\cot x) = \\pi",
+    "lhs": "T(\\tan x)",
+    "rhsTokens": [
+      "\\pi"
+    ],
+    "wrongLatex": "T(\\tan x) = 2\\pi",
+    "errorHint": "Тангенс і котангенс мають період π: tg(x + π) = tg x.",
+    "detectiveClue": "Табличне співвідношення: найменший період тангенса й котангенса.",
+    "alchemistIngredients": [
+      "\\pi"
+    ],
+    "variables": [
+      {
+        "symbol": "T",
+        "name": "Найменший додатний період T",
+        "unit": "рад"
+      },
+      {
+        "symbol": "x",
+        "name": "Незалежна змінна x",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Тангенс повторюється через півоберт (діаметрально протилежні точки кола).",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "x \\ne \\frac{\\pi}{2} + \\pi k"
+    }
+  },
+  {
+    "id": "m-trig-t1",
+    "sources": [
+      "mon-std-10-11",
+      "nmt-ref-sheet"
+    ],
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення sin(π/6)",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "\\sin\\frac{\\pi}{6} = \\frac{1}{2}",
+    "lhs": "\\sin\\frac{\\pi}{6}",
+    "rhsTokens": [
+      "\\frac{1}{2}"
+    ],
+    "wrongLatex": "\\sin\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{2}",
+    "errorHint": "sin 30° = ½\\; √3/2 — це sin 60°.",
+    "detectiveClue": "Табличне співвідношення: табличне значення sin(π/6).",
+    "alchemistIngredients": [
+      "\\frac{1}{2}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π (≈ 3,14159)",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Табличні значення з таблиці НМТ (sin 30° = ½)."
+  },
+  {
+    "id": "m-trig-t2",
+    "sources": [
+      "mon-std-10-11",
+      "nmt-ref-sheet"
+    ],
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення cos(π/3)",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "\\cos\\frac{\\pi}{3} = \\frac{1}{2}",
+    "lhs": "\\cos\\frac{\\pi}{3}",
+    "rhsTokens": [
+      "\\frac{1}{2}"
+    ],
+    "wrongLatex": "\\cos\\frac{\\pi}{3} = \\frac{\\sqrt{3}}{2}",
+    "errorHint": "cos 60° = ½\\; √3/2 — це cos 30°.",
+    "detectiveClue": "Табличне співвідношення: табличне значення cos(π/3).",
+    "alchemistIngredients": [
+      "\\frac{1}{2}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π (≈ 3,14159)",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Табличні значення з таблиці НМТ."
+  },
+  {
+    "id": "m-trig-t3",
+    "sources": [
+      "mon-std-10-11",
+      "nmt-ref-sheet"
+    ],
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення tg(π/4)",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "\\tan\\frac{\\pi}{4} = 1",
+    "lhs": "\\tan\\frac{\\pi}{4}",
+    "rhsTokens": [
+      "1"
+    ],
+    "wrongLatex": "\\tan\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}",
+    "errorHint": "tg 45° = 1, бо sin 45° = cos 45°.",
+    "detectiveClue": "Табличне співвідношення: табличне значення tg(π/4).",
+    "alchemistIngredients": [
+      "1"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π (≈ 3,14159)",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Табличні значення з таблиці НМТ."
+  },
+  {
+    "id": "m-trig-t4",
+    "sources": [
+      "mon-std-10-11",
+      "nmt-ref-sheet"
+    ],
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення sin(π/3)",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "\\sin\\frac{\\pi}{3} = \\frac{\\sqrt{3}}{2}",
+    "lhs": "\\sin\\frac{\\pi}{3}",
+    "rhsTokens": [
+      "\\frac{\\sqrt{3}}{2}"
+    ],
+    "wrongLatex": "\\sin\\frac{\\pi}{3} = \\frac{1}{2}",
+    "errorHint": "sin 60° = √3/2\\; ½ — це sin 30°.",
+    "detectiveClue": "Табличне співвідношення: табличне значення sin(π/3).",
+    "alchemistIngredients": [
+      "\\frac{\\sqrt{3}}{2}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π (≈ 3,14159)",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Табличні значення з таблиці НМТ."
+  },
+  {
+    "id": "m-trig-a26",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "alg-trig-adv",
+    "title": "Загальний розв’язок рівняння ctg x = a",
+    "grade": 11,
+    "difficulty": 1.5,
+    "latex": "\\cot x = a \\Rightarrow x = \\operatorname{arcctg} a + \\pi k, \\quad k \\in \\mathbb{Z}",
+    "lhs": "\\cot x = a",
+    "rhsTokens": [
+      "\\operatorname{arcctg} a",
+      "+",
+      "\\pi k"
+    ],
+    "wrongLatex": "\\cot x = a \\Rightarrow x = \\operatorname{arcctg} a + 2\\pi k, \\quad k \\in \\mathbb{Z}",
+    "errorHint": "Період котангенса дорівнює π, тому додається πk, а не 2πk.",
+    "detectiveClue": "Табличне співвідношення: загальний розв’язок рівняння ctg x = a.",
+    "alchemistIngredients": [
+      "\\operatorname{arcctg} a",
+      "+",
+      "\\pi k"
+    ],
+    "variables": [
+      {
+        "symbol": "x",
+        "name": "Невідомий кут x",
+        "unit": "рад"
+      },
+      {
+        "symbol": "a",
+        "name": "Параметр a (будь-яке дійсне число)",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "k",
+        "name": "Ціле число k (k ∈ ℤ)",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Одна серія розв’язків для будь-якого дійсного a\\; arcctg a лежить у (0\\; π).",
+    "relation": {
+      "kind": "implication",
+      "connector": "\\Rightarrow x =",
+      "conditions": "k \\in \\mathbb{Z}"
+    }
+  },
+  {
+    "id": "m-ext-12",
+    "sources": [
+      "derived"
+    ],
+    "subject": "math",
+    "topicId": "alg-trig-adv",
+    "title": "Різниця тангенсів у вигляді дробу",
+    "grade": 11,
+    "difficulty": 1.5,
+    "latex": "\\tan\\alpha - \\tan\\beta = \\frac{\\sin(\\alpha - \\beta)}{\\cos\\alpha \\cos\\beta}",
+    "lhs": "\\tan\\alpha - \\tan\\beta",
+    "rhsTokens": [
+      "\\frac{\\sin(\\alpha - \\beta)}{\\cos\\alpha \\cos\\beta}"
+    ],
+    "wrongLatex": "\\tan\\alpha - \\tan\\beta = \\frac{\\cos(\\alpha - \\beta)}{\\cos\\alpha \\cos\\beta}",
+    "errorHint": "У чисельнику стоїть sin(α − β), а не cos: зведіть до спільного знаменника.",
+    "detectiveClue": "Табличне співвідношення: різниця тангенсів у вигляді дробу.",
+    "alchemistIngredients": [
+      "\\frac{\\sin(\\alpha - \\beta)}{\\cos\\alpha \\cos\\beta}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Кут α",
+        "unit": "рад"
+      },
+      {
+        "symbol": "\\beta",
+        "name": "Кут β",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Для віднімання кутових функцій чисельник дає sin(α − β) (тотожність для cos α, cos β ≠ 0).",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\cos\\alpha \\ne 0,\\; \\cos\\beta \\ne 0"
+    }
+  },
+  {
+    "id": "m-exp-1",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "alg-log",
+    "title": "Рівність показникових виразів з однаковою основою",
+    "grade": 11,
+    "difficulty": 1.5,
+    "latex": "a^x = a^b \\iff x = b",
+    "lhs": "a^x = a^b",
+    "rhsTokens": [
+      "x = b"
+    ],
+    "wrongLatex": "a^x = a^b \\iff x = ab",
+    "errorHint": "Показникова функція з основою a ≠ 1 взаємно однозначна: показники мають бути рівними, а не добутком.",
+    "detectiveClue": "Табличне співвідношення: рівність показникових виразів з однаковою основою.",
+    "alchemistIngredients": [
+      "x = b"
+    ],
+    "variables": [
+      {
+        "symbol": "a",
+        "name": "Основа a (a > 0, a ≠ 1)",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "x",
+        "name": "Невідомий показник x",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "b",
+        "name": "Показник b",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Рівні степені з однаковою основою мають рівні показники.",
+    "relation": {
+      "kind": "equivalence",
+      "connector": "\\iff",
+      "conditions": "a > 0,\\; a \\ne 1"
+    }
+  },
+  {
+    "id": "m-exp-2",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "alg-log",
+    "title": "Логарифмічна рівність: logₐx = b ⇔ x = aᵇ",
+    "grade": 11,
+    "difficulty": 1.5,
+    "latex": "\\log_a x = b \\iff x = a^b",
+    "lhs": "\\log_a x = b",
+    "rhsTokens": [
+      "x = a^b"
+    ],
+    "wrongLatex": "\\log_a x = b \\iff x = b^a",
+    "errorHint": "Основа залишається основою: x = aᵇ, а не bᵃ.",
+    "detectiveClue": "Табличне співвідношення: логарифмічна рівність: logₐx = b ⇔ x = aᵇ.",
+    "alchemistIngredients": [
+      "x = a^b"
+    ],
+    "variables": [
+      {
+        "symbol": "a",
+        "name": "Основа a (a > 0, a ≠ 1)",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "x",
+        "name": "Аргумент x (x > 0)",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "b",
+        "name": "Значення логарифма b",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Логарифм — це показник, до якого піднесли основу a, щоб отримати x (x > 0).",
+    "relation": {
+      "kind": "equivalence",
+      "connector": "\\iff",
+      "conditions": "a > 0,\\; a \\ne 1,\\; x > 0"
+    }
+  },
+  {
+    "id": "m-exp-3",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "alg-log",
+    "title": "Показникова нерівність при a > 1",
+    "grade": 11,
+    "difficulty": 1.5,
+    "latex": "a^u > a^v \\iff u > v",
+    "lhs": "a^u > a^v",
+    "rhsTokens": [
+      "u > v"
+    ],
+    "wrongLatex": "a^u > a^v \\iff u < v",
+    "errorHint": "При a > 1 функція зростає, знак нерівності для показників зберігається.",
+    "detectiveClue": "Табличне співвідношення: показникова нерівність при a > 1.",
+    "alchemistIngredients": [
+      "u > v"
+    ],
+    "variables": [
+      {
+        "symbol": "a",
+        "name": "Основа a (a > 1)",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "u",
+        "name": "Показник u",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "v",
+        "name": "Показник v",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Більша основа — зростаюча функція: більший показник дає більше значення.",
+    "relation": {
+      "kind": "equivalence",
+      "connector": "\\iff",
+      "conditions": "a > 1"
+    }
+  },
+  {
+    "id": "m-exp-4",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "alg-log",
+    "title": "Показникова нерівність при 0 < a < 1",
+    "grade": 11,
+    "difficulty": 1.5,
+    "latex": "a^u > a^v \\iff u < v",
+    "lhs": "a^u > a^v",
+    "rhsTokens": [
+      "u < v"
+    ],
+    "wrongLatex": "a^u > a^v \\iff u > v",
+    "errorHint": "При 0 < a < 1 функція спадає: знак нерівності для показників змінюється.",
+    "detectiveClue": "Табличне співвідношення: показникова нерівність при 0 < a < 1.",
+    "alchemistIngredients": [
+      "u < v"
+    ],
+    "variables": [
+      {
+        "symbol": "a",
+        "name": "Основа a (0 < a < 1)",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "u",
+        "name": "Показник u",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "v",
+        "name": "Показник v",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Для основи між 0 і 1 більший показник дає менше значення.",
+    "relation": {
+      "kind": "equivalence",
+      "connector": "\\iff",
+      "conditions": "0 < a < 1"
+    }
+  },
+  {
+    "id": "m-exp-5",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "alg-log",
+    "title": "Логарифмічна нерівність при a > 1",
+    "grade": 11,
+    "difficulty": 1.5,
+    "latex": "\\log_a u > \\log_a v \\iff u > v",
+    "lhs": "\\log_a u > \\log_a v",
+    "rhsTokens": [
+      "u > v"
+    ],
+    "wrongLatex": "\\log_a u > \\log_a v \\iff u < v",
+    "errorHint": "При a > 1 логарифм зростає: більший аргумент дає більший логарифм. Області визначення: u > 0, v > 0.",
+    "detectiveClue": "Табличне співвідношення: логарифмічна нерівність при a > 1.",
+    "alchemistIngredients": [
+      "u > v"
+    ],
+    "variables": [
+      {
+        "symbol": "a",
+        "name": "Основа a (a > 1)",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "u",
+        "name": "Аргумент u (u > 0)",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "v",
+        "name": "Аргумент v (v > 0)",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Розв’язок — з урахуванням ОДЗ: u > 0 і v > 0 (умови не стають розв’язком).",
+    "relation": {
+      "kind": "equivalence",
+      "connector": "\\iff",
+      "conditions": "a > 1,\\; u > 0,\\; v > 0"
+    }
+  },
+  {
+    "id": "m-exp-6",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "alg-log",
+    "title": "Логарифмічна нерівність при 0 < a < 1",
+    "grade": 11,
+    "difficulty": 1.5,
+    "latex": "\\log_a u > \\log_a v \\iff u < v",
+    "lhs": "\\log_a u > \\log_a v",
+    "rhsTokens": [
+      "u < v"
+    ],
+    "wrongLatex": "\\log_a u > \\log_a v \\iff u > v",
+    "errorHint": "При 0 < a < 1 логарифм спадає: знак змінюється. Області визначення u > 0, v > 0 залишаються.",
+    "detectiveClue": "Табличне співвідношення: логарифмічна нерівність при 0 < a < 1.",
+    "alchemistIngredients": [
+      "u < v"
+    ],
+    "variables": [
+      {
+        "symbol": "a",
+        "name": "Основа a (0 < a < 1)",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "u",
+        "name": "Аргумент u (u > 0)",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "v",
+        "name": "Аргумент v (v > 0)",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Знак змінюється, а ОДЗ (u > 0, v > 0) лишається умовою, а не розв’язком.",
+    "relation": {
+      "kind": "equivalence",
+      "connector": "\\iff",
+      "conditions": "0 < a < 1,\\; u > 0,\\; v > 0"
+    }
+  },
+  {
+    "id": "m-comb-9",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "alg-comb",
+    "title": "Правило суми",
+    "grade": 11,
+    "difficulty": 1.5,
+    "latex": "N = m + n",
+    "lhs": "N",
+    "rhsTokens": [
+      "m + n"
+    ],
+    "wrongLatex": "N = m \\cdot n",
+    "errorHint": "Взаємовиключні варіанти (A і B не перетинаються) додаються\\; добуток — для послідовного вибору.",
+    "detectiveClue": "Табличне співвідношення: правило суми.",
+    "alchemistIngredients": [
+      "m + n"
+    ],
+    "variables": [
+      {
+        "symbol": "m",
+        "name": "Кількість варіантів вибору з множини A",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "n",
+        "name": "Кількість варіантів вибору з множини B",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "N",
+        "name": "Кількість варіантів вибору A або B",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Якщо A можна вибрати m способами, а B — n способами й вони не збігаються, то «A або B» — m + n.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "A \\cap B = \\varnothing"
+    }
+  },
+  {
+    "id": "m-comb-10",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "alg-comb",
+    "title": "Правило добутку",
+    "grade": 11,
+    "difficulty": 1.5,
+    "latex": "N = m \\cdot n",
+    "lhs": "N",
+    "rhsTokens": [
+      "m \\cdot n"
+    ],
+    "wrongLatex": "N = m + n",
+    "errorHint": "Послідовний вибір із незалежними кроками множиться: m · n, а не m + n.",
+    "detectiveClue": "Табличне співвідношення: правило добутку.",
+    "alchemistIngredients": [
+      "m \\cdot n"
+    ],
+    "variables": [
+      {
+        "symbol": "m",
+        "name": "Кількість варіантів вибору A",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "n",
+        "name": "Кількість варіантів вибору B",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "N",
+        "name": "Кількість варіантів вибору пари (A; B)",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Для кожного з m варіантів першого кроку є n варіантів другого.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "вибір A не залежить від вибору B"
+    }
+  },
+  {
+    "id": "m-comb-11",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "alg-comb",
+    "title": "Імовірність перетину незалежних подій",
+    "grade": 11,
+    "difficulty": 1.5,
+    "latex": "P(A \\cap B) = P(A)P(B)",
+    "lhs": "P(A \\cap B)",
+    "rhsTokens": [
+      "P(A)P(B)"
+    ],
+    "wrongLatex": "P(A \\cap B) = P(A) + P(B)",
+    "errorHint": "Для незалежних подій ймовірності перетину перемножуються\\; додавання — для суми подій.",
+    "detectiveClue": "Табличне співвідношення: імовірність перетину незалежних подій.",
+    "alchemistIngredients": [
+      "P(A)P(B)"
+    ],
+    "variables": [
+      {
+        "symbol": "A",
+        "name": "Подія A",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "B",
+        "name": "Подія B",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Якщо A не впливає на B, спільний результат має ймовірність добутку.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "A \\text{ і } B \\text{ незалежні}"
+    }
+  },
+  {
+    "id": "m-comb-12",
+    "sources": [
+      "mon-std-10-11"
+    ],
+    "subject": "math",
+    "topicId": "alg-comb",
+    "title": "Додавання ймовірностей несумісних подій",
+    "grade": 11,
+    "difficulty": 1.5,
+    "latex": "P(A \\cup B) = P(A) + P(B)",
+    "lhs": "P(A \\cup B)",
+    "rhsTokens": [
+      "P(A) + P(B)"
+    ],
+    "wrongLatex": "P(A \\cup B) = P(A)P(B)",
+    "errorHint": "Для несумісних подій (A ∩ B = ∅) спільну частину віднімати не треба\\; це частинний випадок m-comb-6.",
+    "detectiveClue": "Табличне співвідношення: додавання ймовірностей несумісних подій.",
+    "alchemistIngredients": [
+      "P(A) + P(B)"
+    ],
+    "variables": [
+      {
+        "symbol": "A",
+        "name": "Подія A",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "B",
+        "name": "Подія B",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Несумісні події не мають спільних наслідків, тому P(A ∩ B) = 0.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "A \\cap B = \\varnothing"
+    },
+    "answerFamily": "prob-addition"
+  },
+  {
+    "id": "m-comb-13",
+    "sources": [
+      "derived"
+    ],
+    "subject": "math",
+    "topicId": "alg-comb",
+    "title": "Симетрія біноміальних коефіцієнтів",
+    "grade": 11,
+    "difficulty": 1.5,
+    "latex": "C_n^k = C_n^{n-k}",
+    "lhs": "C_n^k",
+    "rhsTokens": [
+      "C_n^{n-k}"
+    ],
+    "wrongLatex": "C_n^k = C_n^{k+1}",
+    "errorHint": "Вибрати k елементів — те саме, що вибрати n − k елементів, які залишаються\\; C_n^k = C_n^{n−k}.",
+    "detectiveClue": "Табличне співвідношення: симетрія біноміальних коефіцієнтів.",
+    "alchemistIngredients": [
+      "C_n^{n-k}"
+    ],
+    "variables": [
+      {
+        "symbol": "n",
+        "name": "Натуральне число n",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "k",
+        "name": "Ціле число k (0 ≤ k ≤ n)",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Симетрія відносно середини n-го рядка трикутника Паскаля.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "0 \\le k \\le n"
+    }
+  },
+  {
+    "id": "m-fn10-1",
+    "sources": [
+      "mon-std-10-11",
+      "nmt-scope-2026"
+    ],
+    "subject": "math",
+    "topicId": "alg-fn10",
+    "title": "Область визначення тангенса",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "\\mathrm{D}(\\tan x) = \\mathbb{R} \\setminus \\left\\{\\frac{\\pi}{2} + \\pi k,\\; k \\in \\mathbb{Z}\\right\\}",
+    "lhs": "\\mathrm{D}(\\tan x)",
+    "rhsTokens": [
+      "\\mathbb{R} \\setminus \\left\\{\\frac{\\pi}{2} + \\pi k,\\; k \\in \\mathbb{Z}\\right\\}"
+    ],
+    "wrongLatex": "\\mathrm{D}(\\tan x) = \\mathbb{R} \\setminus \\{\\pi k,\\; k \\in \\mathbb{Z}\\}",
+    "errorHint": "Тангенс не існує там, де cos x = 0, тобто в точках π/2 + πk; виключені точки π k — це область котангенса.",
+    "detectiveClue": "Табличне співвідношення: область визначення тангенса.",
+    "alchemistIngredients": [
+      "\\mathbb{R} \\setminus \\left\\{\\frac{\\pi}{2} + \\pi k,\\; k \\in \\mathbb{Z}\\right\\}"
+    ],
+    "variables": [
+      {
+        "symbol": "x",
+        "name": "Незалежна змінна x",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "tg x = sin x / cos x: знаменник обнуляється в π/2 + πk."
+  },
+  {
+    "id": "m-fn10-2",
+    "sources": [
+      "mon-std-10-11",
+      "nmt-scope-2026"
+    ],
+    "subject": "math",
+    "topicId": "alg-fn10",
+    "title": "Область визначення котангенса",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "\\mathrm{D}(\\cot x) = \\mathbb{R} \\setminus \\{\\pi k,\\; k \\in \\mathbb{Z}\\}",
+    "lhs": "\\mathrm{D}(\\cot x)",
+    "rhsTokens": [
+      "\\mathbb{R} \\setminus \\{\\pi k,\\; k \\in \\mathbb{Z}\\}"
+    ],
+    "wrongLatex": "\\mathrm{D}(\\cot x) = \\mathbb{R} \\setminus \\left\\{\\frac{\\pi}{2} + \\pi k,\\; k \\in \\mathbb{Z}\\right\\}",
+    "errorHint": "Котангенс не існує там, де sin x = 0, тобто в точках πk.",
+    "detectiveClue": "Табличне співвідношення: область визначення котангенса.",
+    "alchemistIngredients": [
+      "\\mathbb{R} \\setminus \\{\\pi k,\\; k \\in \\mathbb{Z}\\}"
+    ],
+    "variables": [
+      {
+        "symbol": "x",
+        "name": "Незалежна змінна x",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "ctg x = cos x / sin x."
+  },
+  {
+    "id": "m-fn10-3",
+    "sources": [
+      "mon-std-10-11",
+      "nmt-scope-2026"
+    ],
+    "subject": "math",
+    "topicId": "alg-fn10",
+    "title": "Множина значень синуса",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "E(\\sin x) = [-1;\\, 1]",
+    "lhs": "E(\\sin x)",
+    "rhsTokens": [
+      "[-1;\\, 1]"
+    ],
+    "wrongLatex": "E(\\sin x) = [0;\\, 1]",
+    "errorHint": "Синус приймає значення від −1 до 1 включно; проміжок [0; 1] — лише для |sin| або sin на півперіоді.",
+    "detectiveClue": "Табличне співвідношення: множина значень синуса.",
+    "alchemistIngredients": [
+      "[-1;\\, 1]"
+    ],
+    "variables": [
+      {
+        "symbol": "x",
+        "name": "Незалежна змінна x",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Ордината точки на одиничному колі лежить у межах від −1 до 1."
+  },
+  {
+    "id": "m-fn10-4",
+    "sources": [
+      "mon-std-10-11",
+      "nmt-scope-2026"
+    ],
+    "subject": "math",
+    "topicId": "alg-fn10",
+    "title": "Парна функція: f(−x) = f(x)",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "f \\text{ парна} \\iff f(-x) = f(x)",
+    "lhs": "f \\text{ парна}",
+    "rhsTokens": [
+      "f(-x) = f(x)"
+    ],
+    "wrongLatex": "f \\text{ парна} \\iff f(-x) = -f(x)",
+    "errorHint": "Парна функція має f(−x) = f(x); f(−x) = −f(x) означає непарність.",
+    "detectiveClue": "Табличне співвідношення: парна функція: f(−x) = f(x).",
+    "alchemistIngredients": [
+      "f(-x) = f(x)"
+    ],
+    "variables": [
+      {
+        "symbol": "f",
+        "name": "Функція f(x)",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "x",
+        "name": "Незалежна змінна x",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Область визначення має бути симетричною відносно нуля (x ∈ D(f) ⇒ −x ∈ D(f)).",
+    "relation": {
+      "kind": "equivalence",
+      "connector": "\\iff",
+      "conditions": "x \\in D(f),\\; -x \\in D(f)"
+    }
+  },
+  {
+    "id": "m-fn10-5",
+    "sources": [
+      "mon-std-10-11",
+      "nmt-scope-2026"
+    ],
+    "subject": "math",
+    "topicId": "alg-fn10",
+    "title": "Композиція функцій",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "(f \\circ g)(x) = f(g(x))",
+    "lhs": "(f \\circ g)(x)",
+    "rhsTokens": [
+      "f(g(x))"
+    ],
+    "wrongLatex": "(f \\circ g)(x) = g(f(x))",
+    "errorHint": "Спочатку застосовують внутрішню функцію g, потім f: (f∘g)(x) = f(g(x)).",
+    "detectiveClue": "Табличне співвідношення: композиція функцій.",
+    "alchemistIngredients": [
+      "f(g(x))"
+    ],
+    "variables": [
+      {
+        "symbol": "f",
+        "name": "Зовнішня функція f",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "g",
+        "name": "Внутрішня функція g",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "x",
+        "name": "Незалежна змінна x",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Порядок важливий: композиція f∘g у загальному випадку не дорівнює g∘f.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "x \\in D(g),\\; g(x) \\in D(f)"
+    }
+  },
+  {
+    "id": "m-fn10-6",
+    "sources": [
+      "mon-std-10-11",
+      "nmt-scope-2026"
+    ],
+    "subject": "math",
+    "topicId": "alg-fn10",
+    "title": "Обернена функція: f⁻¹(f(x)) = x",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "f^{-1}(f(x)) = x",
+    "lhs": "f^{-1}(f(x))",
+    "rhsTokens": [
+      "x"
+    ],
+    "wrongLatex": "f^{-1}(f(x)) = f(x)",
+    "errorHint": "Обернена функція повертає аргумент: f⁻¹(f(x)) = x на області, де f оборотна.",
+    "detectiveClue": "Табличне співвідношення: обернена функція: f⁻¹(f(x)) = x.",
+    "alchemistIngredients": [
+      "x"
+    ],
+    "variables": [
+      {
+        "symbol": "f",
+        "name": "Функція f(x), взаємно однозначна",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "x",
+        "name": "Незалежна змінна x",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Обернена функція існує, коли f взаємно однозначна на множині.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "f \\text{ взаємно однозначна на } D(f)"
+    }
+  },
+  {
+    "id": "m-fn10-7",
+    "sources": [
+      "mon-std-10-11",
+      "nmt-scope-2026"
+    ],
+    "subject": "math",
+    "topicId": "alg-fn10",
+    "title": "Обернена до показникової функції",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "\\left(y = a^x\\right)^{-1} \\iff y = \\log_a x",
+    "lhs": "\\left(y = a^x\\right)^{-1}",
+    "rhsTokens": [
+      "y = \\log_a x"
+    ],
+    "wrongLatex": "\\left(y = a^x\\right)^{-1} \\iff y = a^{-x}",
+    "errorHint": "Обернена до aˣ — логарифм за тією самою основою: y = logₐ x.",
+    "detectiveClue": "Табличне співвідношення: обернена до показникової функції.",
+    "alchemistIngredients": [
+      "y = \\log_a x"
+    ],
+    "variables": [
+      {
+        "symbol": "a",
+        "name": "Основа a (a > 0, a ≠ 1)",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "x",
+        "name": "Аргумент x (x > 0)",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "y",
+        "name": "Значення y",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Графіки взаємно обернених функцій симетричні відносно прямої y = x.",
+    "relation": {
+      "kind": "equivalence",
+      "connector": "\\iff",
+      "conditions": "a > 0,\\; a \\ne 1,\\; x > 0"
+    }
+  },
+  {
+    "id": "m-fn10-8",
+    "sources": [
+      "mon-std-10-11",
+      "nmt-scope-2026"
+    ],
+    "subject": "math",
+    "topicId": "alg-fn10",
+    "title": "Арксинус від синуса",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "\\arcsin(\\sin x) = x",
+    "lhs": "\\arcsin(\\sin x)",
+    "rhsTokens": [
+      "x"
+    ],
+    "wrongLatex": "\\arcsin(\\sin x) = \\pi - x",
+    "errorHint": "arcsin(sin x) = x лише на відрізку [−π/2; π/2]; поза ним значення іншого вигляду.",
+    "detectiveClue": "Табличне співвідношення: арксинус від синуса.",
+    "alchemistIngredients": [
+      "x"
+    ],
+    "variables": [
+      {
+        "symbol": "x",
+        "name": "Аргумент x (x ∈ [−π/2; π/2])",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Перевірка при x = 0: arcsin(sin 0) = 0 = x.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "x \\in \\left[-\\frac{\\pi}{2};\\, \\frac{\\pi}{2}\\right]"
+    }
+  },
+  {
+    "id": "m-root-1",
+    "sources": [
+      "mon-std-10-11",
+      "nmt-scope-2026"
+    ],
+    "subject": "math",
+    "topicId": "alg-fn10",
+    "title": "Рівняння з квадратним коренем",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "\\sqrt{f(x)} = g(x) \\iff f(x) = g^2(x) \\land g(x) \\ge 0",
+    "lhs": "\\sqrt{f(x)} = g(x)",
+    "rhsTokens": [
+      "f(x) = g^2(x) \\land g(x) \\ge 0"
+    ],
+    "wrongLatex": "\\sqrt{f(x)} = g(x) \\iff f(x) = g^2(x)",
+    "errorHint": "Піднесення до квадрата може дати сторонній корінь: потрібна умова g(x) ≥ 0 (права частина арифметичного кореня невід’ємна).",
+    "detectiveClue": "Табличне співвідношення: рівняння з квадратним коренем.",
+    "alchemistIngredients": [
+      "f(x) = g^2(x) \\land g(x) \\ge 0"
+    ],
+    "variables": [
+      {
+        "symbol": "f",
+        "name": "Підкореневий вираз f(x)",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "g",
+        "name": "Права частина g(x)",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "x",
+        "name": "Невідомий x",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Після піднесення до квадрата перевіряйте знак правої частини — це знищує сторонні корені.",
+    "relation": {
+      "kind": "equivalence",
+      "connector": "\\iff",
+      "conditions": "f(x) \\ge 0"
+    }
+  },
+  {
+    "id": "m-root-2",
+    "sources": [
+      "mon-std-10-11",
+      "nmt-scope-2026"
+    ],
+    "subject": "math",
+    "topicId": "alg-fn10",
+    "title": "Рівняння x² = a",
+    "grade": 10,
+    "difficulty": 1.5,
+    "latex": "x^2 = a \\iff x = \\pm\\sqrt{a}",
+    "lhs": "x^2 = a",
+    "rhsTokens": [
+      "x = \\pm\\sqrt{a}"
+    ],
+    "wrongLatex": "x^2 = a \\iff x = \\pm a",
+    "errorHint": "Корінь із a — лише при a ≥ 0: x = ±√a; при a < 0 коренів немає, а при a = 0 — один корінь x = 0.",
+    "detectiveClue": "Табличне співвідношення: рівняння x² = a.",
+    "alchemistIngredients": [
+      "x = \\pm\\sqrt{a}"
+    ],
+    "variables": [
+      {
+        "symbol": "x",
+        "name": "Невідомий x",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "a",
+        "name": "Параметр a (a ≥ 0)",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Розв’язки: два при a > 0, один при a = 0, жодного при a < 0.",
+    "relation": {
+      "kind": "equivalence",
+      "connector": "\\iff",
+      "conditions": "a \\ge 0"
+    }
   }
 ]
