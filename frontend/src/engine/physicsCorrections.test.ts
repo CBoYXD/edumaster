@@ -8,9 +8,9 @@ import { createRng } from './prng';
 import { buildFormulaTask, type FormulaMode } from './taskGenerator';
 
 const corrected = [
-  'p-kin-3', 'p-kin-8', 'p-kin-9', 'p-stat-3', 'p-cons-1', 'p-cons-3',
+  'p-kin-3', 'p-kin-8', 'p-kin-9', 'p-stat-2', 'p-stat-3', 'p-cons-1', 'p-cons-3', 'p-cons-4',
   'p-cons-6', 'p-osc-2', 'p-osc-3', 'p-mkt-1', 'p-mkt-5', 'p-th-4',
-  'p-es-2', 'p-dc-3', 'p-dc-4', 'p-mag-2', 'p-mag-4', 'p-emw-2',
+  'p-es-2', 'p-dc-3', 'p-dc-4', 'p-mag-1', 'p-mag-2', 'p-mag-4', 'p-emw-2',
   'p-opt-2', 'p-opt-3', 'p-rq-1', 'p-rq-3', 'p-rq-4', 'p-rq-5',
   'p-ext-2', 'p-ext-3', 'p-ext-7',
 ];

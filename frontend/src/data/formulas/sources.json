@@ -73,6 +73,13 @@
       "checked": "Activity, exponential decay and half-life relation checked 2026-12-10."
     },
     {
+      "id": "openstax-nuclear-reactions",
+      "title": "OpenStax University Physics, Volume 3: Nuclear Reactions",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/10-4-nuclear-reactions",
+      "status": "fetched",
+      "checked": "Alpha, beta-minus and gamma decay and charge and nucleon conservation checked 2026-12-10."
+    },
+    {
       "id": "openstax-freefall",
       "title": "OpenStax College Physics 2e: Falling Objects",
       "url": "https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects",

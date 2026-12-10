@@ -379,3 +379,8 @@ it does not establish catalog-wide mathematical equivalence.
 The optics explanation includes a thin-lens sign diagram. It uses the catalog's
 notation (d for object distance, f for signed image distance, F for signed
 focal length) and labels real and virtual image positions as alternatives.
+
+The moment, kinetic-energy, Ampère-force and heat-engine cards now state the
+assumptions needed for their relations. The decay card describes an ensemble
+average rather than the exact outcome for one nucleus. The nuclear explanation
+adds alpha, beta-minus and gamma changes in A and Z, checked against OpenStax.
