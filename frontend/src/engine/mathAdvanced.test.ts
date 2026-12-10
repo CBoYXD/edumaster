@@ -90,9 +90,10 @@ test('parity quantifies over the whole symmetric domain, including zero', () => 
   const card = FORMULA_MAP['m-fn10-4'];
   assert.match(card.latex, /\\forall x\\in D\(f\)/);
   assert.match(card.relation?.conditions ?? '', /D\(f\)=-D\(f\)/);
-  assert.ok(-0 === 0);
+  const zero = 0;
+  assert.ok(-zero === zero);
   assert.notEqual(-1, 1); // f(x)=x passes the zero check but is not even.
-  assert.ok(0 === -0); // the zero function is both even and odd.
+  assert.ok(zero === -zero); // the zero function is both even and odd.
   assert.match(card.wrongLatex, /f\(-x\)=f\(x\)\+1/);
 });
 
