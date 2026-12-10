@@ -95,3 +95,10 @@ test('mechanics placement distinguishes adopted grade-seven and grade-ten outcom
   assert.equal(FORMULA_MAP['p-cons-9'].answerFamily, FORMULA_MAP['p-cons-12'].answerFamily);
   assert.equal(FORMULA_MAP['p-stat-7'].grade, 8);
 });
+
+test('standard-level special relativity is assigned to grade ten', () => {
+  for (const id of ['p-rq-1', 'p-rq-7', 'p-rq-8', 'p-rq-12', 'p-ext-7']) {
+    assert.equal(FORMULA_MAP[id].grade, 10, id);
+    assert.ok(FORMULA_MAP[id].sources?.includes('mon-physics-10-11'), id);
+  }
+});

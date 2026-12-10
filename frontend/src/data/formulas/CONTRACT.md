@@ -290,3 +290,8 @@ The current-in-media topic description provides a non-formula explanation of
 charge carriers, gas discharge and the p–n junction, as requested in the
 adopted grade-9 program (PDF p. 32). More detailed diagrams and exercises for
 these concepts are not yet present.
+
+The standard program also places special relativity in grade 10 (PDF p. 17).
+The rest-energy, relativistic velocity and total-energy cards and the inherited
+relativistic momentum/time card are aligned to that section; inherited IDs
+and saved progress are retained.

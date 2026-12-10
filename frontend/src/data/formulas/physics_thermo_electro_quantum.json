@@ -1015,11 +1015,11 @@
   },
   {
     "id": "p-rq-1",
-    "sources": ["nmt-physics-sheet-2026"],
+    "sources": ["nmt-physics-sheet-2026", "mon-physics-10-11"],
     "subject": "physics",
     "topicId": "phy-rel-q",
     "title": "Взаємозв’язок маси та енергії (Ейнштейна)",
-    "grade": 11,
+    "grade": 10,
     "difficulty": 1.1,
     "latex": "E_0 = m c^2",
     "lhs": "E_0",
@@ -1962,7 +1962,7 @@
     "subject": "physics",
     "topicId": "phy-rel-q",
     "title": "Релятивістське додавання швидкостей",
-    "grade": 11,
+    "grade": 10,
     "difficulty": 1.1,
     "latex": "w = \\frac{u+v}{1+uv/c^2}",
     "lhs": "w",
@@ -1984,8 +1984,7 @@
     ],
     "intuition": "Для колінеарних знакових швидкостей u і v знаменник враховує перетворення часу та координати.",
     "sources": [
-      "nmt-physics-sheet-2026"
-    ],
+      "nmt-physics-sheet-2026", "mon-physics-10-11"],
     "relation": {
       "kind": "equality",
       "connector": "=",
@@ -1997,7 +1996,7 @@
     "subject": "physics",
     "topicId": "phy-rel-q",
     "title": "Повна енергія в теорії відносності",
-    "grade": 11,
+    "grade": 10,
     "difficulty": 1.1,
     "latex": "E = \\frac{mc^2}{\\sqrt{1-v^2/c^2}}",
     "lhs": "E",
@@ -2019,8 +2018,7 @@
     ],
     "intuition": "m — інваріантна маса; при v=0 повна енергія переходить в енергію спокою mc².",
     "sources": [
-      "nmt-physics-sheet-2026"
-    ],
+      "nmt-physics-sheet-2026", "mon-physics-10-11"],
     "relation": {
       "kind": "equality",
       "connector": "=",
@@ -2490,7 +2488,7 @@
     "subject": "physics",
     "topicId": "phy-rel-q",
     "title": "Зміна енергії спокою",
-    "grade": 11,
+    "grade": 10,
     "difficulty": 1.1,
     "latex": "\\Delta E_0 = \\Delta m c^2",
     "lhs": "\\Delta E_0",
@@ -2512,8 +2510,7 @@
     ],
     "intuition": "Зміна енергії спокою системи дорівнює зміні її інваріантної маси, помноженій на квадрат швидкості світла; знак зміни визначається кінцевим мінус початковий стан.",
     "sources": [
-      "nmt-physics-sheet-2026"
-    ],
+      "nmt-physics-sheet-2026", "mon-physics-10-11"],
     "relation": {
       "kind": "equality",
       "connector": "=",

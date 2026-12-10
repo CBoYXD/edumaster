@@ -1122,6 +1122,18 @@
       "from": 9,
       "to": 8,
       "reason": "Adopted MON model program, grade 8 topic 1 (PDF p. 25)."
+    },
+    {
+      "formulaId": "p-rq-1",
+      "from": 11,
+      "to": 10,
+      "reason": "MON standard-level program, grade 10 special relativity (PDF p. 17)."
+    },
+    {
+      "formulaId": "p-ext-7",
+      "from": 11,
+      "to": 10,
+      "reason": "MON standard-level program, grade 10 special relativity (PDF p. 17)."
     }
   ],
   "openValidationIssues": [],

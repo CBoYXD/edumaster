@@ -584,11 +584,11 @@
   },
   {
     "id": "p-ext-7",
-    "sources": ["openstax-relativity"],
+    "sources": ["openstax-relativity", "mon-physics-10-11"],
     "subject": "physics",
     "topicId": "phy-rel-q",
     "title": "Релятивістський імпульс та уповільнення часу (СТВ)",
-    "grade": 11,
+    "grade": 10,
     "difficulty": 2.2,
     "latex": "p = \\frac{m v}{\\sqrt{1 - \\frac{v^2}{c^2}}}, \\quad \\tau = \\frac{\\tau_0}{\\sqrt{1 - \\frac{v^2}{c^2}}}",
     "lhs": "p",
