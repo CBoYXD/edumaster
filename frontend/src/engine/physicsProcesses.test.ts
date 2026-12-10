@@ -145,3 +145,13 @@ test('table drills avoid curated equivalent numeric answers over fixed seeds', (
     }
   }
 });
+
+test('average induction, normal incidence and DC limits are distinguished', () => {
+  const induction = FORMULA_MAP['p-mag-5'];
+  assert.match(induction.latex, /\\overline/);
+  assert.match(induction.relation!.conditions!, /\\Delta t>0/);
+  assert.match(FORMULA_MAP['p-opt-1'].relation!.conditions!, /\\sin\\gamma\\ne0/);
+  assert.match(FORMULA_MAP['p-opt-1'].intuition, /нормального падіння/);
+  assert.match(FORMULA_MAP['p-ext-5'].relation!.conditions!, /\\omega>0/);
+  assert.match(FORMULA_MAP['p-rq-6'].errorHint, /дорівнює нулю/);
+});

@@ -306,3 +306,10 @@ The two NMT reference sheets' special-angle table now has all 18 defined
 numeric cells as cards (`m-trig-t1`–`m-trig-t18`). The undefined tangent at
 90° and cotangent at 0° are stated as concepts in the trigonometry topic
 rather than represented as numeric formulas.
+
+A further inherited-card pass states model and denominator boundaries across
+mechanics, ideal-gas, circuit, magnetic, optical and quantum relations. In
+particular the finite-difference self-induction expression on `p-mag-5` is now
+explicitly an average, the normal-incidence Snell ratio is not claimed to be
+defined, and the zero-frequency capacitive limit is distinguished from the
+formula's domain. Additional auditing and source coverage remain open.
