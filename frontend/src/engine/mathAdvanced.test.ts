@@ -76,6 +76,26 @@ test('grade-nine obtuse-angle values follow the retrieved geometry program', () 
   }
 });
 
+test('acute and axis angle cards use the grade and degree notation taught by the geometry program', () => {
+  const acute = [1, 2, 3, 4, 6, 9, 10, 13, 14, 15, 16, 17];
+  const axes = [5, 7, 8, 11, 12, 18, 19, 22, 25];
+  for (const [ids, grade] of [[acute, 8], [axes, 9]] as const) {
+    for (const id of ids) {
+      const card = FORMULA_MAP[`m-trig-t${id}`];
+      assert.equal(card.grade, grade, card.id);
+      assert.equal(card.topicId, 'geo-tri', card.id);
+      assert.match(card.lhs, /\^\\circ/, card.id);
+      assert.ok(card.sources?.includes('mon-geo-7-9'), card.id);
+    }
+  }
+  const id = 'm-trig-t13';
+  const saved = {
+    [id]: { formulaId: id, ease: 2.5, intervalDays: 4, repetitions: 2, correctCount: 2,
+      wrongCount: 0, lastReviewedAt: 1000, nextReviewAt: 2000, mastery: 70 },
+  };
+  assert.equal(getTopicMastery('geo-tri', [FORMULA_MAP[id]], saved), 70);
+});
+
 test('inherited math relations previously lacking checked sources cite a checked reference', () => {
   const ids = `m-comb-4 m-comb-5 m-comb-8 m-ext-10 m-fsu-4 m-fsu-5 m-fsu-6 m-fsu-7
     m-fsu-8 m-fsu-11 m-pow-13 m-quad-3 m-prog-2 m-prog-6 m-tri-7 m-tri-8 m-tri-9

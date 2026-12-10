@@ -2263,31 +2263,26 @@
     "rhsAliases": ["0.5", "\\frac12"],
     "sources": [
       "mon-std-10-11",
-      "nmt-ref-sheet"
+      "nmt-ref-sheet",
+      "mon-geo-7-9"
     ],
     "subject": "math",
-    "topicId": "alg-trig-base",
-    "title": "Табличне значення sin(π/6)",
-    "grade": 10,
+    "topicId": "geo-tri",
+    "title": "Табличне значення sin 30°",
+    "grade": 8,
     "difficulty": 1.5,
-    "latex": "\\sin\\frac{\\pi}{6} = \\frac{1}{2}",
-    "lhs": "\\sin\\frac{\\pi}{6}",
+    "latex": "\\sin30^\\circ = \\frac{1}{2}",
+    "lhs": "\\sin30^\\circ",
     "rhsTokens": [
       "\\frac{1}{2}"
     ],
-    "wrongLatex": "\\sin\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{2}",
+    "wrongLatex": "\\sin30^\\circ = \\frac{\\sqrt{3}}{2}",
     "errorHint": "sin 30° = ½\\; √3/2 — це sin 60°.",
-    "detectiveClue": "Табличне співвідношення: табличне значення sin(π/6).",
+    "detectiveClue": "Табличне значення sin кута 30°.",
     "alchemistIngredients": [
       "\\frac{1}{2}"
     ],
-    "variables": [
-      {
-        "symbol": "\\pi",
-        "name": "Число π (≈ 3,14159)",
-        "unit": "безрозм."
-      }
-    ],
+    "variables": [],
     "intuition": "Табличні значення з таблиці НМТ (sin 30° = ½)."
   },
   {
@@ -2295,31 +2290,26 @@
     "rhsAliases": ["0.5", "\\frac12"],
     "sources": [
       "mon-std-10-11",
-      "nmt-ref-sheet"
+      "nmt-ref-sheet",
+      "mon-geo-7-9"
     ],
     "subject": "math",
-    "topicId": "alg-trig-base",
-    "title": "Табличне значення cos(π/3)",
-    "grade": 10,
+    "topicId": "geo-tri",
+    "title": "Табличне значення cos 60°",
+    "grade": 8,
     "difficulty": 1.5,
-    "latex": "\\cos\\frac{\\pi}{3} = \\frac{1}{2}",
-    "lhs": "\\cos\\frac{\\pi}{3}",
+    "latex": "\\cos60^\\circ = \\frac{1}{2}",
+    "lhs": "\\cos60^\\circ",
     "rhsTokens": [
       "\\frac{1}{2}"
     ],
-    "wrongLatex": "\\cos\\frac{\\pi}{3} = \\frac{\\sqrt{3}}{2}",
+    "wrongLatex": "\\cos60^\\circ = \\frac{\\sqrt{3}}{2}",
     "errorHint": "cos 60° = ½\\; √3/2 — це cos 30°.",
-    "detectiveClue": "Табличне співвідношення: табличне значення cos(π/3).",
+    "detectiveClue": "Табличне значення cos кута 60°.",
     "alchemistIngredients": [
       "\\frac{1}{2}"
     ],
-    "variables": [
-      {
-        "symbol": "\\pi",
-        "name": "Число π (≈ 3,14159)",
-        "unit": "безрозм."
-      }
-    ],
+    "variables": [],
     "intuition": "Табличні значення з таблиці НМТ."
   },
   {
@@ -2327,62 +2317,52 @@
     "rhsAliases": ["1.0", "\\frac{2}{2}"],
     "sources": [
       "mon-std-10-11",
-      "nmt-ref-sheet"
+      "nmt-ref-sheet",
+      "mon-geo-7-9"
     ],
     "subject": "math",
-    "topicId": "alg-trig-base",
-    "title": "Табличне значення tg(π/4)",
-    "grade": 10,
+    "topicId": "geo-tri",
+    "title": "Табличне значення tg 45°",
+    "grade": 8,
     "difficulty": 1.5,
-    "latex": "\\tan\\frac{\\pi}{4} = 1",
-    "lhs": "\\tan\\frac{\\pi}{4}",
+    "latex": "\\tan45^\\circ = 1",
+    "lhs": "\\tan45^\\circ",
     "rhsTokens": [
       "1"
     ],
-    "wrongLatex": "\\tan\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}",
+    "wrongLatex": "\\tan45^\\circ = \\frac{\\sqrt{2}}{2}",
     "errorHint": "tg 45° = 1, бо sin 45° = cos 45°.",
-    "detectiveClue": "Табличне співвідношення: табличне значення tg(π/4).",
+    "detectiveClue": "Табличне значення tg кута 45°.",
     "alchemistIngredients": [
       "1"
     ],
-    "variables": [
-      {
-        "symbol": "\\pi",
-        "name": "Число π (≈ 3,14159)",
-        "unit": "безрозм."
-      }
-    ],
+    "variables": [],
     "intuition": "Табличні значення з таблиці НМТ."
   },
   {
     "id": "m-trig-t4",
     "sources": [
       "mon-std-10-11",
-      "nmt-ref-sheet"
+      "nmt-ref-sheet",
+      "mon-geo-7-9"
     ],
     "subject": "math",
-    "topicId": "alg-trig-base",
-    "title": "Табличне значення sin(π/3)",
-    "grade": 10,
+    "topicId": "geo-tri",
+    "title": "Табличне значення sin 60°",
+    "grade": 8,
     "difficulty": 1.5,
-    "latex": "\\sin\\frac{\\pi}{3} = \\frac{\\sqrt{3}}{2}",
-    "lhs": "\\sin\\frac{\\pi}{3}",
+    "latex": "\\sin60^\\circ = \\frac{\\sqrt{3}}{2}",
+    "lhs": "\\sin60^\\circ",
     "rhsTokens": [
       "\\frac{\\sqrt{3}}{2}"
     ],
-    "wrongLatex": "\\sin\\frac{\\pi}{3} = \\frac{1}{2}",
+    "wrongLatex": "\\sin60^\\circ = \\frac{1}{2}",
     "errorHint": "sin 60° = √3/2\\; ½ — це sin 30°.",
-    "detectiveClue": "Табличне співвідношення: табличне значення sin(π/3).",
+    "detectiveClue": "Табличне значення sin кута 60°.",
     "alchemistIngredients": [
       "\\frac{\\sqrt{3}}{2}"
     ],
-    "variables": [
-      {
-        "symbol": "\\pi",
-        "name": "Число π (≈ 3,14159)",
-        "unit": "безрозм."
-      }
-    ],
+    "variables": [],
     "intuition": "Табличні значення з таблиці НМТ."
   },
   {
@@ -3351,32 +3331,27 @@
     "id": "m-trig-t5",
     "rhsAliases": ["0.0", "\\frac{0}{1}"],
     "subject": "math",
-    "topicId": "alg-trig-base",
+    "topicId": "geo-tri",
     "title": "Табличне значення sin 0°",
-    "grade": 10,
+    "grade": 9,
     "difficulty": 1.1,
-    "latex": "\\sin0 = 0",
-    "lhs": "\\sin0",
+    "latex": "\\sin0^\\circ = 0",
+    "lhs": "\\sin0^\\circ",
     "rhsTokens": [
       "0"
     ],
-    "wrongLatex": "\\sin0 = 1",
-    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
-    "detectiveClue": "Табличне значення sin 0°",
+    "wrongLatex": "\\sin0^\\circ = 1",
+    "errorHint": "Перевірте табличне значення sin для кута 0°.",
+    "detectiveClue": "Табличне значення sin кута 0°.",
     "alchemistIngredients": [
       "0"
     ],
-    "variables": [
-      {
-        "symbol": "\\pi",
-        "name": "Число π",
-        "unit": "безрозм."
-      }
-    ],
-    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "variables": [],
+    "intuition": "Значення sin кута 0° визначають за таблицею або одиничним колом.",
     "sources": [
       "nmt-ref-sheet",
-      "nmt-physics-sheet-2026"
+      "nmt-physics-sheet-2026",
+      "mon-geo-7-9"
     ],
     "relation": {
       "kind": "equality",
@@ -3387,32 +3362,27 @@
     "id": "m-trig-t6",
     "rhsAliases": ["\\frac{1}{\\sqrt{2}}"],
     "subject": "math",
-    "topicId": "alg-trig-base",
+    "topicId": "geo-tri",
     "title": "Табличне значення sin 45°",
-    "grade": 10,
+    "grade": 8,
     "difficulty": 1.1,
-    "latex": "\\sin\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}",
-    "lhs": "\\sin\\frac{\\pi}{4}",
+    "latex": "\\sin45^\\circ = \\frac{\\sqrt{2}}{2}",
+    "lhs": "\\sin45^\\circ",
     "rhsTokens": [
       "\\frac{\\sqrt{2}}{2}"
     ],
-    "wrongLatex": "\\sin\\frac{\\pi}{4} = \\frac12",
-    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
-    "detectiveClue": "Табличне значення sin 45°",
+    "wrongLatex": "\\sin45^\\circ = \\frac12",
+    "errorHint": "Перевірте табличне значення sin для кута 45°.",
+    "detectiveClue": "Табличне значення sin кута 45°.",
     "alchemistIngredients": [
       "\\frac{\\sqrt{2}}{2}"
     ],
-    "variables": [
-      {
-        "symbol": "\\pi",
-        "name": "Число π",
-        "unit": "безрозм."
-      }
-    ],
-    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "variables": [],
+    "intuition": "Значення sin кута 45° визначають за таблицею або одиничним колом.",
     "sources": [
       "nmt-ref-sheet",
-      "nmt-physics-sheet-2026"
+      "nmt-physics-sheet-2026",
+      "mon-geo-7-9"
     ],
     "relation": {
       "kind": "equality",
@@ -3423,32 +3393,27 @@
     "id": "m-trig-t7",
     "rhsAliases": ["1.0", "\\frac{2}{2}"],
     "subject": "math",
-    "topicId": "alg-trig-base",
+    "topicId": "geo-tri",
     "title": "Табличне значення sin 90°",
-    "grade": 10,
+    "grade": 9,
     "difficulty": 1.1,
-    "latex": "\\sin\\frac{\\pi}{2} = 1",
-    "lhs": "\\sin\\frac{\\pi}{2}",
+    "latex": "\\sin90^\\circ = 1",
+    "lhs": "\\sin90^\\circ",
     "rhsTokens": [
       "1"
     ],
-    "wrongLatex": "\\sin\\frac{\\pi}{2} = 0",
-    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
-    "detectiveClue": "Табличне значення sin 90°",
+    "wrongLatex": "\\sin90^\\circ = 0",
+    "errorHint": "Перевірте табличне значення sin для кута 90°.",
+    "detectiveClue": "Табличне значення sin кута 90°.",
     "alchemistIngredients": [
       "1"
     ],
-    "variables": [
-      {
-        "symbol": "\\pi",
-        "name": "Число π",
-        "unit": "безрозм."
-      }
-    ],
-    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "variables": [],
+    "intuition": "Значення sin кута 90° визначають за таблицею або одиничним колом.",
     "sources": [
       "nmt-ref-sheet",
-      "nmt-physics-sheet-2026"
+      "nmt-physics-sheet-2026",
+      "mon-geo-7-9"
     ],
     "relation": {
       "kind": "equality",
@@ -3459,32 +3424,27 @@
     "id": "m-trig-t8",
     "rhsAliases": ["1.0", "\\frac{2}{2}"],
     "subject": "math",
-    "topicId": "alg-trig-base",
+    "topicId": "geo-tri",
     "title": "Табличне значення cos 0°",
-    "grade": 10,
+    "grade": 9,
     "difficulty": 1.1,
-    "latex": "\\cos0 = 1",
-    "lhs": "\\cos0",
+    "latex": "\\cos0^\\circ = 1",
+    "lhs": "\\cos0^\\circ",
     "rhsTokens": [
       "1"
     ],
-    "wrongLatex": "\\cos0 = 0",
-    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
-    "detectiveClue": "Табличне значення cos 0°",
+    "wrongLatex": "\\cos0^\\circ = 0",
+    "errorHint": "Перевірте табличне значення cos для кута 0°.",
+    "detectiveClue": "Табличне значення cos кута 0°.",
     "alchemistIngredients": [
       "1"
     ],
-    "variables": [
-      {
-        "symbol": "\\pi",
-        "name": "Число π",
-        "unit": "безрозм."
-      }
-    ],
-    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "variables": [],
+    "intuition": "Значення cos кута 0° визначають за таблицею або одиничним колом.",
     "sources": [
       "nmt-ref-sheet",
-      "nmt-physics-sheet-2026"
+      "nmt-physics-sheet-2026",
+      "mon-geo-7-9"
     ],
     "relation": {
       "kind": "equality",
@@ -3494,32 +3454,27 @@
   {
     "id": "m-trig-t9",
     "subject": "math",
-    "topicId": "alg-trig-base",
+    "topicId": "geo-tri",
     "title": "Табличне значення cos 30°",
-    "grade": 10,
+    "grade": 8,
     "difficulty": 1.1,
-    "latex": "\\cos\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{2}",
-    "lhs": "\\cos\\frac{\\pi}{6}",
+    "latex": "\\cos30^\\circ = \\frac{\\sqrt{3}}{2}",
+    "lhs": "\\cos30^\\circ",
     "rhsTokens": [
       "\\frac{\\sqrt{3}}{2}"
     ],
-    "wrongLatex": "\\cos\\frac{\\pi}{6} = \\frac12",
-    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
-    "detectiveClue": "Табличне значення cos 30°",
+    "wrongLatex": "\\cos30^\\circ = \\frac12",
+    "errorHint": "Перевірте табличне значення cos для кута 30°.",
+    "detectiveClue": "Табличне значення cos кута 30°.",
     "alchemistIngredients": [
       "\\frac{\\sqrt{3}}{2}"
     ],
-    "variables": [
-      {
-        "symbol": "\\pi",
-        "name": "Число π",
-        "unit": "безрозм."
-      }
-    ],
-    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "variables": [],
+    "intuition": "Значення cos кута 30° визначають за таблицею або одиничним колом.",
     "sources": [
       "nmt-ref-sheet",
-      "nmt-physics-sheet-2026"
+      "nmt-physics-sheet-2026",
+      "mon-geo-7-9"
     ],
     "relation": {
       "kind": "equality",
@@ -3530,32 +3485,27 @@
     "id": "m-trig-t10",
     "rhsAliases": ["\\frac{1}{\\sqrt{2}}"],
     "subject": "math",
-    "topicId": "alg-trig-base",
+    "topicId": "geo-tri",
     "title": "Табличне значення cos 45°",
-    "grade": 10,
+    "grade": 8,
     "difficulty": 1.1,
-    "latex": "\\cos\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}",
-    "lhs": "\\cos\\frac{\\pi}{4}",
+    "latex": "\\cos45^\\circ = \\frac{\\sqrt{2}}{2}",
+    "lhs": "\\cos45^\\circ",
     "rhsTokens": [
       "\\frac{\\sqrt{2}}{2}"
     ],
-    "wrongLatex": "\\cos\\frac{\\pi}{4} = \\frac12",
-    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
-    "detectiveClue": "Табличне значення cos 45°",
+    "wrongLatex": "\\cos45^\\circ = \\frac12",
+    "errorHint": "Перевірте табличне значення cos для кута 45°.",
+    "detectiveClue": "Табличне значення cos кута 45°.",
     "alchemistIngredients": [
       "\\frac{\\sqrt{2}}{2}"
     ],
-    "variables": [
-      {
-        "symbol": "\\pi",
-        "name": "Число π",
-        "unit": "безрозм."
-      }
-    ],
-    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "variables": [],
+    "intuition": "Значення cos кута 45° визначають за таблицею або одиничним колом.",
     "sources": [
       "nmt-ref-sheet",
-      "nmt-physics-sheet-2026"
+      "nmt-physics-sheet-2026",
+      "mon-geo-7-9"
     ],
     "relation": {
       "kind": "equality",
@@ -3566,32 +3516,27 @@
     "id": "m-trig-t11",
     "rhsAliases": ["0.0", "\\frac{0}{1}"],
     "subject": "math",
-    "topicId": "alg-trig-base",
+    "topicId": "geo-tri",
     "title": "Табличне значення cos 90°",
-    "grade": 10,
+    "grade": 9,
     "difficulty": 1.1,
-    "latex": "\\cos\\frac{\\pi}{2} = 0",
-    "lhs": "\\cos\\frac{\\pi}{2}",
+    "latex": "\\cos90^\\circ = 0",
+    "lhs": "\\cos90^\\circ",
     "rhsTokens": [
       "0"
     ],
-    "wrongLatex": "\\cos\\frac{\\pi}{2} = 1",
-    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
-    "detectiveClue": "Табличне значення cos 90°",
+    "wrongLatex": "\\cos90^\\circ = 1",
+    "errorHint": "Перевірте табличне значення cos для кута 90°.",
+    "detectiveClue": "Табличне значення cos кута 90°.",
     "alchemistIngredients": [
       "0"
     ],
-    "variables": [
-      {
-        "symbol": "\\pi",
-        "name": "Число π",
-        "unit": "безрозм."
-      }
-    ],
-    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "variables": [],
+    "intuition": "Значення cos кута 90° визначають за таблицею або одиничним колом.",
     "sources": [
       "nmt-ref-sheet",
-      "nmt-physics-sheet-2026"
+      "nmt-physics-sheet-2026",
+      "mon-geo-7-9"
     ],
     "relation": {
       "kind": "equality",
@@ -3602,32 +3547,27 @@
     "id": "m-trig-t12",
     "rhsAliases": ["0.0", "\\frac{0}{1}"],
     "subject": "math",
-    "topicId": "alg-trig-base",
+    "topicId": "geo-tri",
     "title": "Табличне значення tg 0°",
-    "grade": 10,
+    "grade": 9,
     "difficulty": 1.1,
-    "latex": "\\tan0 = 0",
-    "lhs": "\\tan0",
+    "latex": "\\tan0^\\circ = 0",
+    "lhs": "\\tan0^\\circ",
     "rhsTokens": [
       "0"
     ],
-    "wrongLatex": "\\tan0 = 1",
-    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
-    "detectiveClue": "Табличне значення tg 0°",
+    "wrongLatex": "\\tan0^\\circ = 1",
+    "errorHint": "Перевірте табличне значення tg для кута 0°.",
+    "detectiveClue": "Табличне значення tg кута 0°.",
     "alchemistIngredients": [
       "0"
     ],
-    "variables": [
-      {
-        "symbol": "\\pi",
-        "name": "Число π",
-        "unit": "безрозм."
-      }
-    ],
-    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "variables": [],
+    "intuition": "Значення tg кута 0° визначають за таблицею або одиничним колом.",
     "sources": [
       "nmt-ref-sheet",
-      "nmt-physics-sheet-2026"
+      "nmt-physics-sheet-2026",
+      "mon-geo-7-9"
     ],
     "relation": {
       "kind": "equality",
@@ -3638,32 +3578,27 @@
     "id": "m-trig-t13",
     "rhsAliases": ["\\frac{1}{\\sqrt{3}}"],
     "subject": "math",
-    "topicId": "alg-trig-base",
+    "topicId": "geo-tri",
     "title": "Табличне значення tg 30°",
-    "grade": 10,
+    "grade": 8,
     "difficulty": 1.1,
-    "latex": "\\tan\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{3}",
-    "lhs": "\\tan\\frac{\\pi}{6}",
+    "latex": "\\tan30^\\circ = \\frac{\\sqrt{3}}{3}",
+    "lhs": "\\tan30^\\circ",
     "rhsTokens": [
       "\\frac{\\sqrt{3}}{3}"
     ],
-    "wrongLatex": "\\tan\\frac{\\pi}{6} = 1",
-    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
-    "detectiveClue": "Табличне значення tg 30°",
+    "wrongLatex": "\\tan30^\\circ = 1",
+    "errorHint": "Перевірте табличне значення tg для кута 30°.",
+    "detectiveClue": "Табличне значення tg кута 30°.",
     "alchemistIngredients": [
       "\\frac{\\sqrt{3}}{3}"
     ],
-    "variables": [
-      {
-        "symbol": "\\pi",
-        "name": "Число π",
-        "unit": "безрозм."
-      }
-    ],
-    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "variables": [],
+    "intuition": "Значення tg кута 30° визначають за таблицею або одиничним колом.",
     "sources": [
       "nmt-ref-sheet",
-      "nmt-physics-sheet-2026"
+      "nmt-physics-sheet-2026",
+      "mon-geo-7-9"
     ],
     "relation": {
       "kind": "equality",
@@ -3673,32 +3608,27 @@
   {
     "id": "m-trig-t14",
     "subject": "math",
-    "topicId": "alg-trig-base",
+    "topicId": "geo-tri",
     "title": "Табличне значення tg 60°",
-    "grade": 10,
+    "grade": 8,
     "difficulty": 1.1,
-    "latex": "\\tan\\frac{\\pi}{3} = \\sqrt{3}",
-    "lhs": "\\tan\\frac{\\pi}{3}",
+    "latex": "\\tan60^\\circ = \\sqrt{3}",
+    "lhs": "\\tan60^\\circ",
     "rhsTokens": [
       "\\sqrt{3}"
     ],
-    "wrongLatex": "\\tan\\frac{\\pi}{3} = 1",
-    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
-    "detectiveClue": "Табличне значення tg 60°",
+    "wrongLatex": "\\tan60^\\circ = 1",
+    "errorHint": "Перевірте табличне значення tg для кута 60°.",
+    "detectiveClue": "Табличне значення tg кута 60°.",
     "alchemistIngredients": [
       "\\sqrt{3}"
     ],
-    "variables": [
-      {
-        "symbol": "\\pi",
-        "name": "Число π",
-        "unit": "безрозм."
-      }
-    ],
-    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "variables": [],
+    "intuition": "Значення tg кута 60° визначають за таблицею або одиничним колом.",
     "sources": [
       "nmt-ref-sheet",
-      "nmt-physics-sheet-2026"
+      "nmt-physics-sheet-2026",
+      "mon-geo-7-9"
     ],
     "relation": {
       "kind": "equality",
@@ -3708,32 +3638,27 @@
   {
     "id": "m-trig-t15",
     "subject": "math",
-    "topicId": "alg-trig-base",
+    "topicId": "geo-tri",
     "title": "Табличне значення ctg 30°",
-    "grade": 10,
+    "grade": 8,
     "difficulty": 1.1,
-    "latex": "\\cot\\frac{\\pi}{6} = \\sqrt{3}",
-    "lhs": "\\cot\\frac{\\pi}{6}",
+    "latex": "\\cot30^\\circ = \\sqrt{3}",
+    "lhs": "\\cot30^\\circ",
     "rhsTokens": [
       "\\sqrt{3}"
     ],
-    "wrongLatex": "\\cot\\frac{\\pi}{6} = 1",
-    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
-    "detectiveClue": "Табличне значення ctg 30°",
+    "wrongLatex": "\\cot30^\\circ = 1",
+    "errorHint": "Перевірте табличне значення ctg для кута 30°.",
+    "detectiveClue": "Табличне значення ctg кута 30°.",
     "alchemistIngredients": [
       "\\sqrt{3}"
     ],
-    "variables": [
-      {
-        "symbol": "\\pi",
-        "name": "Число π",
-        "unit": "безрозм."
-      }
-    ],
-    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "variables": [],
+    "intuition": "Значення ctg кута 30° визначають за таблицею або одиничним колом.",
     "sources": [
       "nmt-ref-sheet",
-      "nmt-physics-sheet-2026"
+      "nmt-physics-sheet-2026",
+      "mon-geo-7-9"
     ],
     "relation": {
       "kind": "equality",
@@ -3744,32 +3669,27 @@
     "id": "m-trig-t16",
     "rhsAliases": ["1.0", "\\frac{2}{2}"],
     "subject": "math",
-    "topicId": "alg-trig-base",
+    "topicId": "geo-tri",
     "title": "Табличне значення ctg 45°",
-    "grade": 10,
+    "grade": 8,
     "difficulty": 1.1,
-    "latex": "\\cot\\frac{\\pi}{4} = 1",
-    "lhs": "\\cot\\frac{\\pi}{4}",
+    "latex": "\\cot45^\\circ = 1",
+    "lhs": "\\cot45^\\circ",
     "rhsTokens": [
       "1"
     ],
-    "wrongLatex": "\\cot\\frac{\\pi}{4} = 0",
-    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
-    "detectiveClue": "Табличне значення ctg 45°",
+    "wrongLatex": "\\cot45^\\circ = 0",
+    "errorHint": "Перевірте табличне значення ctg для кута 45°.",
+    "detectiveClue": "Табличне значення ctg кута 45°.",
     "alchemistIngredients": [
       "1"
     ],
-    "variables": [
-      {
-        "symbol": "\\pi",
-        "name": "Число π",
-        "unit": "безрозм."
-      }
-    ],
-    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "variables": [],
+    "intuition": "Значення ctg кута 45° визначають за таблицею або одиничним колом.",
     "sources": [
       "nmt-ref-sheet",
-      "nmt-physics-sheet-2026"
+      "nmt-physics-sheet-2026",
+      "mon-geo-7-9"
     ],
     "relation": {
       "kind": "equality",
@@ -3780,32 +3700,27 @@
     "id": "m-trig-t17",
     "rhsAliases": ["\\frac{1}{\\sqrt{3}}"],
     "subject": "math",
-    "topicId": "alg-trig-base",
+    "topicId": "geo-tri",
     "title": "Табличне значення ctg 60°",
-    "grade": 10,
+    "grade": 8,
     "difficulty": 1.1,
-    "latex": "\\cot\\frac{\\pi}{3} = \\frac{\\sqrt{3}}{3}",
-    "lhs": "\\cot\\frac{\\pi}{3}",
+    "latex": "\\cot60^\\circ = \\frac{\\sqrt{3}}{3}",
+    "lhs": "\\cot60^\\circ",
     "rhsTokens": [
       "\\frac{\\sqrt{3}}{3}"
     ],
-    "wrongLatex": "\\cot\\frac{\\pi}{3} = 1",
-    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
-    "detectiveClue": "Табличне значення ctg 60°",
+    "wrongLatex": "\\cot60^\\circ = 1",
+    "errorHint": "Перевірте табличне значення ctg для кута 60°.",
+    "detectiveClue": "Табличне значення ctg кута 60°.",
     "alchemistIngredients": [
       "\\frac{\\sqrt{3}}{3}"
     ],
-    "variables": [
-      {
-        "symbol": "\\pi",
-        "name": "Число π",
-        "unit": "безрозм."
-      }
-    ],
-    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "variables": [],
+    "intuition": "Значення ctg кута 60° визначають за таблицею або одиничним колом.",
     "sources": [
       "nmt-ref-sheet",
-      "nmt-physics-sheet-2026"
+      "nmt-physics-sheet-2026",
+      "mon-geo-7-9"
     ],
     "relation": {
       "kind": "equality",
@@ -3816,32 +3731,27 @@
     "id": "m-trig-t18",
     "rhsAliases": ["0.0", "\\frac{0}{1}"],
     "subject": "math",
-    "topicId": "alg-trig-base",
+    "topicId": "geo-tri",
     "title": "Табличне значення ctg 90°",
-    "grade": 10,
+    "grade": 9,
     "difficulty": 1.1,
-    "latex": "\\cot\\frac{\\pi}{2} = 0",
-    "lhs": "\\cot\\frac{\\pi}{2}",
+    "latex": "\\cot90^\\circ = 0",
+    "lhs": "\\cot90^\\circ",
     "rhsTokens": [
       "0"
     ],
-    "wrongLatex": "\\cot\\frac{\\pi}{2} = 1",
-    "errorHint": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
-    "detectiveClue": "Табличне значення ctg 90°",
+    "wrongLatex": "\\cot90^\\circ = 1",
+    "errorHint": "Перевірте табличне значення ctg для кута 90°.",
+    "detectiveClue": "Табличне значення ctg кута 90°.",
     "alchemistIngredients": [
       "0"
     ],
-    "variables": [
-      {
-        "symbol": "\\pi",
-        "name": "Число π",
-        "unit": "безрозм."
-      }
-    ],
-    "intuition": "Значення читають у таблиці для заданого кута. Радіани π/6, π/4, π/3 і π/2 відповідають 30°, 45°, 60° і 90°.",
+    "variables": [],
+    "intuition": "Значення ctg кута 90° визначають за таблицею або одиничним колом.",
     "sources": [
       "nmt-ref-sheet",
-      "nmt-physics-sheet-2026"
+      "nmt-physics-sheet-2026",
+      "mon-geo-7-9"
     ],
     "relation": {
       "kind": "equality",
@@ -3852,31 +3762,26 @@
     "id": "m-trig-t19",
     "rhsAliases": ["0.0", "\\frac{0}{1}"],
     "subject": "math",
-    "topicId": "alg-trig-base",
+    "topicId": "geo-tri",
     "title": "Табличне значення sin 180°",
-    "grade": 10,
+    "grade": 9,
     "difficulty": 1.1,
-    "latex": "\\sin\\pi = 0",
-    "lhs": "\\sin\\pi",
+    "latex": "\\sin180^\\circ = 0",
+    "lhs": "\\sin180^\\circ",
     "rhsTokens": [
       "0"
     ],
-    "wrongLatex": "\\sin\\pi = 1",
+    "wrongLatex": "\\sin180^\\circ = 1",
     "errorHint": "На одиничному колі значення sin 180° дорівнює 0.",
-    "detectiveClue": "Значення sin кута 180° на одиничному колі.",
+    "detectiveClue": "Табличне значення sin кута 180°.",
     "alchemistIngredients": [
       "0"
     ],
-    "variables": [
-      {
-        "symbol": "\\pi",
-        "name": "Число π",
-        "unit": "безрозм."
-      }
-    ],
+    "variables": [],
     "intuition": "На одиничному колі значення sin 180° дорівнює 0.",
     "sources": [
-      "nmt-ref-sheet"
+      "nmt-ref-sheet",
+      "mon-geo-7-9"
     ],
     "relation": {
       "kind": "equality",
@@ -3957,31 +3862,26 @@
     "id": "m-trig-t22",
     "rhsAliases": ["-1.0", "-\\frac{2}{2}"],
     "subject": "math",
-    "topicId": "alg-trig-base",
+    "topicId": "geo-tri",
     "title": "Табличне значення cos 180°",
-    "grade": 10,
+    "grade": 9,
     "difficulty": 1.1,
-    "latex": "\\cos\\pi = -1",
-    "lhs": "\\cos\\pi",
+    "latex": "\\cos180^\\circ = -1",
+    "lhs": "\\cos180^\\circ",
     "rhsTokens": [
       "-1"
     ],
-    "wrongLatex": "\\cos\\pi = 1",
+    "wrongLatex": "\\cos180^\\circ = 1",
     "errorHint": "На одиничному колі значення cos 180° дорівнює -1.",
-    "detectiveClue": "Значення cos кута 180° на одиничному колі.",
+    "detectiveClue": "Табличне значення cos кута 180°.",
     "alchemistIngredients": [
       "-1"
     ],
-    "variables": [
-      {
-        "symbol": "\\pi",
-        "name": "Число π",
-        "unit": "безрозм."
-      }
-    ],
+    "variables": [],
     "intuition": "На одиничному колі значення cos 180° дорівнює -1.",
     "sources": [
-      "nmt-ref-sheet"
+      "nmt-ref-sheet",
+      "mon-geo-7-9"
     ],
     "relation": {
       "kind": "equality",
@@ -4062,31 +3962,26 @@
     "id": "m-trig-t25",
     "rhsAliases": ["0.0", "\\frac{0}{1}"],
     "subject": "math",
-    "topicId": "alg-trig-base",
+    "topicId": "geo-tri",
     "title": "Табличне значення tg 180°",
-    "grade": 10,
+    "grade": 9,
     "difficulty": 1.1,
-    "latex": "\\tan\\pi = 0",
-    "lhs": "\\tan\\pi",
+    "latex": "\\tan180^\\circ = 0",
+    "lhs": "\\tan180^\\circ",
     "rhsTokens": [
       "0"
     ],
-    "wrongLatex": "\\tan\\pi = 1",
+    "wrongLatex": "\\tan180^\\circ = 1",
     "errorHint": "На одиничному колі значення tg 180° дорівнює 0.",
-    "detectiveClue": "Значення tg кута 180° на одиничному колі.",
+    "detectiveClue": "Табличне значення tg кута 180°.",
     "alchemistIngredients": [
       "0"
     ],
-    "variables": [
-      {
-        "symbol": "\\pi",
-        "name": "Число π",
-        "unit": "безрозм."
-      }
-    ],
+    "variables": [],
     "intuition": "На одиничному колі значення tg 180° дорівнює 0.",
     "sources": [
-      "nmt-ref-sheet"
+      "nmt-ref-sheet",
+      "mon-geo-7-9"
     ],
     "relation": {
       "kind": "equality",
