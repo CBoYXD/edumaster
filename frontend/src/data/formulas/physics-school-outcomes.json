@@ -63,7 +63,8 @@
       "cardIds": [],
       "conceptIds": [
         "scientific-methods",
-        "measure-instruments"
+        "measure-instruments",
+        "measurement-uncertainty-example"
       ],
       "open": "Hands-on measurement and uncertainty exercises remain open."
     },
@@ -451,7 +452,8 @@
       "cardIds": [],
       "conceptIds": [
         "circuit-meters",
-        "electrical-safety"
+        "electrical-safety",
+        "circuit-measurement-example"
       ],
       "open": "Hands-on circuit diagrams and measurements remain open."
     },

@@ -221,7 +221,8 @@
         "stroboscope-example",
         "communicating-vessels-example",
         "pulley-lever-example",
-        "suction-pump"
+        "suction-pump",
+        "measurement-uncertainty-example"
       ],
       "open": "Further experimental-data interpretation remains open."
     },
@@ -409,7 +410,8 @@
         "measure-instruments",
         "gas-graph-example",
         "gas-isoprocess-examples",
-        "psychrometer"
+        "psychrometer",
+        "calorimeter-planning-example"
       ],
       "open": "Calorimeter experiment-planning and combined-problem exercises remain open."
     },
@@ -561,7 +563,8 @@
       ],
       "conceptIds": [
         "magnetic-induction",
-        "magnetic-direction-example"
+        "magnetic-direction-example",
+        "field-direction-exercise"
       ],
       "open": "Further conductor and field-direction diagrams remain open."
     },
@@ -610,7 +613,9 @@
       ],
       "conceptIds": [
         "circuit-meters",
-        "diode-graph-example"
+        "diode-graph-example",
+        "circuit-measurement-example",
+        "field-direction-exercise"
       ],
       "open": "Field diagrams, apparatus, experiment planning and additional graph exercises remain open."
     },
@@ -713,7 +718,8 @@
         "p-ext-6"
       ],
       "conceptIds": [
-        "optics-rays"
+        "optics-rays",
+        "mirror-construction-example"
       ],
       "open": "Ray-construction exercises remain open."
     },
@@ -731,7 +737,8 @@
         "optics-rays",
         "optics-lens-signs",
         "lens-ray-construction",
-        "lens-calculation-example"
+        "lens-calculation-example",
+        "virtual-lens-example"
       ],
       "open": "Further virtual-image ray-construction diagrams and exercises remain open."
     },
@@ -748,7 +755,8 @@
       ],
       "conceptIds": [
         "optics-wave",
-        "spectral-analysis"
+        "spectral-analysis",
+        "grating-example"
       ],
       "open": "Further device applications and exercises remain open."
     },
@@ -763,7 +771,8 @@
       "cardIds": [],
       "conceptIds": [
         "waves",
-        "optics-rays"
+        "optics-rays",
+        "oscillation-graph-example"
       ],
       "open": "Graph, diagram and experiment exercises remain open."
     },
@@ -841,7 +850,8 @@
       "conceptIds": [
         "nuclear-decay",
         "isotopes-example",
-        "nuclear-q-example"
+        "nuclear-q-example",
+        "binding-energy-example"
       ],
       "open": "Additional nuclear-reaction and binding-energy exercises remain open."
     },
@@ -884,7 +894,8 @@
       "cardIds": [],
       "conceptIds": [
         "nuclear-decay",
-        "half-life-example"
+        "half-life-example",
+        "decay-curve-example"
       ],
       "open": "Decay-curve plots, experimental tracks and combined problems remain open."
     }

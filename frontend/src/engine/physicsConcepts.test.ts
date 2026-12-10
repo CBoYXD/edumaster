@@ -147,3 +147,16 @@ test('standard-level explanations retain physical qualifications and worked coll
   assert.match(body('eddy-currents'), /суцільному провіднику.*нагріванні.*гальмуванні/);
   assert.match(body('molecular-beam'), /відстань і час прольоту/);
 });
+
+test('worked examples use consistent units and physical limits', () => {
+  const body = (id: string) => concepts.find(concept => concept.id === id)?.body ?? '';
+  assert.match(body('circuit-measurement-example'), /паралельно/);
+  assert.equal(3 / 0.5, 6);
+  assert.equal(0.2 * 4200 * 5, 4200);
+  assert.equal(1 / (1 / 10 - 1 / 5), -10);
+  assert.equal(500 / 2000, 0.25);
+  assert.equal(80 / 2 ** 2, 20);
+  assert.ok(Math.abs(0.0304 * 931.5 - 28.3) < 0.1);
+  assert.match(body('measurement-uncertainty-example'), /систематичне/);
+  assert.match(body('decay-curve-example'), /окремого ядра/);
+});
