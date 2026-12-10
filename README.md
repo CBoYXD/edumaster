@@ -93,7 +93,7 @@ curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' "http://localhost:<п�
 **Резервні копії**
 
 - Перший дамп робиться, щойно Postgres готовий, далі — кожні `BACKUP_INTERVAL_SECONDS`. Зберігаються 7 останніх повних дампів у томі `backups` з іменами `edumaster-YYYYMMDDTHHMMSSZ.dump` (дата й час UTC). Файли мають права 0600. Новий дамп спочатку пишеться у тимчасовий файл, перевіряється і лише потім перейменовується. Якщо дамп не вдався, попередні дампи не видаляються.
-- Список дампів:
+- Список дампів (`<файл>` у командах нижче — повне ім’я з цього списку, з розширенням `.dump`):
 
 ```bash
 docker compose --env-file config/.env -f docker-compose.prod.yml exec -T backup sh /opt/edumaster/backup.sh list
@@ -103,13 +103,13 @@ docker compose --env-file config/.env -f docker-compose.prod.yml exec -T backup 
 
 ```bash
 DUMP_DIR=$(mktemp -d)   # приватний каталог (0700) поза репозиторієм
-docker compose --env-file config/.env -f docker-compose.prod.yml cp backup:/backups/<файл>.dump "$DUMP_DIR/"
+docker compose --env-file config/.env -f docker-compose.prod.yml cp backup:/backups/<файл> "$DUMP_DIR/"
 ```
 
 - Ізольоване відновлення в **нову** порожню базу. Команда не перезаписує живу базу і нічого не видаляє. Назву бази обирайте нову (наприклад, `restore_check`):
 
 ```bash
-docker compose --env-file config/.env -f docker-compose.prod.yml exec -T backup sh /opt/edumaster/backup.sh restore <файл>.dump restore_check
+docker compose --env-file config/.env -f docker-compose.prod.yml exec -T backup sh /opt/edumaster/backup.sh restore <файл> restore_check
 docker compose --env-file config/.env -f docker-compose.prod.yml exec -T db psql -U edumaster -d restore_check -v ON_ERROR_STOP=1 -Atc 'select version_num from alembic_version'
 docker compose --env-file config/.env -f docker-compose.prod.yml exec -T db dropdb -U edumaster restore_check   # коли перевірку завершено
 ```
