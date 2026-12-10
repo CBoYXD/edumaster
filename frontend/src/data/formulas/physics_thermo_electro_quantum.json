@@ -916,7 +916,7 @@
     "relation": {
       "kind": "equality",
       "connector": "=",
-      "conditions": "h\\nu\\ge A_{\\text{вих}},\\; U_{\\text{з}}\\ge 0"
+      "conditions": "h>0,\\;\\nu>0,\\;A_{\\text{вих}}\\ge0,\\;h\\nu\\ge A_{\\text{вих}},\\;U_{\\text{з}}\\ge0"
     }
   },
   {
@@ -2177,7 +2177,7 @@
     "relation": {
       "kind": "equality",
       "connector": "=",
-      "conditions": "U_{\\text{з}}\\ge 0"
+      "conditions": "U_{\\text{з}}\\ge0,\\;\\text{зовнішній фотоефект із фотоелектронами}"
     }
   },
   {

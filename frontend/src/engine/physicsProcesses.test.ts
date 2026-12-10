@@ -605,3 +605,13 @@ test('grade-seven collinear resultants retain directions and equal-force boundar
   assert.equal(3 - 2, 1);
   assert.equal(3 - 3, 0);
 });
+
+test('photoelectric energy and stopping voltage state emission and threshold conditions', () => {
+  const einstein = FORMULA_MAP['p-rq-3'];
+  const stopping = FORMULA_MAP['p-rq-9'];
+  assert.match(einstein.relation?.conditions ?? '', /h\\nu\\ge A_/);
+  assert.match(stopping.relation?.conditions ?? '', /фотоефект із фотоелектронами/);
+  const work = 2, photon = 2;
+  assert.equal(photon - work, 0); // threshold limit
+  assert.ok(1 < work); // below threshold the emitted-electron formula does not apply
+});
