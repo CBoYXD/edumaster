@@ -870,6 +870,7 @@
   },
   {
     "id": "p-rq-2",
+    "answerFamily": "quantum.wavelength.momentum",
     "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-rel-q",
@@ -3724,5 +3725,52 @@
       "conditions": "Q_1>0,\\;0\\le|Q_2|\\le Q_1,\\;\\text{цикл теплового двигуна}"
     },
     "answerFamily": "thermo.engine.efficiency"
+  },
+  {
+    "id": "p-rq-14",
+    "subject": "physics",
+    "topicId": "phy-rel-q",
+    "title": "Довжина хвилі де Бройля",
+    "grade": 11,
+    "difficulty": 1.3,
+    "latex": "\\lambda = \\frac{h}{p}",
+    "lhs": "\\lambda",
+    "rhsTokens": [
+      "\\frac{h}{p}"
+    ],
+    "wrongLatex": "\\lambda = \\frac{h}{p}+1\\,\\text{м}",
+    "errorHint": "Довжина хвилі дорівнює сталій Планка, поділеній на модуль імпульсу; зайвий доданок 1 м змінює результат.",
+    "detectiveClue": "Довжина хвилі де Бройля частинки з ненульовим імпульсом.",
+    "alchemistIngredients": [
+      "\\frac{h}{p}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\lambda",
+        "name": "Довжина хвилі де Бройля",
+        "unit": "м"
+      },
+      {
+        "symbol": "h",
+        "name": "Стала Планка",
+        "unit": "Дж·с"
+      },
+      {
+        "symbol": "p",
+        "name": "Модуль імпульсу частинки",
+        "unit": "кг·м/с"
+      }
+    ],
+    "intuition": "Для p = 3,313·10⁻²⁴ кг·м/с маємо λ ≈ 2·10⁻¹⁰ м. Імпульс і довжину хвилі беруть в одній системі відліку; p = mv застосовують у нерелятивістському наближенні.",
+    "sources": [
+      "mon-physics-10-11",
+      "openstax-de-broglie"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "p>0,\\;\\text{одна система відліку}"
+    },
+    "answerFamily": "quantum.wavelength.momentum"
   }
 ]

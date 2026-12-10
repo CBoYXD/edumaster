@@ -589,6 +589,13 @@
       "url": "https://assets.openstax.org/oscms-prodcms/media/documents/Calculus_Volume_1_-_WEB_68M1Z5W.pdf",
       "status": "fetched",
       "checked": "Read 2026-12-10, PDF page 34: even and odd functions require the relation for every domain point."
+    },
+    {
+      "id": "openstax-de-broglie",
+      "title": "OpenStax University Physics, Volume 3: De Broglie’s Matter Waves",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/6-5-de-broglies-matter-waves",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: wavelength and momentum for matter waves, including relativistic momentum."
     }
   ]
 }

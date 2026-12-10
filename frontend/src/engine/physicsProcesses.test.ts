@@ -152,6 +152,20 @@ test('grade-seven circular speed retains the senior card as the same answer fami
   }
 });
 
+test('grade-eleven de Broglie wavelength has a nonzero momentum domain', async () => {
+  const matter = FORMULA_MAP['p-rq-14'];
+  const photon = FORMULA_MAP['p-rq-2'];
+  assert.equal(matter.grade, 11);
+  assert.equal(matter.latex, '\\lambda = \\frac{h}{p}');
+  assert.match(matter.relation?.conditions ?? '', /p>0/);
+  assert.equal(matter.answerFamily, photon.answerFamily);
+  assert.ok(matter.sources?.includes('mon-physics-10-11'));
+  assert.ok(Math.abs(6.626e-34 / 3.313e-24 - 2e-10) < 1e-22);
+  const { isDistractorCandidate } = await import('./formulaContract');
+  assert.equal(isDistractorCandidate(matter, photon), false);
+  assert.equal(isDistractorCandidate(photon, matter), false);
+});
+
 test('standard-level special relativity is assigned to grade ten', () => {
   for (const id of ['p-rq-1', 'p-rq-7', 'p-rq-8', 'p-rq-12', 'p-ext-7']) {
     assert.equal(FORMULA_MAP[id].grade, 10, id);
