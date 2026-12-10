@@ -136,6 +136,22 @@ test('mechanics placement distinguishes adopted grade-seven and grade-ten outcom
   assert.ok(FORMULA_MAP['p-emw-6'].sources?.includes('mon-physics-7-9'));
 });
 
+test('grade-seven circular speed retains the senior card as the same answer family', () => {
+  const junior = FORMULA_MAP['p-kin-19'];
+  const senior = FORMULA_MAP['p-kin-7'];
+  assert.equal(junior.grade, 7);
+  assert.equal(senior.grade, 10);
+  assert.equal(junior.answerFamily, senior.answerFamily);
+  assert.ok(junior.sources?.includes('mon-physics-7-9'));
+  assert.equal(junior.rhsTokens.join(' '), senior.rhsTokens.join(' '));
+  assert.deepEqual(senior.variables.map(v => v.symbol), ['v', 'R', '\\omega', 'T', '\\nu']);
+  assert.equal(2 * Math.PI * 1 / 2, Math.PI);
+  for (let seed = 1; seed <= 40; seed++) {
+    const task = buildFormulaTask('terminal_patch', junior, ALL_FORMULAS, createRng(seed), 0);
+    assert.equal(task.options?.filter(o => o.label === junior.rhsTokens.join(' ')).length, 1);
+  }
+});
+
 test('standard-level special relativity is assigned to grade ten', () => {
   for (const id of ['p-rq-1', 'p-rq-7', 'p-rq-8', 'p-rq-12', 'p-ext-7']) {
     assert.equal(FORMULA_MAP[id].grade, 10, id);

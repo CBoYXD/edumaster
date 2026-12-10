@@ -256,6 +256,7 @@
   },
   {
     "id": "p-kin-7",
+    "answerFamily": "kin.uniform-circle.speed",
     "sources": ["nmt-physics-sheet-2026"],
     "subject": "physics",
     "topicId": "phy-kin",
@@ -269,10 +270,7 @@
     "errorHint": "Чим далі точка від осі обертання (більший R), тим вища її лінійна швидкість: v = ωR.",
     "detectiveClue": "Обертання колеса або супутника по коловій орбіті з періодом T.",
     "alchemistIngredients": ["2\\pi R", "T"],
-    "variables": [
-      { "symbol": "T", "name": "Період обертання", "unit": "с" },
-      { "symbol": "\\nu", "name": "Частота обертання (1/T)", "unit": "Гц (с⁻¹)" }
-    ],
+    "variables": [{"symbol": "v", "name": "Модуль лінійної швидкості", "unit": "м/с"}, {"symbol": "R", "name": "Радіус траєкторії", "unit": "м"}, {"symbol": "\\omega", "name": "Модуль кутової швидкості", "unit": "рад/с"}, {"symbol": "T", "name": "Період обертання", "unit": "с"}, {"symbol": "\\nu", "name": "Частота обертання (1/T)", "unit": "Гц (с⁻¹)"}],
     "intuition": "За один період T точка проходить довжину кола 2πR.",
     "relation": {"kind": "equality", "connector": "=", "conditions": "R>0,\\;T>0,\\;v,\\omega\\text{ — модулі швидкостей},\\;\\text{рівномірний рух по колу}"}
   },
@@ -2617,5 +2615,52 @@
       "kind": "equality",
       "connector": "="
     }
+  },
+  {
+    "id": "p-kin-19",
+    "subject": "physics",
+    "topicId": "phy-kin",
+    "title": "Швидкість рівномірного руху по колу",
+    "grade": 7,
+    "difficulty": 1.1,
+    "latex": "v = \\frac{2\\pi R}{T}",
+    "lhs": "v",
+    "rhsTokens": [
+      "\\frac{2\\pi R}{T}"
+    ],
+    "wrongLatex": "v = \\frac{2\\pi R}{T}+1\\,\\text{м/с}",
+    "errorHint": "За один період проходиться довжина кола; зайвий доданок 1 м/с змінює швидкість.",
+    "detectiveClue": "Знайдіть модуль швидкості тіла, що рівномірно проходить коло радіуса R за період T.",
+    "alchemistIngredients": [
+      "\\frac{2\\pi R}{T}"
+    ],
+    "variables": [
+      {
+        "symbol": "v",
+        "name": "Модуль швидкості",
+        "unit": "м/с"
+      },
+      {
+        "symbol": "R",
+        "name": "Радіус кола",
+        "unit": "м"
+      },
+      {
+        "symbol": "T",
+        "name": "Період обертання",
+        "unit": "с"
+      }
+    ],
+    "intuition": "Шлях за один оберт дорівнює 2πR, а час цього оберту — T. Наприклад, R = 1 м і T = 2 с дають v = π м/с.",
+    "sources": [
+      "mon-physics-7-9",
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "R>0,\\;T>0,\\;\\text{рівномірний рух по колу}"
+    },
+    "answerFamily": "kin.uniform-circle.speed"
   }
 ]
