@@ -9,6 +9,7 @@ import { PwaInstallBanner } from './components/PwaInstallBanner';
 import { BattleView } from './components/battle/BattleView';
 import { TeamLobbyView } from './components/TeamLobbyView';
 import { TopNav, type ActiveTab } from './components/TopNav';
+import { getUiArea, type RatingBoard } from './components/uiArea';
 import { WorldsHub } from './components/WorldsHub';
 import { ALL_FORMULAS } from './data/formulas';
 import { summarizeAnswerEvents } from './engine/scoring';
@@ -42,6 +43,7 @@ const RANDOM_SEED_RANGE = 1_000_000_000;
 function FormulariumApp() {
   const initialPrefs = useMemo(() => loadPrefs(), []);
   const [activeTab, setActiveTab] = useState<ActiveTab>('worlds');
+  const [ratingBoard, setRatingBoard] = useState<RatingBoard>('offline');
   const [selectedWorld, setSelectedWorld] = useState<WorldMode>(initialPrefs.world);
   const [selectedTopicIds, setSelectedTopicIds] = useState<string[]>(initialPrefs.selectedTopicIds);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(initialPrefs.soundEnabled);
@@ -197,16 +199,27 @@ function FormulariumApp() {
           />
         );
       default:
-        return <LeaderboardView profile={profile} onSignIn={openSignIn} />;
+        return (
+          <LeaderboardView
+            profile={profile}
+            onSignIn={openSignIn}
+            board={ratingBoard}
+            onSelectBoard={setRatingBoard}
+          />
+        );
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#F9F7F3] text-stone-900 selection:bg-amber-300 selection:text-stone-950">
+    <div
+      data-area={getUiArea(battle && activeTab === 'team' ? undefined : activeSession?.sessionType, activeTab, ratingBoard)}
+      className="flex min-h-screen flex-col bg-page text-ink selection:bg-mark selection:text-on-mark"
+    >
       <TopNav
         activeTab={activeTab}
         onSelectTab={(tab) => {
           if (tab !== 'team') leaveSession();
+          if (tab !== activeTab) setRatingBoard('offline');
           setActiveTab(tab);
         }}
         profile={profile}
@@ -215,7 +228,6 @@ function FormulariumApp() {
         onOpenProfile={() => setProfileOpen(true)}
         onSignIn={openSignIn}
         isOffline={!isOnline}
-        overallMastery={overallMastery}
       />
 
       {!activeSession && <PwaInstallBanner />}

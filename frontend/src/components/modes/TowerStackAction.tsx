@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Building2 } from 'lucide-react';
 import { evaluateTowerDrop, type TowerFloor } from '../../engine/modeActions';
 import { soundEngine } from '../../services/sound';
+import { useGameHotkeys } from '../useGameHotkeys';
 import type { ModeActionResult } from './types';
 
 // Tallest tower (вежа — kahoot interactive block stacking)
@@ -75,17 +76,17 @@ export const TowerStackAction: React.FC<{
     }, 850);
   }, [droppedResult, prevTop, onComplete]);
 
-  useEffect(() => {
-    if (paused) return;
-    const onKey = (e: KeyboardEvent) => {
+  const onKey = useCallback(
+    (e: KeyboardEvent) => {
+      if (paused) return;
       if (e.code === 'Space' || e.key === 'Enter') {
         e.preventDefault();
         handleDrop();
       }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [paused, handleDrop]);
+    },
+    [paused, handleDrop],
+  );
+  useGameHotkeys(onKey);
 
   const visibleFloors = [
     ...towerFloors.slice(-6),
@@ -93,34 +94,31 @@ export const TowerStackAction: React.FC<{
   ];
 
   return (
-    <div
-      data-testid="mode-action-tower"
-      className="mt-5 rounded-2xl border-2 border-indigo-400/70 bg-[#0B0F20] p-5 text-indigo-50 shadow-2xl"
-    >
+    <div data-testid="mode-action-tower" className="ui-card mt-5 p-3 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
-        <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase text-indigo-300">
-          <Building2 className="h-4 w-4" />
+        <div className="ui-label flex items-center gap-2">
+          <Building2 className="h-4 w-4 shrink-0" />
           ВЕЖА · СКИНЬТЕ БЛОК У РУСІ (ПРОБІЛ АБО КЛІК)
         </div>
-        <span className="font-mono text-xs font-bold text-amber-300">
+        <span className="font-mono text-xs font-bold">
           ВИСОТА: {towerFloors.length - 1 + (droppedResult?.landed ? 1 : 0)} ПОВЕРХІВ
         </span>
       </div>
 
       {/* Interactive Skyscraper Stack Stage */}
-      <div className="relative flex h-56 flex-col justify-end overflow-hidden rounded-xl border border-indigo-500/30 bg-gradient-to-b from-[#0C1229] via-[#151E42] to-[#1E293B] p-4">
+      <div className="relative flex h-56 flex-col justify-end overflow-hidden border border-line bg-sheet-2 p-4">
         {/* Subtle vertical snap target guides */}
         <div
           aria-hidden="true"
           style={{ left: `${prevTop.x}%`, width: `${prevTop.width}%` }}
-          className="pointer-events-none absolute inset-y-3 border-x border-dashed border-amber-300/20"
+          className="pointer-events-none absolute inset-y-3 border-x border-dashed border-line"
         />
         {/* Moving crane block */}
         {!droppedResult && (
           <div className="relative mb-3 h-7 w-full">
             <div
               style={{ left: `${movingX}%`, width: `${prevTop.width}%` }}
-              className="absolute top-0 h-7 rounded-md border-2 border-amber-300 bg-amber-400 shadow-[0_0_20px_rgba(251,191,36,0.5)]"
+              className="absolute top-0 h-7 rounded-sm border-2 border-ink bg-mark"
             />
           </div>
         )}
@@ -135,9 +133,12 @@ export const TowerStackAction: React.FC<{
                   width: `${fl.width}%`,
                   backgroundColor: fl.hue,
                 }}
-                className="absolute top-0 flex h-6 items-center justify-center rounded-sm border border-white/25 font-mono text-[10px] font-bold text-white shadow-md"
+                className="absolute top-0 flex h-6 items-center justify-center rounded-sm border border-ink"
               >
-                {fl.floor === 0 ? 'ФУНДАМЕНТ' : `ПОВЕРХ ${fl.floor}`}
+                {/* On its own plate: white on the block colours is too faint to read. */}
+                <span className="whitespace-nowrap rounded-sm bg-sheet px-1 font-mono text-[10px] font-bold leading-4">
+                  {fl.floor === 0 ? 'ФУНДАМЕНТ' : `ПОВЕРХ ${fl.floor}`}
+                </span>
               </div>
             </div>
           ))}
@@ -148,10 +149,8 @@ export const TowerStackAction: React.FC<{
         {droppedResult ? (
           <div
             role="status"
-            className={`flex-1 rounded-xl border px-4 py-2.5 text-sm font-bold ${
-              droppedResult.landed
-                ? 'border-emerald-400/50 bg-emerald-950/50 text-emerald-200'
-                : 'border-red-400/50 bg-red-950/50 text-red-200'
+            className={`flex-1 px-3 py-2.5 text-sm font-bold ${
+              droppedResult.landed ? 'ui-notice' : 'ui-alert'
             }`}
           >
             {droppedResult.message}
@@ -161,7 +160,7 @@ export const TowerStackAction: React.FC<{
             type="button"
             data-testid="tower-drop-btn"
             onClick={handleDrop}
-            className="w-full rounded-xl bg-amber-400 py-3.5 font-mono text-sm font-extrabold uppercase tracking-wider text-stone-950 hover:bg-amber-300 active:scale-[0.99]"
+            className="ui-btn ui-btn-primary min-h-12 w-full uppercase"
           >
             СКИНУТИ БЛОК НА ВЕЖУ (SPACE)
           </button>

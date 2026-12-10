@@ -32,8 +32,8 @@ export const ModeActionStep: React.FC<ModeActionStepProps> = ({
   onComplete,
 }) => (
   <div>
-    <div className="mt-4 flex items-center gap-2 text-sm font-bold text-emerald-400">
-      <CheckCircle2 className="h-5 w-5 shrink-0" />
+    <div className="mt-4 flex items-start gap-2 text-sm font-extrabold text-good">
+      <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
       <span>
         {formulaPoints > 0
           ? `Формулу розв’язано правильно (+${formulaPoints} очок)! Тепер виконайте дію режиму «${worldName}»:`

@@ -6,7 +6,6 @@ import {
   FORMAT_LABELS,
   otherTeam,
   remainingFor,
-  type BattleTone,
   type ChoiceModel,
   type ConnectionState,
 } from './battlePresenter';
@@ -19,19 +18,8 @@ interface BattleViewProps {
   actions: BattleActions;
 }
 
-const TONE_CARD: Record<BattleTone, string> = {
-  neutral: 'border-stone-200 bg-white',
-  live: 'border-amber-300 bg-amber-50',
-  success: 'border-emerald-300 bg-emerald-50',
-  danger: 'border-rose-300 bg-rose-50',
-};
-
-const CHOICE_STYLE: Record<ChoiceModel['state'], string> = {
-  open: 'border-stone-300 bg-white hover:border-amber-400 active:scale-[0.99]',
-  picked: 'border-amber-500 bg-amber-100 font-semibold',
-  correct: 'border-emerald-500 bg-emerald-100 font-semibold',
-  wrong: 'border-rose-400 bg-rose-100 line-through',
-  locked: 'border-stone-200 bg-stone-50 text-stone-400',
+const CHOICE_STATE: Record<ChoiceModel['state'], string> = {
+  open: 'idle', picked: 'picked', correct: 'correct', wrong: 'wrong', locked: 'other',
 };
 
 /** Client time elapsed since the latest server frame. Re-renders a few times a second for countdowns. */
@@ -51,62 +39,63 @@ export function BattleView({ battle, connection, syncedAt, error, actions }: Bat
   const round = battle.round;
 
   return (
-    <section aria-labelledby="battle-title" className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-6">
-      <header className={`rounded-2xl border p-5 ${TONE_CARD[screen.tone]}`}>
-        <p className="text-xs tracking-wide text-stone-500 uppercase">
+    <section aria-labelledby="battle-title" className="ui-sheet mx-auto flex w-full max-w-4xl flex-col gap-4">
+      <header className="ui-panel p-4">
+        <p className="ui-label">
           Кімната {battle.roomCode}
           {battle.format ? ` · ${FORMAT_LABELS[battle.format]}` : ''}
         </p>
-        <h2 id="battle-title" className="mt-1 text-2xl font-semibold text-stone-900">
+        <h2 id="battle-title" className="ui-title mt-1 text-2xl sm:text-4xl">
           {screen.title}
         </h2>
-        <p role="status" className="mt-1 text-sm text-stone-600">
+        <p role="status" className="mt-1 text-sm text-ink-2">
           {screen.subtitle}
         </p>
         {screen.timerSeconds !== null && (
-          <p className="mt-2 font-mono text-sm text-stone-700" aria-live="off">
+          <p className="mt-2 font-mono text-sm text-ink-2" aria-live="off">
             {screen.timerSeconds} с
           </p>
         )}
       </header>
 
       {error && (
-        <p role="alert" className="rounded-xl border border-rose-300 bg-rose-50 p-3 text-sm text-rose-800">
+        <p role="alert" className="ui-alert p-3 text-sm">
           {error}
         </p>
       )}
 
-      <ul className="grid grid-cols-2 gap-3" aria-label="Команди">
+      <ul className="ui-board" aria-label="Команди">
         {battle.teams.map((team) => (
-          <li key={team.id} className="rounded-xl border border-stone-200 bg-white p-3">
-            <span className="text-sm font-medium" style={{ color: team.colorHex }}>
+          <li key={team.id} className="min-w-0 p-3">
+            <span className="text-sm font-bold [overflow-wrap:anywhere]">
               {team.name}
             </span>
             {battle.format === 'team2v2' && you?.teamId === team.id && (
-              <span className="ml-2 text-xs text-stone-600">(ваша команда)</span>
+              <span className="ml-2 text-xs text-ink-2">(ваша команда)</span>
             )}
-            <span className="ml-2 font-mono text-lg text-stone-900">{team.score}</span>
+            <span className="ml-2 font-mono text-lg">{team.score}</span>
           </li>
         ))}
       </ul>
 
       {round && screen.stem && (
-        <div className="rounded-2xl border border-stone-200 bg-white p-5">
-          <p className="text-xs text-stone-500">{screen.roundLabel}</p>
-          <p className="mt-2 text-lg text-stone-900">{screen.stem}</p>
-          <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {screen.choices.map((choice) => (
+        <div className="ui-panel p-4 sm:p-5">
+          <p className="ui-label">{screen.roundLabel}</p>
+          <p className="mt-2 text-lg font-bold [overflow-wrap:anywhere]">{screen.stem}</p>
+          <div className="ui-answers mt-4">
+            {screen.choices.map((choice, index) => (
               <button
                 key={choice.id}
                 type="button"
                 data-testid="battle-choice"
-                data-state={choice.state}
+                data-state={CHOICE_STATE[choice.state]}
                 disabled={choice.disabled}
                 onClick={() => actions.submitAnswer(round.id, choice.id)}
-                className={`min-h-12 rounded-xl border-2 px-4 py-3 text-left transition disabled:cursor-not-allowed ${CHOICE_STYLE[choice.state]}`}
+                className="ui-answer"
               >
-                <span className="block text-base">{choice.label}</span>
-                {choice.note && <span className="mt-1 block text-xs text-stone-700">{choice.note}</span>}
+                <span className="ui-answer-key">{index + 1}</span>
+                <span className="min-w-0 p-3 text-base font-bold [overflow-wrap:anywhere]">{choice.label}
+                {choice.note && <span className="mt-1 block text-xs">{choice.note}</span>}</span>
               </button>
             ))}
           </div>
@@ -117,33 +106,33 @@ export function BattleView({ battle, connection, syncedAt, error, actions }: Bat
         {screen.seats.map((seat) => (
           <li
             key={seat.key}
-            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-stone-200 bg-white px-4 py-3"
+            className="ui-card flex flex-wrap items-center justify-between gap-3 px-4 py-3"
           >
             <div className="min-w-0">
-              <p className="break-all font-medium text-stone-900">
+              <p className="font-bold [overflow-wrap:anywhere]">
                 {seat.name}
-                {seat.isHost && <span className="ml-2 text-xs text-stone-500">господар</span>}
+                {seat.isHost && <span className="ml-2 ui-label">господар</span>}
               </p>
-              <p className="text-xs text-stone-500">
+              <p className="ui-label">
                 {seat.tierName} · {seat.ratingPoints}
                 {seat.teamName !== null && ` · ${seat.teamName}`}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 text-sm">
               {battle.status === 'waiting' && (
-                <span className={seat.ready ? 'text-emerald-700' : 'text-stone-500'}>
+                <span className={seat.ready ? 'text-good' : 'text-ink-2'}>
                   {seat.ready ? 'готовий' : 'не готовий'}
                 </span>
               )}
-              {!seat.connected && <span className="text-rose-700">немає зв’язку</span>}
-              <span className="font-mono text-stone-900">{seat.score}</span>
+              {!seat.connected && <span className="text-bad">немає зв’язку</span>}
+              <span className="font-mono">{seat.score}</span>
             </div>
           </li>
         ))}
       </ul>
 
       {screen.resultLine && (
-        <p className="rounded-xl border border-stone-200 bg-white p-4 text-stone-800">
+        <p className="ui-panel p-4">
           {screen.resultLine}
           {screen.ratingLine && <span className="mt-1 block font-mono text-sm">{screen.ratingLine}</span>}
         </p>
@@ -154,7 +143,7 @@ export function BattleView({ battle, connection, syncedAt, error, actions }: Bat
           <button
             type="button"
             onClick={() => actions.setReady(!you.ready)}
-            className="min-h-11 rounded-xl bg-stone-900 px-5 py-2 text-white disabled:opacity-50"
+            className="ui-btn ui-btn-primary"
           >
             {screen.readyLabel}
           </button>
@@ -163,7 +152,7 @@ export function BattleView({ battle, connection, syncedAt, error, actions }: Bat
           <button
             type="button"
             onClick={() => actions.switchTeam(otherTeam(you.teamId))}
-            className="min-h-11 rounded-xl border border-stone-300 bg-white px-5 py-2 text-stone-800"
+            className="ui-btn ui-btn-secondary"
           >
             Перейти до іншої команди
           </button>
@@ -172,7 +161,7 @@ export function BattleView({ battle, connection, syncedAt, error, actions }: Bat
           <button
             type="button"
             onClick={() => actions.retrySettlement()}
-            className="min-h-11 rounded-xl bg-stone-900 px-5 py-2 text-white"
+            className="ui-btn ui-btn-primary"
           >
             Зберегти ще раз
           </button>
@@ -181,7 +170,7 @@ export function BattleView({ battle, connection, syncedAt, error, actions }: Bat
           <button
             type="button"
             onClick={() => actions.leaveRoom()}
-            className="min-h-11 rounded-xl border border-stone-300 bg-white px-5 py-2 text-stone-700"
+            className="ui-btn ui-btn-secondary"
           >
             {screen.leaveLabel}
           </button>

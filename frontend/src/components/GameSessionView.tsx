@@ -5,6 +5,7 @@ import type { GameTask, SessionType, TaskAnswerEvent, WorldMode } from '../types
 import type { ModeActionResult } from './ModeActionPanel';
 import { ActionToast } from './session/ActionToast';
 import { BossBanner } from './session/BossBanner';
+import { SESSION_TYPE_LABELS } from './session/constants';
 import { ModeActionStep } from './session/ModeActionStep';
 import { ProgressTimerBar } from './session/ProgressTimerBar';
 import { QuestionStep } from './session/QuestionStep';
@@ -159,11 +160,12 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
       data-testid="game-session-stage"
       data-world={world}
       data-phase={phase}
-      className={`relative min-h-[calc(100vh-4rem)] px-4 py-5 sm:px-6 ${theme.pageBg}`}
+      className={theme.pageBg}
     >
       <div className="mx-auto max-w-4xl">
         <SessionHud
           worldName={worldCfg.name}
+          sessionLabel={SESSION_TYPE_LABELS[sessionType]}
           index={index}
           taskCount={tasks.length}
           showLives={sessionType === 'survival'}

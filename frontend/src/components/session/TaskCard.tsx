@@ -21,26 +21,20 @@ export const TaskCard: React.FC<TaskCardProps> = ({
   children,
 }) => (
   <section
-    className={`rounded-2xl border p-5 shadow-2xl sm:p-8 transition-transform ${theme.cardBg} ${
-      shake ? 'animate-shake-x' : ''
-    }`}
+    className={`p-3.5 transition-transform sm:p-6 ${theme.cardBg} ${shake ? 'animate-shake-x' : ''}`}
   >
-    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-current/10 pb-3">
-      <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider">
+    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-hair pb-2.5">
+      <div className="ui-label flex flex-wrap items-center gap-2">
         <span
-          className={`rounded px-2 py-0.5 ${
-            phase === 'question'
-              ? 'bg-amber-400 text-stone-950'
-              : 'bg-emerald-500/20 text-emerald-400'
-          }`}
+          aria-current={phase === 'question' ? 'step' : undefined}
+          className={phase === 'question' ? 'ui-mark' : ''}
         >
-          Крок 1: Формула
+          {phase === 'question' ? '' : '✓ '}Крок 1: Формула
         </span>
-        <span className="opacity-40">→</span>
+        <span aria-hidden="true">→</span>
         <span
-          className={`rounded px-2 py-0.5 ${
-            phase === 'mode_action' ? 'bg-amber-400 text-stone-950' : 'opacity-50'
-          }`}
+          aria-current={phase === 'mode_action' ? 'step' : undefined}
+          className={phase === 'mode_action' ? 'ui-mark' : ''}
         >
           Крок 2: {actionVerb}
         </span>

@@ -1,9 +1,10 @@
 import React from 'react';
-import { ArrowLeft, Flame, Heart } from 'lucide-react';
+import { ArrowLeft, Heart } from 'lucide-react';
 import { LIFE_SLOTS } from './constants';
 
 interface SessionHudProps {
   worldName: string;
+  sessionLabel: string;
   /** Zero-based index of the current task. */
   index: number;
   taskCount: number;
@@ -17,6 +18,7 @@ interface SessionHudProps {
 
 export const SessionHud: React.FC<SessionHudProps> = ({
   worldName,
+  sessionLabel,
   index,
   taskCount,
   showLives,
@@ -26,45 +28,55 @@ export const SessionHud: React.FC<SessionHudProps> = ({
   score,
   onExit,
 }) => (
-  <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-    <div className="flex items-center gap-3">
+  <div className="mb-3 space-y-2">
+    <div className="flex flex-wrap items-center gap-3">
       <button
         type="button"
         onClick={onExit}
         aria-label="Вийти із сесії"
-        className="flex items-center gap-1.5 rounded-lg border border-white/15 bg-black/30 px-3 py-1.5 text-xs font-bold text-white hover:bg-black/50"
+        className="ui-btn ui-btn-secondary !px-3"
       >
-        <ArrowLeft className="h-3.5 w-3.5" />
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         Вийти
       </button>
-      <span className="font-serif text-base font-bold text-white">{worldName}</span>
-      <span className="font-mono text-xs text-stone-400 tabular-nums">
-        {index + 1} / {taskCount}
+      <span className="ui-heading min-w-0 flex-1 text-base sm:text-lg">
+        {worldName} · {sessionLabel}
       </span>
     </div>
 
-    <div className="flex items-center gap-3 font-mono text-xs tabular-nums">
+    <dl className="ui-board">
+      <div>
+        <dt>Завдання</dt>
+        <dd>
+          {index + 1} з {taskCount}
+        </dd>
+      </div>
+      <div>
+        <dt>Очки</dt>
+        <dd>{score.toLocaleString('uk-UA')}</dd>
+      </div>
+      <div>
+        <dt>Серія</dt>
+        <dd>
+          {streak} · ×{combo.toFixed(1)}
+        </dd>
+      </div>
       {showLives && (
-        <div className="flex items-center gap-1" aria-label={`Залишилось життів: ${lives}`}>
-          {LIFE_SLOTS.map((i) => (
-            <Heart
-              key={i}
-              className={`h-4 w-4 ${i < lives ? 'fill-red-500 text-red-500' : 'text-stone-600'}`}
-            />
-          ))}
+        <div>
+          <dt>Життя</dt>
+          <dd>
+            {lives} з {LIFE_SLOTS.length}
+            <span className="flex gap-0.5" aria-hidden="true">
+              {LIFE_SLOTS.map((i) => (
+                <Heart
+                  key={i}
+                  className={`h-4 w-4 ${i < lives ? 'fill-current text-bad' : 'text-ink-2'}`}
+                />
+              ))}
+            </span>
+          </dd>
         </div>
       )}
-
-      <div className="flex items-center gap-1 rounded-md border border-white/15 bg-black/30 px-2.5 py-1 text-amber-300">
-        <Flame className="h-3.5 w-3.5" />
-        <span>
-          ×{combo.toFixed(1)} ({streak})
-        </span>
-      </div>
-
-      <div className="rounded-md border border-white/15 bg-black/30 px-2.5 py-1 font-bold text-white">
-        {score.toLocaleString('uk-UA')} очок
-      </div>
-    </div>
+    </dl>
   </div>
 );
