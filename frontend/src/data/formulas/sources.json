@@ -722,6 +722,13 @@
       "url": "https://openstax.org/books/college-physics-2e/pages/15-5-applications-of-thermodynamics-heat-pumps-and-refrigerators",
       "status": "fetched",
       "checked": "Read 2026-12-10: work input, transfer from cold reservoir, and heat-pump coefficient of performance."
+    },
+    {
+      "id": "openstax-inertia",
+      "title": "OpenStax Physics: Newton’s First Law of Motion",
+      "url": "https://openstax.org/books/physics/pages/4-2-newtons-first-law-of-motion-inertia",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: inertia, inertial frames and relation to mass."
     }
   ]
 }

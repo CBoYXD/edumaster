@@ -141,6 +141,20 @@
       "section": "Forces, fluids and momentum",
       "pdfPages": [
         21,
+        22
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Inertia, inertial mass and transport safety",
+      "cardIds": [],
+      "conceptIds": [
+        "inertia-safety"
+      ]
+    },
+    {
+      "grade": 7,
+      "section": "Forces, fluids and momentum",
+      "pdfPages": [
+        21,
         22,
         23
       ],

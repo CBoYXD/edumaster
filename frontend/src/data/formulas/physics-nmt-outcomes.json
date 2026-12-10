@@ -95,7 +95,8 @@
         "p-ext-1"
       ],
       "conceptIds": [
-        "forces"
+        "forces",
+        "inertia-safety"
       ]
     },
     {

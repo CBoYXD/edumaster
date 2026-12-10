@@ -74,7 +74,8 @@
         "buoyancy",
         "energy",
         "reactive-motion",
-        "weight-weightlessness"
+        "weight-weightlessness",
+        "inertia-safety"
       ],
       "open": "Force diagrams, buoyancy experiments and remaining practical outcomes need review."
     },

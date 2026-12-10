@@ -171,3 +171,10 @@ test('grade-eight explanations include field lines, rheostat and heat-pump energ
   assert.equal(1 + 3, 4);
   assert.match(body('water-anomaly'), /приблизно за 4 °C/);
 });
+
+test('inertia explanation identifies the inertial frame and transport safety', () => {
+  const body = concepts.find(c => c.id === 'inertia-safety')!.body;
+  assert.match(body, /інерціальній системі/);
+  assert.match(body, /нульовою рівнодійною/);
+  assert.match(body, /ремінь безпеки/);
+});
