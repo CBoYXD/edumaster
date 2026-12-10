@@ -25,7 +25,9 @@
       ],
       "conceptIds": [
         "measure-si",
-        "measure-instruments"
+        "measure-instruments",
+        "scientific-methods",
+        "diffusion-brownian"
       ],
       "open": "Practical measurement and uncertainty interpretation exercises remain open."
     },
@@ -110,7 +112,10 @@
         "p-th-14"
       ],
       "conceptIds": [
-        "heat-transfer"
+        "heat-transfer",
+        "heat-engine",
+        "states-and-phase",
+        "modern-materials"
       ],
       "open": "Experimental, environmental and material-property outcomes need review."
     },
@@ -136,7 +141,8 @@
       ],
       "conceptIds": [
         "charge-field",
-        "circuit-meters"
+        "circuit-meters",
+        "electrical-safety"
       ],
       "open": "Circuit diagrams, measurement and electrical-safety activities need review."
     },
