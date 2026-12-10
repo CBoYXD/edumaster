@@ -876,13 +876,7 @@
     "alchemistIngredients": [
       "\\frac{\\sum_i s_i}{\\sum_i t_i}"
     ],
-    "variables": [
-      {
-        "symbol": "v_{\\text{сер}}",
-        "name": "Середня шляхова швидкість",
-        "unit": "м/с"
-      }
-    ],
+    "variables": [{"symbol": "v_{\\text{сер}}", "name": "Середня шляхова швидкість", "unit": "м/с"}, {"symbol": "s_i", "name": "Шлях на i-й ділянці", "unit": "м"}, {"symbol": "t_i", "name": "Час на i-й ділянці", "unit": "с"}],
     "intuition": "Повний шлях поділи на повний час; це не середнє швидкостей без урахування часу.",
     "sources": [
       "nmt-physics-sheet-2026"
@@ -911,13 +905,7 @@
     "alchemistIngredients": [
       "x_0+v_x t"
     ],
-    "variables": [
-      {
-        "symbol": "x",
-        "name": "Координата рівномірного руху",
-        "unit": "м"
-      }
-    ],
+    "variables": [{"symbol": "x", "name": "Координата в момент t", "unit": "м"}, {"symbol": "x_0", "name": "Початкова координата", "unit": "м"}, {"symbol": "v_x", "name": "Стала проєкція швидкості", "unit": "м/с"}, {"symbol": "t", "name": "Час від початку відліку", "unit": "с"}],
     "intuition": "Проєкція швидкості може бути від’ємною; за нульової швидкості координата не змінюється.",
     "sources": [
       "nmt-physics-sheet-2026"
@@ -946,13 +934,7 @@
     "alchemistIngredients": [
       "v_{0x}+a_x t"
     ],
-    "variables": [
-      {
-        "symbol": "v_x",
-        "name": "Проєкція швидкості при сталому прискоренні",
-        "unit": "м/с"
-      }
-    ],
+    "variables": [{"symbol": "v_x", "name": "Проєкція швидкості в момент t", "unit": "м/с"}, {"symbol": "v_{0x}", "name": "Початкова проєкція швидкості", "unit": "м/с"}, {"symbol": "a_x", "name": "Стала проєкція прискорення", "unit": "м/с²"}, {"symbol": "t", "name": "Час від початку відліку", "unit": "с"}],
     "intuition": "Доданок aₓt має одиниці швидкості; при гальмуванні його знак протилежний початковій швидкості.",
     "sources": [
       "nmt-physics-sheet-2026", "mon-physics-10-11"],
@@ -980,13 +962,7 @@
     "alchemistIngredients": [
       "x_0+v_{0x}t+\\frac{a_x t^2}{2}"
     ],
-    "variables": [
-      {
-        "symbol": "x",
-        "name": "Координата при сталому прискоренні",
-        "unit": "м"
-      }
-    ],
+    "variables": [{"symbol": "x", "name": "Координата в момент t", "unit": "м"}, {"symbol": "x_0", "name": "Початкова координата", "unit": "м"}, {"symbol": "v_{0x}", "name": "Початкова проєкція швидкості", "unit": "м/с"}, {"symbol": "a_x", "name": "Стала проєкція прискорення", "unit": "м/с²"}, {"symbol": "t", "name": "Час від початку відліку", "unit": "с"}],
     "intuition": "Координата дорівнює початковій координаті плюс знакова проєкція переміщення.",
     "sources": [
       "nmt-physics-sheet-2026", "mon-physics-10-11"],
@@ -1014,13 +990,7 @@
     "alchemistIngredients": [
       "\\frac{t}{N}"
     ],
-    "variables": [
-      {
-        "symbol": "T",
-        "name": "Період за числом обертів",
-        "unit": "с"
-      }
-    ],
+    "variables": [{"symbol": "T", "name": "Період", "unit": "с"}, {"symbol": "t", "name": "Час N повних циклів", "unit": "с"}, {"symbol": "N", "name": "Кількість повних циклів", "unit": "безрозм."}],
     "intuition": "Період — час одного оберту або циклу; N повних циклів тривають час t.",
     "sources": [
       "nmt-physics-sheet-2026"
@@ -1049,13 +1019,7 @@
     "alchemistIngredients": [
       "\\frac{N}{t}"
     ],
-    "variables": [
-      {
-        "symbol": "\\nu",
-        "name": "Частота за числом обертів",
-        "unit": "Гц"
-      }
-    ],
+    "variables": [{"symbol": "\\nu", "name": "Частота", "unit": "Гц"}, {"symbol": "N", "name": "Кількість повних циклів", "unit": "безрозм."}, {"symbol": "t", "name": "Час N повних циклів", "unit": "с"}],
     "intuition": "Частота — кількість повних циклів за одиницю часу, у герцах.",
     "sources": [
       "nmt-physics-sheet-2026"
@@ -1084,13 +1048,7 @@
     "alchemistIngredients": [
       "\\frac{\\Delta\\varphi}{\\Delta t}"
     ],
-    "variables": [
-      {
-        "symbol": "\\overline{\\omega}",
-        "name": "Середня кутова швидкість",
-        "unit": "рад/с"
-      }
-    ],
+    "variables": [{"symbol": "\\overline{\\omega}", "name": "Середня проєкція кутової швидкості", "unit": "рад/с"}, {"symbol": "\\Delta\\varphi", "name": "Зміна кута", "unit": "рад"}, {"symbol": "\\Delta t", "name": "Інтервал часу", "unit": "с"}],
     "intuition": "Кутове переміщення в радіанах поділи на інтервал часу; знак відповідає напряму відліку.",
     "sources": [
       "nmt-physics-sheet-2026"
@@ -1119,13 +1077,7 @@
     "alchemistIngredients": [
       "a\\cos\\alpha"
     ],
-    "variables": [
-      {
-        "symbol": "a_x",
-        "name": "Горизонтальна проєкція вектора",
-        "unit": "одиниці вектора a"
-      }
-    ],
+    "variables": [{"symbol": "a_x", "name": "Проєкція прискорення на вісь x", "unit": "м/с²"}, {"symbol": "a", "name": "Модуль прискорення", "unit": "м/с²"}, {"symbol": "\\alpha", "name": "Кут прискорення від додатного напряму осі x", "unit": "рад"}],
     "intuition": "Кут α відлічується від додатного напряму осі x до вектора; формула зберігає знак проєкції.",
     "sources": [
       "nmt-physics-sheet-2026"
@@ -1154,13 +1106,7 @@
     "alchemistIngredients": [
       "a\\sin\\alpha"
     ],
-    "variables": [
-      {
-        "symbol": "a_y",
-        "name": "Вертикальна проєкція вектора",
-        "unit": "одиниці вектора a"
-      }
-    ],
+    "variables": [{"symbol": "a_y", "name": "Проєкція прискорення на вісь y", "unit": "м/с²"}, {"symbol": "a", "name": "Модуль прискорення", "unit": "м/с²"}, {"symbol": "\\alpha", "name": "Кут прискорення від додатного напряму осі x", "unit": "рад"}],
     "intuition": "Кут α відлічується від додатного напряму осі x до вектора; формула зберігає знак проєкції.",
     "sources": [
       "nmt-physics-sheet-2026"
@@ -1189,13 +1135,7 @@
     "alchemistIngredients": [
       "\\sum_i\\vec F_i"
     ],
-    "variables": [
-      {
-        "symbol": "\\vec F",
-        "name": "Рівнодійна сил",
-        "unit": "Н"
-      }
-    ],
+    "variables": [{"symbol": "\\vec F", "name": "Рівнодійна сил", "unit": "Н"}, {"symbol": "\\vec F_i", "name": "i-та сила, прикладена до тіла", "unit": "Н"}],
     "intuition": "Сили додаються як вектори; дві рівні протилежні сили дають нульову рівнодійну.",
     "sources": [
       "nmt-physics-sheet-2026", "mon-physics-10-11"]
@@ -1218,13 +1158,7 @@
     "alchemistIngredients": [
       "-\\vec F_{21}"
     ],
-    "variables": [
-      {
-        "symbol": "\\vec F_{12}",
-        "name": "Третій закон Ньютона",
-        "unit": "Н"
-      }
-    ],
+    "variables": [{"symbol": "\\vec F_{12}", "name": "Сила дії першого тіла на друге", "unit": "Н"}, {"symbol": "\\vec F_{21}", "name": "Сила дії другого тіла на перше", "unit": "Н"}],
     "intuition": "Сили взаємодії діють на різні тіла, однакові за модулем і протилежні за напрямом.",
     "sources": [
       "nmt-physics-sheet-2026", "mon-physics-10-11"]
@@ -1247,13 +1181,7 @@
     "alchemistIngredients": [
       "\\vec 0"
     ],
-    "variables": [
-      {
-        "symbol": "\\sum_i\\vec F_i",
-        "name": "Рівновага сил",
-        "unit": "Н"
-      }
-    ],
+    "variables": [{"symbol": "\\vec F_i", "name": "i-та сила, прикладена до тіла", "unit": "Н"}],
     "intuition": "Для рівноваги тіла рівнодійна сил дорівнює нулю; для твердого тіла потрібна також рівновага моментів.",
     "sources": [
       "nmt-physics-sheet-2026"
@@ -1277,13 +1205,7 @@
     "alchemistIngredients": [
       "0"
     ],
-    "variables": [
-      {
-        "symbol": "\\sum_i M_i",
-        "name": "Рівновага моментів",
-        "unit": "Н·м"
-      }
-    ],
+    "variables": [{"symbol": "M_i", "name": "Алгебраїчний момент i-ї сили відносно обраної осі", "unit": "Н·м"}],
     "intuition": "Алгебраїчна сума моментів відносно вибраної осі дорівнює нулю; напрями обертання мають протилежні знаки.",
     "sources": [
       "nmt-physics-sheet-2026", "mon-physics-7-9"]
@@ -1306,13 +1228,7 @@
     "alchemistIngredients": [
       "\\frac{F_\\perp}{S}"
     ],
-    "variables": [
-      {
-        "symbol": "p",
-        "name": "Тиск на площину",
-        "unit": "Па"
-      }
-    ],
+    "variables": [{"symbol": "p", "name": "Тиск", "unit": "Па"}, {"symbol": "F_\\perp", "name": "Модуль нормальної складової сили тиску", "unit": "Н"}, {"symbol": "S", "name": "Площа поверхні", "unit": "м²"}],
     "intuition": "Тиск — модуль нормальної сили на одиницю площі, у паскалях.",
     "sources": [
       "nmt-physics-sheet-2026"
@@ -1341,13 +1257,7 @@
     "alchemistIngredients": [
       "E_{\\text{к}}+E_{\\text{п}}"
     ],
-    "variables": [
-      {
-        "symbol": "E",
-        "name": "Повна механічна енергія",
-        "unit": "Дж"
-      }
-    ],
+    "variables": [{"symbol": "E", "name": "Повна механічна енергія", "unit": "Дж"}, {"symbol": "E_{\\text{к}}", "name": "Кінетична енергія", "unit": "Дж"}, {"symbol": "E_{\\text{п}}", "name": "Потенціальна енергія", "unit": "Дж"}],
     "intuition": "Механічна енергія є сумою кінетичної та потенціальної енергій.",
     "sources": [
       "nmt-physics-sheet-2026", "mon-physics-7-9"]
@@ -1370,13 +1280,7 @@
     "alchemistIngredients": [
       "\\Delta E_{\\text{к}}"
     ],
-    "variables": [
-      {
-        "symbol": "A_{\\text{рівн}}",
-        "name": "Теорема про кінетичну енергію",
-        "unit": "Дж"
-      }
-    ],
+    "variables": [{"symbol": "A_{\\text{рівн}}", "name": "Робота рівнодійної сили", "unit": "Дж"}, {"symbol": "\\Delta E_{\\text{к}}", "name": "Зміна кінетичної енергії", "unit": "Дж"}],
     "intuition": "Робота рівнодійної всіх сил дорівнює зміні кінетичної енергії; при гальмуванні вона від’ємна.",
     "sources": [
       "nmt-physics-sheet-2026", "mon-physics-10-11"]
@@ -1400,13 +1304,7 @@
     "alchemistIngredients": [
       "\\sum_i\\vec p_{i,\\text{після}}"
     ],
-    "variables": [
-      {
-        "symbol": "\\sum_i\\vec p_{i,\\text{до}}",
-        "name": "Закон збереження імпульсу",
-        "unit": "кг·м/с"
-      }
-    ],
+    "variables": [{"symbol": "\\vec p_{i,\\text{до}}", "name": "Імпульс i-го тіла до взаємодії", "unit": "кг·м/с"}, {"symbol": "\\vec p_{i,\\text{після}}", "name": "Імпульс i-го тіла після взаємодії", "unit": "кг·м/с"}],
     "intuition": "Векторний сумарний імпульс замкненої системи зберігається, зокрема при непружному зіткненні.",
     "sources": [
       "nmt-physics-sheet-2026", "mon-physics-10-11"],
@@ -1434,13 +1332,7 @@
     "alchemistIngredients": [
       "\\vec F\\cdot\\vec v"
     ],
-    "variables": [
-      {
-        "symbol": "P",
-        "name": "Миттєва потужність сили",
-        "unit": "Вт"
-      }
-    ],
+    "variables": [{"symbol": "P", "name": "Миттєва потужність сили", "unit": "Вт"}, {"symbol": "\\vec F", "name": "Сила", "unit": "Н"}, {"symbol": "\\vec v", "name": "Миттєва швидкість точки прикладання сили", "unit": "м/с"}],
     "intuition": "Скалярний добуток враховує кут між силою та швидкістю; потужність може бути від’ємною.",
     "sources": [
       "nmt-physics-sheet-2026"
@@ -1464,13 +1356,7 @@
     "alchemistIngredients": [
       "A\\cos(\\omega t+\\varphi_0)"
     ],
-    "variables": [
-      {
-        "symbol": "x",
-        "name": "Гармонічне коливання",
-        "unit": "м"
-      }
-    ],
+    "variables": [{"symbol": "x", "name": "Зміщення від положення рівноваги", "unit": "м"}, {"symbol": "A", "name": "Амплітуда", "unit": "м"}, {"symbol": "\\omega", "name": "Циклічна частота", "unit": "рад/с"}, {"symbol": "t", "name": "Час", "unit": "с"}, {"symbol": "\\varphi_0", "name": "Початкова фаза", "unit": "рад"}],
     "intuition": "Фаза коливання дорівнює ωt+φ₀; при нульовій амплітуді зміщення дорівнює нулю.",
     "sources": [
       "nmt-physics-sheet-2026"
@@ -1499,13 +1385,7 @@
     "alchemistIngredients": [
       "-\\omega^2 x"
     ],
-    "variables": [
-      {
-        "symbol": "a",
-        "name": "Прискорення гармонічного коливання",
-        "unit": "м/с²"
-      }
-    ],
+    "variables": [{"symbol": "a", "name": "Проєкція прискорення", "unit": "м/с²"}, {"symbol": "\\omega", "name": "Циклічна частота", "unit": "рад/с"}, {"symbol": "x", "name": "Зміщення від рівноваги", "unit": "м"}],
     "intuition": "Прискорення напрямлене до положення рівноваги і дорівнює нулю при x=0.",
     "sources": [
       "nmt-physics-sheet-2026"
@@ -1534,13 +1414,7 @@
     "alchemistIngredients": [
       "p_0+\\rho gh"
     ],
-    "variables": [
-      {
-        "symbol": "p",
-        "name": "Абсолютний тиск у рідині",
-        "unit": "Па"
-      }
-    ],
+    "variables": [{"symbol": "p", "name": "Абсолютний тиск на глибині", "unit": "Па"}, {"symbol": "p_0", "name": "Тиск на поверхні рідини", "unit": "Па"}, {"symbol": "\\rho", "name": "Густина рідини", "unit": "кг/м³"}, {"symbol": "g", "name": "Модуль прискорення вільного падіння", "unit": "м/с²"}, {"symbol": "h", "name": "Глибина", "unit": "м"}],
     "intuition": "Повний тиск дорівнює тиску на поверхні p₀ плюс гідростатичний приріст; при h=0 тиск дорівнює p₀.",
     "sources": [
       "openstax-hydrostatic"
@@ -1569,13 +1443,7 @@
     "alchemistIngredients": [
       "\\frac{GM}{r^2}"
     ],
-    "variables": [
-      {
-        "symbol": "g",
-        "name": "Гравітаційне прискорення",
-        "unit": "м/с²"
-      }
-    ],
+    "variables": [{"symbol": "g", "name": "Модуль гравітаційного прискорення", "unit": "м/с²"}, {"symbol": "G", "name": "Гравітаційна стала", "unit": "Н·м²/кг²"}, {"symbol": "M", "name": "Маса сферичного тіла", "unit": "кг"}, {"symbol": "r", "name": "Відстань до його центра", "unit": "м"}],
     "intuition": "r — відстань від центра сферично-симетричного тіла; поза ним прискорення обернено пропорційне квадрату відстані.",
     "sources": [
       "openstax-gravity"
@@ -1604,13 +1472,7 @@
     "alchemistIngredients": [
       "mv_x"
     ],
-    "variables": [
-      {
-        "symbol": "p_x",
-        "name": "Імпульс тіла вздовж прямої",
-        "unit": "кг·м/с"
-      }
-    ],
+    "variables": [{"symbol": "p_x", "name": "Проєкція імпульсу", "unit": "кг·м/с"}, {"symbol": "m", "name": "Маса тіла", "unit": "кг"}, {"symbol": "v_x", "name": "Проєкція швидкості", "unit": "м/с"}],
     "intuition": "Проєкція імпульсу дорівнює добутку маси на проєкцію швидкості; вона може бути від’ємною.",
     "sources": [
       "mon-physics-7-9",
@@ -1640,13 +1502,7 @@
     "alchemistIngredients": [
       "\\sum_i p_{ix,\\text{після}}"
     ],
-    "variables": [
-      {
-        "symbol": "\\sum_i p_{ix,\\text{до}}",
-        "name": "Збереження імпульсу вздовж прямої",
-        "unit": "кг·м/с"
-      }
-    ],
+    "variables": [{"symbol": "p_{ix,\\text{до}}", "name": "Проєкція імпульсу i-го тіла до взаємодії", "unit": "кг·м/с"}, {"symbol": "p_{ix,\\text{після}}", "name": "Проєкція імпульсу i-го тіла після взаємодії", "unit": "кг·м/с"}],
     "intuition": "В ізольованій системі алгебраїчна сума проєкцій імпульсів до та після взаємодії однакова; вона не обов’язково дорівнює нулю.",
     "sources": [
       "mon-physics-7-9",
@@ -1677,13 +1533,7 @@
     "alchemistIngredients": [
       "\\frac{x_2-x_1}{n}"
     ],
-    "variables": [
-      {
-        "symbol": "c",
-        "name": "Ціна поділки шкали",
-        "unit": "одиниця шкали"
-      }
-    ],
+    "variables": [{"symbol": "c", "name": "Ціна поділки шкали", "unit": "одиниця величини"}, {"symbol": "x_1", "name": "Значення першої позначки", "unit": "одиниця величини"}, {"symbol": "x_2", "name": "Значення другої позначки", "unit": "одиниця величини"}, {"symbol": "n", "name": "Кількість проміжків між позначками", "unit": "безрозм."}],
     "intuition": "Оберіть дві підписані позначки та поділіть різницю значень на кількість однакових проміжків між ними, а не на кількість рисок.",
     "sources": [
       "mon-physics-7-9"
@@ -1712,13 +1562,7 @@
     "alchemistIngredients": [
       "|x_{\\text{вим}}-x_{\\text{іст}}|"
     ],
-    "variables": [
-      {
-        "symbol": "\\Delta x",
-        "name": "Абсолютна похибка щодо відомого значення",
-        "unit": "одиниця величини"
-      }
-    ],
+    "variables": [{"symbol": "\\Delta x", "name": "Модуль абсолютної похибки", "unit": "одиниця величини"}, {"symbol": "x_{\\text{вим}}", "name": "Виміряне значення", "unit": "одиниця величини"}, {"symbol": "x_{\\text{іст}}", "name": "Істинне значення", "unit": "одиниця величини"}],
     "intuition": "Абсолютна похибка — модуль різниці виміряного та істинного значень. Якщо істинне значення невідоме, її точно визначити неможливо; застосовують оцінку невизначеності.",
     "sources": [
       "openstax-absolute-error",
@@ -1748,13 +1592,7 @@
     "alchemistIngredients": [
       "\\frac{\\Delta x}{|x|}\\cdot100\\%"
     ],
-    "variables": [
-      {
-        "symbol": "\\varepsilon",
-        "name": "Відносна невизначеність у відсотках",
-        "unit": "%"
-      }
-    ],
+    "variables": [{"symbol": "\\varepsilon", "name": "Відносна похибка", "unit": "%"}, {"symbol": "\\Delta x", "name": "Модуль абсолютної похибки", "unit": "одиниця величини"}, {"symbol": "x", "name": "Ненульове опорне значення", "unit": "одиниця величини"}],
     "intuition": "Відносна невизначеність — додатна абсолютна невизначеність, поділена на модуль виміряного значення; при нульовому значенні це відношення не визначене.",
     "sources": [
       "openstax-uncertainty",
@@ -1784,13 +1622,7 @@
     "alchemistIngredients": [
       "mg"
     ],
-    "variables": [
-      {
-        "symbol": "F_{\\text{А}}",
-        "name": "Рівновага тіла, що плаває",
-        "unit": "Н"
-      }
-    ],
+    "variables": [{"symbol": "F_{\\text{А}}", "name": "Модуль архімедової сили", "unit": "Н"}, {"symbol": "m", "name": "Маса тіла", "unit": "кг"}, {"symbol": "g", "name": "Модуль прискорення вільного падіння", "unit": "м/с²"}],
     "intuition": "Тіло плаває в рівновазі, коли виштовхувальна сила дорівнює силі тяжіння; додаткові вертикальні сили відсутні.",
     "sources": [
       "openstax-buoyancy"

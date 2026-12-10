@@ -152,6 +152,32 @@ test('grade-seven circular speed retains the senior card as the same answer fami
   }
 });
 
+test('added mechanics cards name the inputs they display', () => {
+  const expected: Record<string, string[]> = {
+    'p-kin-10': ['v_{\\text{сер}}', 's_i', 't_i'], 'p-kin-11': ['x', 'x_0', 'v_x', 't'],
+    'p-kin-12': ['v_x', 'v_{0x}', 'a_x', 't'], 'p-kin-13': ['x', 'x_0', 'v_{0x}', 'a_x', 't'],
+    'p-kin-14': ['T', 't', 'N'], 'p-kin-15': ['\\nu', 'N', 't'],
+    'p-kin-16': ['\\overline{\\omega}', '\\Delta\\varphi', '\\Delta t'],
+    'p-kin-17': ['a_x', 'a', '\\alpha'], 'p-kin-18': ['a_y', 'a', '\\alpha'],
+    'p-dyn-7': ['\\vec F', '\\vec F_i'], 'p-dyn-8': ['\\vec F_{12}', '\\vec F_{21}'],
+    'p-stat-6': ['\\vec F_i'], 'p-stat-7': ['M_i'], 'p-stat-8': ['p', 'F_\\perp', 'S'],
+    'p-cons-7': ['E', 'E_{\\text{к}}', 'E_{\\text{п}}'],
+    'p-cons-8': ['A_{\\text{рівн}}', '\\Delta E_{\\text{к}}'],
+    'p-cons-9': ['\\vec p_{i,\\text{до}}', '\\vec p_{i,\\text{після}}'],
+    'p-cons-10': ['P', '\\vec F', '\\vec v'],
+    'p-osc-6': ['x', 'A', '\\omega', 't', '\\varphi_0'], 'p-osc-7': ['a', '\\omega', 'x'],
+    'p-stat-9': ['p', 'p_0', '\\rho', 'g', 'h'], 'p-dyn-9': ['g', 'G', 'M', 'r'],
+    'p-cons-11': ['p_x', 'm', 'v_x'], 'p-cons-12': ['p_{ix,\\text{до}}', 'p_{ix,\\text{після}}'],
+    'p-meas-1': ['c', 'x_1', 'x_2', 'n'],
+    'p-meas-2': ['\\Delta x', 'x_{\\text{вим}}', 'x_{\\text{іст}}'],
+    'p-meas-3': ['\\varepsilon', '\\Delta x', 'x'], 'p-stat-10': ['F_{\\text{А}}', 'm', 'g'],
+  };
+  for (const [id, symbols] of Object.entries(expected)) {
+    assert.deepEqual(FORMULA_MAP[id].variables.map(variable => variable.symbol), symbols, id);
+    assert.ok(FORMULA_MAP[id].variables.every(variable => variable.name && variable.unit), id);
+  }
+});
+
 test('grade-eleven de Broglie wavelength has a nonzero momentum domain', async () => {
   const matter = FORMULA_MAP['p-rq-14'];
   const photon = FORMULA_MAP['p-rq-2'];
