@@ -2383,5 +2383,600 @@
       "connector": "=",
       "conditions": "\\Delta m=m_2-m_1"
     }
+  },
+  {
+    "id": "p-mkt-19",
+    "subject": "physics",
+    "topicId": "phy-mkt",
+    "title": "Закон Гука для механічної напруги",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\sigma = E|\\varepsilon|",
+    "lhs": "\\sigma",
+    "rhsTokens": [
+      "E|\\varepsilon|"
+    ],
+    "wrongLatex": "\\sigma = E/|\\varepsilon|",
+    "errorHint": "Модуль напруги пропорційний модулю відносної деформації в межах пружності; E — модуль Юнга.",
+    "detectiveClue": "Закон Гука для механічної напруги. Модуль напруги пропорційний модулю відносної деформації в межах пружності; E — модуль Юнга.",
+    "alchemistIngredients": [
+      "E|\\varepsilon|"
+    ],
+    "variables": [
+      {
+        "symbol": "\\sigma",
+        "name": "Закон Гука для механічної напруги",
+        "unit": "Па"
+      }
+    ],
+    "intuition": "Модуль напруги пропорційний модулю відносної деформації в межах пружності; E — модуль Юнга.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "E>0,\\quad |\\varepsilon|\\ge0"
+    }
+  },
+  {
+    "id": "p-mkt-20",
+    "subject": "physics",
+    "topicId": "phy-mkt",
+    "title": "Капілярне підняття за повного змочування",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "h = \\frac{2\\sigma}{\\rho gr}",
+    "lhs": "h",
+    "rhsTokens": [
+      "\\frac{2\\sigma}{\\rho gr}"
+    ],
+    "wrongLatex": "h = \\frac{2\\sigma r}{\\rho g}",
+    "errorHint": "Для тонкої вертикальної круглої трубки за повного змочування і рівноваги висота обернено пропорційна радіусу.",
+    "detectiveClue": "Капілярне підняття за повного змочування. Для тонкої вертикальної круглої трубки за повного змочування і рівноваги висота обернено пропорційна радіусу.",
+    "alchemistIngredients": [
+      "\\frac{2\\sigma}{\\rho gr}"
+    ],
+    "variables": [
+      {
+        "symbol": "h",
+        "name": "Капілярне підняття за повного змочування",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Для тонкої вертикальної круглої трубки за повного змочування і рівноваги висота обернено пропорційна радіусу.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\rho>0,\\quad g>0,\\quad r>0,\\quad \\theta=0"
+    }
+  },
+  {
+    "id": "p-th-7",
+    "subject": "physics",
+    "topicId": "phy-thermo",
+    "title": "Теплота плавлення",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "Q = \\lambda m",
+    "lhs": "Q",
+    "rhsTokens": [
+      "\\lambda m"
+    ],
+    "wrongLatex": "Q = \\lambda/m",
+    "errorHint": "Для плавлення за температури переходу λ — питома теплота плавлення; Q додатне для поглиненої теплоти.",
+    "detectiveClue": "Теплота плавлення. Для плавлення за температури переходу λ — питома теплота плавлення; Q додатне для поглиненої теплоти.",
+    "alchemistIngredients": [
+      "\\lambda m"
+    ],
+    "variables": [
+      {
+        "symbol": "Q",
+        "name": "Теплота плавлення",
+        "unit": "Дж"
+      }
+    ],
+    "intuition": "Для плавлення за температури переходу λ — питома теплота плавлення; Q додатне для поглиненої теплоти.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "m\\ge0,\\quad \\lambda>0"
+    }
+  },
+  {
+    "id": "p-th-8",
+    "subject": "physics",
+    "topicId": "phy-thermo",
+    "title": "Теплота пароутворення",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "Q = Lm",
+    "lhs": "Q",
+    "rhsTokens": [
+      "Lm"
+    ],
+    "wrongLatex": "Q = L/m",
+    "errorHint": "За температури фазового переходу L — питома теплота пароутворення; Q додатне для випаровування.",
+    "detectiveClue": "Теплота пароутворення. За температури фазового переходу L — питома теплота пароутворення; Q додатне для випаровування.",
+    "alchemistIngredients": [
+      "Lm"
+    ],
+    "variables": [
+      {
+        "symbol": "Q",
+        "name": "Теплота пароутворення",
+        "unit": "Дж"
+      }
+    ],
+    "intuition": "За температури фазового переходу L — питома теплота пароутворення; Q додатне для випаровування.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "m\\ge0,\\quad L>0"
+    }
+  },
+  {
+    "id": "p-th-9",
+    "subject": "physics",
+    "topicId": "phy-thermo",
+    "title": "Теплота згоряння",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "Q = qm",
+    "lhs": "Q",
+    "rhsTokens": [
+      "qm"
+    ],
+    "wrongLatex": "Q = q/m",
+    "errorHint": "За повного згоряння q — питома теплота згоряння, а Q — кількість виділеної теплоти.",
+    "detectiveClue": "Теплота згоряння. За повного згоряння q — питома теплота згоряння, а Q — кількість виділеної теплоти.",
+    "alchemistIngredients": [
+      "qm"
+    ],
+    "variables": [
+      {
+        "symbol": "Q",
+        "name": "Теплота згоряння",
+        "unit": "Дж"
+      }
+    ],
+    "intuition": "За повного згоряння q — питома теплота згоряння, а Q — кількість виділеної теплоти.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "m\\ge0,\\quad q>0"
+    }
+  },
+  {
+    "id": "p-es-9",
+    "subject": "physics",
+    "topicId": "phy-estat",
+    "title": "Збереження електричного заряду",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "\\sum_i q_i = \\mathrm{const}",
+    "lhs": "\\sum_i q_i",
+    "rhsTokens": [
+      "\\mathrm{const}"
+    ],
+    "wrongLatex": "\\sum_i q_i = 0",
+    "errorHint": "Алгебраїчна сума зарядів ізольованої системи стала і може бути ненульовою.",
+    "detectiveClue": "Збереження електричного заряду. Алгебраїчна сума зарядів ізольованої системи стала і може бути ненульовою.",
+    "alchemistIngredients": [
+      "\\mathrm{const}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\sum_i q_i",
+        "name": "Збереження електричного заряду",
+        "unit": "Кл"
+      }
+    ],
+    "intuition": "Алгебраїчна сума зарядів ізольованої системи стала і може бути ненульовою.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\text{ізольована система}"
+    }
+  },
+  {
+    "id": "p-es-10",
+    "subject": "physics",
+    "topicId": "phy-estat",
+    "title": "Робота поля вздовж силової лінії",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "A = qEd",
+    "lhs": "A",
+    "rhsTokens": [
+      "qEd"
+    ],
+    "wrongLatex": "A = qE/d",
+    "errorHint": "Для однорідного поля d — знакова проєкція переміщення на напрям поля, q — заряд зі знаком.",
+    "detectiveClue": "Робота поля вздовж силової лінії. Для однорідного поля d — знакова проєкція переміщення на напрям поля, q — заряд зі знаком.",
+    "alchemistIngredients": [
+      "qEd"
+    ],
+    "variables": [
+      {
+        "symbol": "A",
+        "name": "Робота поля вздовж силової лінії",
+        "unit": "Дж"
+      }
+    ],
+    "intuition": "Для однорідного поля d — знакова проєкція переміщення на напрям поля, q — заряд зі знаком.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\vec E=\\mathrm{const}"
+    }
+  },
+  {
+    "id": "p-dc-8",
+    "subject": "physics",
+    "topicId": "phy-dc",
+    "title": "Напруга та робота поля",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "U = \\frac{A}{q}",
+    "lhs": "U",
+    "rhsTokens": [
+      "\\frac{A}{q}"
+    ],
+    "wrongLatex": "U = Aq",
+    "errorHint": "Напруга між двома точками дорівнює роботі електричного поля при перенесенні пробного заряду, поділеній на цей заряд.",
+    "detectiveClue": "Напруга та робота поля. Напруга між двома точками дорівнює роботі електричного поля при перенесенні пробного заряду, поділеній на цей заряд.",
+    "alchemistIngredients": [
+      "\\frac{A}{q}"
+    ],
+    "variables": [
+      {
+        "symbol": "U",
+        "name": "Напруга та робота поля",
+        "unit": "В"
+      }
+    ],
+    "intuition": "Напруга між двома точками дорівнює роботі електричного поля при перенесенні пробного заряду, поділеній на цей заряд.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "q\\ne0"
+    }
+  },
+  {
+    "id": "p-dc-9",
+    "subject": "physics",
+    "topicId": "phy-dc",
+    "title": "ЕРС джерела",
+    "grade": 11,
+    "difficulty": 1.1,
+    "latex": "\\mathcal E = \\frac{A_{\\text{ст}}}{q}",
+    "lhs": "\\mathcal E",
+    "rhsTokens": [
+      "\\frac{A_{\\text{ст}}}{q}"
+    ],
+    "wrongLatex": "\\mathcal E = A_{\\text{ст}}q",
+    "errorHint": "ЕРС дорівнює роботі сторонніх сил з перенесення заряду через джерело, поділеній на цей заряд.",
+    "detectiveClue": "ЕРС джерела. ЕРС дорівнює роботі сторонніх сил з перенесення заряду через джерело, поділеній на цей заряд.",
+    "alchemistIngredients": [
+      "\\frac{A_{\\text{ст}}}{q}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\mathcal E",
+        "name": "ЕРС джерела",
+        "unit": "В"
+      }
+    ],
+    "intuition": "ЕРС дорівнює роботі сторонніх сил з перенесення заряду через джерело, поділеній на цей заряд.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "q\\ne0"
+    }
+  },
+  {
+    "id": "p-dc-10",
+    "subject": "physics",
+    "topicId": "phy-dc",
+    "title": "Струм у послідовному колі",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "I = I_1 = I_2",
+    "lhs": "I",
+    "rhsTokens": [
+      "I_1 = I_2"
+    ],
+    "wrongLatex": "I = I_1+I_2",
+    "errorHint": "У нерозгалуженому послідовному колі сталий струм однаковий на всіх ділянках.",
+    "detectiveClue": "Струм у послідовному колі. У нерозгалуженому послідовному колі сталий струм однаковий на всіх ділянках.",
+    "alchemistIngredients": [
+      "I_1 = I_2"
+    ],
+    "variables": [
+      {
+        "symbol": "I",
+        "name": "Струм у послідовному колі",
+        "unit": "А"
+      }
+    ],
+    "intuition": "У нерозгалуженому послідовному колі сталий струм однаковий на всіх ділянках.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\text{сталий струм}"
+    }
+  },
+  {
+    "id": "p-dc-11",
+    "subject": "physics",
+    "topicId": "phy-dc",
+    "title": "Напруга в послідовному колі",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "U = U_1+U_2",
+    "lhs": "U",
+    "rhsTokens": [
+      "U_1+U_2"
+    ],
+    "wrongLatex": "U = U_1-U_2",
+    "errorHint": "Загальна напруга на послідовних ділянках дорівнює сумі напруг на них за узгоджених напрямків.",
+    "detectiveClue": "Напруга в послідовному колі. Загальна напруга на послідовних ділянках дорівнює сумі напруг на них за узгоджених напрямків.",
+    "alchemistIngredients": [
+      "U_1+U_2"
+    ],
+    "variables": [
+      {
+        "symbol": "U",
+        "name": "Напруга в послідовному колі",
+        "unit": "В"
+      }
+    ],
+    "intuition": "Загальна напруга на послідовних ділянках дорівнює сумі напруг на них за узгоджених напрямків.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\text{послідовне з’єднання}"
+    }
+  },
+  {
+    "id": "p-dc-12",
+    "subject": "physics",
+    "topicId": "phy-dc",
+    "title": "Напруга паралельних гілок",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "U = U_1 = U_2",
+    "lhs": "U",
+    "rhsTokens": [
+      "U_1 = U_2"
+    ],
+    "wrongLatex": "U = U_1+U_2",
+    "errorHint": "Паралельні гілки з’єднані з одними й тими самими двома вузлами, тому напруги рівні.",
+    "detectiveClue": "Напруга паралельних гілок. Паралельні гілки з’єднані з одними й тими самими двома вузлами, тому напруги рівні.",
+    "alchemistIngredients": [
+      "U_1 = U_2"
+    ],
+    "variables": [
+      {
+        "symbol": "U",
+        "name": "Напруга паралельних гілок",
+        "unit": "В"
+      }
+    ],
+    "intuition": "Паралельні гілки з’єднані з одними й тими самими двома вузлами, тому напруги рівні.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\text{паралельне з’єднання}"
+    }
+  },
+  {
+    "id": "p-dc-13",
+    "subject": "physics",
+    "topicId": "phy-dc",
+    "title": "Струм у паралельному колі",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "I = I_1+I_2",
+    "lhs": "I",
+    "rhsTokens": [
+      "I_1+I_2"
+    ],
+    "wrongLatex": "I = I_1-I_2",
+    "errorHint": "У вузлі сталого кола струм до розгалуження дорівнює сумі струмів у гілках.",
+    "detectiveClue": "Струм у паралельному колі. У вузлі сталого кола струм до розгалуження дорівнює сумі струмів у гілках.",
+    "alchemistIngredients": [
+      "I_1+I_2"
+    ],
+    "variables": [
+      {
+        "symbol": "I",
+        "name": "Струм у паралельному колі",
+        "unit": "А"
+      }
+    ],
+    "intuition": "У вузлі сталого кола струм до розгалуження дорівнює сумі струмів у гілках.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\text{сталий струм}"
+    }
+  },
+  {
+    "id": "p-es-11",
+    "subject": "physics",
+    "topicId": "phy-estat",
+    "title": "Заряди послідовних конденсаторів",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "q = q_1 = q_2",
+    "lhs": "q",
+    "rhsTokens": [
+      "q_1 = q_2"
+    ],
+    "wrongLatex": "q = q_1+q_2",
+    "errorHint": "Для послідовного з’єднання незаряджених спочатку ідеальних конденсаторів модулі зарядів обкладок однакові.",
+    "detectiveClue": "Заряди послідовних конденсаторів. Для послідовного з’єднання незаряджених спочатку ідеальних конденсаторів модулі зарядів обкладок однакові.",
+    "alchemistIngredients": [
+      "q_1 = q_2"
+    ],
+    "variables": [
+      {
+        "symbol": "q",
+        "name": "Заряди послідовних конденсаторів",
+        "unit": "Кл"
+      }
+    ],
+    "intuition": "Для послідовного з’єднання незаряджених спочатку ідеальних конденсаторів модулі зарядів обкладок однакові.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\text{ідеальні конденсатори}"
+    }
+  },
+  {
+    "id": "p-es-12",
+    "subject": "physics",
+    "topicId": "phy-estat",
+    "title": "Напруга послідовних конденсаторів",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "U = U_1+U_2",
+    "lhs": "U",
+    "rhsTokens": [
+      "U_1+U_2"
+    ],
+    "wrongLatex": "U = U_1-U_2",
+    "errorHint": "Загальна напруга на послідовних конденсаторах дорівнює сумі напруг за узгоджених напрямків.",
+    "detectiveClue": "Напруга послідовних конденсаторів. Загальна напруга на послідовних конденсаторах дорівнює сумі напруг за узгоджених напрямків.",
+    "alchemistIngredients": [
+      "U_1+U_2"
+    ],
+    "variables": [
+      {
+        "symbol": "U",
+        "name": "Напруга послідовних конденсаторів",
+        "unit": "В"
+      }
+    ],
+    "intuition": "Загальна напруга на послідовних конденсаторах дорівнює сумі напруг за узгоджених напрямків.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\text{послідовне з’єднання}"
+    }
+  },
+  {
+    "id": "p-es-13",
+    "subject": "physics",
+    "topicId": "phy-estat",
+    "title": "Напруга паралельних конденсаторів",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "U = U_1 = U_2",
+    "lhs": "U",
+    "rhsTokens": [
+      "U_1 = U_2"
+    ],
+    "wrongLatex": "U = U_1+U_2",
+    "errorHint": "Паралельні конденсатори приєднані до одних і тих самих двох вузлів і мають однакову напругу.",
+    "detectiveClue": "Напруга паралельних конденсаторів. Паралельні конденсатори приєднані до одних і тих самих двох вузлів і мають однакову напругу.",
+    "alchemistIngredients": [
+      "U_1 = U_2"
+    ],
+    "variables": [
+      {
+        "symbol": "U",
+        "name": "Напруга паралельних конденсаторів",
+        "unit": "В"
+      }
+    ],
+    "intuition": "Паралельні конденсатори приєднані до одних і тих самих двох вузлів і мають однакову напругу.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\text{паралельне з’єднання}"
+    }
+  },
+  {
+    "id": "p-es-14",
+    "subject": "physics",
+    "topicId": "phy-estat",
+    "title": "Заряд паралельних конденсаторів",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "q = q_1+q_2",
+    "lhs": "q",
+    "rhsTokens": [
+      "q_1+q_2"
+    ],
+    "wrongLatex": "q = q_1-q_2",
+    "errorHint": "Загальний заряд відповідних обкладок паралельних конденсаторів — алгебраїчна сума зарядів гілок.",
+    "detectiveClue": "Заряд паралельних конденсаторів. Загальний заряд відповідних обкладок паралельних конденсаторів — алгебраїчна сума зарядів гілок.",
+    "alchemistIngredients": [
+      "q_1+q_2"
+    ],
+    "variables": [
+      {
+        "symbol": "q",
+        "name": "Заряд паралельних конденсаторів",
+        "unit": "Кл"
+      }
+    ],
+    "intuition": "Загальний заряд відповідних обкладок паралельних конденсаторів — алгебраїчна сума зарядів гілок.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\text{паралельне з’єднання}"
+    }
   }
 ]

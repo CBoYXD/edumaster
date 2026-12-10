@@ -215,3 +215,9 @@ source links, rendering, condition propagation, and selected boundary cases.
 Page 4 of the 2026 physics reference sheet also supplies `p-emw-6`–
 `p-emw-7`, `p-opt-8`, and `p-rq-12`: vacuum wave speed, transformer
 efficiency, wavelength ratios at an interface, and rest-energy change.
+
+The sheet relations for elastic stress and complete-wetting capillarity,
+separate heat terms, charge conservation, field work, EMF and ideal
+series/parallel circuits and capacitors are represented by `p-mkt-19`–
+`p-mkt-20`, `p-th-7`–`p-th-9`, `p-es-9`–`p-es-14` and `p-dc-8`–
+`p-dc-13`. Conditions on source and circuit models remain part of each card.
