@@ -727,7 +727,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                       <button
                         type="button"
                         onClick={() => setFlashcardFlipped((v) => !v)}
-                        className="flex min-h-[260px] w-full flex-col items-center justify-center rounded-2xl border-2 border-stone-300 bg-white p-8 text-center shadow-sm transition-colors hover:border-stone-500"
+                        className="flex min-h-[260px] w-full flex-col items-center justify-center rounded-2xl border-2 border-stone-300 bg-white p-4 text-center shadow-sm transition-colors hover:border-stone-500 sm:p-8"
                       >
                         {!flashcardFlipped ? (
                           <>

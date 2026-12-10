@@ -348,3 +348,11 @@ test('intersecting-chord conditions distinguish the shared point and its locatio
   assert.match(conditions, /перетинаються в точці/);
   assert.match(conditions, /E\\text\{ всередині кола\}/);
 });
+
+test('logarithm and spatial-coordinate cards name all inputs', () => {
+  for (const id of ['m-log-3', 'm-log-4', 'm-log-5']) {
+    assert.equal(FORMULA_MAP[id].variables[0].symbol, 'a', id);
+  }
+  assert.deepEqual(FORMULA_MAP['m-vec-4'].variables.map(v => v.symbol), ['AB', '(x_1;y_1;z_1)', '(x_2;y_2;z_2)']);
+  assert.deepEqual(FORMULA_MAP['m-vec-10'].variables.map(v => v.symbol), ['\\varphi', '(a_x;a_y;a_z)', '(b_x;b_y;b_z)']);
+});
