@@ -57,6 +57,6 @@ test('the p-kin-3 question renders its constant-acceleration condition and time-
 });
 
 test('a card without conditions renders no condition row (failure path)', () => {
-  const html = renderQuestion(build('find_error', 'p-kin-1'));
+  const html = renderQuestion(build('find_error', 'p-cons-2'));
   assert.ok(!html.includes('Умови:'));
 });

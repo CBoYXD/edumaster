@@ -2102,7 +2102,7 @@
     "subject": "physics",
     "topicId": "phy-media",
     "title": "Опір провідника і температура",
-    "grade": 11,
+    "grade": 9,
     "difficulty": 1.1,
     "latex": "R = R_0(1+\\alpha\\Delta T)",
     "lhs": "R",
@@ -2124,7 +2124,8 @@
     ],
     "intuition": "Лінійна модель застосовна в обмеженому температурному інтервалі; ΔT — зміна температури відносно стану R₀.",
     "sources": [
-      "nmt-physics-sheet-2026"
+      "nmt-physics-sheet-2026",
+      "mon-physics-7-9"
     ],
     "relation": {
       "kind": "equality",
@@ -2137,7 +2138,7 @@
     "subject": "physics",
     "topicId": "phy-media",
     "title": "Перший закон електролізу Фарадея",
-    "grade": 11,
+    "grade": 9,
     "difficulty": 1.1,
     "latex": "m = kIt",
     "lhs": "m",
@@ -2159,7 +2160,8 @@
     ],
     "intuition": "За сталого струму маса осадженої речовини пропорційна заряду It.",
     "sources": [
-      "nmt-physics-sheet-2026"
+      "nmt-physics-sheet-2026",
+      "mon-physics-7-9"
     ],
     "relation": {
       "kind": "equality",
@@ -2172,7 +2174,7 @@
     "subject": "physics",
     "topicId": "phy-media",
     "title": "Електрохімічний еквівалент",
-    "grade": 11,
+    "grade": 9,
     "difficulty": 1.1,
     "latex": "k = \\frac{M}{Fz}",
     "lhs": "k",
@@ -2194,7 +2196,8 @@
     ],
     "intuition": "M — молярна маса, z — число електронів на йон, F — стала Фарадея.",
     "sources": [
-      "nmt-physics-sheet-2026"
+      "nmt-physics-sheet-2026",
+      "mon-physics-7-9"
     ],
     "relation": {
       "kind": "equality",

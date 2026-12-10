@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { TOPICS, ALL_TOPIC_IDS } from '../data/topics';
 import { ALL_FORMULAS } from '../data/formulas';
+import sources from '../data/formulas/sources.json';
 import type { FormulaItem, SessionType, SrsMap, Subject, WorldMode } from '../types/curriculum';
 import { getTopicMastery } from '../engine/srs';
 import { MathFormula } from './MathFormula';
@@ -25,6 +26,62 @@ function pluralFormulas(n: number): string {
   if (last === 1) return 'формула';
   if (last >= 2 && last <= 4) return 'формули';
   return 'формул';
+}
+
+function FormulaConditions({ formula }: { formula: FormulaItem }) {
+  if (!formula.relation?.conditions) return null;
+  return (
+    <div className="my-2 text-xs text-stone-600">
+      Умови: <MathFormula latex={formula.relation.conditions} />
+    </div>
+  );
+}
+
+function FormulaSources({ formula }: { formula: FormulaItem }) {
+  const references = (formula.sources ?? [])
+    .map((id) => sources.sources.find((source) => source.id === id))
+    .filter((source) => source !== undefined);
+  if (!references.length) return null;
+  return (
+    <div className="mt-2 text-xs text-stone-600">
+      Джерела:{' '}
+      {references.map((source, index) => (
+        <React.Fragment key={source.id}>
+          {index > 0 && ', '}
+          {source.url ? (
+            <a className="underline" href={source.url} target="_blank" rel="noreferrer">
+              {source.title}
+              {source.status === 'unverified' && ' (не перевірено)'}
+              {source.status === 'partial' && ' (частково перевірено)'}
+            </a>
+          ) : (
+            <span>{source.title}</span>
+          )}
+        </React.Fragment>
+      ))}
+    </div>
+  );
+}
+
+export function searchFormulas(
+  formulas: FormulaItem[],
+  query: string,
+  subject: 'all' | Subject,
+  grade: number | 'all',
+): FormulaItem[] {
+  const q = query.trim().toLowerCase();
+  return formulas.filter((f) => {
+    if (subject !== 'all' && f.subject !== subject) return false;
+    if (grade !== 'all' && f.grade !== grade) return false;
+    return (
+      f.title.toLowerCase().includes(q) ||
+      f.topicTitle.toLowerCase().includes(q) ||
+      f.intuition.toLowerCase().includes(q) ||
+      f.variables.some(
+        (v) => v.name.toLowerCase().includes(q) || v.symbol.toLowerCase().includes(q),
+      )
+    );
+  });
 }
 
 interface CurriculumViewProps {
@@ -111,16 +168,8 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
   const searchResults = useMemo(() => {
     const q = search.trim().toLowerCase();
     if (!q) return null;
-    return ALL_FORMULAS.filter(
-      (f) =>
-        f.title.toLowerCase().includes(q) ||
-        f.topicTitle.toLowerCase().includes(q) ||
-        f.intuition.toLowerCase().includes(q) ||
-        f.variables.some(
-          (v) => v.name.toLowerCase().includes(q) || v.symbol.toLowerCase().includes(q),
-        ),
-    );
-  }, [search]);
+    return searchFormulas(ALL_FORMULAS, q, subjectFilter, gradeFilter);
+  }, [search, subjectFilter, gradeFilter]);
 
   const filteredTopics = useMemo(() => {
     return TOPICS.filter((t) => {
@@ -332,7 +381,9 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                     <div className="my-3 overflow-x-auto rounded-lg bg-stone-50 px-3 py-3 text-center text-lg text-stone-900">
                       <MathFormula latex={f.latex} displayMode />
                     </div>
+                    <FormulaConditions formula={f} />
                     <p className="text-xs leading-relaxed text-stone-600">{f.intuition}</p>
+                    <FormulaSources formula={f} />
                     <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 border-t border-stone-100 pt-2 text-[11px] text-stone-500">
                       {f.variables.map((v, idx) => (
                         <span key={idx} className="inline-flex items-baseline gap-1">
@@ -567,6 +618,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                               {card.title}
                             </h3>
                             <p className="mt-3 text-sm text-stone-600">{card.detectiveClue}</p>
+                            <FormulaConditions formula={card} />
                             <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700">
                               <RotateCw className="h-3.5 w-3.5" />
                               Натисніть, щоб перевернути картку
@@ -580,6 +632,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                             <div className="my-4 text-2xl text-stone-950">
                               <MathFormula latex={card.latex} displayMode />
                             </div>
+                            <FormulaConditions formula={card} />
                             <p className="text-sm leading-relaxed text-stone-700">
                               {card.intuition}
                             </p>
@@ -599,6 +652,8 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                           </>
                         )}
                       </button>
+
+                      {flashcardFlipped && <FormulaSources formula={card} />}
 
                       <div className="mt-5 grid grid-cols-2 gap-3">
                         <button
@@ -654,7 +709,10 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                           <MathFormula latex={f.latex} displayMode />
                         </div>
 
+                        <FormulaConditions formula={f} />
+
                         <p className="text-xs leading-relaxed text-stone-600">{f.intuition}</p>
+                        <FormulaSources formula={f} />
 
                         <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 border-t border-stone-100 pt-2 text-[11px] text-stone-500">
                           {f.variables.map((v, i) => (

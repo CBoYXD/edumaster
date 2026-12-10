@@ -78,3 +78,10 @@ test('audited inherited models state signed and limiting conventions in question
   assert.match(FORMULA_MAP['p-th-5'].intuition, /дорівнює нулю/);
   assert.match(FORMULA_MAP['p-dyn-4'].intuition, /без інших сил/);
 });
+
+test('grade-nine current-in-media outcomes follow the adopted program', () => {
+  for (const id of ['p-med-2', 'p-med-3', 'p-med-4']) {
+    assert.equal(FORMULA_MAP[id].grade, 9, id);
+    assert.ok(FORMULA_MAP[id].sources?.includes('mon-physics-7-9'), id);
+  }
+});

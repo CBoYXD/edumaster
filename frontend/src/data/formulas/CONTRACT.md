@@ -262,3 +262,17 @@ seeds through the formula task modes, checking IDs, topic links, conditions and
 feedback. Its option-ID assertion is structural only; it does not prove that
 other displayed choices are scientifically false or mutually exclusive.
 Source-backed semantic uniqueness across the catalog remains open.
+
+Topic grade labels now include grade-8 electrostatics and describe the optical
+cards as grades 9–11, consistent with their catalog entries. These labels are
+not a substitute for the still-open per-card grade audit.
+
+The adopted grade-9 program (PDF p. 32) explicitly teaches temperature
+dependence of resistance and Faraday electrolysis laws. `p-med-2`–`p-med-4`
+are now grade 9 with stable IDs; the carrier-drift formula stays at grade 11
+pending a separate placement check.
+
+Search, formula sheets and flashcards now display declared conditions and
+source references; unverified and partially checked sources are labeled.
+Search intersects the subject and grade filters, covered by
+`curriculumSearch.test.ts`. Flashcard conditions are visible before flipping.
