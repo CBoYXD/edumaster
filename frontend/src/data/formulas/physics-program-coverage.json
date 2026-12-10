@@ -132,7 +132,8 @@
       ],
       "conceptIds": [
         "media-carriers",
-        "media-discharge"
+        "media-discharge",
+        "semiconductor-devices"
       ],
       "open": "Device diagrams and detailed experimental outcomes remain open."
     },
@@ -144,7 +145,8 @@
         "p-mag-1"
       ],
       "conceptIds": [
-        "magnetic-induction"
+        "magnetic-induction",
+        "magnetic-materials"
       ],
       "open": "Field diagrams, vector direction rules and experimental outcomes remain open."
     },
@@ -160,7 +162,8 @@
         "waves",
         "em-waves",
         "sound-properties",
-        "radio-principles"
+        "radio-principles",
+        "infra-ultrasound"
       ],
       "open": "Wave experiments, sound characteristics and radio applications need review."
     },
@@ -248,7 +251,9 @@
       "conceptIds": [
         "thermal-models",
         "solid-liquid",
-        "heat-transfer"
+        "heat-transfer",
+        "dew-point",
+        "heat-engine"
       ],
       "open": "Full program outcomes and experimental exercises remain open."
     },
@@ -295,7 +300,8 @@
         "circuit-meters",
         "media-carriers",
         "media-discharge",
-        "magnetic-induction"
+        "magnetic-induction",
+        "superconductivity"
       ],
       "open": "Meter/shunt practice and all experimental outcomes remain open."
     },
@@ -326,7 +332,13 @@
         "photoeffect",
         "nuclear-decay",
         "radio-principles",
-        "optics-lens-signs"
+        "optics-lens-signs",
+        "magnetic-materials",
+        "semiconductor-devices",
+        "radiation-pressure",
+        "atom-spectra",
+        "nuclear-energy",
+        "laser"
       ],
       "open": "Detailed ray diagrams, nuclear-reaction exercises and laboratory outcomes remain open."
     }

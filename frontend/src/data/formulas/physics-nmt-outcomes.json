@@ -312,9 +312,9 @@
         "p-th-5"
       ],
       "conceptIds": [
-        "heat-transfer"
-      ],
-      "open": "Irreversibility and environmental consequences need a fuller explanation."
+        "heat-transfer",
+        "heat-engine"
+      ]
     },
     {
       "section": "Molecular physics and thermodynamics",
@@ -329,9 +329,9 @@
         "p-th-8"
       ],
       "conceptIds": [
-        "thermal-models"
-      ],
-      "open": "Dew point and psychrometer use need a worked explanation."
+        "thermal-models",
+        "dew-point"
+      ]
     },
     {
       "section": "Molecular physics and thermodynamics",
@@ -499,9 +499,9 @@
         "p-med-2"
       ],
       "conceptIds": [
-        "media-carriers"
-      ],
-      "open": "Superconductivity needs a separate explanation."
+        "media-carriers",
+        "superconductivity"
+      ]
     },
     {
       "section": "Electrodynamics",
@@ -526,9 +526,9 @@
       "cardIds": [],
       "conceptIds": [
         "media-carriers",
-        "media-discharge"
-      ],
-      "open": "Plasma, vacuum emission and transistor applications need fuller explanations."
+        "media-discharge",
+        "semiconductor-devices"
+      ]
     },
     {
       "section": "Electrodynamics",
@@ -556,9 +556,9 @@
       "outcome": "Magnetic material properties and ferromagnetism",
       "cardIds": [],
       "conceptIds": [
-        "magnetic-induction"
-      ],
-      "open": "Types of magnetic materials and relative permeability need explanation."
+        "magnetic-induction",
+        "magnetic-materials"
+      ]
     },
     {
       "section": "Electrodynamics",
@@ -637,9 +637,9 @@
         "p-osc-4"
       ],
       "conceptIds": [
-        "sound-properties"
-      ],
-      "open": "Infrasound, ultrasound and applications need fuller explanation."
+        "sound-properties",
+        "infra-ultrasound"
+      ]
     },
     {
       "section": "Oscillations, waves and optics",
@@ -786,9 +786,10 @@
       "outcome": "Light pressure and its experimental observation",
       "cardIds": [],
       "conceptIds": [
-        "photoeffect"
+        "photoeffect",
+        "radiation-pressure"
       ],
-      "open": "Light pressure needs an explanation."
+      "open": "Historical experimental setup needs an explanation."
     },
     {
       "section": "Quantum physics and relativity",
@@ -801,9 +802,10 @@
         "p-rq-4"
       ],
       "conceptIds": [
-        "photoeffect"
-      ],
-      "open": "Rutherford experiment, spectra and laser need fuller explanation."
+        "photoeffect",
+        "atom-spectra",
+        "laser"
+      ]
     },
     {
       "section": "Quantum physics and relativity",
@@ -827,9 +829,9 @@
       "outcome": "Fission, reactors and fusion",
       "cardIds": [],
       "conceptIds": [
-        "nuclear-decay"
-      ],
-      "open": "Fission, chain reactions, reactors and fusion need explanations."
+        "nuclear-decay",
+        "nuclear-energy"
+      ]
     },
     {
       "section": "Quantum physics and relativity",

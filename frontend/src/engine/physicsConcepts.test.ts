@@ -36,6 +36,12 @@ test('partial school and NMT mapping links real cards and explanations and retai
     for (const id of row.cardIds) assert.ok(FORMULA_MAP[id], `${row.section}: ${id}`);
     for (const id of row.conceptIds) assert.ok(concepts.some(c => c.id === id), `${row.section}: ${id}`);
   }
+  for (const row of coverage.school) {
+    for (const id of row.cardIds) assert.equal(FORMULA_MAP[id].grade, row.grade, `${row.section}: ${id}`);
+    for (const id of row.conceptIds) {
+      assert.ok(concepts.find(concept => concept.id === id)?.grades.includes(row.grade), `${row.section}: ${id}`);
+    }
+  }
 });
 
 test('thin-lens sign diagram is linked to the adopted notation and source', () => {

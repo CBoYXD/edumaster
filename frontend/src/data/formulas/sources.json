@@ -253,6 +253,55 @@
       "url": "https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses",
       "status": "fetched",
       "checked": "Thin-lens sign conventions and real/virtual image distances checked 2026-12-10; notation adapted to the catalog."
+    },
+    {
+      "id": "openstax-magnetism-matter",
+      "title": "OpenStax University Physics, Volume 2: Magnetism in Matter",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/12-7-magnetism-in-matter",
+      "status": "fetched",
+      "checked": "Diamagnetic, paramagnetic and ferromagnetic behavior checked 2026-12-10."
+    },
+    {
+      "id": "openstax-radiation-pressure",
+      "title": "OpenStax University Physics, Volume 2: Momentum and Radiation Pressure",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/16-4-momentum-and-radiation-pressure",
+      "status": "fetched",
+      "checked": "Photon momentum transfer and radiation pressure checked 2026-12-10."
+    },
+    {
+      "id": "openstax-sound",
+      "title": "OpenStax University Physics, Volume 1: Sound",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/17-introduction",
+      "status": "fetched",
+      "checked": "Infrasound, ultrasound and typical human hearing limits checked 2026-12-10."
+    },
+    {
+      "id": "openstax-atom-structure",
+      "title": "OpenStax Physics: The Structure of the Atom",
+      "url": "https://openstax.org/books/physics/pages/22-1-the-structure-of-the-atom",
+      "status": "fetched",
+      "checked": "Rutherford experiment and atomic spectra checked 2026-12-10."
+    },
+    {
+      "id": "openstax-fission-fusion",
+      "title": "OpenStax Physics: Nuclear Fission and Fusion",
+      "url": "https://openstax.org/books/physics/pages/22-4-nuclear-fission-and-fusion",
+      "status": "fetched",
+      "checked": "Fission, chain reaction, reactors and fusion overview checked 2026-12-10."
+    },
+    {
+      "id": "openstax-superconductivity",
+      "title": "OpenStax University Physics, Volume 3: Superconductivity",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/9-8-superconductivity",
+      "status": "fetched",
+      "checked": "Explanation checked 2026-12-10."
+    },
+    {
+      "id": "openstax-lasers",
+      "title": "OpenStax University Physics, Volume 3: Lasers",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/8-6-lasers",
+      "status": "fetched",
+      "checked": "Explanation checked 2026-12-10."
     }
   ]
 }
