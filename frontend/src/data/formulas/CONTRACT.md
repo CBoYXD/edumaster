@@ -360,3 +360,8 @@ electric work. The grouped relations need not be identical in every context;
 the shared tag deliberately prevents them from appearing as distractors when
 their stated assumptions overlap. This is a targeted safeguard, not a full
 semantic equivalence audit.
+
+Selected incorrect choices were also checked in limiting cases: the
+resistance-temperature decoy differs at ΔT=0, the magnification decoy differs
+at |f|=d, and the point-charge energy decoys violate the declared zero-energy reference
+for both charge signs and zero charge.

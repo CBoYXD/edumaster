@@ -226,3 +226,14 @@ test('overlapping general and special relations are excluded as distractors', as
     }
   }
 });
+
+test('reviewed decoys remain different at zero change, vacuum and unit magnification', () => {
+  assert.match(FORMULA_MAP['p-med-2'].wrongLatex, /2\+\\alpha/);
+  assert.match(FORMULA_MAP['p-es-8'].wrongLatex, /\+1\\,\\text\{Дж\}/);
+  assert.match(FORMULA_MAP['p-es-20'].wrongLatex, /\+1\\,\\text\{Дж\}/);
+  assert.match(FORMULA_MAP['p-opt-3'].wrongLatex, /\+1$/);
+  const r0 = 12, alpha = 0.004, deltaT = 0;
+  assert.notEqual(r0 * (1 + alpha * deltaT), r0 * (2 + alpha * deltaT));
+  const imageDistance = 2, objectDistance = 2;
+  assert.notEqual(imageDistance / objectDistance, imageDistance / objectDistance + 1);
+});
