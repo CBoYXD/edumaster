@@ -52,3 +52,15 @@ test('every physics card links to a registered, retrieved primary-relation sourc
     }
   }
 });
+
+test('reference-sheet group mapping resolves cards and keeps identified gaps visible', async () => {
+  const { default: coverage } = await import('../data/formulas/physics-sheet-coverage.json');
+  assert.equal(coverage.status, 'partial');
+  assert.deepEqual([...new Set(coverage.rows.map(row => row.page))], [1, 2, 3, 4]);
+  for (const row of coverage.rows) {
+    assert.ok(row.cardIds.length || row.open, row.printedGroup);
+    for (const id of row.cardIds) assert.ok(FORMULA_MAP[id], `${row.printedGroup}: ${id}`);
+  }
+  assert.ok(coverage.rows.some(row => row.printedGroup === 'SI prefixes' && row.open));
+  assert.ok(coverage.rows.some(row => row.printedGroup === 'Special angle table' && row.open));
+});

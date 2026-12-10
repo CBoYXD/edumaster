@@ -236,3 +236,8 @@ velocity addition, apparent weight and special relativity. Adding those links
 checks the primary relations only; individual explanatory, grade, distractor
 and domain audits remain open. The orbital, dielectric and Galilean cards now
 state additional model conditions.
+
+`physics-sheet-coverage.json` maps visually checked groups from all four
+reference-sheet pages to existing stable IDs. Rows with an `open` note are
+partial or missing and cannot be counted as covered. The mapping does not
+assert a full scientific audit or grade-by-grade syllabus coverage.

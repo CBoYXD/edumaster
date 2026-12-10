@@ -1,0 +1,573 @@
+{
+  "source": "nmt-physics-sheet-2026",
+  "status": "partial",
+  "description": "Page-by-page mapping of visually inspected printed groups; notes indicate remaining gaps and do not establish a full card audit.",
+  "rows": [
+    {
+      "page": 1,
+      "printedGroup": "SI prefixes",
+      "cardIds": [],
+      "open": "The printed conversion table is not represented as cards."
+    },
+    {
+      "page": 1,
+      "printedGroup": "Vector projections",
+      "cardIds": [
+        "p-kin-17",
+        "p-kin-18"
+      ]
+    },
+    {
+      "page": 1,
+      "printedGroup": "Circle circumference and area; sphere surface and volume",
+      "cardIds": [
+        "m-circ-1",
+        "m-circ-2",
+        "m-str-7",
+        "m-str-6"
+      ]
+    },
+    {
+      "page": 1,
+      "printedGroup": "Sine and cosine derivatives",
+      "cardIds": [
+        "m-der-9",
+        "m-der-10"
+      ]
+    },
+    {
+      "page": 1,
+      "printedGroup": "Special angle table",
+      "cardIds": [
+        "m-trig-t1",
+        "m-trig-t2",
+        "m-trig-t3",
+        "m-trig-t4"
+      ],
+      "open": "Only four entries are represented; remaining table cells are open."
+    },
+    {
+      "page": 1,
+      "printedGroup": "Speed and average speed",
+      "cardIds": [
+        "p-kin-1",
+        "p-kin-10"
+      ]
+    },
+    {
+      "page": 1,
+      "printedGroup": "Uniform position, acceleration, velocity, displacement and position at constant acceleration",
+      "cardIds": [
+        "p-kin-11",
+        "p-kin-2",
+        "p-kin-12",
+        "p-kin-5",
+        "p-kin-3",
+        "p-kin-4",
+        "p-kin-13"
+      ]
+    },
+    {
+      "page": 1,
+      "printedGroup": "Rotation period, frequency and angular velocity",
+      "cardIds": [
+        "p-kin-14",
+        "p-kin-15",
+        "p-osc-1",
+        "p-kin-16"
+      ]
+    },
+    {
+      "page": 1,
+      "printedGroup": "Circular speed and centripetal acceleration",
+      "cardIds": [
+        "p-kin-7",
+        "p-kin-6"
+      ]
+    },
+    {
+      "page": 1,
+      "printedGroup": "Net force and Newton laws",
+      "cardIds": [
+        "p-dyn-7",
+        "p-dyn-1",
+        "p-dyn-8"
+      ]
+    },
+    {
+      "page": 1,
+      "printedGroup": "Gravity, spring force, kinetic friction and gravitation",
+      "cardIds": [
+        "p-dyn-2",
+        "p-dyn-3",
+        "p-dyn-4",
+        "p-dyn-5"
+      ]
+    },
+    {
+      "page": 1,
+      "printedGroup": "Moment and equilibrium",
+      "cardIds": [
+        "p-stat-2",
+        "p-stat-6",
+        "p-stat-7"
+      ]
+    },
+    {
+      "page": 1,
+      "printedGroup": "Density and pressure",
+      "cardIds": [
+        "p-stat-1",
+        "p-stat-8",
+        "p-stat-3"
+      ]
+    },
+    {
+      "page": 1,
+      "printedGroup": "Hydraulic press and buoyancy",
+      "cardIds": [
+        "p-stat-5",
+        "p-stat-4"
+      ]
+    },
+    {
+      "page": 2,
+      "printedGroup": "Work, average and instantaneous power, efficiency",
+      "cardIds": [
+        "p-cons-2",
+        "p-cons-3",
+        "p-cons-10",
+        "p-cons-6"
+      ]
+    },
+    {
+      "page": 2,
+      "printedGroup": "Kinetic, gravitational, elastic and total mechanical energy",
+      "cardIds": [
+        "p-cons-4",
+        "p-cons-5",
+        "p-cons-7"
+      ]
+    },
+    {
+      "page": 2,
+      "printedGroup": "Energy conservation and net work",
+      "cardIds": [
+        "p-ext-3",
+        "p-cons-8"
+      ]
+    },
+    {
+      "page": 2,
+      "printedGroup": "Momentum, force impulse and momentum conservation",
+      "cardIds": [
+        "p-cons-1",
+        "p-cons-9"
+      ]
+    },
+    {
+      "page": 2,
+      "printedGroup": "Amount of substance and molar mass",
+      "cardIds": [
+        "p-mkt-1",
+        "p-mkt-7"
+      ]
+    },
+    {
+      "page": 2,
+      "printedGroup": "Mean kinetic energy and rms speed",
+      "cardIds": [
+        "p-mkt-8",
+        "p-mkt-9",
+        "p-mkt-3"
+      ]
+    },
+    {
+      "page": 2,
+      "printedGroup": "Temperature conversion",
+      "cardIds": [
+        "p-mkt-10"
+      ]
+    },
+    {
+      "page": 2,
+      "printedGroup": "Kinetic theory pressure and ideal gas state equations",
+      "cardIds": [
+        "p-mkt-2",
+        "p-mkt-3",
+        "p-mkt-4",
+        "p-mkt-5"
+      ]
+    },
+    {
+      "page": 2,
+      "printedGroup": "First law of thermodynamics",
+      "cardIds": [
+        "p-th-4"
+      ]
+    },
+    {
+      "page": 2,
+      "printedGroup": "Monatomic ideal gas internal energy",
+      "cardIds": [
+        "p-th-3"
+      ]
+    },
+    {
+      "page": 2,
+      "printedGroup": "Isobaric gas work",
+      "cardIds": [
+        "p-th-4"
+      ],
+      "open": "The relation appears in explanation but has no standalone card."
+    },
+    {
+      "page": 2,
+      "printedGroup": "Heating and three distinct heat terms",
+      "cardIds": [
+        "p-th-1",
+        "p-th-7",
+        "p-th-8",
+        "p-th-9"
+      ]
+    },
+    {
+      "page": 2,
+      "printedGroup": "Heat balance",
+      "cardIds": [
+        "p-th-6"
+      ]
+    },
+    {
+      "page": 2,
+      "printedGroup": "Heat engine and Carnot efficiencies",
+      "cardIds": [
+        "p-th-5"
+      ]
+    },
+    {
+      "page": 2,
+      "printedGroup": "Vapour density and relative humidity",
+      "cardIds": [
+        "p-mkt-11",
+        "p-mkt-6"
+      ]
+    },
+    {
+      "page": 2,
+      "printedGroup": "Surface tension by force and energy",
+      "cardIds": [
+        "p-mkt-12",
+        "p-mkt-13"
+      ]
+    },
+    {
+      "page": 2,
+      "printedGroup": "Capillary rise",
+      "cardIds": [
+        "p-mkt-20"
+      ]
+    },
+    {
+      "page": 2,
+      "printedGroup": "Stress, strain and Young law",
+      "cardIds": [
+        "p-mkt-14",
+        "p-mkt-15",
+        "p-mkt-19"
+      ]
+    },
+    {
+      "page": 3,
+      "printedGroup": "Charge quantization and conservation",
+      "cardIds": [
+        "p-es-6",
+        "p-es-9"
+      ]
+    },
+    {
+      "page": 3,
+      "printedGroup": "Coulomb force",
+      "cardIds": [
+        "p-es-1"
+      ]
+    },
+    {
+      "page": 3,
+      "printedGroup": "Vector field definition and point charge field",
+      "cardIds": [
+        "p-es-2"
+      ],
+      "open": "The magnitude is principal; vector definition and point-charge field are explained, not standalone."
+    },
+    {
+      "page": 3,
+      "printedGroup": "Field superposition and uniform-field work",
+      "cardIds": [
+        "p-es-7",
+        "p-es-10"
+      ]
+    },
+    {
+      "page": 3,
+      "printedGroup": "Electric potential energy and potential difference",
+      "cardIds": [
+        "p-es-8",
+        "p-es-3"
+      ]
+    },
+    {
+      "page": 3,
+      "printedGroup": "Uniform field from voltage",
+      "cardIds": [
+        "p-es-2"
+      ],
+      "open": "The uniform-field relation appears in explanation only."
+    },
+    {
+      "page": 3,
+      "printedGroup": "Capacitance and parallel plates",
+      "cardIds": [
+        "p-es-4"
+      ]
+    },
+    {
+      "page": 3,
+      "printedGroup": "Series capacitor charge, voltage and capacitance",
+      "cardIds": [
+        "p-es-11",
+        "p-es-12",
+        "p-ext-4"
+      ]
+    },
+    {
+      "page": 3,
+      "printedGroup": "Parallel capacitor charge, voltage and capacitance",
+      "cardIds": [
+        "p-es-13",
+        "p-es-14",
+        "p-ext-4"
+      ]
+    },
+    {
+      "page": 3,
+      "printedGroup": "Capacitor energy",
+      "cardIds": [
+        "p-es-5"
+      ]
+    },
+    {
+      "page": 3,
+      "printedGroup": "Current, voltage, resistance and Ohm law",
+      "cardIds": [
+        "p-dc-1",
+        "p-dc-8",
+        "p-dc-2"
+      ]
+    },
+    {
+      "page": 3,
+      "printedGroup": "Series resistor current, voltage and resistance",
+      "cardIds": [
+        "p-dc-10",
+        "p-dc-11",
+        "p-dc-4"
+      ],
+      "open": "Series resistance appears in explanation only."
+    },
+    {
+      "page": 3,
+      "printedGroup": "Parallel resistor voltage, current and resistance",
+      "cardIds": [
+        "p-dc-12",
+        "p-dc-13",
+        "p-dc-4"
+      ]
+    },
+    {
+      "page": 3,
+      "printedGroup": "Electric work, power and Joule heat",
+      "cardIds": [
+        "p-dc-6",
+        "p-dc-5"
+      ]
+    },
+    {
+      "page": 3,
+      "printedGroup": "EMF and full circuit current",
+      "cardIds": [
+        "p-dc-9",
+        "p-dc-3"
+      ]
+    },
+    {
+      "page": 3,
+      "printedGroup": "Carrier drift and temperature dependence of resistance",
+      "cardIds": [
+        "p-med-1",
+        "p-med-2"
+      ]
+    },
+    {
+      "page": 3,
+      "printedGroup": "Electrolysis mass and equivalent",
+      "cardIds": [
+        "p-med-3",
+        "p-med-4"
+      ]
+    },
+    {
+      "page": 3,
+      "printedGroup": "Ampere and magnetic Lorentz forces",
+      "cardIds": [
+        "p-mag-1",
+        "p-mag-2"
+      ]
+    },
+    {
+      "page": 3,
+      "printedGroup": "Magnetic flux and induction",
+      "cardIds": [
+        "p-mag-3",
+        "p-mag-4",
+        "p-mag-6",
+        "p-mag-5",
+        "p-mag-7"
+      ]
+    },
+    {
+      "page": 3,
+      "printedGroup": "Magnetic energy",
+      "cardIds": [
+        "p-mag-5"
+      ]
+    },
+    {
+      "page": 4,
+      "printedGroup": "Period, frequency and wavelength",
+      "cardIds": [
+        "p-kin-14",
+        "p-kin-15",
+        "p-osc-4"
+      ]
+    },
+    {
+      "page": 4,
+      "printedGroup": "Harmonic oscillation, pendula and acceleration",
+      "cardIds": [
+        "p-osc-6",
+        "p-osc-2",
+        "p-osc-3",
+        "p-osc-5",
+        "p-osc-7"
+      ]
+    },
+    {
+      "page": 4,
+      "printedGroup": "LC period, current maximum and energy",
+      "cardIds": [
+        "p-emw-1",
+        "p-emw-4",
+        "p-emw-5"
+      ],
+      "open": "Equality to energy maxima appears in the sheet; verify the explanation separately."
+    },
+    {
+      "page": 4,
+      "printedGroup": "Sinusoidal RMS current and voltage",
+      "cardIds": [
+        "p-emw-2"
+      ]
+    },
+    {
+      "page": 4,
+      "printedGroup": "Inductive and capacitive reactance",
+      "cardIds": [
+        "p-ext-5"
+      ]
+    },
+    {
+      "page": 4,
+      "printedGroup": "Transformer ratio and efficiency",
+      "cardIds": [
+        "p-emw-3",
+        "p-emw-7"
+      ]
+    },
+    {
+      "page": 4,
+      "printedGroup": "Vacuum electromagnetic wave speed",
+      "cardIds": [
+        "p-emw-6"
+      ]
+    },
+    {
+      "page": 4,
+      "printedGroup": "Snell law, refractive index and wavelength ratio",
+      "cardIds": [
+        "p-opt-1",
+        "p-opt-5",
+        "p-opt-8"
+      ]
+    },
+    {
+      "page": 4,
+      "printedGroup": "Total internal reflection critical angle",
+      "cardIds": [
+        "p-ext-6"
+      ]
+    },
+    {
+      "page": 4,
+      "printedGroup": "Thin lens and magnification",
+      "cardIds": [
+        "p-opt-2",
+        "p-opt-3"
+      ]
+    },
+    {
+      "page": 4,
+      "printedGroup": "Interference and diffraction",
+      "cardIds": [
+        "p-opt-6",
+        "p-opt-7",
+        "p-opt-4"
+      ]
+    },
+    {
+      "page": 4,
+      "printedGroup": "Relativistic velocity addition, energy and rest energy change",
+      "cardIds": [
+        "p-rq-7",
+        "p-rq-8",
+        "p-rq-1",
+        "p-rq-12"
+      ]
+    },
+    {
+      "page": 4,
+      "printedGroup": "Photon energy and momentum",
+      "cardIds": [
+        "p-rq-2"
+      ]
+    },
+    {
+      "page": 4,
+      "printedGroup": "Photoelectric effect, threshold and stopping potential",
+      "cardIds": [
+        "p-rq-3",
+        "p-ext-8",
+        "p-rq-9"
+      ]
+    },
+    {
+      "page": 4,
+      "printedGroup": "Atomic transitions, mass defect, binding energy and half-life",
+      "cardIds": [
+        "p-rq-4",
+        "p-rq-6",
+        "p-rq-5"
+      ]
+    }
+  ]
+}
