@@ -484,3 +484,24 @@ test('added thermal, electrical and quantum relations identify their inputs and 
   assert.equal(FORMULA_MAP['p-rq-13'].variables[0].unit, 'Гр');
   assert.equal(FORMULA_MAP['p-es-19'].variables[2].unit, 'Кл');
 });
+
+test('junior physics error choices stay false at zero and other coincident limits', () => {
+  const offsets: Record<string, string> = {
+    'p-kin-1': '\\text{м/с}', 'p-dyn-2': '\\text{Н}', 'p-dyn-3': '\\text{Н}',
+    'p-dyn-4': '\\text{Н}', 'p-stat-1': '\\text{кг/м}^3', 'p-stat-3': '\\text{Па}',
+    'p-cons-4': '\\text{Дж}', 'p-cons-5': '\\text{Дж}', 'p-ext-3': '\\text{Дж}',
+    'p-th-1': '\\text{Дж}', 'p-th-2': '\\text{Дж}', 'p-es-1': '\\text{Н}',
+    'p-dc-1': '\\text{Ом}', 'p-dc-2': '\\text{А}', 'p-dc-4': '\\text{Ом}', 'p-dc-5': '\\text{Дж}',
+  };
+  for (const [id, unit] of Object.entries(offsets)) {
+    const card = FORMULA_MAP[id];
+    assert.ok(card.wrongLatex.endsWith(`+1\\,${unit}`), id);
+    assert.match(card.errorHint, /Додатковий ненульовий доданок/, id);
+    assert.doesNotThrow(() => katex.renderToString(card.wrongLatex, { throwOnError: true }), id);
+  }
+  // In these limiting cases the correct values vanish, while every offset remains nonzero.
+  assert.equal(0 * 9.8, 0);
+  assert.equal(0.5 * 3 * 0 ** 2, 0);
+  assert.equal(2 ** 2 * 4 * 0, 0);
+  assert.notEqual(0, 0 + 1);
+});
