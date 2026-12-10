@@ -7,6 +7,34 @@ import { TOPIC_MAP } from '../data/topics';
 import { createRng } from './prng';
 import { buildFormulaTask, type FormulaMode } from './taskGenerator';
 
+test('mechanics variables describe the quantities actually used in inherited relations', () => {
+  const expected: Record<string, string[]> = {
+    'p-kin-2': ['a', 'v', 'v_0', 't'], 'p-kin-3': ['s', 'v_0', 'a', 't'],
+    'p-kin-4': ['s', 'v', 'v_0', 'a'], 'p-kin-5': ['s', 'v_0', 'v', 't'],
+    'p-kin-6': ['a_{\\text{д}}', 'v', 'R', '\\omega'],
+    'p-kin-8': ['h', 't', 'g', 'v'], 'p-kin-9': ['H', 'L', 'v_0', '\\alpha', 'g'],
+    'p-dyn-1': ['\\vec F', 'm', '\\vec a'], 'p-dyn-2': ['F_{\\text{тяж}}', 'm', 'g'],
+    'p-dyn-3': ['F_{\\text{пр}}', 'k', '\\Delta x'], 'p-dyn-4': ['F_{\\text{тер}}', '\\mu', 'N'],
+    'p-dyn-5': ['F', 'G', 'm_1', 'm_2', 'r'], 'p-dyn-6': ['v_1', 'G', 'M', 'R', 'g'],
+    'p-stat-2': ['M', 'F', 'd', 'F_1', 'F_2', 'd_1', 'd_2'],
+    'p-stat-3': ['\\Delta p', '\\rho', 'g', 'h'],
+    'p-stat-4': ['F_{\\text{А}}', '\\rho_{\\text{р}}', 'g', 'V_{\\text{зан}}'],
+    'p-cons-1': ['\\vec p', 'm', '\\vec v', '\\Delta\\vec p', '\\vec F', '\\Delta t'],
+    'p-cons-2': ['A', 'F', 's', '\\alpha'], 'p-cons-3': ['N_{\\text{сер}}', 'A', '\\Delta t'],
+    'p-cons-4': ['E_{\\text{к}}', 'm', 'v'],
+    'p-cons-5': ['E_{\\text{п}}', 'm', 'g', 'h', 'E_{\\text{пруж}}', 'k', 'x'],
+    'p-cons-6': ['\\eta', 'A_{\\text{кор}}', 'A_{\\text{повн}}'],
+    'p-osc-2': ['T', 'l', 'g'], 'p-osc-3': ['T', 'm', 'k'],
+    'p-osc-4': ['\\lambda', 'v', 'T', '\\nu'],
+    'p-osc-5': ['v_{\\max}', 'a_{\\max}', '\\omega', 'x_{\\max}'],
+  };
+  for (const [id, symbols] of Object.entries(expected)) {
+    const card = FORMULA_MAP[id];
+    assert.deepEqual(card.variables.map(variable => variable.symbol), symbols, id);
+    assert.ok(card.variables.every(variable => variable.name && variable.unit), id);
+  }
+});
+
 const corrected = [
   'p-kin-3', 'p-kin-6', 'p-kin-7', 'p-kin-8', 'p-kin-9', 'p-stat-2', 'p-stat-3', 'p-stat-4', 'p-cons-1', 'p-cons-3', 'p-cons-4',
   'p-cons-6', 'p-osc-2', 'p-osc-3', 'p-mkt-1', 'p-mkt-5', 'p-th-4',
