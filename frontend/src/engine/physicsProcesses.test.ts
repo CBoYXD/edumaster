@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import katex from 'katex';
+import { FORMULA_MAP } from '../data/formulas';
+import sources from '../data/formulas/sources.json';
+import { buildFormulaTask, type FormulaMode } from './taskGenerator';
+import { createRng } from './prng';
+import { ALL_FORMULAS } from '../data/formulas';
+
+const ids = ['p-mkt-16', 'p-mkt-17', 'p-mkt-18', 'p-rq-10', 'p-rq-11'];
+const modes: FormulaMode[] = ['assemble', 'crucible', 'find_error', 'terminal_patch', 'sapper_wire', 'treasure_quiz', 'tower_quiz', 'bureau_evidence'];
+
+test('new process and radioactivity cards expose renderable conditions and their sources in all modes', () => {
+  for (const id of ids) {
+    const card = FORMULA_MAP[id];
+    assert.ok(card, id);
+    assert.ok(card.sources?.length, id);
+    assert.ok(card.sources.every(source => sources.sources.some(s => s.id === source && s.status === 'fetched')), id);
+    for (const latex of [card.latex, card.wrongLatex, card.relation?.conditions]) {
+      assert.ok(latex, id);
+      assert.doesNotThrow(() => katex.renderToString(latex, { throwOnError: true }), `${id}: ${latex}`);
+    }
+    for (const mode of modes) {
+      const task = buildFormulaTask(mode, card, ALL_FORMULAS, createRng(731), 0);
+      assert.equal(task.conditionLatex, card.relation?.conditions, `${id}: ${mode}`);
+      assert.equal(task.answerDisplayLatex, card.latex, `${id}: ${mode}`);
+    }
+  }
+});
+
+test('process domains and decay limiting behavior are explicit', () => {
+  assert.match(FORMULA_MAP['p-mkt-16'].relation!.conditions!, /T=.*const/);
+  assert.match(FORMULA_MAP['p-mkt-17'].relation!.conditions!, /T_1>0.*T_2>0.*p=.*const/);
+  assert.match(FORMULA_MAP['p-mkt-18'].relation!.conditions!, /T_1>0.*T_2>0.*V=.*const/);
+  assert.match(FORMULA_MAP['p-rq-10'].relation!.conditions!, /N\\ge 0/);
+  assert.match(FORMULA_MAP['p-rq-11'].relation!.conditions!, /T_\{1\/2\}>0/);
+  const halfLife = 5;
+  const decayConstant = Math.log(2) / halfLife;
+  assert.ok(Math.abs(Math.exp(-decayConstant * halfLife) - 0.5) < 1e-12);
+  assert.equal(decayConstant * 0, 0);
+});

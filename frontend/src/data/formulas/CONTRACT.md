@@ -201,3 +201,13 @@ program also requires explanations of carriers, discharges and the p–n
 junction; those non-formula outcomes remain open and are not represented as
 formula drills. The new topic is included by the existing subject preset, which
 is generated from `TOPICS`.
+
+## Additional physics relations: isoprocesses and radioactive decay
+
+`p-mkt-16`–`p-mkt-18` distinguish the isothermal, isobaric and isochoric
+ideal-gas relations for a fixed amount of gas, with positive absolute
+temperatures where division by temperature occurs. `p-rq-10` and `p-rq-11`
+add activity and its relation to half-life. These cards cite the checked
+OpenStax explanations recorded in `sources.json`; they do not complete the
+school-program and exam outcome audit. `physicsProcesses.test.ts` checks their
+source links, rendering, condition propagation, and selected boundary cases.

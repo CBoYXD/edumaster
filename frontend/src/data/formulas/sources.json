@@ -57,6 +57,20 @@
       "url": "https://mon.gov.ua/static-objects/mon/sites/1/zagalna%20serednya/Navchalni.prohramy/2024/Model.navch.prohr.5-9.klas-2024/31-12-2024/fizyka-7-9-kl-kreminskyy-ta-in-31-12-2024.pdf",
       "status": "partial",
       "checked": "2026-12-10: прочитано структуру курсу та тему 1 восьмого класу на с. 25 PDF: момент сили, робота, потужність, енергія та ККД. Повне зіставлення решти програми залишається відкритим."
+    },
+    {
+      "id": "openstax-thermo-processes",
+      "title": "OpenStax University Physics, Volume 2: Thermodynamic Processes",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/3-4-thermodynamic-processes",
+      "status": "fetched",
+      "checked": "Ideal-gas isothermal, isobaric and isochoric process definitions checked 2026-12-10; the relations follow from the ideal gas equation for a fixed amount."
+    },
+    {
+      "id": "openstax-radioactive-decay",
+      "title": "OpenStax University Physics, Volume 3: Radioactive Decay",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/10-3-radioactive-decay",
+      "status": "fetched",
+      "checked": "Activity, exponential decay and half-life relation checked 2026-12-10."
     }
   ]
 }
