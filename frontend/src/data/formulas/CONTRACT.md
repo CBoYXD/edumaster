@@ -211,3 +211,7 @@ add activity and its relation to half-life. These cards cite the checked
 OpenStax explanations recorded in `sources.json`; they do not complete the
 school-program and exam outcome audit. `physicsProcesses.test.ts` checks their
 source links, rendering, condition propagation, and selected boundary cases.
+
+Page 4 of the 2026 physics reference sheet also supplies `p-emw-6`–
+`p-emw-7`, `p-opt-8`, and `p-rq-12`: vacuum wave speed, transformer
+efficiency, wavelength ratios at an interface, and rest-energy change.

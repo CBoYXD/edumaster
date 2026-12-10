@@ -46,35 +46,15 @@
     "difficulty": 1.5,
     "latex": "p = \\frac{1}{3} m_0 n \\overline{v^2} = \\frac{2}{3} n \\overline{E}_{\\text{к}}",
     "lhs": "p",
-    "rhsTokens": [
-      "\\frac{2}{3}",
-      "n",
-      "\\overline{E}_{\\text{к}}"
-    ],
+    "rhsTokens": ["\\frac{2}{3}", "n", "\\overline{E}_{\\text{к}}"],
     "wrongLatex": "p = \\frac{3}{2} n \\overline{E}_{\\text{к}}",
     "errorHint": "3/2 — це в енергії (3/2 kT), а в основному рівнянні МКТ стоїть 2/3 n E_к!",
     "detectiveClue": "Зв’язок макроскопічного тиску газу з концентрацією та кінетичною енергією молекул.",
-    "alchemistIngredients": [
-      "\\frac{2}{3}",
-      "n",
-      "\\overline{E}_{\\text{к}}"
-    ],
+    "alchemistIngredients": ["\\frac{2}{3}", "n", "\\overline{E}_{\\text{к}}"],
     "variables": [
-      {
-        "symbol": "p",
-        "name": "Тиск газу",
-        "unit": "Па"
-      },
-      {
-        "symbol": "n",
-        "name": "Концентрація молекул (N/V)",
-        "unit": "м⁻³"
-      },
-      {
-        "symbol": "\\overline{E}_{\\text{к}}",
-        "name": "Середня кінетична енергія молекули",
-        "unit": "Дж"
-      }
+      { "symbol": "p", "name": "Тиск газу", "unit": "Па" },
+      { "symbol": "n", "name": "Концентрація молекул (N/V)", "unit": "м⁻³" },
+      { "symbol": "\\overline{E}_{\\text{к}}", "name": "Середня кінетична енергія молекули", "unit": "Дж" }
     ],
     "intuition": "Тиск створюється ударами молекул об стінки у 3 просторових напрямках — звідси дільник 3."
   },
@@ -87,30 +67,14 @@
     "difficulty": 1.3,
     "latex": "\\overline{E}_{\\text{к}} = \\frac{3}{2} k T, \\quad p = n k T",
     "lhs": "\\overline{E}_{\\text{к}}",
-    "rhsTokens": [
-      "\\frac{3}{2}",
-      "k",
-      "T"
-    ],
+    "rhsTokens": ["\\frac{3}{2}", "k", "T"],
     "wrongLatex": "\\overline{E}_{\\text{к}} = \\frac{3}{2} R T",
     "errorHint": "Стала Больцмана k відноситься до ОДНІЄЇ молекули, а R — до цілого моля!",
     "detectiveClue": "Абсолютна температура як міра середньої кінетичної енергії поступального руху молекул.",
-    "alchemistIngredients": [
-      "\\frac{3}{2}",
-      "k",
-      "T"
-    ],
+    "alchemistIngredients": ["\\frac{3}{2}", "k", "T"],
     "variables": [
-      {
-        "symbol": "k",
-        "name": "Стала Больцмана (1,38·10⁻²³)",
-        "unit": "Дж/К"
-      },
-      {
-        "symbol": "T",
-        "name": "Абсолютна температура (t°C + 273)",
-        "unit": "К"
-      }
+      { "symbol": "k", "name": "Стала Больцмана (1,38·10⁻²³)", "unit": "Дж/К" },
+      { "symbol": "T", "name": "Абсолютна температура (t°C + 273)", "unit": "К" }
     ],
     "intuition": "Температура газу залежить виключно від того, наскільки інтенсивно рухаються його молекули."
   },
@@ -123,46 +87,22 @@
     "difficulty": 1.3,
     "latex": "p V = \\nu R T = \\frac{m}{M} R T",
     "lhs": "p V",
-    "rhsTokens": [
-      "\\nu",
-      "R",
-      "T"
-    ],
+    "rhsTokens": ["\\nu", "R", "T"],
     "wrongLatex": "p V = \\frac{\\nu R}{T}",
     "errorHint": "При нагріванні (зростанні T) тиск або об’єм зростають, отже T стоїть у чисельнику!",
     "detectiveClue": "Головний газовий закон, що пов’язує тиск, об’єм, масу та температуру газу.",
-    "alchemistIngredients": [
-      "\\nu",
-      "R",
-      "T"
-    ],
+    "alchemistIngredients": ["\\nu", "R", "T"],
     "proportionality": {
       "variableLatex": "T",
       "changeLabel": "збільшити абсолютну температуру в 2 рази (при сталому V)",
       "correctOutcome": "тиск збільшиться в 2 рази",
-      "distractors": [
-        "тиск зменшиться в 2 рази",
-        "тиск збільшиться в 4 рази",
-        "тиск не зміниться"
-      ],
+      "distractors": ["тиск зменшиться в 2 рази", "тиск збільшиться в 4 рази", "тиск не зміниться"],
       "explanation": "При сталому V (ізохорний процес) p ~ T."
     },
     "variables": [
-      {
-        "symbol": "p",
-        "name": "Тиск",
-        "unit": "Па"
-      },
-      {
-        "symbol": "V",
-        "name": "Об’єм",
-        "unit": "м³"
-      },
-      {
-        "symbol": "R",
-        "name": "Універсальна газова стала (8,31)",
-        "unit": "Дж/(моль·К)"
-      }
+      { "symbol": "p", "name": "Тиск", "unit": "Па" },
+      { "symbol": "V", "name": "Об’єм", "unit": "м³" },
+      { "symbol": "R", "name": "Універсальна газова стала (8,31)", "unit": "Дж/(моль·К)" }
     ],
     "intuition": "Із цієї формули миттєво виводяться всі газові ізопроцеси (Бойля — Маріотта, Гей-Люссака, Шарля)."
   },
@@ -208,28 +148,14 @@
     "difficulty": 1.2,
     "latex": "\\varphi = \\frac{p}{p_{\\text{н}}} \\cdot 100\\% = \\frac{\\rho}{\\rho_{\\text{н}}} \\cdot 100\\%",
     "lhs": "\\varphi",
-    "rhsTokens": [
-      "\\frac{p}{p_{\\text{н}}}",
-      "\\cdot 100\\%"
-    ],
+    "rhsTokens": ["\\frac{p}{p_{\\text{н}}}", "\\cdot 100\\%"],
     "wrongLatex": "\\varphi = \\frac{p_{\\text{н}}}{p} \\cdot 100\\%",
     "errorHint": "Ділиться поточний тиск пари p на тиск насиченої пари p_н при тій самій температурі.",
     "detectiveClue": "Визначення ступеня насичення повітря водяною парою.",
-    "alchemistIngredients": [
-      "p",
-      "p_{\\text{н}}"
-    ],
+    "alchemistIngredients": ["p", "p_{\\text{н}}"],
     "variables": [
-      {
-        "symbol": "\\varphi",
-        "name": "Відносна вологість",
-        "unit": "%"
-      },
-      {
-        "symbol": "p_{\\text{н}}",
-        "name": "Тиск насиченої пари",
-        "unit": "Па"
-      }
+      { "symbol": "\\varphi", "name": "Відносна вологість", "unit": "%" },
+      { "symbol": "p_{\\text{н}}", "name": "Тиск насиченої пари", "unit": "Па" }
     ],
     "intuition": "Скільки відсотків від максимально можливої кількості пари вже є в повітрі."
   },
@@ -242,35 +168,15 @@
     "difficulty": 1.0,
     "latex": "Q = c m \\Delta t",
     "lhs": "Q",
-    "rhsTokens": [
-      "c",
-      "m",
-      "\\Delta t"
-    ],
+    "rhsTokens": ["c", "m", "\\Delta t"],
     "wrongLatex": "Q = \\frac{c m}{\\Delta t}",
     "errorHint": "Теплота пропорційна масі й зміні температури: c · m · Δt.",
     "detectiveClue": "Скільки енергії потрібно, щоб нагріти воду масою m на Δt градусів.",
-    "alchemistIngredients": [
-      "c",
-      "m",
-      "\\Delta t"
-    ],
+    "alchemistIngredients": ["c", "m", "\\Delta t"],
     "variables": [
-      {
-        "symbol": "c",
-        "name": "Питома теплоємність",
-        "unit": "Дж/(кг·К)"
-      },
-      {
-        "symbol": "m",
-        "name": "Маса речовини",
-        "unit": "кг"
-      },
-      {
-        "symbol": "\\Delta t",
-        "name": "Зміна температури",
-        "unit": "°C / К"
-      }
+      { "symbol": "c", "name": "Питома теплоємність", "unit": "Дж/(кг·К)" },
+      { "symbol": "m", "name": "Маса речовини", "unit": "кг" },
+      { "symbol": "\\Delta t", "name": "Зміна температури", "unit": "°C / К" }
     ],
     "intuition": "Для води c = 4200 Дж/(кг·К) — потрібно 4200 Дж, щоб нагріти 1 кг води на 1 °C."
   },
@@ -283,23 +189,13 @@
     "difficulty": 1.1,
     "latex": "Q_{\\text{пл}} = \\lambda m, \\quad Q_{\\text{пар}} = L m, \\quad Q_{\\text{зг}} = q m",
     "lhs": "Q_{\\text{пл}}",
-    "rhsTokens": [
-      "\\lambda",
-      "m"
-    ],
+    "rhsTokens": ["\\lambda", "m"],
     "wrongLatex": "Q_{\\text{пл}} = \\lambda m \\Delta t",
     "errorHint": "Під час плавлення або кипіння температура НЕ змінюється, тому Δt у формулі немає!",
     "detectiveClue": "Енергія фазового переходу речовини при сталій температурі.",
-    "alchemistIngredients": [
-      "\\lambda",
-      "m"
-    ],
+    "alchemistIngredients": ["\\lambda", "m"],
     "variables": [
-      {
-        "symbol": "\\lambda, L, q",
-        "name": "Питомі теплоти плавлення, пароутворення, згоряння",
-        "unit": "Дж/кг"
-      }
+      { "symbol": "\\lambda, L, q", "name": "Питомі теплоти плавлення, пароутворення, згоряння", "unit": "Дж/кг" }
     ],
     "intuition": "Уся підведена теплота йде на руйнування кристалічних або міжмолекулярних зв’язків."
   },
@@ -312,25 +208,13 @@
     "difficulty": 1.4,
     "latex": "U = \\frac{3}{2} \\nu R T = \\frac{3}{2} p V",
     "lhs": "U",
-    "rhsTokens": [
-      "\\frac{3}{2}",
-      "\\nu R T"
-    ],
+    "rhsTokens": ["\\frac{3}{2}", "\\nu R T"],
     "wrongLatex": "U = \\frac{2}{3} \\nu R T",
     "errorHint": "Для одноатомного газу коефіцієнт завжди 3/2 (три ступені вільності поступального руху).",
     "detectiveClue": "Запас теплової енергії одноатомного газу (гелію, аргону, неону).",
-    "alchemistIngredients": [
-      "\\frac{3}{2}",
-      "\\nu",
-      "R",
-      "T"
-    ],
+    "alchemistIngredients": ["\\frac{3}{2}", "\\nu", "R", "T"],
     "variables": [
-      {
-        "symbol": "U",
-        "name": "Внутрішня енергія газу",
-        "unit": "Дж"
-      }
+      { "symbol": "U", "name": "Внутрішня енергія газу", "unit": "Дж" }
     ],
     "intuition": "Сума енергій (3/2 kT) усіх N молекул дає 3/2 νRT."
   },
@@ -389,27 +273,14 @@
     "difficulty": 1.5,
     "latex": "\\eta = \\frac{Q_1 - |Q_2|}{Q_1}, \\quad \\eta_{\\max} = \\frac{T_1 - T_2}{T_1}",
     "lhs": "\\eta_{\\max}",
-    "rhsTokens": [
-      "\\frac{T_1 - T_2}{T_1}"
-    ],
+    "rhsTokens": ["\\frac{T_1 - T_2}{T_1}"],
     "wrongLatex": "\\eta_{\\max} = \\frac{T_1 - T_2}{T_2}",
     "errorHint": "У знаменнику завжди стоїть температура НАГРІВНИКА T₁ (у кельвінах!).",
     "detectiveClue": "Гранично можлива ефективність теплової машини між нагрівником T₁ і холодильником T₂.",
-    "alchemistIngredients": [
-      "T_1 - T_2",
-      "T_1"
-    ],
+    "alchemistIngredients": ["T_1 - T_2", "T_1"],
     "variables": [
-      {
-        "symbol": "T_1",
-        "name": "Температура нагрівника",
-        "unit": "К"
-      },
-      {
-        "symbol": "T_2",
-        "name": "Температура холодильника",
-        "unit": "К"
-      }
+      { "symbol": "T_1", "name": "Температура нагрівника", "unit": "К" },
+      { "symbol": "T_2", "name": "Температура холодильника", "unit": "К" }
     ],
     "intuition": "ККД ніколи не може сягнути 100%, бо неможливо досягти T₂ = 0 К."
   },
@@ -422,45 +293,22 @@
     "difficulty": 1.3,
     "latex": "F = k \\frac{|q_1|\\,|q_2|}{\\varepsilon r^2}",
     "lhs": "F",
-    "rhsTokens": [
-      "k",
-      "\\frac{|q_1|\\,|q_2|}{\\varepsilon r^2}"
-    ],
+    "rhsTokens": ["k", "\\frac{|q_1|\\,|q_2|}{\\varepsilon r^2}"],
     "wrongLatex": "F = k \\frac{|q_1|\\,|q_2|}{r}",
     "errorHint": "Електростатична сила обернено пропорційна КВАДРАТУ відстані r² та діелектричній проникності ε.",
     "detectiveClue": "Сила взаємодії двох точкових електричних зарядів у середовищі.",
-    "alchemistIngredients": [
-      "k",
-      "|q_1||q_2|",
-      "\\varepsilon r^2"
-    ],
+    "alchemistIngredients": ["k", "|q_1||q_2|", "\\varepsilon r^2"],
     "proportionality": {
       "variableLatex": "r",
       "changeLabel": "зменшити відстань між зарядами в 2 рази",
       "correctOutcome": "сила взаємодії збільшиться в 4 рази",
-      "distractors": [
-        "збільшиться в 2 рази",
-        "зменшиться в 4 рази",
-        "не зміниться"
-      ],
+      "distractors": ["збільшиться в 2 рази", "зменшиться в 4 рази", "не зміниться"],
       "explanation": "r² у знаменнику: (1/2)² = 1/4 → сила зросте в 4 рази."
     },
     "variables": [
-      {
-        "symbol": "k",
-        "name": "Електрична стала (9·10⁹)",
-        "unit": "Н·м²/Кл²"
-      },
-      {
-        "symbol": "q_1, q_2",
-        "name": "Заряди",
-        "unit": "Кл"
-      },
-      {
-        "symbol": "\\varepsilon",
-        "name": "Діелектрична проникність середовища",
-        "unit": "безрозм."
-      }
+      { "symbol": "k", "name": "Електрична стала (9·10⁹)", "unit": "Н·м²/Кл²" },
+      { "symbol": "q_1, q_2", "name": "Заряди", "unit": "Кл" },
+      { "symbol": "\\varepsilon", "name": "Діелектрична проникність середовища", "unit": "безрозм." }
     ],
     "intuition": "Точний електричний двійник закону всесвітнього тяжіння, тільки заряди можуть ще й відштовхуватися."
   },
@@ -511,28 +359,14 @@
     "difficulty": 1.4,
     "latex": "\\varphi = \\frac{W_{\\text{п}}}{q}, \\quad A = q U = q(\\varphi_1 - \\varphi_2)",
     "lhs": "A",
-    "rhsTokens": [
-      "q",
-      "U"
-    ],
+    "rhsTokens": ["q", "U"],
     "wrongLatex": "A = \\frac{U}{q}",
     "errorHint": "Робота поля при переміщенні заряду q дорівнює добутку заряду на різницю потенціалів (напругу): A = qU.",
     "detectiveClue": "Розгін електрона або іона прискорювальною напругою U (qU = mv²/2).",
-    "alchemistIngredients": [
-      "q",
-      "U"
-    ],
+    "alchemistIngredients": ["q", "U"],
     "variables": [
-      {
-        "symbol": "\\varphi",
-        "name": "Потенціал",
-        "unit": "В"
-      },
-      {
-        "symbol": "U",
-        "name": "Напруга (різниця потенціалів)",
-        "unit": "В"
-      }
+      { "symbol": "\\varphi", "name": "Потенціал", "unit": "В" },
+      { "symbol": "U", "name": "Напруга (різниця потенціалів)", "unit": "В" }
     ],
     "intuition": "1 Вольт = 1 Джоуль на 1 Кулон."
   },
@@ -545,38 +379,21 @@
     "difficulty": 1.5,
     "latex": "C = \\frac{q}{U} = \\frac{\\varepsilon \\varepsilon_0 S}{d}",
     "lhs": "C",
-    "rhsTokens": [
-      "\\frac{\\varepsilon \\varepsilon_0 S}{d}"
-    ],
+    "rhsTokens": ["\\frac{\\varepsilon \\varepsilon_0 S}{d}"],
     "wrongLatex": "C = \\frac{\\varepsilon \\varepsilon_0 d}{S}",
     "errorHint": "Чим більша площа пластин S і чим ближче вони (менше d), тим більша ємність: S зверху, d знизу.",
     "detectiveClue": "Як зміниться ємність конденсатора при розсуванні пластин або вставленні діелектрика?",
-    "alchemistIngredients": [
-      "\\varepsilon \\varepsilon_0 S",
-      "d"
-    ],
+    "alchemistIngredients": ["\\varepsilon \\varepsilon_0 S", "d"],
     "proportionality": {
       "variableLatex": "d",
       "changeLabel": "збільшити відстань між пластинами в 2 рази",
       "correctOutcome": "ємність зменшиться в 2 рази",
-      "distractors": [
-        "ємність збільшиться в 2 рази",
-        "ємність зменшиться в 4 рази",
-        "не зміниться"
-      ],
+      "distractors": ["ємність збільшиться в 2 рази", "ємність зменшиться в 4 рази", "не зміниться"],
       "explanation": "Ємність обернено пропорційна відстані d між обкладками."
     },
     "variables": [
-      {
-        "symbol": "C",
-        "name": "Електроємність",
-        "unit": "Ф (Фарад)"
-      },
-      {
-        "symbol": "S, d",
-        "name": "Площа пластин і відстань між ними",
-        "unit": "м², м"
-      }
+      { "symbol": "C", "name": "Електроємність", "unit": "Ф (Фарад)" },
+      { "symbol": "S, d", "name": "Площа пластин і відстань між ними", "unit": "м², м" }
     ],
     "intuition": "Ємність показує, скільки кулонів заряду вміщає конденсатор на кожен вольт напруги."
   },
@@ -589,23 +406,13 @@
     "difficulty": 1.4,
     "latex": "W = \\frac{C U^2}{2} = \\frac{q U}{2} = \\frac{q^2}{2C}",
     "lhs": "W",
-    "rhsTokens": [
-      "\\frac{C U^2}{2}"
-    ],
+    "rhsTokens": ["\\frac{C U^2}{2}"],
     "wrongLatex": "W = C U^2",
     "errorHint": "Обов’язкове ділення на 2: CU²/2 (подібно до mv²/2 та kx²/2).",
     "detectiveClue": "Запас енергії електричного поля в конденсаторі спалаху фотоапарата.",
-    "alchemistIngredients": [
-      "C",
-      "U^2",
-      "2"
-    ],
+    "alchemistIngredients": ["C", "U^2", "2"],
     "variables": [
-      {
-        "symbol": "W",
-        "name": "Енергія електричного поля конденсатора",
-        "unit": "Дж"
-      }
+      { "symbol": "W", "name": "Енергія електричного поля конденсатора", "unit": "Дж" }
     ],
     "intuition": "Якщо конденсатор під’єднаний до батареї (U=const), зручно CU²/2; якщо від’єднаний (q=const) — q²/(2C)."
   },
@@ -618,34 +425,15 @@
     "difficulty": 1.0,
     "latex": "I = \\frac{q}{t}, \\quad R = \\rho \\frac{l}{S}",
     "lhs": "R",
-    "rhsTokens": [
-      "\\rho",
-      "\\frac{l}{S}"
-    ],
+    "rhsTokens": ["\\rho", "\\frac{l}{S}"],
     "wrongLatex": "R = \\rho \\frac{S}{l}",
     "errorHint": "Довший дріт чинить більший опір (l зверху), а товстіший — менший (S знизу).",
     "detectiveClue": "Розрахунок опору дроту довжиною l і перерізом S.",
-    "alchemistIngredients": [
-      "\\rho",
-      "l",
-      "S"
-    ],
+    "alchemistIngredients": ["\\rho", "l", "S"],
     "variables": [
-      {
-        "symbol": "I",
-        "name": "Сила струму",
-        "unit": "А"
-      },
-      {
-        "symbol": "R",
-        "name": "Електричний опір",
-        "unit": "Ом"
-      },
-      {
-        "symbol": "\\rho",
-        "name": "Питомий опір матеріалу",
-        "unit": "Ом·м"
-      }
+      { "symbol": "I", "name": "Сила струму", "unit": "А" },
+      { "symbol": "R", "name": "Електричний опір", "unit": "Ом" },
+      { "symbol": "\\rho", "name": "Питомий опір матеріалу", "unit": "Ом·м" }
     ],
     "intuition": "Аналогія з водопровідною трубою: довга вузька труба чинить великий опір."
   },
@@ -658,32 +446,15 @@
     "difficulty": 1.0,
     "latex": "I = \\frac{U}{R}",
     "lhs": "I",
-    "rhsTokens": [
-      "\\frac{U}{R}"
-    ],
+    "rhsTokens": ["\\frac{U}{R}"],
     "wrongLatex": "I = U \\cdot R",
     "errorHint": "Струм зростає зі збільшенням напруги й падає зі збільшенням опору: I = U / R.",
     "detectiveClue": "Базовий зв’язок між струмом, напругою та опором резистора.",
-    "alchemistIngredients": [
-      "U",
-      "R"
-    ],
+    "alchemistIngredients": ["U", "R"],
     "variables": [
-      {
-        "symbol": "I",
-        "name": "Сила струму",
-        "unit": "А"
-      },
-      {
-        "symbol": "U",
-        "name": "Напруга",
-        "unit": "В"
-      },
-      {
-        "symbol": "R",
-        "name": "Опір",
-        "unit": "Ом"
-      }
+      { "symbol": "I", "name": "Сила струму", "unit": "А" },
+      { "symbol": "U", "name": "Напруга", "unit": "В" },
+      { "symbol": "R", "name": "Опір", "unit": "Ом" }
     ],
     "intuition": "Напруга «штовхає» заряди, опір — заважає."
   },
@@ -767,30 +538,14 @@
     "difficulty": 1.2,
     "latex": "P = U I = I^2 R = \\frac{U^2}{R}, \\quad Q = I^2 R t",
     "lhs": "Q",
-    "rhsTokens": [
-      "I^2",
-      "R",
-      "t"
-    ],
+    "rhsTokens": ["I^2", "R", "t"],
     "wrongLatex": "Q = I R^2 t",
     "errorHint": "У квадраті стоїть саме сила струму I² (а не опір R!).",
     "detectiveClue": "Кількість теплоти, що виділяється в електронагрівачі за час t.",
-    "alchemistIngredients": [
-      "I^2",
-      "R",
-      "t"
-    ],
+    "alchemistIngredients": ["I^2", "R", "t"],
     "variables": [
-      {
-        "symbol": "P",
-        "name": "Потужність струму",
-        "unit": "Вт"
-      },
-      {
-        "symbol": "Q",
-        "name": "Кількість теплоти",
-        "unit": "Дж"
-      }
+      { "symbol": "P", "name": "Потужність струму", "unit": "Вт" },
+      { "symbol": "Q", "name": "Кількість теплоти", "unit": "Дж" }
     ],
     "intuition": "Для послідовних провідників (I=const) зручно I²Rt, для паралельних (U=const) — (U²/R)t."
   },
@@ -803,32 +558,14 @@
     "difficulty": 1.3,
     "latex": "F_{\\text{А}} = B I l \\sin\\alpha",
     "lhs": "F_{\\text{А}}",
-    "rhsTokens": [
-      "B",
-      "I",
-      "l",
-      "\\sin\\alpha"
-    ],
+    "rhsTokens": ["B", "I", "l", "\\sin\\alpha"],
     "wrongLatex": "F_{\\text{А}} = B I l \\cos\\alpha",
     "errorHint": "На провідник уздовж ліній магнітного поля (α = 0°) сила не діє, тому стоїть СИНУС (sin 0° = 0).",
     "detectiveClue": "Сила магнітного поля на провідник зі струмом довжиною l (правило лівої руки).",
-    "alchemistIngredients": [
-      "B",
-      "I",
-      "l",
-      "\\sin\\alpha"
-    ],
+    "alchemistIngredients": ["B", "I", "l", "\\sin\\alpha"],
     "variables": [
-      {
-        "symbol": "B",
-        "name": "Магнітна індукція",
-        "unit": "Тл (Тесла)"
-      },
-      {
-        "symbol": "I, l",
-        "name": "Сила струму й активна довжина провідника",
-        "unit": "А, м"
-      }
+      { "symbol": "B", "name": "Магнітна індукція", "unit": "Тл (Тесла)" },
+      { "symbol": "I, l", "name": "Сила струму й активна довжина провідника", "unit": "А, м" }
     ],
     "intuition": "«Ампер любить БІЛ-сін-альфа» — легко запам’ятати B·I·l·sin α."
   },
@@ -879,30 +616,14 @@
     "difficulty": 1.3,
     "latex": "\\Phi = B S \\cos\\alpha",
     "lhs": "\\Phi",
-    "rhsTokens": [
-      "B",
-      "S",
-      "\\cos\\alpha"
-    ],
+    "rhsTokens": ["B", "S", "\\cos\\alpha"],
     "wrongLatex": "\\Phi = B S \\sin\\alpha",
     "errorHint": "α — кут між B і НОРМАЛЛЮ до рамки; коли поле пронизує рамку прямо (α = 0°), потік максимальний → cos α.",
     "detectiveClue": "Кількість ліній магнітної індукції, що пронизують замкнений контур площею S.",
-    "alchemistIngredients": [
-      "B",
-      "S",
-      "\\cos\\alpha"
-    ],
+    "alchemistIngredients": ["B", "S", "\\cos\\alpha"],
     "variables": [
-      {
-        "symbol": "\\Phi",
-        "name": "Магнітний потік",
-        "unit": "Вб (Вебер)"
-      },
-      {
-        "symbol": "S",
-        "name": "Площа контуру",
-        "unit": "м²"
-      }
+      { "symbol": "\\Phi", "name": "Магнітний потік", "unit": "Вб (Вебер)" },
+      { "symbol": "S", "name": "Площа контуру", "unit": "м²" }
     ],
     "intuition": "Максимум потоку, коли рамка стоїть перпендикулярно до ліній поля."
   },
@@ -950,28 +671,14 @@
     "difficulty": 1.5,
     "latex": "\\mathcal{E}_{\\text{сі}} = -L \\frac{\\Delta I}{\\Delta t}, \\quad W_{\\text{м}} = \\frac{L I^2}{2}",
     "lhs": "W_{\\text{м}}",
-    "rhsTokens": [
-      "\\frac{L I^2}{2}"
-    ],
+    "rhsTokens": ["\\frac{L I^2}{2}"],
     "wrongLatex": "W_{\\text{м}} = L I^2",
     "errorHint": "Обов’язкове ділення на 2: LI²/2 (точна аналогія з кінетичною енергією mv²/2).",
     "detectiveClue": "Запас енергії магнітного поля в котушці індуктивністю L зі струмом I.",
-    "alchemistIngredients": [
-      "L",
-      "I^2",
-      "2"
-    ],
+    "alchemistIngredients": ["L", "I^2", "2"],
     "variables": [
-      {
-        "symbol": "L",
-        "name": "Індуктивність котушки",
-        "unit": "Гн (Генрі)"
-      },
-      {
-        "symbol": "I",
-        "name": "Сила струму",
-        "unit": "А"
-      }
+      { "symbol": "L", "name": "Індуктивність котушки", "unit": "Гн (Генрі)" },
+      { "symbol": "I", "name": "Сила струму", "unit": "А" }
     ],
     "intuition": "Індуктивність L — це електричний аналог маси (інертності струму)."
   },
@@ -984,39 +691,21 @@
     "difficulty": 1.4,
     "latex": "T = 2\\pi\\sqrt{L C}",
     "lhs": "T",
-    "rhsTokens": [
-      "2\\pi",
-      "\\sqrt{L C}"
-    ],
+    "rhsTokens": ["2\\pi", "\\sqrt{L C}"],
     "wrongLatex": "T = 2\\pi\\sqrt{\\frac{L}{C}}",
     "errorHint": "У формулі Томсона індуктивність L та ємність C ПЕРЕМНОЖУЮТЬСЯ під коренем!",
     "detectiveClue": "Період вільних електромагнітних коливань у контурі радіоприймача.",
-    "alchemistIngredients": [
-      "2\\pi",
-      "\\sqrt{LC}"
-    ],
+    "alchemistIngredients": ["2\\pi", "\\sqrt{LC}"],
     "proportionality": {
       "variableLatex": "C",
       "changeLabel": "збільшити ємність конденсатора в 4 рази",
       "correctOutcome": "період коливань збільшиться в 2 рази",
-      "distractors": [
-        "збільшиться в 4 рази",
-        "зменшиться в 2 рази",
-        "не зміниться"
-      ],
+      "distractors": ["збільшиться в 4 рази", "зменшиться в 2 рази", "не зміниться"],
       "explanation": "Ємність стоїть під квадратним коренем: √4 = 2."
     },
     "variables": [
-      {
-        "symbol": "L",
-        "name": "Індуктивність котушки",
-        "unit": "Гн"
-      },
-      {
-        "symbol": "C",
-        "name": "Електроємність конденсатора",
-        "unit": "Ф"
-      }
+      { "symbol": "L", "name": "Індуктивність котушки", "unit": "Гн" },
+      { "symbol": "C", "name": "Електроємність конденсатора", "unit": "Ф" }
     ],
     "intuition": "Довжина випроміненої радіохвилі λ = c·T = 2πc√(LC)."
   },
@@ -1067,22 +756,13 @@
     "difficulty": 1.4,
     "latex": "k = \\frac{U_1}{U_2} = \\frac{N_1}{N_2} = \\frac{I_2}{I_1}",
     "lhs": "\\frac{U_1}{U_2}",
-    "rhsTokens": [
-      "\\frac{N_1}{N_2}"
-    ],
+    "rhsTokens": ["\\frac{N_1}{N_2}"],
     "wrongLatex": "\\frac{U_1}{U_2} = \\frac{I_1}{I_2}",
     "errorHint": "За законом збереження потужності U₁I₁ = U₂I₂, тому струми обернено пропорційні напругам: I₂/I₁!",
     "detectiveClue": "Підвищення або зниження напруги в трансформаторі з обмотками N₁ і N₂ витків.",
-    "alchemistIngredients": [
-      "N_1",
-      "N_2"
-    ],
+    "alchemistIngredients": ["N_1", "N_2"],
     "variables": [
-      {
-        "symbol": "N_1, N_2",
-        "name": "Кількість витків первинної та вторинної обмоток",
-        "unit": "шт."
-      }
+      { "symbol": "N_1, N_2", "name": "Кількість витків первинної та вторинної обмоток", "unit": "шт." }
     ],
     "intuition": "Виграємо в напрузі — у стільки ж разів програємо в силі струму."
   },
@@ -1095,27 +775,14 @@
     "difficulty": 1.3,
     "latex": "\\frac{\\sin\\alpha}{\\sin\\gamma} = \\frac{n_2}{n_1} = \\frac{v_1}{v_2}",
     "lhs": "\\frac{\\sin\\alpha}{\\sin\\gamma}",
-    "rhsTokens": [
-      "\\frac{n_2}{n_1}"
-    ],
+    "rhsTokens": ["\\frac{n_2}{n_1}"],
     "wrongLatex": "\\frac{\\sin\\alpha}{\\sin\\gamma} = \\frac{n_1}{n_2}",
     "errorHint": "n₁ sin α = n₂ sin γ, отже sin α / sin γ = n₂ / n₁ (у густішому середовищі промінь притискається до нормалі).",
     "detectiveClue": "Перехід світлового променя з повітря у скло або воду під кутом падіння α.",
-    "alchemistIngredients": [
-      "n_2",
-      "n_1"
-    ],
+    "alchemistIngredients": ["n_2", "n_1"],
     "variables": [
-      {
-        "symbol": "\\alpha, \\gamma",
-        "name": "Кути падіння та заломлення",
-        "unit": "°"
-      },
-      {
-        "symbol": "n_1, n_2",
-        "name": "Абсолютні показники заломлення (n = c/v)",
-        "unit": "безрозм."
-      }
+      { "symbol": "\\alpha, \\gamma", "name": "Кути падіння та заломлення", "unit": "°" },
+      { "symbol": "n_1, n_2", "name": "Абсолютні показники заломлення (n = c/v)", "unit": "безрозм." }
     ],
     "intuition": "Добуток n · sin(кут) однаковий по обидва боки межі розділу середовищ."
   },
@@ -1207,33 +874,15 @@
     "difficulty": 1.6,
     "latex": "d \\sin\\varphi = k \\lambda",
     "lhs": "d \\sin\\varphi",
-    "rhsTokens": [
-      "k",
-      "\\lambda"
-    ],
+    "rhsTokens": ["k", "\\lambda"],
     "wrongLatex": "d \\cos\\varphi = k \\lambda",
     "errorHint": "Різниця ходу сусідніх щілин дорівнює d · sin φ (максимум 0-го порядку лежить при φ = 0°).",
     "detectiveClue": "Умова дифракційного максимуму k-го порядку для ґратки з періодом d.",
-    "alchemistIngredients": [
-      "k",
-      "\\lambda"
-    ],
+    "alchemistIngredients": ["k", "\\lambda"],
     "variables": [
-      {
-        "symbol": "d",
-        "name": "Період дифракційної ґратки",
-        "unit": "м"
-      },
-      {
-        "symbol": "k",
-        "name": "Порядок максимуму (0, ±1, ±2…)",
-        "unit": "безрозм."
-      },
-      {
-        "symbol": "\\lambda",
-        "name": "Довжина світлової хвилі",
-        "unit": "м"
-      }
+      { "symbol": "d", "name": "Період дифракційної ґратки", "unit": "м" },
+      { "symbol": "k", "name": "Порядок максимуму (0, ±1, ±2…)", "unit": "безрозм." },
+      { "symbol": "\\lambda", "name": "Довжина світлової хвилі", "unit": "м" }
     ],
     "intuition": "Найбільший порядок спектра обмежується умовою sin φ ≤ 1, тобто k_max ≤ d/λ."
   },
@@ -1280,28 +929,14 @@
     "difficulty": 1.3,
     "latex": "E = h\\nu = \\frac{hc}{\\lambda}, \\quad p = \\frac{h}{\\lambda} = \\frac{E}{c}",
     "lhs": "E",
-    "rhsTokens": [
-      "\\frac{h c}{\\lambda}"
-    ],
+    "rhsTokens": ["\\frac{h c}{\\lambda}"],
     "wrongLatex": "E = h \\lambda",
     "errorHint": "Чим коротша хвиля (фіолетова, рентген), тим вища енергія кванта: λ стоїть у знаменнику!",
     "detectiveClue": "Енергія та імпульс кванта електромагнітного випромінювання.",
-    "alchemistIngredients": [
-      "h",
-      "c",
-      "\\lambda"
-    ],
+    "alchemistIngredients": ["h", "c", "\\lambda"],
     "variables": [
-      {
-        "symbol": "h",
-        "name": "Стала Планка (6,63·10⁻³⁴)",
-        "unit": "Дж·с"
-      },
-      {
-        "symbol": "\\nu, \\lambda",
-        "name": "Частота й довжина хвилі світла",
-        "unit": "Гц, м"
-      }
+      { "symbol": "h", "name": "Стала Планка (6,63·10⁻³⁴)", "unit": "Дж·с" },
+      { "symbol": "\\nu, \\lambda", "name": "Частота й довжина хвилі світла", "unit": "Гц, м" }
     ],
     "intuition": "Фотон не має маси спокою, але переносить енергію hν та імпульс h/λ."
   },
@@ -1427,34 +1062,15 @@
     "difficulty": 1.8,
     "latex": "\\Delta m = Z m_p + (A - Z) m_n - M_{\\text{я}}, \\quad E_{\\text{зв}} = \\Delta m \\cdot c^2",
     "lhs": "E_{\\text{зв}}",
-    "rhsTokens": [
-      "\\Delta m",
-      "\\cdot",
-      "c^2"
-    ],
+    "rhsTokens": ["\\Delta m", "\\cdot", "c^2"],
     "wrongLatex": "\\Delta m = M_{\\text{я}} - Z m_p - N m_n",
     "errorHint": "Сума мас окремих нуклонів ЗАВЖДИ більша за масу зв’язаного ядра M_я!",
     "detectiveClue": "Обчислення енергії, необхідної для повного розщеплення ядра на протони й нейтрони.",
-    "alchemistIngredients": [
-      "\\Delta m",
-      "c^2"
-    ],
+    "alchemistIngredients": ["\\Delta m", "c^2"],
     "variables": [
-      {
-        "symbol": "Z",
-        "name": "Зарядове число (протони)",
-        "unit": "шт."
-      },
-      {
-        "symbol": "A - Z",
-        "name": "Число нейтронів",
-        "unit": "шт."
-      },
-      {
-        "symbol": "\\Delta m",
-        "name": "Дефект мас",
-        "unit": "кг / а.о.м."
-      }
+      { "symbol": "Z", "name": "Зарядове число (протони)", "unit": "шт." },
+      { "symbol": "A - Z", "name": "Число нейтронів", "unit": "шт." },
+      { "symbol": "\\Delta m", "name": "Дефект мас", "unit": "кг / а.о.м." }
     ],
     "intuition": "Різниця мас при утворенні ядра виділяється у вигляді енергії Δm·c²."
   },
@@ -2626,6 +2242,146 @@
       "kind": "equality",
       "connector": "=",
       "conditions": "T_{1/2}>0"
+    }
+  },
+  {
+    "id": "p-emw-6",
+    "subject": "physics",
+    "topicId": "phy-emw",
+    "title": "Швидкість електромагнітної хвилі у вакуумі",
+    "grade": 11,
+    "difficulty": 1.1,
+    "latex": "c = \\lambda\\nu",
+    "lhs": "c",
+    "rhsTokens": [
+      "\\lambda\\nu"
+    ],
+    "wrongLatex": "c = \\lambda/\\nu",
+    "errorHint": "У вакуумі швидкість електромагнітної хвилі дорівнює добутку довжини хвилі на частоту.",
+    "detectiveClue": "Швидкість електромагнітної хвилі у вакуумі. У вакуумі швидкість електромагнітної хвилі дорівнює добутку довжини хвилі на частоту.",
+    "alchemistIngredients": [
+      "\\lambda\\nu"
+    ],
+    "variables": [
+      {
+        "symbol": "c",
+        "name": "Швидкість електромагнітної хвилі у вакуумі",
+        "unit": "м/с"
+      }
+    ],
+    "intuition": "У вакуумі швидкість електромагнітної хвилі дорівнює добутку довжини хвилі на частоту.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\lambda>0,\\quad \\nu>0"
+    }
+  },
+  {
+    "id": "p-emw-7",
+    "subject": "physics",
+    "topicId": "phy-emw",
+    "title": "ККД трансформатора",
+    "grade": 11,
+    "difficulty": 1.1,
+    "latex": "\\eta = \\frac{P_2}{P_1}\\cdot100\\%",
+    "lhs": "\\eta",
+    "rhsTokens": [
+      "\\frac{P_2}{P_1}\\cdot100\\%"
+    ],
+    "wrongLatex": "\\eta = \\frac{P_1}{P_2}\\cdot100\\%",
+    "errorHint": "ККД — відношення вихідної активної потужності до вхідної; для пасивного трансформатора ідеальна межа дорівнює 100%.",
+    "detectiveClue": "ККД трансформатора. ККД — відношення вихідної активної потужності до вхідної; для пасивного трансформатора ідеальна межа дорівнює 100%.",
+    "alchemistIngredients": [
+      "\\frac{P_2}{P_1}\\cdot100\\%"
+    ],
+    "variables": [
+      {
+        "symbol": "\\eta",
+        "name": "ККД трансформатора",
+        "unit": "%"
+      }
+    ],
+    "intuition": "ККД — відношення вихідної активної потужності до вхідної; для пасивного трансформатора ідеальна межа дорівнює 100%.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "P_1>0,\\quad 0\\le P_2\\le P_1"
+    }
+  },
+  {
+    "id": "p-opt-8",
+    "subject": "physics",
+    "topicId": "phy-opt",
+    "title": "Довжини хвилі у двох середовищах",
+    "grade": 11,
+    "difficulty": 1.1,
+    "latex": "\\frac{\\lambda_1}{\\lambda_2} = \\frac{n_2}{n_1}",
+    "lhs": "\\frac{\\lambda_1}{\\lambda_2}",
+    "rhsTokens": [
+      "\\frac{n_2}{n_1}"
+    ],
+    "wrongLatex": "\\frac{\\lambda_1}{\\lambda_2} = \\frac{n_1}{n_2}",
+    "errorHint": "Частота на межі середовищ не змінюється; у середовищі з більшим показником заломлення довжина хвилі менша.",
+    "detectiveClue": "Довжини хвилі у двох середовищах. Частота на межі середовищ не змінюється; у середовищі з більшим показником заломлення довжина хвилі менша.",
+    "alchemistIngredients": [
+      "\\frac{n_2}{n_1}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\frac{\\lambda_1}{\\lambda_2}",
+        "name": "Довжини хвилі у двох середовищах",
+        "unit": ""
+      }
+    ],
+    "intuition": "Частота на межі середовищ не змінюється; у середовищі з більшим показником заломлення довжина хвилі менша.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "n_1>0,\\quad n_2>0,\\quad \\nu=\\mathrm{const}"
+    }
+  },
+  {
+    "id": "p-rq-12",
+    "subject": "physics",
+    "topicId": "phy-rel-q",
+    "title": "Зміна енергії спокою",
+    "grade": 11,
+    "difficulty": 1.1,
+    "latex": "\\Delta E_0 = \\Delta m c^2",
+    "lhs": "\\Delta E_0",
+    "rhsTokens": [
+      "\\Delta m c^2"
+    ],
+    "wrongLatex": "\\Delta E_0 = \\Delta m/c^2",
+    "errorHint": "Зміна енергії спокою системи дорівнює зміні її інваріантної маси, помноженій на квадрат швидкості світла; знак зміни визначається кінцевим мінус початковий стан.",
+    "detectiveClue": "Зміна енергії спокою. Зміна енергії спокою системи дорівнює зміні її інваріантної маси, помноженій на квадрат швидкості світла; знак зміни визначається кінцевим мінус початковий стан.",
+    "alchemistIngredients": [
+      "\\Delta m c^2"
+    ],
+    "variables": [
+      {
+        "symbol": "\\Delta E_0",
+        "name": "Зміна енергії спокою",
+        "unit": "Дж"
+      }
+    ],
+    "intuition": "Зміна енергії спокою системи дорівнює зміні її інваріантної маси, помноженій на квадрат швидкості світла; знак зміни визначається кінцевим мінус початковий стан.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\Delta m=m_2-m_1"
     }
   }
 ]

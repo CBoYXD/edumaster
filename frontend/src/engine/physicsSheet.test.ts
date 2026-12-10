@@ -18,7 +18,7 @@ const laterPages = [
   'p-mkt-13', 'p-mkt-14', 'p-mkt-15', 'p-th-6', 'p-es-6', 'p-es-7',
   'p-es-8', 'p-dc-6', 'p-dc-7', 'p-mag-6', 'p-mag-7', 'p-osc-6',
   'p-osc-7', 'p-emw-4', 'p-emw-5', 'p-opt-5', 'p-opt-6', 'p-opt-7',
-  'p-rq-7', 'p-rq-8', 'p-rq-9', 'p-med-1', 'p-med-2', 'p-med-3', 'p-med-4',
+  'p-rq-7', 'p-rq-8', 'p-rq-9', 'p-rq-12', 'p-emw-6', 'p-emw-7', 'p-opt-8', 'p-med-1', 'p-med-2', 'p-med-3', 'p-med-4',
 ];
 
 test('sheet additions have stable distinct IDs, registered topics, sources and valid LaTeX', () => {
