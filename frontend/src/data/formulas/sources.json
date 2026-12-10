@@ -715,6 +715,13 @@
       "url": "https://openstax.org/books/university-physics-volume-2/pages/12-6-solenoids-and-toroids",
       "status": "fetched",
       "checked": "Read 2026-12-10: field inside an ideal long solenoid."
+    },
+    {
+      "id": "openstax-heat-pump",
+      "title": "OpenStax College Physics 2e: Heat Pumps and Refrigerators",
+      "url": "https://openstax.org/books/college-physics-2e/pages/15-5-applications-of-thermodynamics-heat-pumps-and-refrigerators",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: work input, transfer from cold reservoir, and heat-pump coefficient of performance."
     }
   ]
 }

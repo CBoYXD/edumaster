@@ -339,7 +339,8 @@
         "p-th-14"
       ],
       "conceptIds": [
-        "heat-engine"
+        "heat-engine",
+        "heat-pump-example"
       ]
     },
     {
@@ -356,7 +357,8 @@
         "p-th-13"
       ],
       "conceptIds": [
-        "modern-materials"
+        "modern-materials",
+        "water-anomaly"
       ]
     },
     {
@@ -384,6 +386,20 @@
       "section": "Electrical phenomena and circuits",
       "pdfPages": [
         28,
+        29
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Electric field strength and field lines",
+      "cardIds": [],
+      "conceptIds": [
+        "charge-field"
+      ]
+    },
+    {
+      "grade": 8,
+      "section": "Electrical phenomena and circuits",
+      "pdfPages": [
+        28,
         29,
         30
       ],
@@ -396,7 +412,8 @@
       ],
       "conceptIds": [
         "circuit-meters",
-        "electrical-safety"
+        "electrical-safety",
+        "rheostat-example"
       ]
     },
     {

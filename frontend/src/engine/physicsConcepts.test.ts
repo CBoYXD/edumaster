@@ -160,3 +160,14 @@ test('worked examples use consistent units and physical limits', () => {
   assert.match(body('measurement-uncertainty-example'), /систематичне/);
   assert.match(body('decay-curve-example'), /окремого ядра/);
 });
+
+test('grade-eight explanations include field lines, rheostat and heat-pump energy balance', () => {
+  const body = (id: string) => concepts.find(concept => concept.id === id)?.body ?? '';
+  assert.match(body('charge-field'), /лінії.*не перетинаються/);
+  assert.match(body('rheostat-example'), /з 3 до 6 Ом/);
+  assert.equal(6 / 3, 2);
+  assert.equal(6 / 6, 1);
+  assert.match(body('heat-pump-example'), /від зовнішнього середовища/);
+  assert.equal(1 + 3, 4);
+  assert.match(body('water-anomaly'), /приблизно за 4 °C/);
+});

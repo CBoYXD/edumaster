@@ -116,7 +116,9 @@
         "heat-transfer",
         "heat-engine",
         "states-and-phase",
-        "modern-materials"
+        "modern-materials",
+        "heat-pump-example",
+        "water-anomaly"
       ],
       "open": "Experimental, environmental and material-property outcomes need review."
     },
@@ -143,7 +145,8 @@
       "conceptIds": [
         "charge-field",
         "circuit-meters",
-        "electrical-safety"
+        "electrical-safety",
+        "rheostat-example"
       ],
       "open": "Circuit diagrams, measurement and electrical-safety activities need review."
     },
