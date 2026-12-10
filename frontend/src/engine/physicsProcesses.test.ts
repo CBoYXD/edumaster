@@ -461,3 +461,26 @@ test('projectile and inherited hints preserve their stated physical scope', () =
     assert.match(FORMULA_MAP[id].wrongLatex, /\+1/, id);
   }
 });
+
+test('added thermal, electrical and quantum relations identify their inputs and units', () => {
+  const expected: Record<string, string[]> = {
+    'p-mkt-7': ['M', 'm_0', 'N_A'],
+    'p-mkt-16': ['p_1,p_2', 'V_1,V_2'],
+    'p-mkt-22': ['h', '\\sigma', '\\theta', '\\rho', 'g', 'r'],
+    'p-th-7': ['Q', '\\lambda', 'm'],
+    'p-es-10': ['A', 'q', 'E', 'd'],
+    'p-es-20': ['W_{\\text{п}}', 'k', 'q,Q', '\\varepsilon_r', 'r'],
+    'p-dc-15': ['R_{\\text{ш}}', 'I_g', 'R_g', 'I'],
+    'p-emw-9': ['P_{\\text{сер}}', 'U_{\\text{д}}', 'I_{\\text{д}}', '\\varphi'],
+    'p-opt-8': ['\\lambda_1,\\lambda_2', 'n_1,n_2'],
+    'p-rq-10': ['A', '\\lambda', 'N'],
+    'p-med-4': ['k', 'M', 'F', 'z'],
+  };
+  for (const [id, symbols] of Object.entries(expected)) {
+    const variables = FORMULA_MAP[id].variables;
+    assert.deepEqual(variables.map(variable => variable.symbol), symbols, id);
+    assert.ok(variables.every(variable => variable.name && variable.unit), id);
+  }
+  assert.equal(FORMULA_MAP['p-rq-13'].variables[0].unit, 'Гр');
+  assert.equal(FORMULA_MAP['p-es-19'].variables[2].unit, 'Кл');
+});
