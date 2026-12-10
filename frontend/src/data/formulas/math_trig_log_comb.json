@@ -3837,5 +3837,277 @@
       "kind": "equality",
       "connector": "="
     }
+  },
+  {
+    "id": "m-trig-t19",
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення sin 180°",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\sin\\pi = 0",
+    "lhs": "\\sin\\pi",
+    "rhsTokens": [
+      "0"
+    ],
+    "wrongLatex": "\\sin\\pi = 1",
+    "errorHint": "На одиничному колі значення sin 180° дорівнює 0.",
+    "detectiveClue": "Значення sin кута 180° на одиничному колі.",
+    "alchemistIngredients": [
+      "0"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "На одиничному колі значення sin 180° дорівнює 0.",
+    "sources": [
+      "nmt-ref-sheet"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "m-trig-t20",
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення sin 270°",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\sin\\frac{3\\pi}{2} = -1",
+    "lhs": "\\sin\\frac{3\\pi}{2}",
+    "rhsTokens": [
+      "-1"
+    ],
+    "wrongLatex": "\\sin\\frac{3\\pi}{2} = 1",
+    "errorHint": "На одиничному колі значення sin 270° дорівнює -1.",
+    "detectiveClue": "Значення sin кута 270° на одиничному колі.",
+    "alchemistIngredients": [
+      "-1"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "На одиничному колі значення sin 270° дорівнює -1.",
+    "sources": [
+      "nmt-ref-sheet"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "m-trig-t21",
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення sin 360°",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\sin 2\\pi = 0",
+    "lhs": "\\sin 2\\pi",
+    "rhsTokens": [
+      "0"
+    ],
+    "wrongLatex": "\\sin 2\\pi = 1",
+    "errorHint": "На одиничному колі значення sin 360° дорівнює 0.",
+    "detectiveClue": "Значення sin кута 360° на одиничному колі.",
+    "alchemistIngredients": [
+      "0"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "На одиничному колі значення sin 360° дорівнює 0.",
+    "sources": [
+      "nmt-ref-sheet"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "m-trig-t22",
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення cos 180°",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\cos\\pi = -1",
+    "lhs": "\\cos\\pi",
+    "rhsTokens": [
+      "-1"
+    ],
+    "wrongLatex": "\\cos\\pi = 1",
+    "errorHint": "На одиничному колі значення cos 180° дорівнює -1.",
+    "detectiveClue": "Значення cos кута 180° на одиничному колі.",
+    "alchemistIngredients": [
+      "-1"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "На одиничному колі значення cos 180° дорівнює -1.",
+    "sources": [
+      "nmt-ref-sheet"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "m-trig-t23",
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення cos 270°",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\cos\\frac{3\\pi}{2} = 0",
+    "lhs": "\\cos\\frac{3\\pi}{2}",
+    "rhsTokens": [
+      "0"
+    ],
+    "wrongLatex": "\\cos\\frac{3\\pi}{2} = 1",
+    "errorHint": "На одиничному колі значення cos 270° дорівнює 0.",
+    "detectiveClue": "Значення cos кута 270° на одиничному колі.",
+    "alchemistIngredients": [
+      "0"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "На одиничному колі значення cos 270° дорівнює 0.",
+    "sources": [
+      "nmt-ref-sheet"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "m-trig-t24",
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення cos 360°",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\cos 2\\pi = 1",
+    "lhs": "\\cos 2\\pi",
+    "rhsTokens": [
+      "1"
+    ],
+    "wrongLatex": "\\cos 2\\pi = 0",
+    "errorHint": "На одиничному колі значення cos 360° дорівнює 1.",
+    "detectiveClue": "Значення cos кута 360° на одиничному колі.",
+    "alchemistIngredients": [
+      "1"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "На одиничному колі значення cos 360° дорівнює 1.",
+    "sources": [
+      "nmt-ref-sheet"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "m-trig-t25",
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення tg 180°",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\tan\\pi = 0",
+    "lhs": "\\tan\\pi",
+    "rhsTokens": [
+      "0"
+    ],
+    "wrongLatex": "\\tan\\pi = 1",
+    "errorHint": "На одиничному колі значення tg 180° дорівнює 0.",
+    "detectiveClue": "Значення tg кута 180° на одиничному колі.",
+    "alchemistIngredients": [
+      "0"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "На одиничному колі значення tg 180° дорівнює 0.",
+    "sources": [
+      "nmt-ref-sheet"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
+  },
+  {
+    "id": "m-trig-t26",
+    "subject": "math",
+    "topicId": "alg-trig-base",
+    "title": "Табличне значення tg 360°",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\tan 2\\pi = 0",
+    "lhs": "\\tan 2\\pi",
+    "rhsTokens": [
+      "0"
+    ],
+    "wrongLatex": "\\tan 2\\pi = 1",
+    "errorHint": "На одиничному колі значення tg 360° дорівнює 0.",
+    "detectiveClue": "Значення tg кута 360° на одиничному колі.",
+    "alchemistIngredients": [
+      "0"
+    ],
+    "variables": [
+      {
+        "symbol": "\\pi",
+        "name": "Число π",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "На одиничному колі значення tg 360° дорівнює 0.",
+    "sources": [
+      "nmt-ref-sheet"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "="
+    }
   }
 ]

@@ -111,7 +111,7 @@ test('measurement topic has sourced cards and its denominator boundaries', () =>
   assert.match(FORMULA_MAP['p-meas-2'].intuition, /істинне значення невідоме/);
 });
 
-test('special-angle reference values include all eighteen defined cells', () => {
+test('special-angle reference values include both sheets’ defined cells', () => {
   const expected: Record<string, string> = {
     'm-trig-t1': '\\frac{1}{2}', 'm-trig-t2': '\\frac{1}{2}', 'm-trig-t3': '1',
     'm-trig-t4': '\\frac{\\sqrt{3}}{2}', 'm-trig-t5': '0', 'm-trig-t6': '\\frac{\\sqrt{2}}{2}',
@@ -119,6 +119,8 @@ test('special-angle reference values include all eighteen defined cells', () => 
     'm-trig-t10': '\\frac{\\sqrt{2}}{2}', 'm-trig-t11': '0', 'm-trig-t12': '0',
     'm-trig-t13': '\\frac{\\sqrt{3}}{3}', 'm-trig-t14': '\\sqrt{3}', 'm-trig-t15': '\\sqrt{3}',
     'm-trig-t16': '1', 'm-trig-t17': '\\frac{\\sqrt{3}}{3}', 'm-trig-t18': '0',
+    'm-trig-t19': '0', 'm-trig-t20': '-1', 'm-trig-t21': '0', 'm-trig-t22': '-1',
+    'm-trig-t23': '0', 'm-trig-t24': '1', 'm-trig-t25': '0', 'm-trig-t26': '0',
   };
   for (const [id, value] of Object.entries(expected)) {
     assert.equal(FORMULA_MAP[id].rhsTokens.join(' '), value, id);
@@ -129,13 +131,14 @@ test('table drills avoid curated equivalent numeric answers over fixed seeds', (
   const alternatives: Record<string, string[]> = {
     '0': ['0', '0.0'],
     '1': ['1', '\\frac{2}{2}'],
+    '-1': ['-1', '-\\frac{2}{2}'],
     '\\frac{1}{2}': ['\\frac{1}{2}', '0.5', '\\frac12'],
     '\\frac{\\sqrt{2}}{2}': ['\\frac{\\sqrt{2}}{2}', '\\frac{1}{\\sqrt{2}}'],
     '\\frac{\\sqrt{3}}{2}': ['\\frac{\\sqrt{3}}{2}'],
     '\\frac{\\sqrt{3}}{3}': ['\\frac{\\sqrt{3}}{3}', '\\frac{1}{\\sqrt{3}}'],
     '\\sqrt{3}': ['\\sqrt{3}'],
   };
-  for (let i = 1; i <= 18; i++) {
+  for (let i = 1; i <= 26; i++) {
     const card = FORMULA_MAP[`m-trig-t${i}`];
     const aliases = alternatives[card.rhsTokens.join(' ')];
     assert.ok(aliases, card.id);

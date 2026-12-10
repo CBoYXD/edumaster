@@ -413,3 +413,7 @@ the model program's qualitative thermal-expansion outcome.
 The math reference sheet's rendered right-triangle block confirms `m-tri-2`
 and `m-tri-27`–`m-tri-29`. Their prompts now identify the sides, and the three
 trigonometric decoys remain false for an isosceles right triangle as well.
+The rendered math sheet's eight additional entries at 180°, 270° and 360°
+are `m-trig-t19`–`m-trig-t26`; together with the previous cards, all 22
+defined sin/cos/tan cells are represented, while tan 90° and tan 270° are
+identified as undefined in the topic explanation.

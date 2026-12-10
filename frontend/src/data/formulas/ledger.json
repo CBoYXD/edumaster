@@ -1547,9 +1547,31 @@
         "m-trig-t1",
         "m-trig-t2",
         "m-trig-t3",
-        "m-trig-t4"
+        "m-trig-t4",
+        "m-trig-t5",
+        "m-trig-t6",
+        "m-trig-t7",
+        "m-trig-t8",
+        "m-trig-t9",
+        "m-trig-t10",
+        "m-trig-t11",
+        "m-trig-t12",
+        "m-trig-t13",
+        "m-trig-t14",
+        "m-trig-t15",
+        "m-trig-t16",
+        "m-trig-t17",
+        "m-trig-t18",
+        "m-trig-t19",
+        "m-trig-t20",
+        "m-trig-t21",
+        "m-trig-t22",
+        "m-trig-t23",
+        "m-trig-t24",
+        "m-trig-t25",
+        "m-trig-t26"
       ],
-      "note": "The table has more entries (0, π/2, π, 3π/2 and the cos/tg rows). Only these four are cards; the rest are deferred as trivially covered by the reductions."
+      "note": "The math sheet has 22 defined sin/cos/tan cells; the physics sheet also has four defined cotangent cells. The undefined entries are concepts, not numbers."
     },
     {
       "row": "10: cot x = a (general solution with arcctg)",
@@ -1954,9 +1976,17 @@
         "m-trig-t15",
         "m-trig-t16",
         "m-trig-t17",
-        "m-trig-t18"
+        "m-trig-t18",
+        "m-trig-t19",
+        "m-trig-t20",
+        "m-trig-t21",
+        "m-trig-t22",
+        "m-trig-t23",
+        "m-trig-t24",
+        "m-trig-t25",
+        "m-trig-t26"
       ],
-      "note": "The 18 defined numeric cells for 0°, 30°, 45°, 60°, 90° are represented; tan 90° and cot 0° are undefined and explained in the topic description."
+      "note": "All 22 defined mathematics-sheet cells and the four additional physics-sheet cotangent cells have cards; the undefined table entries are explained in the topic."
     }
   ],
   "closedCoverage": [
@@ -2239,9 +2269,27 @@
         "m-trig-t1",
         "m-trig-t2",
         "m-trig-t3",
-        "m-trig-t4"
+        "m-trig-t4",
+        "m-trig-t5",
+        "m-trig-t6",
+        "m-trig-t7",
+        "m-trig-t8",
+        "m-trig-t9",
+        "m-trig-t10",
+        "m-trig-t11",
+        "m-trig-t12",
+        "m-trig-t13",
+        "m-trig-t14",
+        "m-trig-t19",
+        "m-trig-t20",
+        "m-trig-t21",
+        "m-trig-t22",
+        "m-trig-t23",
+        "m-trig-t24",
+        "m-trig-t25",
+        "m-trig-t26"
       ],
-      "note": "Partial: 4 of the 24 table cells are cards (sin π/6, cos π/3, tg π/4, sin π/3). The other cells are not separate cards."
+      "note": "Visually checked rendered page 2 on 2026-12-10: all 22 defined sin, cos and tan cells have cards. tan 90° and tan 270° are undefined and explained in the topic."
     },
     {
       "row": "Трикутники: P = a + b + c; p = (a + b + c)/2; c² = a² + b² − 2ab cos γ; a/sin α = 2R; S = ½ a hₐ; S = ½ ab sin γ; S = √(p(p−a)(p−b)(p−c))",
