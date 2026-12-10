@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Building2 } from 'lucide-react';
 import { evaluateTowerDrop, type TowerFloor } from '../../engine/modeActions';
 import { soundEngine } from '../../services/sound';
+import { useGameHotkeys } from '../useGameHotkeys';
 import type { ModeActionResult } from './types';
 
 // Tallest tower (вежа — kahoot interactive block stacking)
@@ -74,16 +75,16 @@ export const TowerStackAction: React.FC<{
     }, 850);
   }, [droppedResult, prevTop, onComplete]);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
+  const onKey = useCallback(
+    (e: KeyboardEvent) => {
       if (e.code === 'Space' || e.key === 'Enter') {
         e.preventDefault();
         handleDrop();
       }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [handleDrop]);
+    },
+    [handleDrop],
+  );
+  useGameHotkeys(onKey);
 
   const visibleFloors = [
     ...towerFloors.slice(-6),

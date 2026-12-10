@@ -500,6 +500,24 @@
     font-size: 1.375rem;
   }
 
+  /* Two answers a row; a formula that needs more than half of one gets the whole row. */
+  .ui-answers {
+    --gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap);
+  }
+
+  .ui-answers > .ui-answer {
+    flex: 1 1 0;
+    min-width: calc(50% - var(--gap) / 2);
+    max-width: 100%;
+  }
+
+  .ui-answers > .ui-answer[data-latex] {
+    flex-basis: max-content;
+  }
+
   /* Answer option: one tap answers. Number above the formula on phones, beside it on wider screens. */
   .ui-answer {
     position: relative;
@@ -508,6 +526,8 @@
     align-items: stretch;
     min-width: 0;
     min-height: 5rem;
+    /* Padding and border always add up to 3px, so a verdict border never changes the width. */
+    padding: 1px;
     border: 2px solid var(--ui-line);
     border-radius: var(--ui-radius);
     background: var(--ui-sheet);
@@ -541,6 +561,7 @@
   }
 
   [data-area='match'] .ui-answer {
+    padding: 0;
     border-width: 3px;
     border-color: var(--ui-sheet-2);
   }
@@ -563,6 +584,10 @@
   }
 
   @media (width >= 40rem) {
+    .ui-answers {
+      --gap: 0.75rem;
+    }
+
     .ui-answer {
       flex-direction: row;
     }
@@ -595,10 +620,12 @@
   }
 
   .ui-answer[data-state='correct'] {
+    padding: 0;
     border: 3px solid var(--ui-good);
   }
 
   .ui-answer[data-state='wrong'] {
+    padding: 0;
     border: 3px dashed var(--ui-bad);
   }
 

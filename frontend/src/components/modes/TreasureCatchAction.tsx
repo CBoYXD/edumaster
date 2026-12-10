@@ -6,6 +6,7 @@ import {
   type TreasureDrop,
 } from '../../engine/modeActions';
 import { soundEngine } from '../../services/sound';
+import { useGameHotkeys } from '../useGameHotkeys';
 import type { ModeActionResult } from './types';
 
 // Treasure trove (скарбничка — kahoot interactive loot catching)
@@ -103,8 +104,8 @@ export const TreasureCatchAction: React.FC<{
   );
 
   // Keyboard 1-5 to catch lowest active item in lane
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
+  const onKey = useCallback(
+    (e: KeyboardEvent) => {
       if (!['1', '2', '3', '4', '5'].includes(e.key)) return;
       const lane = Number(e.key) - 1;
       const candidates = drops
@@ -113,10 +114,10 @@ export const TreasureCatchAction: React.FC<{
       if (candidates[0]) {
         handleCatch(candidates[0].id);
       }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [drops, handleCatch]);
+    },
+    [drops, handleCatch],
+  );
+  useGameHotkeys(onKey);
 
   const timeLeftSec = Math.max(0, (TREASURE_ROUND_MS - elapsedMs) / 1000);
 

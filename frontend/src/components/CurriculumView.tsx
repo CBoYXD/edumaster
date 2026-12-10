@@ -17,6 +17,7 @@ import { ALL_FORMULAS } from '../data/formulas';
 import type { FormulaItem, SessionType, SrsMap, Subject, WorldMode } from '../types/curriculum';
 import { getTopicMastery } from '../engine/srs';
 import { MasteryMeter } from './MasteryMeter';
+import { FitFormula } from './FitFormula';
 import { MathFormula } from './MathFormula';
 import { Modal } from './Modal';
 
@@ -298,7 +299,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                       <span className="font-mono text-xs font-bold">{mastery}%</span>
                     </div>
                     <div className="ui-formula ui-formula-wrap my-3 px-3 py-3 text-center text-lg">
-                      <MathFormula latex={f.latex} displayMode />
+                      <FitFormula latex={f.latex} displayMode />
                     </div>
                     <p className="text-[13px] leading-relaxed text-ink-2">{f.intuition}</p>
                     <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 border-t border-hair pt-2 text-xs text-ink-2">
@@ -513,7 +514,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                         <>
                           <span className="ui-label normal-case">{card.title}</span>
                           <div className="ui-formula ui-formula-wrap my-4 w-full px-3 py-3 text-xl sm:text-2xl">
-                            <MathFormula latex={card.latex} displayMode />
+                            <FitFormula latex={card.latex} displayMode />
                           </div>
                           <p className="text-sm leading-relaxed">{card.intuition}</p>
                           <div className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-ink-2">
@@ -580,7 +581,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                       </div>
 
                       <div className="ui-formula ui-formula-wrap my-3 px-3 py-3 text-center text-base">
-                        <MathFormula latex={f.latex} displayMode />
+                        <FitFormula latex={f.latex} displayMode />
                       </div>
 
                       <p className="text-[13px] leading-relaxed text-ink-2">{f.intuition}</p>

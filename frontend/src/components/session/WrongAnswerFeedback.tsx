@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { ArrowRight, XCircle } from 'lucide-react';
 import type { WorldMode } from '../../types/curriculum';
-import { MathFormula } from '../MathFormula';
+import { FitFormula } from '../FitFormula';
 import type { WorldTheme } from './worldThemes';
 
 interface WrongAnswerFeedbackProps {
@@ -43,7 +43,7 @@ export const WrongAnswerFeedback: React.FC<WrongAnswerFeedbackProps> = ({
 
       {answerDisplayLatex && (
         <div className="ui-formula ui-formula-wrap mt-3 px-3 py-2.5 text-center text-lg">
-          <MathFormula latex={answerDisplayLatex} displayMode />
+          <FitFormula latex={answerDisplayLatex} displayMode />
         </div>
       )}
 

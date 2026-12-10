@@ -1,6 +1,7 @@
 import React from 'react';
 import { X } from 'lucide-react';
 import type { TaskKind } from '../../types/curriculum';
+import { FitFormula } from '../FitFormula';
 import { MathFormula } from '../MathFormula';
 import type { WorldTheme } from './worldThemes';
 
@@ -69,7 +70,7 @@ export const TokenAssembler: React.FC<TokenAssemblerProps> = ({
               used ? 'border-dotted opacity-40' : ''
             }`}
           >
-            <MathFormula latex={tok} />
+            <FitFormula latex={tok} />
           </button>
         );
       })}

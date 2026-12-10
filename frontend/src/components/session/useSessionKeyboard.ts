@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
+import { useCallback } from 'react';
 import type { GameTask } from '../../types/curriculum';
+import { useGameHotkeys } from '../useGameHotkeys';
 import { OPTION_HOTKEYS } from './constants';
 import type { AnswerFeedback, SessionPhase } from './types';
 
@@ -25,8 +26,8 @@ export function useSessionKeyboard({
   advanceToNext,
   onSelectOption,
 }: UseSessionKeyboardParams): void {
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
+  const onKeyDown = useCallback(
+    (e: KeyboardEvent) => {
       if (finished || phase !== 'question') return;
       if (e.key === 'Escape') {
         onExit();
@@ -43,8 +44,8 @@ export function useSessionKeyboard({
           onSelectOption(option.id);
         }
       }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [finished, phase, feedback, task, lives, onExit, advanceToNext, onSelectOption]);
+    },
+    [finished, phase, feedback, task, lives, onExit, advanceToNext, onSelectOption],
+  );
+  useGameHotkeys(onKeyDown);
 }

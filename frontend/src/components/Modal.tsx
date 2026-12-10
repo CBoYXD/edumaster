@@ -9,7 +9,8 @@ interface ModalProps {
 
 /**
  * Native modal dialog: the page behind is inert for pointer, Tab and screen readers, and focus
- * returns to the opener on close. It wears the area of the screen that opened it.
+ * returns to the opener on close. It wears the area of the screen that opened it. Game hotkeys
+ * stay quiet while it is open (`useGameHotkeys`).
  */
 export const Modal: React.FC<ModalProps> = ({ label, onClose, className = '', children }) => {
   const ref = useRef<HTMLDialogElement>(null);
@@ -30,8 +31,6 @@ export const Modal: React.FC<ModalProps> = ({ label, onClose, className = '', ch
         event.preventDefault();
         onClose();
       }}
-      // Session hotkeys listen on `window`; keys typed in the dialog must not reach them.
-      onKeyDown={(event) => event.stopPropagation()}
     >
       {children}
     </dialog>
