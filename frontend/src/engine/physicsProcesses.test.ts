@@ -189,8 +189,8 @@ test('meter models and signed-charge boundary assumptions are explicit', () => {
 
 test('prefix conversions include area scaling and render in tasks', () => {
   const expected: Record<string, string> = {
-    'p-meas-4': '10^3\\,\\mathrm{м}', 'p-meas-5': '10^{-3}\\,\\mathrm{м}',
-    'p-meas-6': '10^{-4}\\,\\mathrm{м}^2', 'p-meas-7': '10^{-6}\\,\\mathrm{с}',
+    'p-meas-4': '10^3\\,\\text{м}', 'p-meas-5': '10^{-3}\\,\\text{м}',
+    'p-meas-6': '10^{-4}\\,\\text{м}^2', 'p-meas-7': '10^{-6}\\,\\text{с}',
   };
   for (const [id, rhs] of Object.entries(expected)) {
     const card = FORMULA_MAP[id];
@@ -198,4 +198,17 @@ test('prefix conversions include area scaling and render in tasks', () => {
     assert.doesNotThrow(() => katex.renderToString(card.latex, { throwOnError: true }), id);
     assert.equal(buildFormulaTask('terminal_patch', card, ALL_FORMULAS, createRng(15), 0).answerDisplayLatex, card.latex);
   }
+});
+
+test('buoyancy and efficiency distractors differ in floating and ideal limits', () => {
+  const buoyancy = FORMULA_MAP['p-stat-4'];
+  const efficiency = FORMULA_MAP['p-cons-6'];
+  assert.match(buoyancy.wrongLatex, /V_\{\\text\{зан\}\}\+V_\{\\text\{тіла\}\}/);
+  assert.match(efficiency.wrongLatex, /1\+\\frac/);
+  const density = 1000, gravity = 9.8, submerged = 0.001, volume = 0.002;
+  assert.ok(Math.abs(density * gravity * submerged - 9.8) < 1e-12);
+  assert.ok(density * gravity * (submerged + volume) > density * gravity * submerged);
+  const useful = 1, total = 1;
+  assert.equal(useful / total, 1);
+  assert.equal(1 + useful / total, 2);
 });

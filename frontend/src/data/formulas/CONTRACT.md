@@ -347,3 +347,9 @@ an answer family to guard the vacuum limit.
 `p-meas-4`–`p-meas-7` add conversion practice for kilo, milli and micro
 prefixes and for a squared unit. The remaining prefixes are explained in the
 measurement topic but do not each have a dedicated exercise.
+
+Answer-key normalization preserves text in mathematical subscripts: useful
+and total work, or fluid and body density, are different quantities. The
+buoyancy and efficiency decoys were revised for floating equilibrium and the
+ideal 100% boundary respectively; those limiting cases no longer make the
+specific decoys equal to the target relation.

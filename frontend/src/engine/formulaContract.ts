@@ -64,7 +64,9 @@ export function premiseLatex(seed: FormulaSeed): string | undefined {
 
 function stripFormatting(latex: string): string {
   return latex
-    .replace(/\\text\{[^}]*\}/g, '')
+    // Text inside subscripts names physical quantities (e.g. useful and total work),
+    // so removing it can collapse different answers into the same key.
+    .replace(/\\text\{([^}]*)\}/g, '{$1}')
     .replace(/\\(?:left|right|displaystyle)(?![A-Za-z])/g, '')
     .replace(/\\quad(?![A-Za-z])/g, '')
     .replace(/\\[,;:!]/g, '')

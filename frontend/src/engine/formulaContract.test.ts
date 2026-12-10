@@ -191,3 +191,12 @@ test('stable IDs: every base-commit card ID is still present, with no duplicates
   assert.deepEqual(missing, [], 'base IDs must not be removed or renamed (SRS records are keyed by them)');
   assert.equal(baseIdFixture.count, baseIdFixture.ids.length);
 });
+
+test('answer keys preserve physical labels in text subscripts', () => {
+  const buoyancy = ALL_FORMULAS.find(f => f.id === 'p-stat-4')!;
+  const efficiency = ALL_FORMULAS.find(f => f.id === 'p-cons-6')!;
+  assert.notEqual(answerKey('A_{\\text{кор}}'), answerKey('A_{\\text{повн}}'));
+  assert.notEqual(answerKey('\\rho_{\\text{р}}'), answerKey('\\rho_{\\text{тіла}}'));
+  assert.notEqual(answerKey(buoyancy.latex), answerKey(buoyancy.wrongLatex));
+  assert.notEqual(answerKey(efficiency.latex), answerKey(efficiency.wrongLatex));
+});

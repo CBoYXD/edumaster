@@ -635,8 +635,8 @@
     "latex": "F_{\\text{А}} = \\rho_{\\text{р}} g V_{\\text{зан}}",
     "lhs": "F_{\\text{А}}",
     "rhsTokens": ["\\rho_{\\text{р}}", "g", "V_{\\text{зан}}"],
-    "wrongLatex": "F_{\\text{А}} = \\rho_{\\text{тіла}} g V_{\\text{тіла}}",
-    "errorHint": "У формулу входить густина РІДИНИ (або газу) та об’єм саме ЗАНУРЕНОЇ частини тіла!",
+    "wrongLatex": "F_{\\text{А}} = \\rho_{\\text{р}} g (V_{\\text{зан}}+V_{\\text{тіла}})",
+    "errorHint": "У законі Архімеда використовується лише об’єм витісненої рідини, а не сума зануреного та повного об’ємів тіла.",
     "detectiveClue": "Умова плавання судна або повітряної кулі.",
     "alchemistIngredients": ["\\rho_{\\text{р}}", "g", "V_{\\text{зан}}"],
     "variables": [
@@ -644,7 +644,7 @@
       { "symbol": "V_{\\text{зан}}", "name": "Об’єм зануреної частини тіла", "unit": "м³" }
     ],
     "intuition": "Сила Архімеда дорівнює вазі витісненої тілом рідини.",
-    "relation": {"kind": "equality", "connector": "=", "conditions": "\\rho_{\\text{р}}>0,\\;g>0,\\;V_{\\text{зан}}\\ge0"}
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\rho_{\\text{р}}>0,\\;g>0,\\;V_{\\text{зан}}\\ge0,\\;V_{\\text{тіла}}>0"}
   },
   {
     "id": "p-stat-5",
@@ -872,8 +872,8 @@
       "\\frac{A_{\\text{кор}}}{A_{\\text{повн}}}",
       "\\cdot 100\\%"
     ],
-    "wrongLatex": "\\eta = \\frac{A_{\\text{повн}}}{A_{\\text{кор}}} \\cdot 100\\%",
-    "errorHint": "ККД не перевищує 100%; 100% можливі в ідеальній моделі без втрат.",
+    "wrongLatex": "\\eta = \\left(1+\\frac{A_{\\text{кор}}}{A_{\\text{повн}}}\\right)\\cdot100\\%",
+    "errorHint": "ККД — частка корисної роботи від затраченої; додавати одиницю до цієї частки не можна.",
     "detectiveClue": "Ефективність похилої площини, блока або електродвигуна.",
     "alchemistIngredients": [
       "A_{\\text{кор}}",
@@ -890,7 +890,7 @@
     "relation": {
       "kind": "equality",
       "connector": "=",
-      "conditions": "A_{\\text{повн}}>0"
+      "conditions": "A_{\\text{повн}}>0,\\;0\\le A_{\\text{кор}}\\le A_{\\text{повн}}"
     }
   },
   {
@@ -2002,20 +2002,20 @@
     "title": "Кілометр у метрах",
     "grade": 7,
     "difficulty": 1.0,
-    "latex": "1\\,\\mathrm{км} = 10^3\\,\\mathrm{м}",
-    "lhs": "1\\,\\mathrm{км}",
+    "latex": "1\\,\\text{км} = 10^3\\,\\text{м}",
+    "lhs": "1\\,\\text{км}",
     "rhsTokens": [
-      "10^3\\,\\mathrm{м}"
+      "10^3\\,\\text{м}"
     ],
-    "wrongLatex": "1\\,\\mathrm{км} = 10^{-3}\\,\\mathrm{м}",
+    "wrongLatex": "1\\,\\text{км} = 10^{-3}\\,\\text{м}",
     "errorHint": "Префікс кіло означає множник 10³: 1 км = 1000 м.",
     "detectiveClue": "Кілометр у метрах",
     "alchemistIngredients": [
-      "10^3\\,\\mathrm{м}"
+      "10^3\\,\\text{м}"
     ],
     "variables": [
       {
-        "symbol": "1\\,\\mathrm{км}",
+        "symbol": "1\\,\\text{км}",
         "name": "Кілометр у метрах",
         "unit": "СІ"
       }
@@ -2037,20 +2037,20 @@
     "title": "Міліметр у метрах",
     "grade": 7,
     "difficulty": 1.0,
-    "latex": "1\\,\\mathrm{мм} = 10^{-3}\\,\\mathrm{м}",
-    "lhs": "1\\,\\mathrm{мм}",
+    "latex": "1\\,\\text{мм} = 10^{-3}\\,\\text{м}",
+    "lhs": "1\\,\\text{мм}",
     "rhsTokens": [
-      "10^{-3}\\,\\mathrm{м}"
+      "10^{-3}\\,\\text{м}"
     ],
-    "wrongLatex": "1\\,\\mathrm{мм} = 10^3\\,\\mathrm{м}",
+    "wrongLatex": "1\\,\\text{мм} = 10^3\\,\\text{м}",
     "errorHint": "Префікс мілі означає множник 10⁻³: 1 мм = 0,001 м.",
     "detectiveClue": "Міліметр у метрах",
     "alchemistIngredients": [
-      "10^{-3}\\,\\mathrm{м}"
+      "10^{-3}\\,\\text{м}"
     ],
     "variables": [
       {
-        "symbol": "1\\,\\mathrm{мм}",
+        "symbol": "1\\,\\text{мм}",
         "name": "Міліметр у метрах",
         "unit": "СІ"
       }
@@ -2072,20 +2072,20 @@
     "title": "Квадратний сантиметр у квадратних метрах",
     "grade": 7,
     "difficulty": 1.0,
-    "latex": "1\\,\\mathrm{см}^2 = 10^{-4}\\,\\mathrm{м}^2",
-    "lhs": "1\\,\\mathrm{см}^2",
+    "latex": "1\\,\\text{см}^2 = 10^{-4}\\,\\text{м}^2",
+    "lhs": "1\\,\\text{см}^2",
     "rhsTokens": [
-      "10^{-4}\\,\\mathrm{м}^2"
+      "10^{-4}\\,\\text{м}^2"
     ],
-    "wrongLatex": "1\\,\\mathrm{см}^2 = 10^{-2}\\,\\mathrm{м}^2",
+    "wrongLatex": "1\\,\\text{см}^2 = 10^{-2}\\,\\text{м}^2",
     "errorHint": "Оскільки 1 см = 10⁻² м, піднесення обох частин до квадрата дає 1 см² = 10⁻⁴ м².",
     "detectiveClue": "Квадратний сантиметр у квадратних метрах",
     "alchemistIngredients": [
-      "10^{-4}\\,\\mathrm{м}^2"
+      "10^{-4}\\,\\text{м}^2"
     ],
     "variables": [
       {
-        "symbol": "1\\,\\mathrm{см}^2",
+        "symbol": "1\\,\\text{см}^2",
         "name": "Квадратний сантиметр у квадратних метрах",
         "unit": "СІ"
       }
@@ -2107,20 +2107,20 @@
     "title": "Мікросекунда в секундах",
     "grade": 7,
     "difficulty": 1.0,
-    "latex": "1\\,\\mathrm{мкс} = 10^{-6}\\,\\mathrm{с}",
-    "lhs": "1\\,\\mathrm{мкс}",
+    "latex": "1\\,\\text{мкс} = 10^{-6}\\,\\text{с}",
+    "lhs": "1\\,\\text{мкс}",
     "rhsTokens": [
-      "10^{-6}\\,\\mathrm{с}"
+      "10^{-6}\\,\\text{с}"
     ],
-    "wrongLatex": "1\\,\\mathrm{мкс} = 10^6\\,\\mathrm{с}",
+    "wrongLatex": "1\\,\\text{мкс} = 10^6\\,\\text{с}",
     "errorHint": "Префікс мікро означає множник 10⁻⁶: 1 мкс = 0,000001 с.",
     "detectiveClue": "Мікросекунда в секундах",
     "alchemistIngredients": [
-      "10^{-6}\\,\\mathrm{с}"
+      "10^{-6}\\,\\text{с}"
     ],
     "variables": [
       {
-        "symbol": "1\\,\\mathrm{мкс}",
+        "symbol": "1\\,\\text{мкс}",
         "name": "Мікросекунда в секундах",
         "unit": "СІ"
       }
