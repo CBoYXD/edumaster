@@ -41,6 +41,19 @@ test('every math card cites at least one resolvable source', () => {
   }
 });
 
+test('selected algebra grades follow the retrieved MON program', () => {
+  // Printed pages 24, 26, 28 and 31 respectively.
+  for (const [id, grade] of Object.entries({
+    'm-pow-14': 8,
+    'm-rat-2': 8,
+    'm-num-3': 8,
+    'm-ineq-1': 9,
+  })) {
+    assert.equal(FORMULA_MAP[id]?.grade, grade, id);
+    assert.ok(FORMULA_MAP[id]?.sources?.includes('mon-alg-7-9'), id);
+  }
+});
+
 test('inherited math relations previously lacking checked sources cite a checked reference', () => {
   const ids = `m-comb-4 m-comb-5 m-comb-8 m-ext-10 m-fsu-4 m-fsu-5 m-fsu-6 m-fsu-7
     m-fsu-8 m-fsu-11 m-pow-13 m-quad-3 m-prog-2 m-prog-6 m-tri-7 m-tri-8 m-tri-9

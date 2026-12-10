@@ -1146,6 +1146,30 @@
       "from": 11,
       "to": 10,
       "reason": "MON standard grade 10 mechanics covers harmonic oscillations and their characteristics (PDF p. 16)."
+    },
+    {
+      "formulaId": "m-num-3",
+      "from": 7,
+      "to": 8,
+      "reason": "MON algebra program grade 8, printed p. 28: standard form."
+    },
+    {
+      "formulaId": "m-pow-14",
+      "from": 7,
+      "to": 8,
+      "reason": "MON algebra program grade 8, printed p. 24: zero and negative integer exponents."
+    },
+    {
+      "formulaId": "m-rat-2",
+      "from": 9,
+      "to": 8,
+      "reason": "MON algebra program grade 8, printed p. 26: rational equations and zero numerator."
+    },
+    {
+      "formulaId": "m-ineq-1",
+      "from": 8,
+      "to": 9,
+      "reason": "MON algebra program grade 9, printed p. 31: properties of inequalities."
     }
   ],
   "openValidationIssues": [],
@@ -1159,7 +1183,7 @@
       ]
     },
     {
-      "row": "7: standard form of a number",
+      "row": "8: standard form of a number",
       "status": "covered",
       "cardIds": [
         "m-num-3"
@@ -2030,7 +2054,7 @@
   ],
   "openCoverage": [
     {
-      "area": "Source access: MON 7–9 algebra and geometry programs and the official MON index for 10–11 (HTTP 403). Grade placement of step-2 and step-3 cards was checked against the mirror copy of the 10–11 standard program only; the 7–9 placement is unverified.",
+      "area": "MON 7–9 algebra and geometry programs were retrieved through a content viewer on 2026-12-10 after direct host requests returned 403. Only selected grade placements have been checked against them; a complete card-by-card grade audit remains open. Official MON 10–11 index remains unverified.",
       "stage": "open-access",
       "status": "open"
     },

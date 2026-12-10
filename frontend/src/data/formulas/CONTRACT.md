@@ -23,8 +23,7 @@ All are optional; the defaults are safe and checked by the validator.
 | `sources` | Ids from `sources.json`. Every card in `math_algebra_7_9.json`, `math_geometry.json` and the grade-9 cards of `math_vectors_stereo.json` must list at least one resolvable id (`foundations.test.ts`). |
 
 `sources.json` records each named source with a `status`: `fetched`, `partial`, `unverified` or
-`derived`. The MON programs for grades 7–9 are `unverified` (HTTP 403 from the work host), so the
-grade placement of every step-2 card is unverified too.
+`derived`. The MON programs for grades 7–9 were retrieved through a content viewer after direct host requests returned HTTP 403. Selected placements were checked; a full card-by-card grade audit remains open.
 
 ## Step 2 coverage (math foundations, grades 7–9 and NMT foundation items)
 
@@ -65,9 +64,7 @@ grade placement of every step-2 card is unverified too.
 
 ## Step 3 known limits
 
-- The grade-7–9 program is `unverified` (HTTP 403). The grade of every 7–9 card, of the grade-9
-  counting cards (`m-comb-4`, `m-comb-5`, `m-comb-8`) and of `m-vec-12` (grade 10, no program
-  line) is unverified. `ledger.openCoverage` names them.
+- The grade-7–9 programs are now accessible through a content viewer. Only selected card grades have been checked against them; the complete grade audit remains open. The placement of `m-vec-12` (grade 10, no program line) remains unverified. `ledger.openCoverage` names open work.
 - Thirty-eight inherited math cards that had only the unavailable program or
   derived-source markers now also cite checked references for their primary
   mathematical relations. These references do not verify Ukrainian grade placement.

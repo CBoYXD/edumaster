@@ -20,8 +20,8 @@
       "id": "mon-alg-7-9",
       "title": "МОН: модельна навчальна програма «Алгебра. 7–9 класи» (Мерзляк та ін.), 2023",
       "url": "https://mon.gov.ua/static-objects/mon/sites/1/zagalna%20serednya/Navchalni.prohramy/2023/Model.navch.prohr.5-9.klas/Matem.osv.galuz-2023/Alhebra.7-9.klas.Merzlyak.30.08.2023.pdf",
-      "status": "unverified",
-      "checked": "Не отримано: HTTP 403 із робочого середовища (два запити: через WebFetch і curl). Пошук дзеркала дав лише фрагменти без розподілу тем по класах. Класи карток узято зі специфікації етапу й не перевірені."
+      "status": "partial",
+      "checked": "PDF отримано через переглядач вмісту 2026-12-10 після HTTP 403 при прямому доступі. Вибірково звірено розподіл тем: 7 клас с. 18–23, 8 клас с. 24–30, 9 клас с. 31–37; повна перевірка кожної картки залишається відкритою."
     },
     {
       "id": "mon-std-10-11",
@@ -34,8 +34,8 @@
       "id": "mon-geo-7-9",
       "title": "МОН: модельна навчальна програма «Геометрія. 7–9 класи» (Мерзляк та ін.), 2023",
       "url": "https://mon.gov.ua/static-objects/mon/sites/1/zagalna%20serednya/Navchalni.prohramy/2023/Model.navch.prohr.5-9.klas/Matem.osv.galuz-2023/Heometriya.7-9.kl.Mierzliak.ta.in.30.08.2023.pdf",
-      "status": "unverified",
-      "checked": "Не отримано: HTTP 403 із робочого середовища (два запити: через WebFetch і curl). Класи карток узято зі специфікації етапу й не перевірені."
+      "status": "partial",
+      "checked": "PDF отримано через переглядач вмісту 2026-12-10 після HTTP 403 при прямому доступі. Повна перевірка класів кожної картки за програмою залишається відкритою."
     },
     {
       "id": "derived",
