@@ -487,3 +487,8 @@ contexts: `p-dc-11`/`p-dc-12` teach grade-8 circuits, while
 series and parallel pairs have shared answer families and are excluded as one
 another's distractors. The exact-text duplicate check does not establish that
 all semantically equivalent but differently written cards have been found.
+
+The independent radical-value oracle also sweeps every catalog target whose
+result is a supported literal number (49 at this revision) over 50 fixed
+seeds. This additional numerical check does not interpret general symbolic
+answers and does not close the catalog-wide equivalence audit.
