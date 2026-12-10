@@ -54,7 +54,7 @@ export const TopNav: React.FC<TopNavProps> = ({
         data-testid={testIds ? `nav-tab-${id}` : undefined}
         onClick={() => onSelectTab(id)}
         aria-current={activeTab === id ? 'page' : undefined}
-        className="ui-tab md:px-2.5 lg:px-4"
+        className="ui-tab min-w-0 [overflow-wrap:anywhere] md:px-2.5 lg:px-4"
       >
         <Icon className="hidden h-4 w-4 shrink-0 lg:block" />
         {label}
@@ -131,7 +131,7 @@ export const TopNav: React.FC<TopNavProps> = ({
 
       <nav
         aria-label="Мобільна навігація"
-        className="grid grid-cols-[1fr_1fr_1.35fr_1fr] gap-1 px-2 lg:hidden"
+        className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.35fr)_minmax(0,1fr)] gap-1 px-2 lg:hidden"
       >
         {tabs(false)}
       </nav>
