@@ -9,7 +9,8 @@
         "p-meas-1"
       ],
       "conceptIds": [
-        "measure-si"
+        "measure-si",
+        "measure-instruments"
       ],
       "open": "Prefix conversion exercises and practical measurement outcomes remain open."
     },
@@ -72,7 +73,8 @@
         "p-ext-3"
       ],
       "conceptIds": [
-        "energy"
+        "energy",
+        "simple-machines"
       ],
       "open": "Simple-machine practical exercises and remaining activities need review."
     },
@@ -156,7 +158,9 @@
       ],
       "conceptIds": [
         "waves",
-        "em-waves"
+        "em-waves",
+        "sound-properties",
+        "radio-principles"
       ],
       "open": "Wave experiments, sound characteristics and radio applications need review."
     },
@@ -214,7 +218,9 @@
         "motion-graphs",
         "forces",
         "energy",
-        "relativity"
+        "relativity",
+        "simple-machines",
+        "equilibrium-types"
       ],
       "open": "Complete mapping of mechanics, relativity and laboratory outcomes remains open."
     },
@@ -318,7 +324,9 @@
         "optics-rays",
         "optics-wave",
         "photoeffect",
-        "nuclear-decay"
+        "nuclear-decay",
+        "radio-principles",
+        "optics-lens-signs"
       ],
       "open": "Detailed ray diagrams, nuclear-reaction exercises and laboratory outcomes remain open."
     }
@@ -343,7 +351,10 @@
         "motion-graphs",
         "forces",
         "buoyancy",
-        "energy"
+        "energy",
+        "measure-instruments",
+        "simple-machines",
+        "equilibrium-types"
       ],
       "open": "Instrument, combined-problem and graph exercises remain open."
     },
@@ -416,7 +427,10 @@
         "waves",
         "em-waves",
         "optics-rays",
-        "optics-wave"
+        "optics-wave",
+        "sound-properties",
+        "radio-principles",
+        "optics-lens-signs"
       ],
       "open": "Wave and ray diagrams, spectrum and practical outcomes remain open."
     },

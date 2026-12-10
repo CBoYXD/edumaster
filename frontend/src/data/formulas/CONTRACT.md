@@ -388,3 +388,7 @@ adds alpha, beta-minus and gamma changes in A and Z, checked against OpenStax.
 The physics proportionality questions now state fixed parameters and positive
 starting values where zero would make a claimed factor change ambiguous. This
 pass does not establish semantic uniqueness for all formula choices.
+
+The NMT inventory also links explanations of measurement instruments, simple
+machines, equilibrium, sound and radio communication. These descriptions do
+not replace the still-open diagram, experiment and combined-problem exercises.
