@@ -455,3 +455,8 @@ Magnetic flux, LC radiation and RMS heating explanations now state their
 geometry or comparison assumptions. The grating, full-circuit, Carnot and
 decay distractors were checked at zero-order, zero-EMF, equal-temperature
 and initial-time boundaries respectively.
+The authored false statements for displacement, work, magnetic force and flux
+now add a nonzero quantity in the correct unit, so they cannot become true at
+zero motion or at 45°. The three sparse-pool displacement alternatives use
+different nonzero offsets. Other pool-generated alternatives and other cards'
+boundary cases still need independent equivalence review.

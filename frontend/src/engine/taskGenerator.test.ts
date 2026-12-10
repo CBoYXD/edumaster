@@ -374,9 +374,9 @@ test('sparse pools fall back to vetted alternatives only when no eligible card r
 
   const rhsLabels = pickDistractorLabels(p3, familyOnly, createRng(3), 3, 'rhs', true, familyOnly);
   assert.deepEqual(rhsLabels, [
-    'v_0 t - \\frac{a t^2}{2}',
-    'v_0 + \\frac{a t^2}{2}',
-    '\\frac{a t}{2}',
+    'v_0 t + \\frac{a t^2}{2}+2\\,\\text{м}',
+    'v_0 t + \\frac{a t^2}{2}+3\\,\\text{м}',
+    'v_0 t + \\frac{a t^2}{2}+4\\,\\text{м}',
   ]);
 
   const noVetted = pickDistractorLabels(p3, familyOnly, createRng(3), 3, 'latex', false, familyOnly);

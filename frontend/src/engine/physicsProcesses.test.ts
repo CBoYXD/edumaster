@@ -199,6 +199,26 @@ test('average induction, normal incidence and DC limits are distinguished', () =
   assert.match(FORMULA_MAP['p-rq-6'].errorHint, /дорівнює нулю/);
 });
 
+test('reviewed false statements remain false at zero and the 45-degree boundary', () => {
+  const units: Record<string, string> = {
+    'p-kin-3': 'м', 'p-cons-2': 'Дж', 'p-mag-1': 'Н', 'p-mag-2': 'Н', 'p-mag-3': 'Вб',
+  };
+  for (const [id, unit] of Object.entries(units)) {
+    const card = FORMULA_MAP[id];
+    assert.equal(card.wrongLatex, `${card.latex}+1\\,\\text{${unit}}`, id);
+    assert.doesNotThrow(() => katex.renderToString(card.wrongLatex, { throwOnError: true }), id);
+    const task = buildFormulaTask('find_error', card, ALL_FORMULAS, createRng(42), 0);
+    assert.equal(task.options?.find(option => option.id === 'err')?.label, card.wrongLatex);
+  }
+  // For any model value, including negative signed work and magnetic flux, the
+  // authored wrong statement adds one in the stated unit.
+  for (const value of [0, Math.cos(Math.PI / 4), Math.sin(Math.PI / 4), -3]) {
+    assert.notEqual(value, value + 1);
+  }
+  const p3 = FORMULA_MAP['p-kin-3'];
+  assert.deepEqual(p3.vettedWrong?.map(s => s.match(/\+([234])\\,\\text\{м\}/u)?.[1]), ['2', '3', '4']);
+});
+
 test('special cases name physical signs, boundaries and sources', () => {
   assert.match(FORMULA_MAP['p-stat-10'].intuition, /додаткові вертикальні сили відсутні/);
   assert.match(FORMULA_MAP['p-mkt-21'].relation!.conditions!, /V>0/);

@@ -108,12 +108,12 @@
     "answerFamily": "kin.displacement.const_accel",
     "answerScope": "Оберіть вираз переміщення через час t, використовуючи змінні v₀, a, t.",
     "vettedWrong": [
-      "s = v_0 t - \\frac{a t^2}{2}",
-      "s = v_0 + \\frac{a t^2}{2}",
-      "s = \\frac{a t}{2}"
+      "s = v_0 t + \\frac{a t^2}{2}+2\\,\\text{м}",
+      "s = v_0 t + \\frac{a t^2}{2}+3\\,\\text{м}",
+      "s = v_0 t + \\frac{a t^2}{2}+4\\,\\text{м}"
     ],
-    "wrongLatex": "s = v_0 t + a t^2",
-    "errorHint": "Пропущено ділення на 2 у другому доданку: at²/2.",
+    "wrongLatex": "s = v_0 t + \\frac{a t^2}{2}+1\\,\\text{м}",
+    "errorHint": "Зайвий доданок 1 м змінює переміщення навіть за нульових прискорення і часу.",
     "detectiveClue": "Проєкція переміщення на вісь за час t за сталого прискорення; v₀ та a — проєкції на ту саму вісь.",
     "alchemistIngredients": [
       "v_0 t",
@@ -743,8 +743,8 @@
     "latex": "A = F s \\cos\\alpha",
     "lhs": "A",
     "rhsTokens": ["F", "s", "\\cos\\alpha"],
-    "wrongLatex": "A = F s \\sin\\alpha",
-    "errorHint": "Перпендикулярна сила (90°) роботи не виконує, тому потрібен КОСИНУС (cos 90° = 0).",
+    "wrongLatex": "A = F s \\cos\\alpha+1\\,\\text{Дж}",
+    "errorHint": "Додатковий 1 Дж не входить до роботи сталої сили; для α = 90° робота дорівнює нулю.",
     "detectiveClue": "Робота сталої сили F на переміщенні s під кутом α.",
     "alchemistIngredients": ["F", "s", "\\cos\\alpha"],
     "variables": [

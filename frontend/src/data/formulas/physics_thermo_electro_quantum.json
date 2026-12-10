@@ -674,8 +674,8 @@
     "latex": "F_{\\text{А}} = B I l \\sin\\alpha",
     "lhs": "F_{\\text{А}}",
     "rhsTokens": ["B", "I", "l", "\\sin\\alpha"],
-    "wrongLatex": "F_{\\text{А}} = B I l \\cos\\alpha",
-    "errorHint": "На провідник уздовж ліній магнітного поля (α = 0°) сила не діє, тому стоїть СИНУС (sin 0° = 0).",
+    "wrongLatex": "F_{\\text{А}} = B I l \\sin\\alpha+1\\,\\text{Н}",
+    "errorHint": "Додатковий 1 Н не входить до сили Ампера; при α = 0° вона дорівнює нулю.",
     "detectiveClue": "Сила магнітного поля на провідник зі струмом довжиною l (правило лівої руки).",
     "alchemistIngredients": ["B", "I", "l", "\\sin\\alpha"],
     "variables": [
@@ -701,8 +701,8 @@
       "B",
       "\\sin\\alpha"
     ],
-    "wrongLatex": "F_{\\text{Л}} = |q| v B \\cos\\alpha",
-    "errorHint": "Як і в силі Ампера, стоїть синус кута між швидкістю v та індукцією B.",
+    "wrongLatex": "F_{\\text{Л}} = |q| v B \\sin\\alpha+1\\,\\text{Н}",
+    "errorHint": "Додатковий 1 Н не входить до магнітної сили; при русі вздовж поля вона дорівнює нулю.",
     "detectiveClue": "Магнітна складова сили на заряд у магнітному полі; α — кут між швидкістю і полем.",
     "alchemistIngredients": [
       "|q|",
@@ -736,8 +736,8 @@
     "latex": "\\Phi = B S \\cos\\alpha",
     "lhs": "\\Phi",
     "rhsTokens": ["B", "S", "\\cos\\alpha"],
-    "wrongLatex": "\\Phi = B S \\sin\\alpha",
-    "errorHint": "α — кут між B і НОРМАЛЛЮ до рамки; коли поле пронизує рамку прямо (α = 0°), потік максимальний → cos α.",
+    "wrongLatex": "\\Phi = B S \\cos\\alpha+1\\,\\text{Вб}",
+    "errorHint": "Додатковий 1 Вб не входить до магнітного потоку; α вимірюють від нормалі до контуру.",
     "detectiveClue": "Магнітний потік однорідного поля через плоску поверхню площею S з обраною нормаллю.",
     "alchemistIngredients": ["B", "S", "\\cos\\alpha"],
     "variables": [
