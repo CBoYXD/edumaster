@@ -127,6 +127,41 @@
       "url": "https://openstax.org/books/university-physics-volume-3/pages/5-key-equations",
       "status": "fetched",
       "checked": "Primary relation checked 2026-12-10; grade and full card review remain open."
+    },
+    {
+      "id": "openstax-hydrostatic",
+      "title": "OpenStax University Physics, Volume 1: Fluids, Density, and Pressure",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure",
+      "status": "fetched",
+      "checked": "Primary relation and physical assumptions checked 2026-12-10; grade placement remains to be checked."
+    },
+    {
+      "id": "openstax-gravity",
+      "title": "OpenStax University Physics, Volume 1: Gravitation Near Earth’s Surface",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/13-2-gravitation-near-earths-surface",
+      "status": "fetched",
+      "checked": "Primary relation and physical assumptions checked 2026-12-10; grade placement remains to be checked."
+    },
+    {
+      "id": "openstax-orbit-magnetic",
+      "title": "OpenStax University Physics, Volume 2: Motion of a Charged Particle in a Magnetic Field",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/11-3-motion-of-a-charged-particle-in-a-magnetic-field",
+      "status": "fetched",
+      "checked": "Primary relation and physical assumptions checked 2026-12-10; grade placement remains to be checked."
+    },
+    {
+      "id": "openstax-reflection",
+      "title": "OpenStax University Physics, Volume 3: The Law of Reflection",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/1-2-the-law-of-reflection",
+      "status": "fetched",
+      "checked": "Primary relation and physical assumptions checked 2026-12-10; grade placement remains to be checked."
+    },
+    {
+      "id": "openstax-dose",
+      "title": "OpenStax Chemistry: Biological Effects of Radiation",
+      "url": "https://openstax.org/books/chemistry/pages/21-6-biological-effects-of-radiation",
+      "status": "fetched",
+      "checked": "Primary relation and physical assumptions checked 2026-12-10; grade placement remains to be checked."
     }
   ]
 }

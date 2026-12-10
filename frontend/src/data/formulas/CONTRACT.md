@@ -245,3 +245,8 @@ assert a full scientific audit or grade-by-grade syllabus coverage.
 Additional standalone sheet cards cover isobaric work (`p-th-10`), vector
 field definition, point charge and uniform field (`p-es-15`–`p-es-17`),
 series resistance (`p-dc-14`), and ideal LC energy maxima (`p-emw-8`).
+
+Five further sourced relations cover absolute hydrostatic pressure, gravitational
+acceleration, charged-particle orbit radius, reflection and absorbed dose
+(`p-stat-9`, `p-dyn-9`, `p-mag-8`, `p-opt-9`, `p-rq-13`). Grade placement
+and the rest of the source program audit remain open.

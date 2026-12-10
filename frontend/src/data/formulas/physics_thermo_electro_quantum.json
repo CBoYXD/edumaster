@@ -3228,5 +3228,110 @@
       "connector": "=",
       "conditions": "\\text{ідеальний LC-контур}"
     }
+  },
+  {
+    "id": "p-mag-8",
+    "subject": "physics",
+    "topicId": "phy-mag",
+    "title": "Радіус руху заряду в магнітному полі",
+    "grade": 11,
+    "difficulty": 1.1,
+    "latex": "r = \\frac{mv_\\perp}{|q|B}",
+    "lhs": "r",
+    "rhsTokens": [
+      "\\frac{mv_\\perp}{|q|B}"
+    ],
+    "wrongLatex": "r = \\frac{|q|B}{mv_\\perp}",
+    "errorHint": "В однорідному полі перпендикулярна складова швидкості утворює коловий рух; поздовжня складова дає гвинтову траєкторію.",
+    "detectiveClue": "Радіус руху заряду в магнітному полі. В однорідному полі перпендикулярна складова швидкості утворює коловий рух; поздовжня складова дає гвинтову траєкторію.",
+    "alchemistIngredients": [
+      "\\frac{mv_\\perp}{|q|B}"
+    ],
+    "variables": [
+      {
+        "symbol": "r",
+        "name": "Радіус руху заряду в магнітному полі",
+        "unit": "м"
+      }
+    ],
+    "intuition": "В однорідному полі перпендикулярна складова швидкості утворює коловий рух; поздовжня складова дає гвинтову траєкторію.",
+    "sources": [
+      "openstax-orbit-magnetic"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "m>0,\\quad |q|>0,\\quad B>0,\\quad v_\\perp>0,\\quad v\\ll c"
+    }
+  },
+  {
+    "id": "p-opt-9",
+    "subject": "physics",
+    "topicId": "phy-opt",
+    "title": "Закон відбивання світла",
+    "grade": 9,
+    "difficulty": 1.1,
+    "latex": "\\alpha = \\beta",
+    "lhs": "\\alpha",
+    "rhsTokens": [
+      "\\beta"
+    ],
+    "wrongLatex": "\\alpha = 2\\beta",
+    "errorHint": "Кути падіння α та відбивання β вимірюють від нормалі до поверхні в точці падіння.",
+    "detectiveClue": "Закон відбивання світла. Кути падіння α та відбивання β вимірюють від нормалі до поверхні в точці падіння.",
+    "alchemistIngredients": [
+      "\\beta"
+    ],
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "name": "Закон відбивання світла",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Кути падіння α та відбивання β вимірюють від нормалі до поверхні в точці падіння.",
+    "sources": [
+      "openstax-reflection"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "0\\le\\alpha,\\beta\\le\\pi/2"
+    }
+  },
+  {
+    "id": "p-rq-13",
+    "subject": "physics",
+    "topicId": "phy-rel-q",
+    "title": "Поглинута доза випромінювання",
+    "grade": 9,
+    "difficulty": 1.1,
+    "latex": "D = \\frac{E_{\\text{погл}}}{m}",
+    "lhs": "D",
+    "rhsTokens": [
+      "\\frac{E_{\\text{погл}}}{m}"
+    ],
+    "wrongLatex": "D = E_{\\text{погл}}m",
+    "errorHint": "Поглинута доза — енергія, передана речовині, поділена на її масу; 1 Гр = 1 Дж/кг.",
+    "detectiveClue": "Поглинута доза випромінювання. Поглинута доза — енергія, передана речовині, поділена на її масу; 1 Гр = 1 Дж/кг.",
+    "alchemistIngredients": [
+      "\\frac{E_{\\text{погл}}}{m}"
+    ],
+    "variables": [
+      {
+        "symbol": "D",
+        "name": "Поглинута доза випромінювання",
+        "unit": "Гр"
+      }
+    ],
+    "intuition": "Поглинута доза — енергія, передана речовині, поділена на її масу; 1 Гр = 1 Дж/кг.",
+    "sources": [
+      "openstax-dose"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "m>0,\\quad E_{\\text{погл}}\\ge0"
+    }
   }
 ]

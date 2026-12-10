@@ -7,7 +7,7 @@ import { buildFormulaTask, type FormulaMode } from './taskGenerator';
 import { createRng } from './prng';
 import { ALL_FORMULAS } from '../data/formulas';
 
-const ids = ['p-mkt-16', 'p-mkt-17', 'p-mkt-18', 'p-rq-10', 'p-rq-11'];
+const ids = ['p-mkt-16', 'p-mkt-17', 'p-mkt-18', 'p-rq-10', 'p-rq-11', 'p-stat-9', 'p-dyn-9', 'p-mag-8', 'p-opt-9', 'p-rq-13'];
 const modes: FormulaMode[] = ['assemble', 'crucible', 'find_error', 'terminal_patch', 'sapper_wire', 'treasure_quiz', 'tower_quiz', 'bureau_evidence'];
 
 test('new process and radioactivity cards expose renderable conditions and their sources in all modes', () => {

@@ -1542,5 +1542,75 @@
       "connector": "=",
       "conditions": "\\omega>0"
     }
+  },
+  {
+    "id": "p-stat-9",
+    "subject": "physics",
+    "topicId": "phy-stat",
+    "title": "Абсолютний тиск у рідині",
+    "grade": 7,
+    "difficulty": 1.1,
+    "latex": "p = p_0+\\rho gh",
+    "lhs": "p",
+    "rhsTokens": [
+      "p_0+\\rho gh"
+    ],
+    "wrongLatex": "p = \\rho gh",
+    "errorHint": "Повний тиск дорівнює тиску на поверхні p₀ плюс гідростатичний приріст; при h=0 тиск дорівнює p₀.",
+    "detectiveClue": "Абсолютний тиск у рідині. Повний тиск дорівнює тиску на поверхні p₀ плюс гідростатичний приріст; при h=0 тиск дорівнює p₀.",
+    "alchemistIngredients": [
+      "p_0+\\rho gh"
+    ],
+    "variables": [
+      {
+        "symbol": "p",
+        "name": "Абсолютний тиск у рідині",
+        "unit": "Па"
+      }
+    ],
+    "intuition": "Повний тиск дорівнює тиску на поверхні p₀ плюс гідростатичний приріст; при h=0 тиск дорівнює p₀.",
+    "sources": [
+      "openstax-hydrostatic"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "h\\ge0,\\quad \\rho,g=\\mathrm{const}"
+    }
+  },
+  {
+    "id": "p-dyn-9",
+    "subject": "physics",
+    "topicId": "phy-dyn",
+    "title": "Гравітаційне прискорення",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "g = \\frac{GM}{r^2}",
+    "lhs": "g",
+    "rhsTokens": [
+      "\\frac{GM}{r^2}"
+    ],
+    "wrongLatex": "g = \\frac{GM}{r}",
+    "errorHint": "r — відстань від центра сферично-симетричного тіла; поза ним прискорення обернено пропорційне квадрату відстані.",
+    "detectiveClue": "Гравітаційне прискорення. r — відстань від центра сферично-симетричного тіла; поза ним прискорення обернено пропорційне квадрату відстані.",
+    "alchemistIngredients": [
+      "\\frac{GM}{r^2}"
+    ],
+    "variables": [
+      {
+        "symbol": "g",
+        "name": "Гравітаційне прискорення",
+        "unit": "м/с²"
+      }
+    ],
+    "intuition": "r — відстань від центра сферично-симетричного тіла; поза ним прискорення обернено пропорційне квадрату відстані.",
+    "sources": [
+      "openstax-gravity"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "r>0,\\quad \\text{поза сферичним тілом}"
+    }
   }
 ]
