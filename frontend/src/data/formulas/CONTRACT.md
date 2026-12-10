@@ -330,3 +330,8 @@ ray optics and radiation types. The topic reference modal exposes these under
 “Пояснення”; they are not included in formula drills or SRS formula counts.
 This is a partial set of explanations, not a claim that every practical or
 experimental outcome has been implemented.
+
+`physics-program-coverage.json` records a partial grade-by-grade and NMT
+syllabus mapping to stable formula and explanation IDs. All entries retain an
+open note for unverified or missing individual outcomes, practical work and
+diagrams; it is an inventory and handoff, not a full coverage claim.

@@ -225,6 +225,13 @@
       "url": "https://openstax.org/books/college-physics/pages/23-12-rlc-series-ac-circuits",
       "status": "fetched",
       "checked": "Model and relation checked 2026-12-10."
+    },
+    {
+      "id": "nmt-physics-syllabus",
+      "title": "УЦОЯО: програма зовнішнього оцінювання з фізики",
+      "url": "https://testportal.gov.ua/wp-content/uploads/2016/12/Programa_2020_fizyka.pdf",
+      "status": "partial",
+      "checked": "2026-12-10: visually inspected scanned syllabus pages 2–16; group-level links are partial and the individual learning outcomes remain open."
     }
   ]
 }

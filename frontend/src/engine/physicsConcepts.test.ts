@@ -23,3 +23,17 @@ test('current-in-media explanations distinguish carriers and discharge regimes',
   assert.match(discharge.body, /зовнішнього йонізатора/);
   assert.match(discharge.body, /p–n-перехід/);
 });
+
+test('partial school and NMT mapping links real cards and explanations and retains open outcomes', async () => {
+  const { default: coverage } = await import('../data/formulas/physics-program-coverage.json');
+  const { FORMULA_MAP } = await import('../data/formulas');
+  assert.equal(coverage.status, 'partial');
+  assert.deepEqual([...new Set(coverage.school.map(row => row.grade))], [7, 8, 9, 10, 11]);
+  assert.equal(coverage.nmt.length, 5);
+  for (const row of [...coverage.school, ...coverage.nmt]) {
+    assert.ok(row.open && row.source);
+    assert.ok(sources.sources.some(source => source.id === row.source));
+    for (const id of row.cardIds) assert.ok(FORMULA_MAP[id], `${row.section}: ${id}`);
+    for (const id of row.conceptIds) assert.ok(concepts.some(c => c.id === id), `${row.section}: ${id}`);
+  }
+});

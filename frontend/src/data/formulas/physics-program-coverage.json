@@ -1,0 +1,448 @@
+{
+  "status": "partial",
+  "school": [
+    {
+      "grade": 7,
+      "section": "Measurement and SI",
+      "source": "mon-physics-7-9",
+      "cardIds": [
+        "p-meas-1"
+      ],
+      "conceptIds": [
+        "measure-si"
+      ],
+      "open": "Prefix conversion exercises and practical measurement outcomes remain open."
+    },
+    {
+      "grade": 7,
+      "section": "Motion, path and oscillation basics",
+      "source": "mon-physics-7-9",
+      "cardIds": [
+        "p-kin-1",
+        "p-kin-10",
+        "p-kin-11",
+        "p-kin-14",
+        "p-kin-15"
+      ],
+      "conceptIds": [
+        "motion-frame",
+        "motion-graphs",
+        "waves"
+      ],
+      "open": "Practical graph and experiment activities need exercises."
+    },
+    {
+      "grade": 7,
+      "section": "Forces, fluids and momentum",
+      "source": "mon-physics-7-9",
+      "cardIds": [
+        "p-dyn-2",
+        "p-dyn-3",
+        "p-dyn-4",
+        "p-stat-1",
+        "p-stat-3",
+        "p-stat-4",
+        "p-stat-5",
+        "p-stat-8",
+        "p-stat-9",
+        "p-stat-10",
+        "p-cons-11",
+        "p-cons-12"
+      ],
+      "conceptIds": [
+        "forces",
+        "buoyancy",
+        "energy"
+      ],
+      "open": "Force diagrams, buoyancy experiments and remaining practical outcomes need review."
+    },
+    {
+      "grade": 8,
+      "section": "Moments, work and energy",
+      "source": "mon-physics-7-9",
+      "cardIds": [
+        "p-stat-2",
+        "p-stat-7",
+        "p-cons-2",
+        "p-cons-3",
+        "p-cons-4",
+        "p-cons-5",
+        "p-cons-6",
+        "p-cons-7",
+        "p-ext-3"
+      ],
+      "conceptIds": [
+        "energy"
+      ],
+      "open": "Simple-machine practical exercises and remaining activities need review."
+    },
+    {
+      "grade": 8,
+      "section": "Thermal processes",
+      "source": "mon-physics-7-9",
+      "cardIds": [
+        "p-th-1",
+        "p-th-2",
+        "p-th-6",
+        "p-th-7",
+        "p-th-8",
+        "p-th-9"
+      ],
+      "conceptIds": [
+        "heat-transfer"
+      ],
+      "open": "Experimental, environmental and material-property outcomes need review."
+    },
+    {
+      "grade": 8,
+      "section": "Electrical phenomena and circuits",
+      "source": "mon-physics-7-9",
+      "cardIds": [
+        "p-es-1",
+        "p-es-6",
+        "p-es-9",
+        "p-dc-1",
+        "p-dc-2",
+        "p-dc-4",
+        "p-dc-5",
+        "p-dc-6",
+        "p-dc-8",
+        "p-dc-10",
+        "p-dc-11",
+        "p-dc-12",
+        "p-dc-13",
+        "p-dc-14"
+      ],
+      "conceptIds": [
+        "charge-field",
+        "circuit-meters"
+      ],
+      "open": "Circuit diagrams, measurement and electrical-safety activities need review."
+    },
+    {
+      "grade": 9,
+      "section": "Current in different media",
+      "source": "mon-physics-7-9",
+      "cardIds": [
+        "p-med-2",
+        "p-med-3",
+        "p-med-4"
+      ],
+      "conceptIds": [
+        "media-carriers",
+        "media-discharge"
+      ],
+      "open": "Device diagrams and detailed experimental outcomes remain open."
+    },
+    {
+      "grade": 9,
+      "section": "Magnetism and induction",
+      "source": "mon-physics-7-9",
+      "cardIds": [
+        "p-mag-1"
+      ],
+      "conceptIds": [
+        "magnetic-induction"
+      ],
+      "open": "Field diagrams, vector direction rules and experimental outcomes remain open."
+    },
+    {
+      "grade": 9,
+      "section": "Mechanical and electromagnetic waves",
+      "source": "mon-physics-7-9",
+      "cardIds": [
+        "p-osc-1",
+        "p-osc-4"
+      ],
+      "conceptIds": [
+        "waves",
+        "em-waves"
+      ],
+      "open": "Wave experiments, sound characteristics and radio applications need review."
+    },
+    {
+      "grade": 9,
+      "section": "Light phenomena",
+      "source": "mon-physics-7-9",
+      "cardIds": [
+        "p-opt-1",
+        "p-opt-2",
+        "p-opt-3",
+        "p-opt-5",
+        "p-opt-9"
+      ],
+      "conceptIds": [
+        "optics-rays"
+      ],
+      "open": "Ray diagrams, instruments and experimental activities remain open."
+    },
+    {
+      "grade": 9,
+      "section": "Atoms and nuclei",
+      "source": "mon-physics-7-9",
+      "cardIds": [
+        "p-rq-5",
+        "p-rq-13"
+      ],
+      "conceptIds": [
+        "nuclear-decay"
+      ],
+      "open": "Activity, reaction exercises and nuclear applications need review."
+    },
+    {
+      "grade": 10,
+      "section": "Mechanics and special relativity",
+      "source": "mon-physics-10-11",
+      "cardIds": [
+        "p-kin-2",
+        "p-kin-3",
+        "p-kin-4",
+        "p-kin-5",
+        "p-kin-8",
+        "p-dyn-1",
+        "p-dyn-5",
+        "p-dyn-6",
+        "p-osc-2",
+        "p-osc-3",
+        "p-rq-1",
+        "p-rq-7",
+        "p-rq-8",
+        "p-rq-12",
+        "p-ext-7"
+      ],
+      "conceptIds": [
+        "motion-graphs",
+        "forces",
+        "energy",
+        "relativity"
+      ],
+      "open": "Complete mapping of mechanics, relativity and laboratory outcomes remains open."
+    },
+    {
+      "grade": 10,
+      "section": "Molecular physics and thermodynamics",
+      "source": "mon-physics-10-11",
+      "cardIds": [
+        "p-mkt-2",
+        "p-mkt-3",
+        "p-mkt-4",
+        "p-mkt-16",
+        "p-mkt-17",
+        "p-mkt-18",
+        "p-mkt-19",
+        "p-mkt-20",
+        "p-mkt-22",
+        "p-th-3",
+        "p-th-4",
+        "p-th-5",
+        "p-th-10",
+        "p-th-11",
+        "p-th-12"
+      ],
+      "conceptIds": [
+        "thermal-models",
+        "solid-liquid",
+        "heat-transfer"
+      ],
+      "open": "Full program outcomes and experimental exercises remain open."
+    },
+    {
+      "grade": 10,
+      "section": "Electric field and capacitance",
+      "source": "mon-physics-10-11",
+      "cardIds": [
+        "p-es-2",
+        "p-es-3",
+        "p-es-4",
+        "p-es-5",
+        "p-es-7",
+        "p-es-8",
+        "p-es-10",
+        "p-es-15",
+        "p-es-16",
+        "p-es-17",
+        "p-es-18",
+        "p-ext-4"
+      ],
+      "conceptIds": [
+        "charge-field"
+      ],
+      "open": "Field diagrams and detailed tasks remain open."
+    },
+    {
+      "grade": 11,
+      "section": "Electrodynamics",
+      "source": "mon-physics-10-11",
+      "cardIds": [
+        "p-dc-3",
+        "p-dc-7",
+        "p-dc-9",
+        "p-mag-2",
+        "p-mag-3",
+        "p-mag-4",
+        "p-mag-5",
+        "p-mag-6",
+        "p-mag-7",
+        "p-mag-8"
+      ],
+      "conceptIds": [
+        "circuit-meters",
+        "media-carriers",
+        "media-discharge",
+        "magnetic-induction"
+      ],
+      "open": "Meter/shunt practice and all experimental outcomes remain open."
+    },
+    {
+      "grade": 11,
+      "section": "Electromagnetic oscillations, optics and nuclear physics",
+      "source": "mon-physics-10-11",
+      "cardIds": [
+        "p-emw-1",
+        "p-emw-2",
+        "p-emw-3",
+        "p-emw-5",
+        "p-emw-9",
+        "p-emw-10",
+        "p-opt-4",
+        "p-opt-6",
+        "p-opt-7",
+        "p-rq-2",
+        "p-rq-3",
+        "p-rq-4",
+        "p-rq-6",
+        "p-rq-9"
+      ],
+      "conceptIds": [
+        "em-waves",
+        "optics-rays",
+        "optics-wave",
+        "photoeffect",
+        "nuclear-decay"
+      ],
+      "open": "Detailed ray diagrams, nuclear-reaction exercises and laboratory outcomes remain open."
+    }
+  ],
+  "nmt": [
+    {
+      "section": "Mechanics",
+      "source": "nmt-physics-syllabus",
+      "pdfPages": [
+        2,
+        4
+      ],
+      "cardIds": [
+        "p-kin-1",
+        "p-kin-3",
+        "p-dyn-1",
+        "p-stat-4",
+        "p-cons-9"
+      ],
+      "conceptIds": [
+        "motion-frame",
+        "motion-graphs",
+        "forces",
+        "buoyancy",
+        "energy"
+      ],
+      "open": "Instrument, combined-problem and graph exercises remain open."
+    },
+    {
+      "section": "Molecular physics and thermodynamics",
+      "source": "nmt-physics-syllabus",
+      "pdfPages": [
+        4,
+        7
+      ],
+      "cardIds": [
+        "p-mkt-2",
+        "p-mkt-4",
+        "p-mkt-16",
+        "p-th-4",
+        "p-th-6",
+        "p-th-11",
+        "p-th-12"
+      ],
+      "conceptIds": [
+        "thermal-models",
+        "solid-liquid",
+        "heat-transfer"
+      ],
+      "open": "Phase, experiment and graph outcomes are not fully mapped."
+    },
+    {
+      "section": "Electrodynamics",
+      "source": "nmt-physics-syllabus",
+      "pdfPages": [
+        7,
+        11
+      ],
+      "cardIds": [
+        "p-es-1",
+        "p-es-7",
+        "p-dc-2",
+        "p-dc-3",
+        "p-med-3",
+        "p-mag-1",
+        "p-mag-4"
+      ],
+      "conceptIds": [
+        "charge-field",
+        "circuit-meters",
+        "media-carriers",
+        "media-discharge",
+        "magnetic-induction"
+      ],
+      "open": "Field diagrams, apparatus and every skills outcome remain open."
+    },
+    {
+      "section": "Oscillations, waves and optics",
+      "source": "nmt-physics-syllabus",
+      "pdfPages": [
+        11,
+        14
+      ],
+      "cardIds": [
+        "p-osc-2",
+        "p-osc-3",
+        "p-osc-4",
+        "p-emw-1",
+        "p-opt-1",
+        "p-opt-2",
+        "p-opt-6",
+        "p-opt-7"
+      ],
+      "conceptIds": [
+        "waves",
+        "em-waves",
+        "optics-rays",
+        "optics-wave"
+      ],
+      "open": "Wave and ray diagrams, spectrum and practical outcomes remain open."
+    },
+    {
+      "section": "Quantum physics and relativity",
+      "source": "nmt-physics-syllabus",
+      "pdfPages": [
+        14,
+        16
+      ],
+      "cardIds": [
+        "p-rq-1",
+        "p-rq-2",
+        "p-rq-3",
+        "p-rq-4",
+        "p-rq-5",
+        "p-rq-6",
+        "p-rq-7",
+        "p-rq-8"
+      ],
+      "conceptIds": [
+        "relativity",
+        "photoeffect",
+        "nuclear-decay"
+      ],
+      "open": "Decay equations, experimental tracks and other practical outcomes remain open."
+    }
+  ]
+}
