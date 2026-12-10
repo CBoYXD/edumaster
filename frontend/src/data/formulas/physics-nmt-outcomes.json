@@ -62,7 +62,8 @@
         "p-kin-13"
       ],
       "conceptIds": [
-        "motion-graphs"
+        "motion-graphs",
+        "motion-graph-example"
       ],
       "open": "Graph-reading exercises remain open."
     },
@@ -268,7 +269,8 @@
         "p-mkt-18"
       ],
       "conceptIds": [
-        "thermal-models"
+        "thermal-models",
+        "gas-graph-example"
       ],
       "open": "Isoprocess graph exercises remain open."
     },
@@ -713,7 +715,8 @@
       ],
       "conceptIds": [
         "optics-rays",
-        "optics-lens-signs"
+        "optics-lens-signs",
+        "lens-ray-construction"
       ],
       "open": "Full ray-construction exercises remain open."
     },
@@ -729,9 +732,10 @@
         "p-opt-7"
       ],
       "conceptIds": [
-        "optics-wave"
+        "optics-wave",
+        "spectral-analysis"
       ],
-      "open": "Spectral analysis and device applications need fuller explanation."
+      "open": "Further device applications and exercises remain open."
     },
     {
       "section": "Oscillations, waves and optics",
@@ -790,9 +794,9 @@
       "cardIds": [],
       "conceptIds": [
         "photoeffect",
-        "radiation-pressure"
-      ],
-      "open": "Historical experimental setup needs an explanation."
+        "radiation-pressure",
+        "radiation-pressure-experiment"
+      ]
     },
     {
       "section": "Quantum physics and relativity",
@@ -820,9 +824,10 @@
         "p-rq-6"
       ],
       "conceptIds": [
-        "nuclear-decay"
+        "nuclear-decay",
+        "isotopes-example"
       ],
-      "open": "Isotopes, energy release and reaction examples need fuller explanation."
+      "open": "Additional worked energy-release problems remain open."
     },
     {
       "section": "Quantum physics and relativity",

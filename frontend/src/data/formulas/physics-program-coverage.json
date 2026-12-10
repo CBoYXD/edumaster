@@ -199,7 +199,8 @@
         "p-opt-9"
       ],
       "conceptIds": [
-        "optics-rays"
+        "optics-rays",
+        "lens-ray-construction"
       ],
       "open": "Ray diagrams, instruments and experimental activities remain open."
     },
@@ -213,7 +214,8 @@
       ],
       "conceptIds": [
         "nuclear-decay",
-        "radiation-detectors"
+        "radiation-detectors",
+        "isotopes-example"
       ],
       "open": "Activity, reaction exercises and nuclear applications need review."
     },
@@ -248,7 +250,8 @@
         "relativity",
         "simple-machines",
         "equilibrium-types",
-        "reactive-motion"
+        "reactive-motion",
+        "motion-graph-example"
       ],
       "open": "Complete mapping of mechanics, relativity and laboratory outcomes remains open."
     },
@@ -279,7 +282,8 @@
         "heat-transfer",
         "dew-point",
         "heat-engine",
-        "crystal-anisotropy"
+        "crystal-anisotropy",
+        "gas-graph-example"
       ],
       "open": "Full program outcomes and experimental exercises remain open."
     },
@@ -366,7 +370,11 @@
         "nuclear-energy",
         "laser",
         "spectrum-bands",
-        "radiation-detectors"
+        "radiation-detectors",
+        "lens-ray-construction",
+        "spectral-analysis",
+        "isotopes-example",
+        "radiation-pressure-experiment"
       ],
       "open": "Detailed ray diagrams, nuclear-reaction exercises and laboratory outcomes remain open."
     }

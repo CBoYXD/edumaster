@@ -344,6 +344,27 @@
       "url": "https://openstax.org/books/college-physics-2e/pages/31-2-radiation-detection-and-detectors",
       "status": "fetched",
       "checked": "Concept and model limitations checked 2026-12-10."
+    },
+    {
+      "id": "openstax-motion-graphs",
+      "title": "OpenStax Physics: Velocity vs. Time Graphs",
+      "url": "https://openstax.org/books/physics/pages/2-4-velocity-vs-time-graphs",
+      "status": "fetched",
+      "checked": "Relevant explanation checked 2026-12-10."
+    },
+    {
+      "id": "openstax-lens-rays",
+      "title": "OpenStax College Physics: Image Formation by Lenses",
+      "url": "https://openstax.org/books/college-physics/pages/25-6-image-formation-by-lenses",
+      "status": "fetched",
+      "checked": "Relevant explanation checked 2026-12-10."
+    },
+    {
+      "id": "iop-radiation-history",
+      "title": "Journal of Optics: Radiation pressure historical context",
+      "url": "https://iopscience.iop.org/article/10.1088/2040-8986/ade8fb",
+      "status": "fetched",
+      "checked": "Relevant explanation checked 2026-12-10."
     }
   ]
 }

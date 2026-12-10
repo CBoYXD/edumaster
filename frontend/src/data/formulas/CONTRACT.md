@@ -409,6 +409,9 @@ ultrasound, light pressure, atomic spectra, lasers and nuclear energy. Graph,
 apparatus and experiment exercises remain open where the inventory says so.
 Further explanations cover a worked momentum-conservation example for reactive
 motion, crystal anisotropy, electromagnetic bands and radiation detectors.
+The concept inventory also includes worked motion-graph, isothermal and nuclear
+examples, lens construction, spectral analysis and a light-pressure experiment;
+the linked outcome rows retain notes where interactive exercises are missing.
 
 `p-stat-11` and `p-stat-12` add the ideal inclined plane's work and force
 relations, with force direction and friction assumptions. `p-th-13` adds a
