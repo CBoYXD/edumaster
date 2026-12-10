@@ -49,3 +49,11 @@ test('corrected sign and boundary conventions are explicit', () => {
   assert.equal(FORMULA_MAP['p-osc-3'].grade, 10);
   assert.equal(FORMULA_MAP['p-dc-3'].grade, 11);
 });
+
+test('proportionality tasks retain nonzero starting values and fixed gas amount', () => {
+  const motion = buildFormulaTask('alchemist_valve', FORMULA_MAP['p-kin-3'], ALL_FORMULAS, createRng(9), 0);
+  assert.match(motion.questionText, /t > 0/);
+  const gas = buildFormulaTask('alchemist_valve', FORMULA_MAP['p-mkt-4'], ALL_FORMULAS, createRng(9), 0);
+  assert.match(gas.questionText, /кількість газу сталі/);
+  assert.match(gas.explanation, /кількості ідеального газу/);
+});

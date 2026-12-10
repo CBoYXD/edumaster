@@ -384,3 +384,7 @@ The moment, kinetic-energy, Ampère-force and heat-engine cards now state the
 assumptions needed for their relations. The decay card describes an ensemble
 average rather than the exact outcome for one nucleus. The nuclear explanation
 adds alpha, beta-minus and gamma changes in A and Z, checked against OpenStax.
+
+The physics proportionality questions now state fixed parameters and positive
+starting values where zero would make a claimed factor change ambiguous. This
+pass does not establish semantic uniqueness for all formula choices.

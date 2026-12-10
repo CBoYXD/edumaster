@@ -417,8 +417,8 @@ function buildAlchemistValveTask(
 }
 
 /**
- * Builds one formula-backed task. Each mode goes through the same answer-family and text-key
- * eligibility, so every mode presents exactly one correct option for its target.
+ * Builds one formula-backed task. Choice modes use answer-family and text-key eligibility;
+ * these safeguards do not prove every candidate is scientifically exclusive.
  */
 export function buildFormulaTask(
   mode: FormulaMode,

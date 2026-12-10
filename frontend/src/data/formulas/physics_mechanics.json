@@ -121,7 +121,7 @@
     ],
     "proportionality": {
       "variableLatex": "t",
-      "changeLabel": "збільшити в 2 рази (v₀ = 0, a > 0)",
+      "changeLabel": "збільшити час у 2 рази (t > 0, v₀ = 0, a > 0)",
       "correctOutcome": "переміщення збільшиться в 4 рази",
       "distractors": [
         "переміщення збільшиться в 2 рази",
@@ -241,7 +241,7 @@
     "alchemistIngredients": ["v^2", "R"],
     "proportionality": {
       "variableLatex": "v",
-      "changeLabel": "збільшити в 2 рази (при сталому R)",
+      "changeLabel": "збільшити швидкість у 2 рази (v > 0, R сталий)",
       "correctOutcome": "прискорення збільшиться в 4 рази",
       "distractors": ["збільшиться в 2 рази", "зменшиться в 2 рази", "не зміниться"],
       "explanation": "Доцентрове прискорення пропорційне квадрату лінійної швидкості v²."
@@ -504,7 +504,7 @@
     "alchemistIngredients": ["G", "m_1 m_2", "r^2"],
     "proportionality": {
       "variableLatex": "r",
-      "changeLabel": "збільшити відстань між тілами в 3 рази",
+      "changeLabel": "збільшити відстань між тілами в 3 рази (маси сталі й додатні)",
       "correctOutcome": "сила тяжіння зменшиться в 9 разів",
       "distractors": ["зменшиться в 3 рази", "збільшиться в 9 разів", "зменшиться в 6 разів"],
       "explanation": "r стоїть у знаменнику в квадраті: 3² = 9 разів менше."
@@ -818,7 +818,7 @@
     ],
     "proportionality": {
       "variableLatex": "v",
-      "changeLabel": "збільшити швидкість у 3 рази",
+      "changeLabel": "збільшити швидкість у 3 рази (v > 0, маса стала й додатна)",
       "correctOutcome": "кінетична енергія збільшиться в 9 разів",
       "distractors": [
         "збільшиться в 3 рази",
@@ -949,7 +949,7 @@
     ],
     "proportionality": {
       "variableLatex": "l",
-      "changeLabel": "збільшити довжину нитки в 4 рази",
+      "changeLabel": "збільшити довжину нитки в 4 рази (g стала)",
       "correctOutcome": "період збільшиться в 2 рази",
       "distractors": [
         "збільшиться в 4 рази",
