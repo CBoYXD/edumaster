@@ -1,0 +1,528 @@
+{
+  "status": "primary-relations-checked",
+  "note": "The primary formulas were matched to their cited sheet groups or scientific source. Explanations and conditions have had a partial review; independent grade, domain and distractor verification remains open and is not certified by this list.",
+  "cards": [
+    {
+      "id": "p-cons-1",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        2
+      ]
+    },
+    {
+      "id": "p-cons-2",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        2
+      ]
+    },
+    {
+      "id": "p-cons-3",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        2
+      ]
+    },
+    {
+      "id": "p-cons-4",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        2
+      ]
+    },
+    {
+      "id": "p-cons-5",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        2
+      ]
+    },
+    {
+      "id": "p-cons-6",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        2
+      ]
+    },
+    {
+      "id": "p-dc-1",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        3
+      ]
+    },
+    {
+      "id": "p-dc-2",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        3
+      ]
+    },
+    {
+      "id": "p-dc-3",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        3
+      ]
+    },
+    {
+      "id": "p-dc-4",
+      "primarySource": "openstax-parallel"
+    },
+    {
+      "id": "p-dc-5",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        3
+      ]
+    },
+    {
+      "id": "p-dyn-1",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        1
+      ]
+    },
+    {
+      "id": "p-dyn-2",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        1
+      ]
+    },
+    {
+      "id": "p-dyn-3",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        1
+      ]
+    },
+    {
+      "id": "p-dyn-4",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        1
+      ]
+    },
+    {
+      "id": "p-dyn-5",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        1
+      ]
+    },
+    {
+      "id": "p-dyn-6",
+      "primarySource": "openstax-orbits"
+    },
+    {
+      "id": "p-emw-1",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        4
+      ]
+    },
+    {
+      "id": "p-emw-2",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        4
+      ]
+    },
+    {
+      "id": "p-emw-3",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        4
+      ]
+    },
+    {
+      "id": "p-es-1",
+      "primarySource": "ut-dielectric"
+    },
+    {
+      "id": "p-es-2",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        3
+      ]
+    },
+    {
+      "id": "p-es-3",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        3
+      ]
+    },
+    {
+      "id": "p-es-4",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        3
+      ]
+    },
+    {
+      "id": "p-es-5",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        3
+      ]
+    },
+    {
+      "id": "p-ext-1",
+      "primarySource": "openstax-velocities"
+    },
+    {
+      "id": "p-ext-2",
+      "primarySource": "openstax-elevator"
+    },
+    {
+      "id": "p-ext-3",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        2
+      ]
+    },
+    {
+      "id": "p-ext-4",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        3
+      ]
+    },
+    {
+      "id": "p-ext-5",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        4
+      ]
+    },
+    {
+      "id": "p-ext-6",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        4
+      ]
+    },
+    {
+      "id": "p-ext-7",
+      "primarySource": "openstax-relativity"
+    },
+    {
+      "id": "p-ext-8",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        4
+      ]
+    },
+    {
+      "id": "p-kin-1",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        1
+      ]
+    },
+    {
+      "id": "p-kin-2",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        1
+      ]
+    },
+    {
+      "id": "p-kin-3",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        1
+      ]
+    },
+    {
+      "id": "p-kin-4",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        1
+      ]
+    },
+    {
+      "id": "p-kin-5",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        1
+      ]
+    },
+    {
+      "id": "p-kin-6",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        1
+      ]
+    },
+    {
+      "id": "p-kin-7",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        1
+      ]
+    },
+    {
+      "id": "p-kin-8",
+      "primarySource": "openstax-freefall"
+    },
+    {
+      "id": "p-kin-9",
+      "primarySource": "openstax-projectiles"
+    },
+    {
+      "id": "p-mag-1",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        3
+      ]
+    },
+    {
+      "id": "p-mag-2",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        3
+      ]
+    },
+    {
+      "id": "p-mag-3",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        3
+      ]
+    },
+    {
+      "id": "p-mag-4",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        3
+      ]
+    },
+    {
+      "id": "p-mag-5",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        3
+      ]
+    },
+    {
+      "id": "p-mkt-1",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        2
+      ]
+    },
+    {
+      "id": "p-mkt-2",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        2
+      ]
+    },
+    {
+      "id": "p-mkt-3",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        2
+      ]
+    },
+    {
+      "id": "p-mkt-4",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        2
+      ]
+    },
+    {
+      "id": "p-mkt-5",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        2
+      ]
+    },
+    {
+      "id": "p-mkt-6",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        2
+      ]
+    },
+    {
+      "id": "p-opt-1",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        4
+      ]
+    },
+    {
+      "id": "p-opt-2",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        4
+      ]
+    },
+    {
+      "id": "p-opt-3",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        4
+      ]
+    },
+    {
+      "id": "p-opt-4",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        4
+      ]
+    },
+    {
+      "id": "p-osc-1",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        1
+      ]
+    },
+    {
+      "id": "p-osc-2",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        4
+      ]
+    },
+    {
+      "id": "p-osc-3",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        4
+      ]
+    },
+    {
+      "id": "p-osc-4",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        4
+      ]
+    },
+    {
+      "id": "p-osc-5",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        4
+      ]
+    },
+    {
+      "id": "p-rq-1",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        4
+      ]
+    },
+    {
+      "id": "p-rq-2",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        4
+      ]
+    },
+    {
+      "id": "p-rq-3",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        4
+      ]
+    },
+    {
+      "id": "p-rq-4",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        4
+      ]
+    },
+    {
+      "id": "p-rq-5",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        4
+      ]
+    },
+    {
+      "id": "p-rq-6",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        4
+      ]
+    },
+    {
+      "id": "p-stat-1",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        1
+      ]
+    },
+    {
+      "id": "p-stat-2",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        1
+      ]
+    },
+    {
+      "id": "p-stat-3",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        1
+      ]
+    },
+    {
+      "id": "p-stat-4",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        1
+      ]
+    },
+    {
+      "id": "p-stat-5",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        1
+      ]
+    },
+    {
+      "id": "p-th-1",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        2
+      ]
+    },
+    {
+      "id": "p-th-2",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        2
+      ]
+    },
+    {
+      "id": "p-th-3",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        2
+      ]
+    },
+    {
+      "id": "p-th-4",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        2
+      ]
+    },
+    {
+      "id": "p-th-5",
+      "primarySource": "nmt-physics-sheet-2026",
+      "sheetPages": [
+        2
+      ]
+    }
+  ]
+}

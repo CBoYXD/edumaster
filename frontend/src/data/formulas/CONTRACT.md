@@ -235,6 +235,11 @@ checks the primary relations only; individual explanatory, grade, distractor
 and domain audits remain open. The orbital, dielectric and Galilean cards now
 state additional model conditions.
 
+`physics-inherited-sources.json` enumerates all 78 inherited physics IDs and
+their checked primary sources; 70 link to page-specific sheet groups and eight
+to other checked scientific sources. This trace is not a complete independent
+review of every explanation, grade, domain or distractor.
+
 `physics-sheet-coverage.json` maps visually checked groups from all four
 reference-sheet pages to existing stable IDs. Rows with an `open` note are
 partial or missing and cannot be counted as covered. The mapping does not

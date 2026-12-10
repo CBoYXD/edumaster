@@ -66,6 +66,25 @@ test('reference-sheet group mapping resolves cards and keeps identified gaps vis
   assert.equal(coverage.rows.find(row => row.printedGroup === 'Special angle table')?.cardIds.length, 18);
 });
 
+test('every inherited physics card has an individually traceable primary source', async () => {
+  const { default: audit } = await import('../data/formulas/physics-inherited-sources.json');
+  const { default: fixture } = await import('./fixtures/formula-ids.base.json');
+  const { default: sheet } = await import('../data/formulas/physics-sheet-coverage.json');
+  const originalPhysics = fixture.ids.filter(id => FORMULA_MAP[id]?.subject === 'physics');
+  assert.equal(originalPhysics.length, 78);
+  assert.deepEqual(audit.cards.map(row => row.id).sort(), originalPhysics.sort());
+  for (const row of audit.cards) {
+    assert.ok(FORMULA_MAP[row.id].sources?.includes(row.primarySource), row.id);
+    assert.ok(sources.sources.some(source => source.id === row.primarySource && source.status !== 'unverified'), row.id);
+    if (row.primarySource === 'nmt-physics-sheet-2026') {
+      assert.ok(row.sheetPages?.length, row.id);
+      for (const page of row.sheetPages ?? []) {
+        assert.ok(sheet.rows.some(group => group.page === page && group.cardIds.includes(row.id)), `${row.id}: ${page}`);
+      }
+    }
+  }
+});
+
 test('audited inherited models state signed and limiting conventions in questions', () => {
   const ids = ['p-kin-1', 'p-kin-2', 'p-kin-4', 'p-kin-5', 'p-dyn-3', 'p-dyn-4', 'p-stat-5', 'p-mkt-6', 'p-th-2', 'p-th-3', 'p-th-5', 'p-emw-3'];
   for (const id of ids) {
