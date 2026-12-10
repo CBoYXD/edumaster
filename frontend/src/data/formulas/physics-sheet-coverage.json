@@ -7,7 +7,8 @@
       "page": 1,
       "printedGroup": "SI prefixes",
       "cardIds": [],
-      "open": "The printed conversion table is not represented as cards."
+      "open": "All printed prefixes and multipliers are explained in the measurement topic; dedicated conversion exercises remain open.",
+      "explanationTopicId": "phy-measure"
     },
     {
       "page": 1,

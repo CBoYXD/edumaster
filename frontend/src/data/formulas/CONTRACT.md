@@ -295,3 +295,10 @@ The standard program also places special relativity in grade 10 (PDF p. 17).
 The rest-energy, relativistic velocity and total-energy cards and the inherited
 relativistic momentum/time card are aligned to that section; inherited IDs
 and saved progress are retained.
+
+`phy-measure` exposes the SI-prefix table as explanatory content rather than
+pretending that a table is one formula. `p-meas-1`–`p-meas-3` provide scale
+resolution, absolute error against a known true value, and relative uncertainty;
+the latter two are distinct concepts. Dedicated prefix-conversion exercises
+remain open. The new topic is included in the dynamically generated physics
+preset and has cards, so it is not an empty chapter.

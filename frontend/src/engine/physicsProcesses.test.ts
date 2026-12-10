@@ -102,3 +102,10 @@ test('standard-level special relativity is assigned to grade ten', () => {
     assert.ok(FORMULA_MAP[id].sources?.includes('mon-physics-10-11'), id);
   }
 });
+
+test('measurement topic has sourced cards and its denominator boundaries', () => {
+  assert.equal(FORMULA_MAP['p-meas-1'].topicId, 'phy-measure');
+  assert.match(FORMULA_MAP['p-meas-1'].relation!.conditions!, /n>0/);
+  assert.match(FORMULA_MAP['p-meas-3'].relation!.conditions!, /x\\ne0/);
+  assert.match(FORMULA_MAP['p-meas-2'].intuition, /істинне значення невідоме/);
+});

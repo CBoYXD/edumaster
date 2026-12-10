@@ -169,6 +169,20 @@
       "url": "https://mon.gov.ua/static-objects/mon/sites/1/zagalna%20serednya/programy-10-11-klas/2018-2019/fizika-10-11-avtorskij-kolektiv-pid-kerivnicztvom-lokteva-vm.pdf",
       "status": "partial",
       "checked": "2026-12-10: grade-10 mechanics and electric field sections on PDF pp. 15–19; grade-11 electrodynamics on p. 20. Complete outcome audit remains open."
+    },
+    {
+      "id": "openstax-uncertainty",
+      "title": "OpenStax University Physics, Volume 1: Significant Figures",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/1-6-significant-figures",
+      "status": "fetched",
+      "checked": "Absolute and relative uncertainty compared with measurements, checked 2026-12-10."
+    },
+    {
+      "id": "openstax-absolute-error",
+      "title": "OpenStax Calculus, Volume 2: Glossary",
+      "url": "https://openstax.org/books/calculus-volume-2/pages/3-glossary",
+      "status": "fetched",
+      "checked": "Absolute error against a known actual value, checked 2026-12-10; not a general uncertainty estimate."
     }
   ]
 }
