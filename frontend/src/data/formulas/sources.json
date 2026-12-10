@@ -764,6 +764,13 @@
       "url": "https://science.nasa.gov/eclipses/geometry/",
       "status": "fetched",
       "checked": "Read 2026-12-10: umbra and penumbra in an extended-source eclipse."
+    },
+    {
+      "id": "nasa-radar-ranging",
+      "title": "NASA Science: Spacecraft Science Instruments",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter12-1/",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: reflected-signal round-trip timing and one-way range; school formula also follows from distance = speed × time."
     }
   ]
 }

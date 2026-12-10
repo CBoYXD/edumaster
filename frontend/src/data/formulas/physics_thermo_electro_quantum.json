@@ -4864,5 +4864,51 @@
       "connector": "=",
       "conditions": "N\\in\\mathbb N,\\;N>0,\\;I\\ge0,\\;l>0,\\;\\text{ідеальний довгий соленоїд},\\;\\text{вакуум}"
     }
+  },
+  {
+    "id": "p-emw-11",
+    "subject": "physics",
+    "topicId": "phy-emw",
+    "title": "Відстань за часом радіолокації",
+    "grade": 9,
+    "difficulty": 1.2,
+    "latex": "d = \\frac{c\\Delta t}{2}",
+    "lhs": "d",
+    "rhsTokens": [
+      "\\frac{c\\Delta t}{2}"
+    ],
+    "wrongLatex": "d = \\frac{c\\Delta t}{2}+1\\,\\text{м}",
+    "errorHint": "Імпульс проходить шлях до об’єкта й назад, тому відстань дорівнює половині cΔt; додатковий 1 м зайвий.",
+    "detectiveClue": "Відстань до нерухомого відбивача за часом повернення радіоімпульсу.",
+    "alchemistIngredients": [
+      "\\frac{c\\Delta t}{2}"
+    ],
+    "variables": [
+      {
+        "symbol": "d",
+        "name": "Відстань до відбивача",
+        "unit": "м"
+      },
+      {
+        "symbol": "c",
+        "name": "Швидкість світла у вакуумі",
+        "unit": "м/с"
+      },
+      {
+        "symbol": "\\Delta t",
+        "name": "Час проходження сигналу до відбивача і назад",
+        "unit": "с"
+      }
+    ],
+    "intuition": "За 10 мкс сигнал у вакуумі проходить приблизно 3 км у два боки, отже відстань до нерухомого відбивача приблизно 1,5 км. Затримками апаратури нехтуємо.",
+    "sources": [
+      "mon-physics-7-9",
+      "nasa-radar-ranging"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\Delta t\\ge0,\\;c>0,\\;\\text{вакуум, нерухомі радар і відбивач},\\;\\text{затримками апаратури нехтуємо}"
+    }
   }
 ]

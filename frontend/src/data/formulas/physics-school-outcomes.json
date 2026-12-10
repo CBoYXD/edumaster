@@ -651,6 +651,20 @@
       "section": "Mechanical and electromagnetic waves",
       "pdfPages": [
         35,
+        36
+      ],
+      "source": "mon-physics-7-9",
+      "outcome": "Radio location and round-trip signal time",
+      "cardIds": [
+        "p-emw-11"
+      ],
+      "conceptIds": []
+    },
+    {
+      "grade": 9,
+      "section": "Mechanical and electromagnetic waves",
+      "pdfPages": [
+        35,
         36,
         37
       ],

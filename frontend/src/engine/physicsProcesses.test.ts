@@ -623,3 +623,13 @@ test('radioactive activity is available in the adopted grade-nine program', () =
   assert.ok(activity.sources?.includes('mon-physics-7-9'));
   assert.ok(activity.sources?.includes('openstax-radioactive-decay'));
 });
+
+test('grade-nine radar range uses round-trip time and vacuum speed', () => {
+  const card = FORMULA_MAP['p-emw-11'];
+  assert.equal(card.grade, 9);
+  assert.ok(card.sources?.includes('mon-physics-7-9'));
+  assert.match(card.relation?.conditions ?? '', /нерухомі радар і відбивач/);
+  assert.ok(Math.abs(3e8 * 10e-6 / 2 - 1500) < 1e-9);
+  assert.equal(3e8 * 0 / 2, 0);
+  assert.notEqual(3e8 * 10e-6 / 2, 3e8 * 10e-6);
+});

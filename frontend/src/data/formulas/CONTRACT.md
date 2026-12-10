@@ -518,3 +518,8 @@ The adopted grade-9 model program explicitly includes radioactive activity,
 its formula and units (PDF pp. 40–41). The added activity card `p-rq-10` is
 therefore placed in grade 9 and linked to that program; its stable ID is
 unchanged. The separate half-life relation remains in the senior group.
+
+`p-emw-11` adds the adopted grade-9 program's radio-location calculation:
+the signal travels to the reflector and back, so the one-way range is half
+the vacuum speed times the measured travel time. The card declares its
+stationary-target and negligible-instrument-delay model.
