@@ -54,7 +54,7 @@ export const TopNav: React.FC<TopNavProps> = ({
         data-testid={testIds ? `nav-tab-${id}` : undefined}
         onClick={() => onSelectTab(id)}
         aria-current={activeTab === id ? 'page' : undefined}
-        className="ui-tab min-w-0 [overflow-wrap:anywhere] md:px-2.5 lg:px-4"
+        className="ui-tab min-w-0 !px-0.5 !text-[11px] sm:!text-xs md:px-2.5 lg:px-4 lg:!text-sm"
       >
         <Icon className="hidden h-4 w-4 shrink-0 lg:block" />
         {label}
@@ -62,7 +62,7 @@ export const TopNav: React.FC<TopNavProps> = ({
     ));
 
   return (
-    <header className="ui-bar sticky top-0 z-30">
+    <header className="ui-bar top-0 z-30 lg:sticky">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-3 sm:px-6 md:gap-3">
         <button type="button" onClick={() => onSelectTab('worlds')} className="ui-brand my-2.5">
           <span className="ui-brand-mark" aria-hidden="true">
