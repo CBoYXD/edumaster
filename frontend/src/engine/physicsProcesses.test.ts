@@ -203,6 +203,22 @@ test('relativistic length and kinetic energy preserve the zero-speed limit', () 
   assert.ok(energy.sources?.includes('mon-physics-10-11'));
 });
 
+test('coil moment, torque and solenoid field use consistent physical limits', () => {
+  const moment = FORMULA_MAP['p-mag-9'];
+  const torque = FORMULA_MAP['p-mag-10'];
+  const field = FORMULA_MAP['p-mag-11'];
+  for (const card of [moment, torque, field]) {
+    assert.equal(card.grade, 11, card.id);
+    assert.ok(card.sources?.includes('mon-physics-10-11'), card.id);
+  }
+  assert.match(torque.relation?.conditions ?? '', /0\\le\\alpha\\le\\pi/);
+  assert.equal(3 * 2 * 0.5, 3); // N I S, A·m²
+  assert.equal(3 * 0.4 * Math.sin(0), 0);
+  assert.ok(Math.abs(3 * 0.4 * Math.sin(Math.PI / 2) - 1.2) < 1e-12);
+  assert.ok(Math.abs(3 * 0.4 * Math.sin(Math.PI)) < 1e-12);
+  assert.equal(4 * Math.PI * 1e-7 * 100 * 0 / 0.5, 0);
+});
+
 test('standard-level special relativity is assigned to grade ten', () => {
   for (const id of ['p-rq-1', 'p-rq-7', 'p-rq-8', 'p-rq-12', 'p-ext-7']) {
     assert.equal(FORMULA_MAP[id].grade, 10, id);

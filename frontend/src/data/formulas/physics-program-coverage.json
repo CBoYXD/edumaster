@@ -344,7 +344,10 @@
         "p-mag-5",
         "p-mag-6",
         "p-mag-7",
-        "p-mag-8"
+        "p-mag-8",
+        "p-mag-9",
+        "p-mag-10",
+        "p-mag-11"
       ],
       "conceptIds": [
         "circuit-meters",

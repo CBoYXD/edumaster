@@ -701,6 +701,20 @@
       "url": "https://openstax.org/books/university-physics-volume-2/pages/13-5-eddy-currents",
       "status": "fetched",
       "checked": "Read 2026-12-10: induction of eddy currents and magnetic damping."
+    },
+    {
+      "id": "openstax-loop-torque",
+      "title": "OpenStax University Physics, Volume 2: Force and Torque on a Current Loop",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/11-5-force-and-torque-on-a-current-loop",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: magnetic moment and torque of a planar current loop."
+    },
+    {
+      "id": "openstax-solenoid",
+      "title": "OpenStax University Physics, Volume 2: Solenoids and Toroids",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/12-6-solenoids-and-toroids",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: field inside an ideal long solenoid."
     }
   ]
 }

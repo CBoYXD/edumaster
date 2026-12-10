@@ -3874,5 +3874,173 @@
       "connector": "=",
       "conditions": "m>0,\\;0\\le v<c"
     }
+  },
+  {
+    "id": "p-mag-9",
+    "subject": "physics",
+    "topicId": "phy-mag",
+    "title": "Магнітний момент плоскої котушки",
+    "grade": 11,
+    "difficulty": 1.4,
+    "latex": "p_{\\text{м}} = NIS",
+    "lhs": "p_{\\text{м}}",
+    "rhsTokens": [
+      "NIS"
+    ],
+    "wrongLatex": "p_{\\text{м}} = NIS+1\\,\\text{А}\\cdot\\text{м}^2",
+    "errorHint": "Модуль моменту дорівнює добутку кількості витків, сили струму і площі одного витка; зайвий доданок змінює значення.",
+    "detectiveClue": "Магнітний момент плоскої котушки з однаковими витками.",
+    "alchemistIngredients": [
+      "NIS"
+    ],
+    "variables": [
+      {
+        "symbol": "p_{\\text{м}}",
+        "name": "Модуль магнітного моменту",
+        "unit": "А·м²"
+      },
+      {
+        "symbol": "N",
+        "name": "Кількість однакових витків",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "I",
+        "name": "Модуль сили струму",
+        "unit": "А"
+      },
+      {
+        "symbol": "S",
+        "name": "Площа одного витка",
+        "unit": "м²"
+      }
+    ],
+    "intuition": "Напрям вектора магнітного моменту задають правилом правої руки відносно напряму струму. За нульового струму момент дорівнює нулю.",
+    "sources": [
+      "mon-physics-10-11",
+      "openstax-loop-torque"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "N\\in\\mathbb N,\\;N>0,\\;I\\ge0,\\;S>0,\\;\\text{плоскі однакові витки}"
+    }
+  },
+  {
+    "id": "p-mag-10",
+    "subject": "physics",
+    "topicId": "phy-mag",
+    "title": "Момент сил на котушку в магнітному полі",
+    "grade": 11,
+    "difficulty": 1.6,
+    "latex": "M = NISB\\sin\\alpha",
+    "lhs": "M",
+    "rhsTokens": [
+      "NISB\\sin\\alpha"
+    ],
+    "wrongLatex": "M = NISB\\sin\\alpha+1\\,\\text{Н}\\cdot\\text{м}",
+    "errorHint": "Момент дорівнює pмB sin α, де α — кут між нормаллю до котушки та полем; зайвий Н·м змінює результат.",
+    "detectiveClue": "Обертальна дія однорідного магнітного поля на плоску котушку зі струмом.",
+    "alchemistIngredients": [
+      "NISB\\sin\\alpha"
+    ],
+    "variables": [
+      {
+        "symbol": "M",
+        "name": "Модуль моменту сил",
+        "unit": "Н·м"
+      },
+      {
+        "symbol": "N",
+        "name": "Кількість витків",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "I",
+        "name": "Модуль сили струму",
+        "unit": "А"
+      },
+      {
+        "symbol": "S",
+        "name": "Площа одного витка",
+        "unit": "м²"
+      },
+      {
+        "symbol": "B",
+        "name": "Модуль магнітної індукції",
+        "unit": "Тл"
+      },
+      {
+        "symbol": "\\alpha",
+        "name": "Кут між магнітним моментом і полем",
+        "unit": "рад"
+      }
+    ],
+    "intuition": "Момент сил дорівнює нулю, коли магнітний момент паралельний або антипаралельний полю, і максимальний за кута 90°.",
+    "sources": [
+      "mon-physics-10-11",
+      "openstax-loop-torque"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "N\\in\\mathbb N,\\;N>0,\\;I,B\\ge0,\\;S>0,\\;0\\le\\alpha\\le\\pi,\\;\\text{однорідне поле}"
+    }
+  },
+  {
+    "id": "p-mag-11",
+    "subject": "physics",
+    "topicId": "phy-mag",
+    "title": "Поле довгого соленоїда у вакуумі",
+    "grade": 11,
+    "difficulty": 1.6,
+    "latex": "B = \\mu_0\\frac{NI}{l}",
+    "lhs": "B",
+    "rhsTokens": [
+      "\\mu_0\\frac{NI}{l}"
+    ],
+    "wrongLatex": "B = \\mu_0\\frac{NI}{l}+1\\,\\text{Тл}",
+    "errorHint": "Поле ідеального довгого соленоїда пропорційне числу витків на одиницю довжини та силі струму; зайва тесла змінює значення.",
+    "detectiveClue": "Модуль магнітної індукції всередині ідеального довгого соленоїда у вакуумі.",
+    "alchemistIngredients": [
+      "\\mu_0\\frac{NI}{l}"
+    ],
+    "variables": [
+      {
+        "symbol": "B",
+        "name": "Модуль магнітної індукції всередині соленоїда",
+        "unit": "Тл"
+      },
+      {
+        "symbol": "\\mu_0",
+        "name": "Магнітна стала",
+        "unit": "Тл·м/А"
+      },
+      {
+        "symbol": "N",
+        "name": "Кількість витків",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "I",
+        "name": "Модуль сили струму",
+        "unit": "А"
+      },
+      {
+        "symbol": "l",
+        "name": "Довжина намотки",
+        "unit": "м"
+      }
+    ],
+    "intuition": "У моделі нескінченно довгого соленоїда поле всередині однорідне, а крайовими ефектами нехтують. При I = 0 поле котушки дорівнює нулю.",
+    "sources": [
+      "mon-physics-10-11",
+      "openstax-solenoid"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "N\\in\\mathbb N,\\;N>0,\\;I\\ge0,\\;l>0,\\;\\text{ідеальний довгий соленоїд},\\;\\text{вакуум}"
+    }
   }
 ]
