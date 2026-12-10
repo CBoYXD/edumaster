@@ -338,3 +338,8 @@ diagrams; it is an inventory and handoff, not a full coverage claim.
 
 Field-work and induction cards now show their vacuum, geometry, loss and
 coherence assumptions in the question, as well as in the explanation.
+
+Signed charge, point-charge energy in a uniform dielectric, an ammeter shunt
+and a voltmeter's series resistance are now separate drills (`p-es-19`–
+`p-es-20`, `p-dc-15`–`p-dc-16`). The dielectric and vacuum energy cards share
+an answer family to guard the vacuum limit.

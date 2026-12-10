@@ -232,6 +232,13 @@
       "url": "https://testportal.gov.ua/wp-content/uploads/2016/12/Programa_2020_fizyka.pdf",
       "status": "partial",
       "checked": "2026-12-10: visually inspected scanned syllabus pages 2–16; group-level links are partial and the individual learning outcomes remain open."
+    },
+    {
+      "id": "openstax-meters",
+      "title": "OpenStax College Physics 2e: DC Voltmeters and Ammeters",
+      "url": "https://openstax.org/books/college-physics-2e/pages/21-4-dc-voltmeters-and-ammeters",
+      "status": "fetched",
+      "checked": "Series multiplier and parallel shunt relations checked 2026-12-10."
     }
   ]
 }

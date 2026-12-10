@@ -179,3 +179,10 @@ test('field and wave questions expose geometry and phase assumptions', () => {
   assert.match(FORMULA_MAP['p-emw-5'].relation!.conditions!, /без втрат/);
   for (const id of ['p-opt-6', 'p-opt-7']) assert.match(FORMULA_MAP[id].relation!.conditions!, /однаковій фазі/);
 });
+
+test('meter models and signed-charge boundary assumptions are explicit', () => {
+  assert.match(FORMULA_MAP['p-es-19'].intuition, /N=−2/);
+  assert.equal(FORMULA_MAP['p-es-8'].answerFamily, FORMULA_MAP['p-es-20'].answerFamily);
+  assert.match(FORMULA_MAP['p-dc-15'].relation!.conditions!, /I>I_g>0/);
+  assert.match(FORMULA_MAP['p-dc-16'].relation!.conditions!, /U\\ge I_gR_g/);
+});

@@ -1630,6 +1630,7 @@
   },
   {
     "id": "p-es-8",
+    "answerFamily": "electric.point.energy",
     "subject": "physics",
     "topicId": "phy-estat",
     "title": "Потенціальна енергія двох точкових зарядів",
@@ -3696,6 +3697,150 @@
       "kind": "equality",
       "connector": "=",
       "conditions": "L>0,\\quad C>0,\\quad\\text{послідовне RLC-коло}"
+    }
+  },
+  {
+    "id": "p-es-19",
+    "subject": "physics",
+    "topicId": "phy-estat",
+    "title": "Знаковий електричний заряд",
+    "grade": 8,
+    "difficulty": 1.2,
+    "latex": "q = Ne",
+    "lhs": "q",
+    "rhsTokens": [
+      "Ne"
+    ],
+    "wrongLatex": "q = (N+1)e",
+    "errorHint": "N — ціле число зі знаком, e — додатний модуль елементарного заряду. Наприклад, надлишок двох електронів дає N=−2.",
+    "detectiveClue": "Знаковий електричний заряд. N — ціле число зі знаком, e — додатний модуль елементарного заряду. Наприклад, надлишок двох електронів дає N=−2.",
+    "alchemistIngredients": [
+      "Ne"
+    ],
+    "variables": [
+      {
+        "symbol": "q",
+        "name": "Знаковий електричний заряд",
+        "unit": "Кл"
+      }
+    ],
+    "intuition": "N — ціле число зі знаком, e — додатний модуль елементарного заряду. Наприклад, надлишок двох електронів дає N=−2.",
+    "sources": [
+      "mon-physics-7-9"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "N\\in\\mathbb Z,\\quad e>0"
+    }
+  },
+  {
+    "id": "p-es-20",
+    "subject": "physics",
+    "topicId": "phy-estat",
+    "title": "Енергія зарядів у діелектрику",
+    "grade": 10,
+    "difficulty": 1.2,
+    "latex": "W_{\\text{п}} = k\\frac{qQ}{\\varepsilon_r r}",
+    "lhs": "W_{\\text{п}}",
+    "rhsTokens": [
+      "k\\frac{qQ}{\\varepsilon_r r}"
+    ],
+    "wrongLatex": "W_{\\text{п}} = k\\frac{qQ\\varepsilon_r}{r}",
+    "errorHint": "Для точкових зарядів у нескінченному однорідному лінійному діелектрику потенціальна енергія зменшується в εr разів порівняно з вакуумом; заряди враховуються зі знаком.",
+    "detectiveClue": "Енергія зарядів у діелектрику. Для точкових зарядів у нескінченному однорідному лінійному діелектрику потенціальна енергія зменшується в εr разів порівняно з вакуумом; заряди враховуються зі знаком.",
+    "alchemistIngredients": [
+      "k\\frac{qQ}{\\varepsilon_r r}"
+    ],
+    "variables": [
+      {
+        "symbol": "W_{\\text{п}}",
+        "name": "Енергія зарядів у діелектрику",
+        "unit": "Дж"
+      }
+    ],
+    "intuition": "Для точкових зарядів у нескінченному однорідному лінійному діелектрику потенціальна енергія зменшується в εr разів порівняно з вакуумом; заряди враховуються зі знаком.",
+    "sources": [
+      "ut-dielectric",
+      "openstax-potential"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "r>0,\\quad\\varepsilon_r>0,\\quad W_{\\text{п}}(\\infty)=0"
+    },
+    "answerFamily": "electric.point.energy"
+  },
+  {
+    "id": "p-dc-15",
+    "subject": "physics",
+    "topicId": "phy-dc",
+    "title": "Шунт амперметра",
+    "grade": 11,
+    "difficulty": 1.2,
+    "latex": "R_{\\text{ш}} = \\frac{I_g R_g}{I-I_g}",
+    "lhs": "R_{\\text{ш}}",
+    "rhsTokens": [
+      "\\frac{I_g R_g}{I-I_g}"
+    ],
+    "wrongLatex": "R_{\\text{ш}} = \\frac{(I-I_g)R_g}{I_g}",
+    "errorHint": "Гальванометр опору Rg і шунт паралельні: при повному струмі I через гальванометр проходить Ig, а решта йде через шунт.",
+    "detectiveClue": "Шунт амперметра. Гальванометр опору Rg і шунт паралельні: при повному струмі I через гальванометр проходить Ig, а решта йде через шунт.",
+    "alchemistIngredients": [
+      "\\frac{I_g R_g}{I-I_g}"
+    ],
+    "variables": [
+      {
+        "symbol": "R_{\\text{ш}}",
+        "name": "Шунт амперметра",
+        "unit": "Ом"
+      }
+    ],
+    "intuition": "Гальванометр опору Rg і шунт паралельні: при повному струмі I через гальванометр проходить Ig, а решта йде через шунт.",
+    "sources": [
+      "openstax-meters",
+      "mon-physics-10-11"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "I>I_g>0,\\quad R_g>0"
+    }
+  },
+  {
+    "id": "p-dc-16",
+    "subject": "physics",
+    "topicId": "phy-dc",
+    "title": "Додатковий опір вольтметра",
+    "grade": 11,
+    "difficulty": 1.2,
+    "latex": "R_{\\text{д}} = \\frac{U}{I_g}-R_g",
+    "lhs": "R_{\\text{д}}",
+    "rhsTokens": [
+      "\\frac{U}{I_g}-R_g"
+    ],
+    "wrongLatex": "R_{\\text{д}} = \\frac{I_g}{U}-R_g",
+    "errorHint": "Для повного відхилення гальванометра Ig загальний послідовний опір вольтметра дорівнює U/Ig.",
+    "detectiveClue": "Додатковий опір вольтметра. Для повного відхилення гальванометра Ig загальний послідовний опір вольтметра дорівнює U/Ig.",
+    "alchemistIngredients": [
+      "\\frac{U}{I_g}-R_g"
+    ],
+    "variables": [
+      {
+        "symbol": "R_{\\text{д}}",
+        "name": "Додатковий опір вольтметра",
+        "unit": "Ом"
+      }
+    ],
+    "intuition": "Для повного відхилення гальванометра Ig загальний послідовний опір вольтметра дорівнює U/Ig.",
+    "sources": [
+      "openstax-meters",
+      "mon-physics-10-11"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "I_g>0,\\quad R_g>0,\\quad U\\ge I_gR_g"
     }
   }
 ]
