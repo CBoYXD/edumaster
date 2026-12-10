@@ -217,9 +217,8 @@
       "page": 2,
       "printedGroup": "Isobaric gas work",
       "cardIds": [
-        "p-th-4"
-      ],
-      "open": "The relation appears in explanation but has no standalone card."
+        "p-th-10"
+      ]
     },
     {
       "page": 2,
@@ -296,9 +295,9 @@
       "page": 3,
       "printedGroup": "Vector field definition and point charge field",
       "cardIds": [
-        "p-es-2"
-      ],
-      "open": "The magnitude is principal; vector definition and point-charge field are explained, not standalone."
+        "p-es-15",
+        "p-es-16"
+      ]
     },
     {
       "page": 3,
@@ -320,9 +319,8 @@
       "page": 3,
       "printedGroup": "Uniform field from voltage",
       "cardIds": [
-        "p-es-2"
-      ],
-      "open": "The uniform-field relation appears in explanation only."
+        "p-es-17"
+      ]
     },
     {
       "page": 3,
@@ -371,9 +369,8 @@
       "cardIds": [
         "p-dc-10",
         "p-dc-11",
-        "p-dc-4"
-      ],
-      "open": "Series resistance appears in explanation only."
+        "p-dc-14"
+      ]
     },
     {
       "page": 3,
@@ -468,9 +465,9 @@
       "cardIds": [
         "p-emw-1",
         "p-emw-4",
-        "p-emw-5"
-      ],
-      "open": "Equality to energy maxima appears in the sheet; verify the explanation separately."
+        "p-emw-5",
+        "p-emw-8"
+      ]
     },
     {
       "page": 4,

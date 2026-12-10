@@ -241,3 +241,7 @@ state additional model conditions.
 reference-sheet pages to existing stable IDs. Rows with an `open` note are
 partial or missing and cannot be counted as covered. The mapping does not
 assert a full scientific audit or grade-by-grade syllabus coverage.
+
+Additional standalone sheet cards cover isobaric work (`p-th-10`), vector
+field definition, point charge and uniform field (`p-es-15`–`p-es-17`),
+series resistance (`p-dc-14`), and ideal LC energy maxima (`p-emw-8`).

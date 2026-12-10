@@ -3018,5 +3018,215 @@
       "connector": "=",
       "conditions": "\\text{паралельне з’єднання}"
     }
+  },
+  {
+    "id": "p-th-10",
+    "subject": "physics",
+    "topicId": "phy-thermo",
+    "title": "Робота газу за сталого тиску",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "A = p\\Delta V",
+    "lhs": "A",
+    "rhsTokens": [
+      "p\\Delta V"
+    ],
+    "wrongLatex": "A = p/\\Delta V",
+    "errorHint": "Робота газу додатна під час розширення та від’ємна під час стискання. Для змінного тиску обчислюють інтеграл за об’ємом.",
+    "detectiveClue": "Робота газу за сталого тиску. Робота газу додатна під час розширення та від’ємна під час стискання. Для змінного тиску обчислюють інтеграл за об’ємом.",
+    "alchemistIngredients": [
+      "p\\Delta V"
+    ],
+    "variables": [
+      {
+        "symbol": "A",
+        "name": "Робота газу за сталого тиску",
+        "unit": "Дж"
+      }
+    ],
+    "intuition": "Робота газу додатна під час розширення та від’ємна під час стискання. Для змінного тиску обчислюють інтеграл за об’ємом.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "p>0,\\quad p=\\mathrm{const}"
+    }
+  },
+  {
+    "id": "p-es-15",
+    "subject": "physics",
+    "topicId": "phy-estat",
+    "title": "Вектор напруженості електричного поля",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "\\vec E = \\frac{\\vec F}{q}",
+    "lhs": "\\vec E",
+    "rhsTokens": [
+      "\\frac{\\vec F}{q}"
+    ],
+    "wrongLatex": "\\vec E = \\vec Fq",
+    "errorHint": "Напруженість визначають відношенням сили до знакового пробного заряду, який достатньо малий, щоб не змінювати поле.",
+    "detectiveClue": "Вектор напруженості електричного поля. Напруженість визначають відношенням сили до знакового пробного заряду, який достатньо малий, щоб не змінювати поле.",
+    "alchemistIngredients": [
+      "\\frac{\\vec F}{q}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\vec E",
+        "name": "Вектор напруженості електричного поля",
+        "unit": "Н/Кл"
+      }
+    ],
+    "intuition": "Напруженість визначають відношенням сили до знакового пробного заряду, який достатньо малий, щоб не змінювати поле.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "q\\ne0"
+    }
+  },
+  {
+    "id": "p-es-16",
+    "subject": "physics",
+    "topicId": "phy-estat",
+    "title": "Напруженість поля точкового заряду",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "E = k\\frac{|Q|}{r^2}",
+    "lhs": "E",
+    "rhsTokens": [
+      "k\\frac{|Q|}{r^2}"
+    ],
+    "wrongLatex": "E = k\\frac{|Q|}{r}",
+    "errorHint": "Модуль напруженості точкового заряду у вакуумі зменшується обернено пропорційно квадрату відстані.",
+    "detectiveClue": "Напруженість поля точкового заряду. Модуль напруженості точкового заряду у вакуумі зменшується обернено пропорційно квадрату відстані.",
+    "alchemistIngredients": [
+      "k\\frac{|Q|}{r^2}"
+    ],
+    "variables": [
+      {
+        "symbol": "E",
+        "name": "Напруженість поля точкового заряду",
+        "unit": "Н/Кл"
+      }
+    ],
+    "intuition": "Модуль напруженості точкового заряду у вакуумі зменшується обернено пропорційно квадрату відстані.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "r>0,\\quad \\text{вакуум}"
+    }
+  },
+  {
+    "id": "p-es-17",
+    "subject": "physics",
+    "topicId": "phy-estat",
+    "title": "Однорідне поле і напруга",
+    "grade": 10,
+    "difficulty": 1.1,
+    "latex": "E = \\frac{|U|}{d}",
+    "lhs": "E",
+    "rhsTokens": [
+      "\\frac{|U|}{d}"
+    ],
+    "wrongLatex": "E = |U|d",
+    "errorHint": "У однорідному полі напруга вимірюється між точками, віддаленими на d уздовж напряму поля; E та U тут узяті за модулем.",
+    "detectiveClue": "Однорідне поле і напруга. У однорідному полі напруга вимірюється між точками, віддаленими на d уздовж напряму поля; E та U тут узяті за модулем.",
+    "alchemistIngredients": [
+      "\\frac{|U|}{d}"
+    ],
+    "variables": [
+      {
+        "symbol": "E",
+        "name": "Однорідне поле і напруга",
+        "unit": "В/м"
+      }
+    ],
+    "intuition": "У однорідному полі напруга вимірюється між точками, віддаленими на d уздовж напряму поля; E та U тут узяті за модулем.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "d>0,\\quad \\text{уздовж поля}"
+    }
+  },
+  {
+    "id": "p-dc-14",
+    "subject": "physics",
+    "topicId": "phy-dc",
+    "title": "Опір послідовних резисторів",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "R = R_1+R_2",
+    "lhs": "R",
+    "rhsTokens": [
+      "R_1+R_2"
+    ],
+    "wrongLatex": "R = R_1R_2",
+    "errorHint": "Еквівалентний опір послідовних резисторів дорівнює сумі їхніх опорів.",
+    "detectiveClue": "Опір послідовних резисторів. Еквівалентний опір послідовних резисторів дорівнює сумі їхніх опорів.",
+    "alchemistIngredients": [
+      "R_1+R_2"
+    ],
+    "variables": [
+      {
+        "symbol": "R",
+        "name": "Опір послідовних резисторів",
+        "unit": "Ом"
+      }
+    ],
+    "intuition": "Еквівалентний опір послідовних резисторів дорівнює сумі їхніх опорів.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "R_1\\ge0,\\quad R_2\\ge0"
+    }
+  },
+  {
+    "id": "p-emw-8",
+    "subject": "physics",
+    "topicId": "phy-emw",
+    "title": "Енергія ідеального коливального контуру",
+    "grade": 11,
+    "difficulty": 1.1,
+    "latex": "W = W_{\\text{ел max}} = W_{\\text{м max}}",
+    "lhs": "W",
+    "rhsTokens": [
+      "W_{\\text{ел max}} = W_{\\text{м max}}"
+    ],
+    "wrongLatex": "W = W_{\\text{ел max}} + W_{\\text{м max}}",
+    "errorHint": "В ідеальному LC-контурі енергія зберігається: коли енергія поля однієї складової максимальна, енергія іншої дорівнює нулю.",
+    "detectiveClue": "Енергія ідеального коливального контуру. В ідеальному LC-контурі енергія зберігається: коли енергія поля однієї складової максимальна, енергія іншої дорівнює нулю.",
+    "alchemistIngredients": [
+      "W_{\\text{ел max}} = W_{\\text{м max}}"
+    ],
+    "variables": [
+      {
+        "symbol": "W",
+        "name": "Енергія ідеального коливального контуру",
+        "unit": "Дж"
+      }
+    ],
+    "intuition": "В ідеальному LC-контурі енергія зберігається: коли енергія поля однієї складової максимальна, енергія іншої дорівнює нулю.",
+    "sources": [
+      "nmt-physics-sheet-2026"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\text{ідеальний LC-контур}"
+    }
   }
 ]
