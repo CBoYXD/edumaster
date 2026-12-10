@@ -607,6 +607,41 @@ async def test_grace_expiry_during_settlement_does_not_settle_twice(
     assert b.view()['status'] == 'finished'
 
 
+async def test_reconnect_during_settlement_keeps_the_write_and_releases_seats(
+    fast_clock: None,
+    monkeypatch: pytest.MonkeyPatch,
+    new_hub: Callable[[], Hub],
+    sessionmaker: async_sessionmaker[AsyncSession],
+) -> None:
+    real = hub_module.record_ranked_match
+    entered = asyncio.Event()
+    gate = asyncio.Event()
+    calls: list[object] = []
+
+    async def gated(sm: async_sessionmaker[AsyncSession], battle: object) -> object:
+        calls.append(battle)
+        entered.set()
+        await gate.wait()
+        return await real(sm, battle)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(hub_module, 'record_ranked_match', gated)
+    hub = new_hub()
+    a, b, code = await duel(hub, sessionmaker)
+    await play_match(a, b, hub.store, code)
+    await entered.wait()
+    await hub.close(a.conn)
+    a.reconnect(hub)
+    await a.hello()
+    assert a.status() == 'settling'
+    assert not hub.store.rooms[code].tasks['settlement'].done()
+    gate.set()
+    await until(lambda: code not in hub.store.rooms)
+    assert a.status() == b.status() == 'finished'
+    assert len(calls) == 1
+    assert await counts(sessionmaker) == (1, 2)
+    assert a.user_id not in hub.store.presence and b.user_id not in hub.store.presence
+
+
 async def test_restart_before_commit_is_lost_unrated_and_the_next_match_is_playable(
     fast_clock: None, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
 ) -> None:
@@ -695,6 +730,7 @@ async def test_settlement_failure_is_retryable_and_never_reported_as_rated(
     assert await rating_points(sessionmaker, a.user_id) is None
 
     await a.send(RetrySettlement())
+    await until(lambda: a.status() == 'finished')
     assert a.status() == 'finished'
     assert len(attempts) == 2
     assert await counts(sessionmaker) == (1, 2)

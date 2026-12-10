@@ -117,10 +117,10 @@ export function BattleView({ battle, connection, syncedAt, error, actions }: Bat
         {screen.seats.map((seat) => (
           <li
             key={seat.key}
-            className="flex items-center justify-between gap-3 rounded-xl border border-stone-200 bg-white px-4 py-3"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-stone-200 bg-white px-4 py-3"
           >
             <div className="min-w-0">
-              <p className="truncate font-medium text-stone-900">
+              <p className="break-all font-medium text-stone-900">
                 {seat.name}
                 {seat.isHost && <span className="ml-2 text-xs text-stone-500">господар</span>}
               </p>
@@ -129,7 +129,7 @@ export function BattleView({ battle, connection, syncedAt, error, actions }: Bat
                 {seat.teamName !== null && ` · ${seat.teamName}`}
               </p>
             </div>
-            <div className="flex shrink-0 items-center gap-3 text-sm">
+            <div className="flex flex-wrap items-center gap-3 text-sm">
               {battle.status === 'waiting' && (
                 <span className={seat.ready ? 'text-emerald-700' : 'text-stone-500'}>
                   {seat.ready ? 'готовий' : 'не готовий'}

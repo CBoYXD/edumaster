@@ -136,6 +136,17 @@ describe('waiting room', () => {
     assert.ok(screen.subtitle.includes('Гравців 1 з 2'));
   });
 
+  test('a disconnected ready player has a reconnect deadline, not a start countdown', () => {
+    const seats = [seat(0, { ready: true }), seat(1, { ready: true, connected: false })];
+    const queued = describeBattle(battle({ seats }), 'open', 60000);
+    assert.match(queued.subtitle, /20 с.*матч буде скасовано/);
+    assert.doesNotMatch(queued.subtitle, /Стартуємо за/);
+    const friend = describeBattle(battle({ seats, origin: 'friend' }), 'open', 60000);
+    assert.match(friend.subtitle, /місце звільниться/);
+    const reconnected = describeBattle(battle({ seats: [seats[0], { ...seats[1], connected: true }] }), 'open', 60000);
+    assert.equal(reconnected.subtitle, 'Усі готові. Стартуємо.');
+  });
+
   test('a viewer who is not seated cannot ready up', () => {
     const screen = describeBattle(battle({ youSeatIndex: null }), 'open', 1000);
     assert.equal(screen.canToggleReady, false);

@@ -148,8 +148,10 @@ export function describeBattle(
         ...base,
         tone: 'neutral',
         title: 'Кімната очікує гравців',
-        subtitle: `${offline}${waitingSubtitle(battle, remainingMs)}`,
-        timerSeconds: remainingMs === null ? null : secondsOf(remainingMs),
+        subtitle: `${offline}${waitingSubtitle(battle)}`,
+        timerSeconds: remainingMs === null || battle.seats.some((seat) => !seat.connected)
+          ? null
+          : secondsOf(remainingMs),
       };
     case 'playing': {
       const round = battle.round;
@@ -285,13 +287,18 @@ function roundSubtitle(battle: BattleView, remainingMs: number | null): string {
   return remainingMs === null || remainingMs > 0 ? 'Оберіть відповідь. Один дотик — і відповідь прийнято.' : 'Час минув.';
 }
 
-function waitingSubtitle(battle: BattleView, remainingMs: number | null): string {
+function waitingSubtitle(battle: BattleView): string {
+  if (battle.seats.some((seat) => !seat.connected)) {
+    return battle.origin === 'queue'
+      ? 'Чекаємо на перепідключення. Якщо гравець не повернеться протягом 20 с після втрати зв’язку, матч буде скасовано.'
+      : 'Чекаємо на перепідключення. Якщо гравець не повернеться протягом 20 с після втрати зв’язку, його місце звільниться.';
+  }
   const seats = battle.seats.length;
   const needed = battle.format === 'team2v2' ? 4 : 2;
   if (seats < needed) return `Гравців ${seats} з ${needed}. Чекаємо на решту.`;
   const ready = battle.seats.filter((seat) => seat.ready).length;
   if (ready < seats) return `Готові ${ready} з ${seats}. Матч стартує, коли всі позначать готовність.`;
-  return remainingMs === null ? 'Усі готові. Стартуємо.' : `Усі готові. Стартуємо за ${secondsOf(remainingMs)} с.`;
+  return 'Усі готові. Стартуємо.';
 }
 
 function finishedOutcome(

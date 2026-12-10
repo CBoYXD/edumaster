@@ -138,24 +138,6 @@ function FormulariumApp() {
   const openSignIn = useCallback(() => setAuthOpen(true), []);
 
   const renderBody = () => {
-    if (activeSession) {
-      return (
-        <GameSessionView
-          key={`${activeSession.world}-${activeSession.seed}`}
-          world={activeSession.world}
-          sessionType={activeSession.sessionType}
-          tasks={activeSession.tasks}
-          seed={activeSession.seed}
-          onRecordFormulaResult={recordFormulaResult}
-          onSessionComplete={handleSessionComplete}
-          onExit={leaveSession}
-          onPlayAgain={() =>
-            launchSession(activeSession.world, activeSession.sessionType, activeSession.topicIds)
-          }
-        />
-      );
-    }
-
     // A live battle is shown on the team tab until it is left; the other tabs render their own content.
     if (battle && activeTab === 'team') {
       return (
@@ -224,7 +206,7 @@ function FormulariumApp() {
       <TopNav
         activeTab={activeTab}
         onSelectTab={(tab) => {
-          leaveSession();
+          if (tab !== 'team') leaveSession();
           setActiveTab(tab);
         }}
         profile={profile}
@@ -238,7 +220,37 @@ function FormulariumApp() {
 
       {!activeSession && <PwaInstallBanner />}
 
-      {renderBody()}
+      {activeSession && (
+        <div hidden={Boolean(battle && activeTab === 'team')}>
+          {battle && (
+            <div role="status" className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+              <span>Матч знайдено. Кімната очікує на вас.</span>
+              <button type="button" className="rounded-lg bg-stone-900 px-4 py-2 text-white" onClick={() => setActiveTab('team')}>
+                Перейти до матчу
+              </button>
+            </div>
+          )}
+          <GameSessionView
+            key={`${activeSession.world}-${activeSession.seed}`}
+            world={activeSession.world}
+            sessionType={activeSession.sessionType}
+            tasks={activeSession.tasks}
+            seed={activeSession.seed}
+            onRecordFormulaResult={recordFormulaResult}
+            onSessionComplete={handleSessionComplete}
+            onExit={leaveSession}
+            onPlayAgain={() => launchSession(activeSession.world, activeSession.sessionType, activeSession.topicIds)}
+          />
+        </div>
+      )}
+      {activeSession && battle && activeTab === 'team' && (
+        <div className="mx-auto max-w-3xl px-4 pt-4">
+          <button type="button" className="rounded-lg border border-stone-400 px-4 py-2" onClick={() => setActiveTab('worlds')}>
+            Повернутися до тренування
+          </button>
+        </div>
+      )}
+      {(!activeSession || (battle && activeTab === 'team')) && renderBody()}
 
       {authOpen && <AuthModal onClose={() => setAuthOpen(false)} onAuthenticated={signIn} />}
 

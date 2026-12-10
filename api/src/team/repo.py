@@ -15,7 +15,7 @@ from src.team.domain import Match, QueueEntry
 @dataclass
 class Room:
     match: Match
-    # Bounded timers owned by this room: 'phase' and 'grace:<user id>'. Cancelled on terminal transitions.
+    # Bounded room work: 'phase', 'settlement' and 'grace:<user id>'. Cancelled on terminal transitions.
     tasks: dict[str, asyncio.Task[None]] = field(default_factory=dict)
     # The phase sequence the 'phase' timer was armed for, so re-arming an unchanged phase is a no-op.
     armed_seq: int = -1

@@ -148,7 +148,9 @@ class Hub:
         await self._send_state(conn, account.user_id)
         if match is not None:
             await self._publish(match, skip=account.user_id)
-            self._arm(self._room(match))
+            room = self.store.rooms.get(match.room_code)
+            if room is not None:
+                self._arm(room)
 
     async def close(self, conn: Connection) -> None:
         user_id = conn.user_id
@@ -235,8 +237,7 @@ class Hub:
                 await self._resume(conn, user_id, room_code, seed)
             case RetrySettlement():
                 match = service.retry_settlement(self.store, user_id)
-                await self._publish(match)
-                await self._settle(self._room(match), match)
+                self._start_settlement(self._room(match), match)
             case Hello():
                 pass  # hello is handled before dispatch; a repeated hello changes nothing here
 
@@ -341,7 +342,7 @@ class Hub:
     async def _advance(self, room: Room, match: Match) -> None:
         """Acts on a match that just changed phase: settle, close, or publish and re-arm."""
         if match.status is Status.SETTLING:
-            await self._settle(room, match)
+            self._start_settlement(room, match)
         elif match.status in (Status.FINISHED, Status.CANCELLED):
             await self._finish(room, match)
         else:
@@ -392,6 +393,10 @@ class Hub:
                 await conn.send_json({'type': 'queue', 'queue': None, 'reason': 'expired'})
 
     # --- Terminal transitions and settlement ----------------------------------------
+
+    def _start_settlement(self, room: Room, match: Match) -> None:
+        """Own the write separately from phase timers and connection handlers."""
+        room.tasks['settlement'] = asyncio.create_task(self._settle(room, match))
 
     async def _settle(self, room: Room, match: Match) -> None:
         """One database write per finished match. A failure leaves the room failed and retryable, unrated."""
