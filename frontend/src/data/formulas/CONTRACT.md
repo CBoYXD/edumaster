@@ -57,8 +57,8 @@ grade placement of every step-2 card is unverified too.
   requires it for every card).
 - `ledger.nmtMatching` maps the six NMT 2026 sections to topics.
   `ledger.referenceSheet` maps the rows of the NMT reference sheet (`nmt-ref-sheet`, the 2022 file)
-  to cards; a row with no card carries a note. The sheet text was read with `pdftotext`, which
-  garbles the right-triangle block, so that row is marked for a check against the rendered PDF.
+  to cards; a row with no card carries a note. The right-triangle block, garbled by `pdftotext`,
+  was later checked against the rendered third page of the PDF.
 - `ledger.sourceCoverage` now names every math card in at least one row. The triple-angle and
   product-to-sum rows are `beyond-program` (not on the NMT sheet); the cards stay in the catalog.
 
@@ -410,3 +410,7 @@ motion, crystal anisotropy, electromagnetic bands and radiation detectors.
 relations, with force direction and friction assumptions. `p-th-13` adds a
 linear approximation for thermal expansion as grade-8 enrichment alongside
 the model program's qualitative thermal-expansion outcome.
+
+The math reference sheet's rendered right-triangle block confirms `m-tri-2`
+and `m-tri-27`–`m-tri-29`. Their prompts now identify the sides, and the three
+trigonometric decoys remain false for an isosceles right triangle as well.

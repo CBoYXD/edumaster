@@ -2264,7 +2264,7 @@
         "m-tri-28",
         "m-tri-29"
       ],
-      "note": "The right-triangle definitions block is partly garbled in the extraction: check the rendered PDF before relying on this row."
+      "note": "Visually checked page 3 of the rendered 2022 sheet on 2026-12-10: c is the hypotenuse; a is opposite α, b is adjacent; sin α=a/c, cos α=b/c, tan α=a/b and a²+b²=c²."
     },
     {
       "row": "Чотирикутники: паралелограм S = ab sin γ = a·hₐ; прямокутник S = ab; ромб S = ½d₁d₂; трапеція S = (a + b)/2 · h",
