@@ -417,3 +417,7 @@ The rendered math sheet's eight additional entries at 180°, 270° and 360°
 are `m-trig-t19`–`m-trig-t26`; together with the previous cards, all 22
 defined sin/cos/tan cells are represented, while tan 90° and tan 270° are
 identified as undefined in the topic explanation.
+
+Condition rendering wraps top-level comma- and semicolon-separated LaTeX
+clauses in the curriculum and session views. The underlying task condition is
+unchanged; the catalog test renders every resulting clause independently.

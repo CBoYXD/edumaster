@@ -10,7 +10,8 @@ test('inclined-plane relations state the model and agree on a worked example and
   assert.equal(work.latex, 'F\\ell = mgh');
   assert.equal(force.latex, 'F = mg\\sin\\alpha');
   for (const card of [work, force]) {
-    assert.match(card.relation?.conditions ?? '', /без тертя, рівномірний рух/);
+    assert.match(card.relation?.conditions ?? '', /без тертя/);
+    assert.match(card.relation?.conditions ?? '', /рівномірний рух/);
     assert.equal(card.answerFamily, 'mechanics.incline.ideal');
   }
   const [mass, gravity, length, angle] = [2, 10, 4, Math.PI / 6];

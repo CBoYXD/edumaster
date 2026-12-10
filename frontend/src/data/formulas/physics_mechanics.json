@@ -584,7 +584,7 @@
     "relation": {
       "kind": "equality",
       "connector": "=",
-      "conditions": "d\\text{ — перпендикулярне плече};\\;\\text{друга рівність — рівновага двох протилежних моментів}"
+      "conditions": "d\\text{ — перпендикулярне плече};\\;\\text{рівновага двох протилежних моментів}"
     }
   },
   {
@@ -2193,7 +2193,7 @@
     "relation": {
       "kind": "equality",
       "connector": "=",
-      "conditions": "m>0,\\;g>0,\\;\\ell>0,\\;0\\le h\\le\\ell;\\;\\text{без тертя, рівномірний рух, сила вздовж площини}"
+      "conditions": "m>0,\\;g>0,\\;\\ell>0,\\;0\\le h\\le\\ell;\\;\\text{без тертя},\\;\\text{рівномірний рух},\\;\\text{сила вздовж площини}"
     },
     "answerFamily": "mechanics.incline.ideal"
   },
@@ -2240,7 +2240,7 @@
     "relation": {
       "kind": "equality",
       "connector": "=",
-      "conditions": "m>0,\\;g>0,\\;0\\le\\alpha\\le\\pi/2;\\;\\text{без тертя, рівномірний рух, сила вздовж площини}"
+      "conditions": "m>0,\\;g>0,\\;0\\le\\alpha\\le\\pi/2;\\;\\text{без тертя},\\;\\text{рівномірний рух},\\;\\text{сила вздовж площини}"
     },
     "answerFamily": "mechanics.incline.ideal"
   },

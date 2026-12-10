@@ -1,7 +1,7 @@
 import React, { type FormEvent, type RefObject } from 'react';
 import { Sparkles } from 'lucide-react';
 import type { GameTask, WorldMode } from '../../types/curriculum';
-import { MathFormula } from '../MathFormula';
+import { MathConditions, MathFormula } from '../MathFormula';
 import { AnswerOptions } from './AnswerOptions';
 import { InterrogationChoice } from './InterrogationChoice';
 import { NumericAnswer } from './NumericAnswer';
@@ -72,7 +72,7 @@ export const QuestionStep: React.FC<QuestionStepProps> = ({
       {task.conditionLatex && (
         <div className={`mt-3 text-center text-sm sm:text-base ${theme.textMuted}`}>
           <span className="mr-2 font-bold">Умови:</span>
-          <MathFormula latex={task.conditionLatex} />
+          <MathConditions latex={task.conditionLatex} />
         </div>
       )}
 

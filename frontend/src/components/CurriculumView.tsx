@@ -18,7 +18,7 @@ import sources from '../data/formulas/sources.json';
 import physicsConcepts from '../data/formulas/physics-concepts.json';
 import type { FormulaItem, SessionType, SrsMap, Subject, WorldMode } from '../types/curriculum';
 import { getTopicMastery } from '../engine/srs';
-import { MathFormula } from './MathFormula';
+import { MathConditions, MathFormula } from './MathFormula';
 
 function pluralFormulas(n: number): string {
   const abs = Math.abs(n) % 100;
@@ -33,7 +33,7 @@ function FormulaConditions({ formula }: { formula: FormulaItem }) {
   if (!formula.relation?.conditions) return null;
   return (
     <div className="my-2 text-xs text-stone-600">
-      Умови: <MathFormula latex={formula.relation.conditions} />
+      Умови: <MathConditions latex={formula.relation.conditions} />
     </div>
   );
 }
