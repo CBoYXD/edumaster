@@ -172,3 +172,10 @@ test('capillary and AC models state their limiting conditions', () => {
   assert.match(FORMULA_MAP['p-emw-9'].intuition, /діючі значення/);
   assert.match(FORMULA_MAP['p-emw-10'].relation!.conditions!, /L>0.*C>0/);
 });
+
+test('field and wave questions expose geometry and phase assumptions', () => {
+  assert.match(FORMULA_MAP['p-es-8'].relation!.conditions!, /вакуум/);
+  assert.match(FORMULA_MAP['p-mag-6'].relation!.conditions!, /перпендикулярний/);
+  assert.match(FORMULA_MAP['p-emw-5'].relation!.conditions!, /без втрат/);
+  for (const id of ['p-opt-6', 'p-opt-7']) assert.match(FORMULA_MAP[id].relation!.conditions!, /однаковій фазі/);
+});

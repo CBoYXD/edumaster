@@ -1660,7 +1660,7 @@
     "relation": {
       "kind": "equality",
       "connector": "=",
-      "conditions": "r>0"
+      "conditions": "r>0,\\;\\text{вакуум},\\;W_{\\text{п}}(\\infty)=0"
     }
   },
   {
@@ -1765,7 +1765,7 @@
     "relation": {
       "kind": "equality",
       "connector": "=",
-      "conditions": "B,l,v\\ge 0"
+      "conditions": "B,l,v\\ge0,\\;\\text{стрижень перпендикулярний до площини }\\vec v,\\vec B"
     }
   },
   {
@@ -1870,7 +1870,7 @@
     "relation": {
       "kind": "equality",
       "connector": "=",
-      "conditions": "R=0"
+      "conditions": "R=0,\\;\\text{замкнений ідеальний LC-контур без втрат}"
     }
   },
   {
@@ -1940,7 +1940,7 @@
     "relation": {
       "kind": "equality",
       "connector": "=",
-      "conditions": "k\\in\\mathbb Z,\\quad\\lambda>0"
+      "conditions": "k\\in\\mathbb Z,\\;\\lambda>0,\\;\\text{когерентні джерела в однаковій фазі}"
     }
   },
   {
@@ -1975,7 +1975,7 @@
     "relation": {
       "kind": "equality",
       "connector": "=",
-      "conditions": "k\\in\\mathbb Z,\\quad\\lambda>0"
+      "conditions": "k\\in\\mathbb Z,\\;\\lambda>0,\\;\\text{когерентні джерела в однаковій фазі}"
     }
   },
   {

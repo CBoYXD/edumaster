@@ -335,3 +335,6 @@ experimental outcome has been implemented.
 syllabus mapping to stable formula and explanation IDs. All entries retain an
 open note for unverified or missing individual outcomes, practical work and
 diagrams; it is an inventory and handoff, not a full coverage claim.
+
+Field-work and induction cards now show their vacuum, geometry, loss and
+coherence assumptions in the question, as well as in the explanation.
