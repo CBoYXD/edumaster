@@ -617,6 +617,13 @@
       "url": "https://www-pub.iaea.org/MTCD/Publications/PDF/PRTM-1r1_web.pdf",
       "status": "fetched",
       "checked": "Read 2026-12-10, PDF p. 14: dosimeters and cumulative exposure."
+    },
+    {
+      "id": "openstax-length-contraction",
+      "title": "OpenStax College Physics 2e: Length Contraction",
+      "url": "https://openstax.org/books/college-physics-2e/pages/28-3-length-contraction",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: proper length, simultaneous measurements and contraction along the motion."
     }
   ]
 }

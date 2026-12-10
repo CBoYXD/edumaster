@@ -177,6 +177,19 @@ test('escape speed is distinct from the circular-orbit speed for positive gravit
   assert.match(orbit.errorHint, /ДРУГА космічна/);
 });
 
+test('relativistic length and kinetic energy preserve the zero-speed limit', () => {
+  const length = FORMULA_MAP['p-rq-15'];
+  const energy = FORMULA_MAP['p-rq-16'];
+  assert.equal(length.grade, 10);
+  assert.equal(energy.grade, 10);
+  assert.match(length.relation?.conditions ?? '', /0\\le v<c/);
+  assert.match(energy.relation?.conditions ?? '', /0\\le v<c/);
+  assert.equal(Math.sqrt(1 - 0 ** 2), 1);
+  assert.ok(Math.abs(Math.sqrt(1 - 0.6 ** 2) - 0.8) < 1e-12);
+  assert.equal(1 / Math.sqrt(1 - 0 ** 2) - 1, 0);
+  assert.ok(energy.sources?.includes('mon-physics-10-11'));
+});
+
 test('standard-level special relativity is assigned to grade ten', () => {
   for (const id of ['p-rq-1', 'p-rq-7', 'p-rq-8', 'p-rq-12', 'p-ext-7']) {
     assert.equal(FORMULA_MAP[id].grade, 10, id);

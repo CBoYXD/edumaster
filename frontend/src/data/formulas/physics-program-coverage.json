@@ -252,7 +252,9 @@
         "p-stat-12",
         "p-cons-1",
         "p-osc-5",
-        "p-dyn-10"
+        "p-dyn-10",
+        "p-rq-15",
+        "p-rq-16"
       ],
       "conceptIds": [
         "motion-graphs",

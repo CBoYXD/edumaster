@@ -3772,5 +3772,107 @@
       "conditions": "p>0,\\;\\text{одна система відліку}"
     },
     "answerFamily": "quantum.wavelength.momentum"
+  },
+  {
+    "id": "p-rq-15",
+    "subject": "physics",
+    "topicId": "phy-rel-q",
+    "title": "Скорочення довжини в СТВ",
+    "grade": 10,
+    "difficulty": 1.6,
+    "latex": "l = l_0\\sqrt{1-\\frac{v^2}{c^2}}",
+    "lhs": "l",
+    "rhsTokens": [
+      "l_0\\sqrt{1-\\frac{v^2}{c^2}}"
+    ],
+    "wrongLatex": "l = l_0\\sqrt{1-\\frac{v^2}{c^2}}+1\\,\\text{м}",
+    "errorHint": "У напрямі руху вимірювана довжина дорівнює власній довжині, помноженій на корінь; зайвий метр змінює результат.",
+    "detectiveClue": "Порівняйте власну довжину стрижня з довжиною, виміряною в системі, де він рухається.",
+    "alchemistIngredients": [
+      "l_0\\sqrt{1-\\frac{v^2}{c^2}}"
+    ],
+    "variables": [
+      {
+        "symbol": "l",
+        "name": "Довжина вздовж напряму руху в системі спостерігача",
+        "unit": "м"
+      },
+      {
+        "symbol": "l_0",
+        "name": "Власна довжина стрижня",
+        "unit": "м"
+      },
+      {
+        "symbol": "v",
+        "name": "Модуль відносної швидкості",
+        "unit": "м/с"
+      },
+      {
+        "symbol": "c",
+        "name": "Швидкість світла у вакуумі",
+        "unit": "м/с"
+      }
+    ],
+    "intuition": "Кінці рухомого стрижня вимірюють одночасно в системі спостерігача. При v = 0 довжина l = l₀; при v = 0,6c вона дорівнює 0,8l₀.",
+    "sources": [
+      "mon-physics-10-11",
+      "openstax-length-contraction"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "l_0>0,\\;0\\le v<c,\\;\\text{вимірювання вздовж руху}"
+    }
+  },
+  {
+    "id": "p-rq-16",
+    "subject": "physics",
+    "topicId": "phy-rel-q",
+    "title": "Релятивістська кінетична енергія",
+    "grade": 10,
+    "difficulty": 1.7,
+    "latex": "E_{\\text{к}} = \\left(\\frac{1}{\\sqrt{1-v^2/c^2}}-1\\right)mc^2",
+    "lhs": "E_{\\text{к}}",
+    "rhsTokens": [
+      "\\left(\\frac{1}{\\sqrt{1-v^2/c^2}}-1\\right)mc^2"
+    ],
+    "wrongLatex": "E_{\\text{к}} = \\left(\\frac{1}{\\sqrt{1-v^2/c^2}}-1\\right)mc^2+mc^2",
+    "errorHint": "Кінетична енергія — повна мінус енергія спокою; доданий mc² повертає повну енергію.",
+    "detectiveClue": "Знайдіть кінетичну енергію частинки зі сталою масою спокою у СТВ.",
+    "alchemistIngredients": [
+      "\\left(\\frac{1}{\\sqrt{1-v^2/c^2}}-1\\right)mc^2"
+    ],
+    "variables": [
+      {
+        "symbol": "E_{\\text{к}}",
+        "name": "Кінетична енергія",
+        "unit": "Дж"
+      },
+      {
+        "symbol": "m",
+        "name": "Маса спокою",
+        "unit": "кг"
+      },
+      {
+        "symbol": "v",
+        "name": "Модуль швидкості",
+        "unit": "м/с"
+      },
+      {
+        "symbol": "c",
+        "name": "Швидкість світла у вакуумі",
+        "unit": "м/с"
+      }
+    ],
+    "intuition": "Eк = E − E₀. За v = 0 кінетична енергія дорівнює нулю; за v ≪ c вона наближається до mv²/2.",
+    "sources": [
+      "mon-physics-10-11",
+      "openstax-relativity"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "m>0,\\;0\\le v<c"
+    }
   }
 ]
