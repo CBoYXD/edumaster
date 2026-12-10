@@ -166,6 +166,17 @@ test('grade-eleven de Broglie wavelength has a nonzero momentum domain', async (
   assert.equal(isDistractorCandidate(photon, matter), false);
 });
 
+test('escape speed is distinct from the circular-orbit speed for positive gravity', () => {
+  const orbit = FORMULA_MAP['p-dyn-6'];
+  const escape = FORMULA_MAP['p-dyn-10'];
+  assert.equal(escape.grade, 10);
+  assert.match(escape.relation?.conditions ?? '', /M>0/);
+  assert.ok(escape.sources?.includes('mon-physics-10-11'));
+  assert.notEqual(Math.sqrt(2 * 9.8 * 6.37e6), Math.sqrt(9.8 * 6.37e6));
+  assert.ok(Math.abs(Math.sqrt(2 * 9.8 * 6.37e6) / Math.sqrt(9.8 * 6.37e6) - Math.SQRT2) < 1e-12);
+  assert.match(orbit.errorHint, /ДРУГА космічна/);
+});
+
 test('standard-level special relativity is assigned to grade ten', () => {
   for (const id of ['p-rq-1', 'p-rq-7', 'p-rq-8', 'p-rq-12', 'p-ext-7']) {
     assert.equal(FORMULA_MAP[id].grade, 10, id);

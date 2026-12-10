@@ -251,7 +251,8 @@
         "p-ext-7",
         "p-stat-12",
         "p-cons-1",
-        "p-osc-5"
+        "p-osc-5",
+        "p-dyn-10"
       ],
       "conceptIds": [
         "motion-graphs",
