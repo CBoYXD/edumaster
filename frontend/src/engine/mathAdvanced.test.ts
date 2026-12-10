@@ -301,3 +301,17 @@ test('logarithm bases and the single-critical-point maximum state their domains'
   const f = (x: number) => -((x - 0.5) ** 2);
   assert.ok(f(0.5) > Math.max(f(-1), f(1), f(0)));
 });
+
+test('critical points include nondifferentiable minima and integration retains its constant at zero multiplier', () => {
+  const extreme = FORMULA_MAP['m-der-22'];
+  assert.match(extreme.relation?.conditions ?? '', /внутрішня точка/);
+  assert.match(extreme.latex, /\\nexists/);
+  assert.ok(Math.abs(0) < Math.abs(-1));
+  assert.ok(Math.abs(0) < Math.abs(1));
+  const integral = FORMULA_MAP['m-int-16'];
+  assert.equal(integral.rhsTokens.join(' '), 'cF + C');
+  assert.match(integral.relation?.conditions ?? '', /F\\prime=f/);
+  assert.match(integral.intuition, /нулю/);
+  const arbitraryConstant = 7;
+  assert.equal(0 * 4 + arbitraryConstant, arbitraryConstant);
+});

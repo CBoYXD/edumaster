@@ -1253,7 +1253,7 @@
       },
       {
         "symbol": "f",
-        "name": "Функція f(x), диференційовна в околі x₀",
+        "name": "Функція f(x), визначена в околі x₀",
         "unit": "безрозм."
       }
     ],
@@ -1261,7 +1261,7 @@
     "relation": {
       "kind": "implication",
       "connector": "\\Rightarrow",
-      "conditions": "f \\text{ диференційовна в околі } x_0"
+      "conditions": "x_0\\text{ — внутрішня точка області визначення }f"
     }
   },
   {
@@ -1521,34 +1521,43 @@
     "title": "Сталий множник виноситься з інтеграла",
     "grade": 11,
     "difficulty": 1.5,
-    "latex": "\\int Cf\\,dx = C\\int f\\,dx",
-    "lhs": "\\int Cf\\,dx",
+    "latex": "\\int cf\\,dx = cF+C",
+    "lhs": "\\int cf\\,dx",
     "rhsTokens": [
-      "C\\int f\\,dx"
+      "cF",
+      "+",
+      "C"
     ],
-    "wrongLatex": "\\int Cf\\,dx = \\int f\\,dx + C",
-    "errorHint": "Стала C множиться на інтеграл від f; додавання C — інша операція (стала інтегрування).",
+    "wrongLatex": "(cF+C)\\prime = cf+1",
+    "errorHint": "Похідна cF+C дорівнює cf, а доданок 1 зайвий. C — довільна стала інтегрування.",
     "detectiveClue": "Табличне співвідношення: сталий множник виноситься з інтеграла.",
     "alchemistIngredients": [
-      "C\\int f\\,dx"
+      "cF",
+      "+",
+      "C"
     ],
     "variables": [
       {
-        "symbol": "C",
-        "name": "Стала множник C",
+        "symbol": "c",
+        "name": "Сталий множник",
         "unit": "безрозм."
       },
       {
-        "symbol": "f",
-        "name": "Функція f(x), що має первісну",
+        "symbol": "F",
+        "name": "Первісна функції f",
+        "unit": "безрозм."
+      },
+      {
+        "symbol": "C",
+        "name": "Довільна стала інтегрування",
         "unit": "безрозм."
       }
     ],
-    "intuition": "Сталий множник виноситься, як і в похідній (m-der-20).",
+    "intuition": "Множник c може дорівнювати нулю; довільна стала інтегрування C залишається.",
     "relation": {
       "kind": "equality",
       "connector": "=",
-      "conditions": "C \\text{ — стала}"
+      "conditions": "c\\text{ — стала},\\;F\\prime=f"
     }
   },
   {
