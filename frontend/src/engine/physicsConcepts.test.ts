@@ -98,3 +98,12 @@ test('worked devices, diode and lens explanations retain their physical assumpti
   assert.match(body('lens-calculation-example'), /d = 30 см.*f = \+15 см.*d = 5 см.*f = −10 см/);
   assert.match(body('diode-graph-example'), /прямому.*зворотного.*не є омічним/);
 });
+
+test('motion, gas and measurement examples retain their numerical and model boundaries', () => {
+  const body = (id: string) => concepts.find(concept => concept.id === id)?.body ?? '';
+  assert.match(body('motion-reversal-example'), /4 − 3 = 1 м.*4 \+ 3 = 7 м/);
+  assert.match(body('gas-isoprocess-examples'), /100 кПа.*300 К.*600 К.*200 кПа/);
+  assert.match(body('plasticity-graph'), /ще може бути пружною.*залишається/);
+  assert.match(body('suction-pump'), /19 600 Па.*10,3 м/);
+  assert.match(body('psychrometer'), /належної вентиляції.*таблицею.*не визначає/);
+});

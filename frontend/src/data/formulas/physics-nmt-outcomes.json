@@ -63,9 +63,9 @@
       ],
       "conceptIds": [
         "motion-graphs",
-        "motion-graph-example"
-      ],
-      "open": "Additional position-time and negative-velocity graph exercises remain open."
+        "motion-graph-example",
+        "motion-reversal-example"
+      ]
     },
     {
       "section": "Mechanics",
@@ -220,9 +220,10 @@
         "pressure-device-example",
         "stroboscope-example",
         "communicating-vessels-example",
-        "pulley-lever-example"
+        "pulley-lever-example",
+        "suction-pump"
       ],
-      "open": "Pump operation and further experimental-data interpretation remain open."
+      "open": "Further experimental-data interpretation remains open."
     },
     {
       "section": "Mechanics",
@@ -235,9 +236,11 @@
       "cardIds": [],
       "conceptIds": [
         "motion-graphs",
-        "measure-instruments"
+        "measure-instruments",
+        "motion-graph-example",
+        "motion-reversal-example"
       ],
-      "open": "Worked graph, experiment, and combined-problem exercises remain open."
+      "open": "Additional experiment-planning and combined-problem exercises remain open."
     },
     {
       "section": "Molecular physics and thermodynamics",
@@ -274,9 +277,9 @@
       ],
       "conceptIds": [
         "thermal-models",
-        "gas-graph-example"
-      ],
-      "open": "Isobar and isochore graph exercises remain open."
+        "gas-graph-example",
+        "gas-isoprocess-examples"
+      ]
     },
     {
       "section": "Molecular physics and thermodynamics",
@@ -390,9 +393,9 @@
       "conceptIds": [
         "solid-liquid",
         "crystal-anisotropy",
-        "elastic-graph-example"
-      ],
-      "open": "Graph interpretation beyond the worked linear-elastic example remains open."
+        "elastic-graph-example",
+        "plasticity-graph"
+      ]
     },
     {
       "section": "Molecular physics and thermodynamics",
@@ -403,9 +406,12 @@
       "outcome": "Isoprocess graphs, experiments, calorimeter, psychrometer and combined tasks",
       "cardIds": [],
       "conceptIds": [
-        "measure-instruments"
+        "measure-instruments",
+        "gas-graph-example",
+        "gas-isoprocess-examples",
+        "psychrometer"
       ],
-      "open": "Experiment planning, graph and combined-problem exercises remain open."
+      "open": "Calorimeter experiment-planning and combined-problem exercises remain open."
     },
     {
       "section": "Electrodynamics",

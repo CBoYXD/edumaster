@@ -561,6 +561,27 @@
       "url": "https://openstax.org/books/algebra-and-trigonometry/pages/7-4-the-other-trigonometric-functions",
       "status": "fetched",
       "checked": "Read 2026-12-10: tangent and cotangent as ratios, including the 150° example."
+    },
+    {
+      "id": "openstax-stress-plasticity",
+      "title": "OpenStax University Physics, Volume 1: Elasticity and Plasticity",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/12-4-elasticity-and-plasticity",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: linear, elastic and plastic ranges of a stress–strain curve."
+    },
+    {
+      "id": "openstax-water-pressure",
+      "title": "OpenStax College Physics: Variation of Pressure with Depth",
+      "url": "https://openstax.org/books/college-physics/pages/11-4-variation-of-pressure-with-depth-in-a-fluid",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: hydrostatic pressure and water-column equivalent of atmospheric pressure."
+    },
+    {
+      "id": "noaa-psychrometer",
+      "title": "National Weather Service: Dry Bulb and Wet Bulb Temperature",
+      "url": "https://www.weather.gov/source/zhu/ZHU_Training_Page/definitions/dry_wet_bulb_definition/dry_wet_bulb.html",
+      "status": "fetched",
+      "checked": "Read 2026-12-10: evaporation cooling, wet/dry measurements and saturation."
     }
   ]
 }
