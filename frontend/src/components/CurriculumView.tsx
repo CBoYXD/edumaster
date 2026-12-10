@@ -745,13 +745,13 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                 })()
               ) : (
                 /* Full Reference List */
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   {openTopicFormulas.map((f) => {
                     const mastery = srs[f.id]?.mastery ?? 0;
                     return (
                       <div
                         key={f.id}
-                        className="rounded-xl border border-stone-200 bg-white p-4 shadow-2xs"
+                        className="min-w-0 rounded-xl border border-stone-200 bg-white p-4 shadow-2xs"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div>
