@@ -1,6 +1,6 @@
 import React, { type FormEvent, type RefObject } from 'react';
 import { Delete } from 'lucide-react';
-import { MathFormula } from '../MathFormula';
+import { FitFormula } from '../FitFormula';
 import { KEYPAD_KEYS } from './constants';
 import type { WorldTheme } from './worldThemes';
 
@@ -36,7 +36,7 @@ export const NumericAnswer: React.FC<NumericAnswerProps> = ({
     <div className="mt-4 space-y-4">
       {promptLatex && (
         <div className="ui-formula ui-formula-wrap px-4 py-4 text-center text-2xl sm:text-3xl">
-          <MathFormula latex={promptLatex} displayMode />
+          <FitFormula latex={promptLatex} displayMode />
         </div>
       )}
 

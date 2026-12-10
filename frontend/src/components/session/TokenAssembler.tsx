@@ -2,7 +2,6 @@ import React from 'react';
 import { X } from 'lucide-react';
 import type { TaskKind } from '../../types/curriculum';
 import { FitFormula } from '../FitFormula';
-import { MathFormula } from '../MathFormula';
 import type { WorldTheme } from './worldThemes';
 
 interface TokenAssemblerProps {
@@ -47,10 +46,12 @@ export const TokenAssembler: React.FC<TokenAssemblerProps> = ({
               type="button"
               disabled={locked}
               onClick={() => onRemove(pos)}
-              className="ui-mark flex min-h-11 cursor-pointer items-center gap-1.5 border-2 border-ink !px-3 text-base font-bold"
+              className="ui-mark flex min-h-11 min-w-0 max-w-full cursor-pointer items-center gap-1.5 border-2 border-ink !px-3 text-base font-bold"
             >
-              <MathFormula latex={tokens[tokIdx]} />
-              <X className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="min-w-0">
+                <FitFormula latex={tokens[tokIdx]} />
+              </span>
+              <X className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             </button>
           ))}
         </div>
