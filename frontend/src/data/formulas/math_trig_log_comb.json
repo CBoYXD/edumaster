@@ -179,8 +179,8 @@
       "\\cdot",
       "\\log_a b"
     ],
-    "wrongLatex": "\\log_a(b^k) = \\frac{1}{k} \\log_a b",
-    "errorHint": "Показник аргументу виноситься в чисельник як k (1/k виноситься з основи).",
+    "wrongLatex": "\\log_a(b^k) = k \\cdot \\log_a b + 1",
+    "errorHint": "Показник аргументу виноситься як множник k; додавати одиницю не потрібно.",
     "detectiveClue": "Винесення показника степеня підлогарифмічного числа перед логарифмом.",
     "alchemistIngredients": [
       "k",
@@ -2146,8 +2146,8 @@
     "rhsTokens": [
       "-\\tan\\alpha"
     ],
-    "wrongLatex": "\\cot\\left(\\frac{\\pi}{2} + \\alpha\\right) = \\tan\\alpha",
-    "errorHint": "Котангенс при зсуві на π/2 переходить у −tg\\; мінус обов’язковий.",
+    "wrongLatex": "\\cot\\left(\\frac{\\pi}{2} + \\alpha\\right) = -\\tan\\alpha + 1",
+    "errorHint": "Котангенс при зсуві на π/2 дорівнює −tg α без додаткової одиниці.",
     "detectiveClue": "Табличне співвідношення: котангенс π/2 + α дорівнює −tg α.",
     "alchemistIngredients": [
       "-\\tan\\alpha"
@@ -2163,7 +2163,7 @@
     "relation": {
       "kind": "equality",
       "connector": "=",
-      "conditions": "\\alpha \\ne \\pi k,\\; k \\in \\mathbb{Z}"
+      "conditions": "\\alpha \\ne \\frac{\\pi}{2} + \\pi k,\\; k \\in \\mathbb{Z}"
     }
   },
   {
@@ -2181,8 +2181,8 @@
     "rhsTokens": [
       "\\sin\\alpha"
     ],
-    "wrongLatex": "\\sin(\\alpha + 2\\pi k) = \\sin\\alpha + 2\\pi k",
-    "errorHint": "Період sin дорівнює 2π, тому додавання 2πk не змінює значення\\; праворуч лишається sin α.",
+    "wrongLatex": "\\sin(\\alpha + 2\\pi k) = \\sin\\alpha + 1",
+    "errorHint": "Період sin дорівнює 2π, тому додавання 2πk не змінює значення; праворуч лишається sin α без додаткової одиниці.",
     "detectiveClue": "Табличне співвідношення: періодичність синуса: sin(α + 2πk) = sin α.",
     "alchemistIngredients": [
       "\\sin\\alpha"
