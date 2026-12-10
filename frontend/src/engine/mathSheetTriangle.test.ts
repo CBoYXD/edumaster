@@ -26,3 +26,16 @@ test('right triangle sheet relations name their sides and remain distinct at 45 
     assert.equal(task.answerDisplayLatex, card.latex);
   }
 });
+
+test('two true hypotenuse-half facts cannot distract from each other', () => {
+  const radius = FORMULA_MAP['m-tri-11'];
+  const median = FORMULA_MAP['m-tri-30'];
+  assert.equal(radius.answerFamily, median.answerFamily);
+  assert.ok(radius.answerFamily);
+  for (let seed = 0; seed < 100; seed++) {
+    for (const [target, alternative] of [[radius, median], [median, radius]]) {
+      const task = buildFormulaTask('treasure_quiz', target, ALL_FORMULAS, createRng(seed), 0);
+      assert.ok(!task.options?.some(option => option.label === alternative.latex), `${target.id}: ${seed}`);
+    }
+  }
+});

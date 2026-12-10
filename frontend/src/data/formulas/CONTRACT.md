@@ -99,10 +99,9 @@ remains to be mapped row by row.
 
 ## Known limits (step 2)
 
-- Two true statements about one shape can appear as each other's distractor, for example
-  `R = c/2` (`m-tri-11`) and `m_c = c/2` (`m-tri-30`) in a right triangle. They are different
-  facts, so neither is an alias of the other, but a learner can be misled. Tag them only if they
-  are the same fact under the same condition.
+- Two true statements about one shape can appear as each other's distractor. The right-triangle
+  facts `R = c/2` (`m-tri-11`) and `m_c = c/2` (`m-tri-30`) now share a conservative answer
+  family because both hold in the same figure. This does not resolve all such cases.
 - Diagrams (transformations, tangents, parallel lines, the frequency chart) have no card type.
   Cards carry the description in `intuition` only.
 - A relation whose kind is `standalone` draws no connector. A card that uses `standalone` must have

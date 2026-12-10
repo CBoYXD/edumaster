@@ -219,6 +219,7 @@
   },
   {
     "id": "m-tri-11",
+    "answerFamily": "geometry.right_triangle.hypotenuse_halves",
     "sources": ["mon-geo-7-9", "derived"],
     "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{прямокутний трикутник},\\; c \\text{ — гіпотенуза}"},
     "subject": "math",
@@ -1246,6 +1247,7 @@
   },
   {
     "id": "m-tri-30",
+    "answerFamily": "geometry.right_triangle.hypotenuse_halves",
     "subject": "math",
     "topicId": "geo-tri",
     "title": "Медіана до гіпотенузи",
