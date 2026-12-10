@@ -49,27 +49,54 @@
     "difficulty": 1.2,
     "latex": "s = v_0 t + \\frac{a t^2}{2}",
     "lhs": "s",
-    "rhsTokens": ["v_0 t", "+", "\\frac{a t^2}{2}"],
-    "relation": { "kind": "equality", "connector": "=", "conditions": "a = \\text{const}" },
+    "rhsTokens": [
+      "v_0 t",
+      "+",
+      "\\frac{a t^2}{2}"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "a = \\text{const},\\; s,v_0,a\\text{ — проєкції на вісь }x"
+    },
     "answerFamily": "kin.displacement.const_accel",
     "answerScope": "Оберіть вираз переміщення через час t, використовуючи змінні v₀, a, t.",
-    "vettedWrong": ["s = v_0 t - \\frac{a t^2}{2}", "s = v_0 + \\frac{a t^2}{2}", "s = \\frac{a t}{2}"],
+    "vettedWrong": [
+      "s = v_0 t - \\frac{a t^2}{2}",
+      "s = v_0 + \\frac{a t^2}{2}",
+      "s = \\frac{a t}{2}"
+    ],
     "wrongLatex": "s = v_0 t + a t^2",
     "errorHint": "Пропущено ділення на 2 у другому доданку: at²/2.",
-    "detectiveClue": "Пройдений шлях тіла за час t із відомою початковою швидкістю й прискоренням.",
-    "alchemistIngredients": ["v_0 t", "\\frac{at^2}{2}"],
+    "detectiveClue": "Проєкція переміщення на вісь за час t за сталого прискорення; v₀ та a — проєкції на ту саму вісь.",
+    "alchemistIngredients": [
+      "v_0 t",
+      "\\frac{at^2}{2}"
+    ],
     "proportionality": {
       "variableLatex": "t",
-      "changeLabel": "збільшити в 2 рази (зі стану спокою v₀ = 0)",
-      "correctOutcome": "шлях збільшиться в 4 рази",
-      "distractors": ["шлях збільшиться в 2 рази", "шлях збільшиться в 8 разів", "шлях не зміниться"],
-      "explanation": "При v₀ = 0 шлях s = at²/2 пропорційний квадрату часу: 2² = 4."
+      "changeLabel": "збільшити в 2 рази (v₀ = 0, a > 0)",
+      "correctOutcome": "переміщення збільшиться в 4 рази",
+      "distractors": [
+        "переміщення збільшиться в 2 рази",
+        "переміщення збільшиться в 8 разів",
+        "переміщення не зміниться"
+      ],
+      "explanation": "При v₀ = 0 і сталому a > 0 переміщення s = at²/2 пропорційне квадрату часу."
     },
     "variables": [
-      { "symbol": "s", "name": "Переміщення", "unit": "м" },
-      { "symbol": "a", "name": "Прискорення", "unit": "м/с²" }
+      {
+        "symbol": "s",
+        "name": "Переміщення",
+        "unit": "м"
+      },
+      {
+        "symbol": "a",
+        "name": "Прискорення",
+        "unit": "м/с²"
+      }
     ],
-    "intuition": "Площа трапеції під графіком залежності швидкості від часу."
+    "intuition": "Знакова площа під графіком vₓ(t) дає проєкцію переміщення; шлях — площа під графіком |vₓ(t)|."
   },
   {
     "id": "p-kin-4",
@@ -169,16 +196,35 @@
     "difficulty": 1.2,
     "latex": "h = \\frac{g t^2}{2}, \\quad v = \\sqrt{2gh}",
     "lhs": "v",
-    "rhsTokens": ["\\sqrt{2gh}"],
-    "relation": { "kind": "equality", "connector": "=", "conditions": "v_0 = 0,\\; a = g = \\text{const}" },
+    "rhsTokens": [
+      "\\sqrt{2gh}"
+    ],
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "v_0=0,\\; g=\\text{const},\\; \\text{без опору повітря},\\; h\\ge 0"
+    },
     "answerFamily": "kin.displacement.const_accel",
     "wrongLatex": "v = \\sqrt{gh}",
     "errorHint": "Під коренем обов’язково є двійка: v = √(2gh).",
     "detectiveClue": "Тіло впало з висоти h без початкової швидкості — знайти швидкість біля землі.",
-    "alchemistIngredients": ["\\sqrt{}", "2", "g", "h"],
+    "alchemistIngredients": [
+      "\\sqrt{}",
+      "2",
+      "g",
+      "h"
+    ],
     "variables": [
-      { "symbol": "g", "name": "Прискорення вільного падіння (≈ 9,8 м/с²)", "unit": "м/с²" },
-      { "symbol": "h", "name": "Висота падіння", "unit": "м" }
+      {
+        "symbol": "g",
+        "name": "Прискорення вільного падіння (≈ 9,8 м/с²)",
+        "unit": "м/с²"
+      },
+      {
+        "symbol": "h",
+        "name": "Висота падіння",
+        "unit": "м"
+      }
     ],
     "intuition": "Формула Торрічеллі: потенціальна енергія mgh повністю перейшла в кінетичну mv²/2."
   },
@@ -191,16 +237,35 @@
     "difficulty": 1.9,
     "latex": "H = \\frac{v_0^2 \\sin^2\\alpha}{2g}, \\quad L = \\frac{v_0^2 \\sin 2\\alpha}{g}",
     "lhs": "L",
-    "rhsTokens": ["\\frac{v_0^2 \\sin 2\\alpha}{g}"],
+    "rhsTokens": [
+      "\\frac{v_0^2 \\sin 2\\alpha}{g}"
+    ],
     "wrongLatex": "L = \\frac{v_0^2 \\sin\\alpha}{g}",
     "errorHint": "У формулі дальності стоїть синус ПОДВІЙНОГО кута sin 2α (максимум при α = 45°!).",
     "detectiveClue": "Балістична експертиза: дальність польоту снаряда, випущеного під кутом α до горизонту.",
-    "alchemistIngredients": ["v_0^2", "\\sin 2\\alpha", "g"],
-    "variables": [
-      { "symbol": "L", "name": "Дальність польоту", "unit": "м" },
-      { "symbol": "H", "name": "Максимальна висота підйому", "unit": "м" }
+    "alchemistIngredients": [
+      "v_0^2",
+      "\\sin 2\\alpha",
+      "g"
     ],
-    "intuition": "sin 2α найбільший при 2α = 90°, тобто кидок під 45° летить найдалі."
+    "variables": [
+      {
+        "symbol": "L",
+        "name": "Дальність польоту",
+        "unit": "м"
+      },
+      {
+        "symbol": "H",
+        "name": "Максимальна висота підйому",
+        "unit": "м"
+      }
+    ],
+    "intuition": "sin 2α найбільший при 2α = 90°, тобто кидок під 45° летить найдалі.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\text{однакова висота старту й приземлення},\\; g=\\text{const},\\; \\text{без опору повітря}"
+    }
   },
   {
     "id": "p-dyn-1",
@@ -375,21 +440,42 @@
     "id": "p-stat-3",
     "subject": "physics",
     "topicId": "phy-stat",
-    "title": "Тиск твердого тіла та гідростатичний тиск рідини",
+    "title": "Тиск стовпа рідини (надлишковий)",
     "grade": 7,
     "difficulty": 1.1,
-    "latex": "p = \\frac{F}{S}, \\quad p = \\rho g h",
-    "lhs": "p",
-    "rhsTokens": ["\\rho", "g", "h"],
-    "wrongLatex": "p = \\frac{\\rho g}{h}",
-    "errorHint": "Зі збільшенням глибини h тиск рідини зростає прямо пропорційно: ρgh.",
-    "detectiveClue": "Тиск стовпа рідини густиною ρ на глибині h (не залежить від форми посудини!).",
-    "alchemistIngredients": ["\\rho", "g", "h"],
-    "variables": [
-      { "symbol": "p", "name": "Тиск", "unit": "Па (Н/м²)" },
-      { "symbol": "h", "name": "Глибина занурення", "unit": "м" }
+    "latex": "\\Delta p = \\rho g h",
+    "lhs": "\\Delta p",
+    "rhsTokens": [
+      "\\rho",
+      "g",
+      "h"
     ],
-    "intuition": "На кожні 10 метрів глибини у воді тиск зростає приблизно на 1 атмосферу."
+    "wrongLatex": "\\Delta p = \\frac{\\rho g}{h}",
+    "errorHint": "Зі збільшенням глибини h тиск рідини зростає прямо пропорційно: ρgh.",
+    "detectiveClue": "Надлишковий тиск стовпа рідини густиною ρ на глибині h відносно тиску p₀ на поверхні.",
+    "alchemistIngredients": [
+      "\\rho",
+      "g",
+      "h"
+    ],
+    "variables": [
+      {
+        "symbol": "\\Delta p",
+        "name": "Надлишковий тиск",
+        "unit": "Па (Н/м²)"
+      },
+      {
+        "symbol": "h",
+        "name": "Глибина занурення",
+        "unit": "м"
+      }
+    ],
+    "intuition": "Повний тиск p = p₀ + ρgh; для води різниця тисків зростає приблизно на атмосферу на кожні 10 м. Тиск твердого тіла на поверхню p = F/S для перпендикулярної рівномірно розподіленої сили.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\rho,g=\\text{const},\\; h\\ge 0"
+    }
   },
   {
     "id": "p-stat-4",
@@ -440,16 +526,35 @@
     "difficulty": 1.1,
     "latex": "\\vec{p} = m\\vec{v}, \\quad \\Delta\\vec{p} = \\vec{F}\\Delta t",
     "lhs": "\\vec{p}",
-    "rhsTokens": ["m", "\\vec{v}"],
-    "wrongLatex": "\\vec{p} = \\frac{m\\vec{v}^2}{2}",
-    "errorHint": "mv²/2 — це кінетична енергія; імпульс — векторний добуток маси на швидкість.",
-    "detectiveClue": "Закон збереження імпульсу при зіткненні куль або віддачі гармати.",
-    "alchemistIngredients": ["m", "\\vec{v}"],
-    "variables": [
-      { "symbol": "p", "name": "Імпульс тіла", "unit": "кг·м/с" },
-      { "symbol": "F\\Delta t", "name": "Імпульс сили", "unit": "Н·с" }
+    "rhsTokens": [
+      "m",
+      "\\vec{v}"
     ],
-    "intuition": "Кількість руху: чим масивніше й швидше тіло, тим важче його зупинити."
+    "wrongLatex": "\\vec{p} = \\frac{m\\vec{v}^2}{2}",
+    "errorHint": "mv²/2 — кінетична енергія; імпульс — добуток скаляра маси на вектор швидкості.",
+    "detectiveClue": "Закон збереження імпульсу при зіткненні куль або віддачі гармати.",
+    "alchemistIngredients": [
+      "m",
+      "\\vec{v}"
+    ],
+    "variables": [
+      {
+        "symbol": "p",
+        "name": "Імпульс тіла",
+        "unit": "кг·м/с"
+      },
+      {
+        "symbol": "F\\Delta t",
+        "name": "Імпульс сили",
+        "unit": "Н·с"
+      }
+    ],
+    "intuition": "Імпульс сили дорівнює зміні імпульсу тіла: для сталої або середньої рівнодійної Δp⃗ = F⃗Δt.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\vec F\\text{ — стала або середня рівнодійна за }\\Delta t"
+    }
   },
   {
     "id": "p-cons-2",
@@ -475,21 +580,39 @@
     "id": "p-cons-3",
     "subject": "physics",
     "topicId": "phy-cons",
-    "title": "Механічна потужність",
+    "title": "Середня механічна потужність",
     "grade": 7,
     "difficulty": 1.1,
-    "latex": "N = \\frac{A}{t} = F v",
-    "lhs": "N",
-    "rhsTokens": ["\\frac{A}{t}"],
-    "wrongLatex": "N = A \\cdot t",
-    "errorHint": "Потужність — це швидкість виконання роботи (Дж/с = Вт): A / t.",
-    "detectiveClue": "Порівняння швидкості виконання роботи двома двигунами.",
-    "alchemistIngredients": ["A", "t"],
-    "variables": [
-      { "symbol": "N", "name": "Потужність", "unit": "Вт" },
-      { "symbol": "A", "name": "Робота", "unit": "Дж" }
+    "latex": "N_{\\text{сер}} = \\frac{A}{\\Delta t}",
+    "lhs": "N_{\\text{сер}}",
+    "rhsTokens": [
+      "\\frac{A}{\\Delta t}"
     ],
-    "intuition": "Скільки джоулів роботи виконується за 1 секунду."
+    "wrongLatex": "N_{\\text{сер}} = A \\cdot \\Delta t",
+    "errorHint": "Середня потужність — робота за інтервал, поділена на його тривалість (Дж/с = Вт): A / Δt.",
+    "detectiveClue": "Порівняння швидкості виконання роботи двома двигунами.",
+    "alchemistIngredients": [
+      "A",
+      "\\Delta t"
+    ],
+    "variables": [
+      {
+        "symbol": "N_{\\text{сер}}",
+        "name": "Середня потужність",
+        "unit": "Вт"
+      },
+      {
+        "symbol": "A",
+        "name": "Робота",
+        "unit": "Дж"
+      }
+    ],
+    "intuition": "Середня потужність — робота за інтервал, поділена на тривалість. Миттєва потужність: P = F⃗·v⃗; P = Fv лише за співнапрямлених сили й швидкості.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\Delta t>0"
+    }
   },
   {
     "id": "p-cons-4",
@@ -547,15 +670,30 @@
     "difficulty": 1.0,
     "latex": "\\eta = \\frac{A_{\\text{кор}}}{A_{\\text{повн}}} \\cdot 100\\%",
     "lhs": "\\eta",
-    "rhsTokens": ["\\frac{A_{\\text{кор}}}{A_{\\text{повн}}}", "\\cdot 100\\%"],
-    "wrongLatex": "\\eta = \\frac{A_{\\text{повн}}}{A_{\\text{кор}}} \\cdot 100\\%",
-    "errorHint": "ККД завжди менший за 100%, тому корисну роботу ділять на повну затрачену.",
-    "detectiveClue": "Ефективність похилої площини, блока або електродвигуна.",
-    "alchemistIngredients": ["A_{\\text{кор}}", "A_{\\text{повн}}"],
-    "variables": [
-      { "symbol": "\\eta", "name": "ККД", "unit": "% (або частки 1)" }
+    "rhsTokens": [
+      "\\frac{A_{\\text{кор}}}{A_{\\text{повн}}}",
+      "\\cdot 100\\%"
     ],
-    "intuition": "Частка затраченої енергії, яка пішла на корисну справу, а не на тертя й нагрівання."
+    "wrongLatex": "\\eta = \\frac{A_{\\text{повн}}}{A_{\\text{кор}}} \\cdot 100\\%",
+    "errorHint": "ККД не перевищує 100%; 100% можливі в ідеальній моделі без втрат.",
+    "detectiveClue": "Ефективність похилої площини, блока або електродвигуна.",
+    "alchemistIngredients": [
+      "A_{\\text{кор}}",
+      "A_{\\text{повн}}"
+    ],
+    "variables": [
+      {
+        "symbol": "\\eta",
+        "name": "ККД",
+        "unit": "% (або частки 1)"
+      }
+    ],
+    "intuition": "Частка затраченої енергії, яка пішла на корисну справу, а не на тертя й нагрівання.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "A_{\\text{повн}}>0"
+    }
   },
   {
     "id": "p-osc-1",
@@ -583,47 +721,89 @@
     "subject": "physics",
     "topicId": "phy-osc",
     "title": "Період коливань математичного маятника",
-    "grade": 11,
+    "grade": 10,
     "difficulty": 1.4,
     "latex": "T = 2\\pi\\sqrt{\\frac{l}{g}}",
     "lhs": "T",
-    "rhsTokens": ["2\\pi", "\\sqrt{\\frac{l}{g}}"],
+    "rhsTokens": [
+      "2\\pi",
+      "\\sqrt{\\frac{l}{g}}"
+    ],
     "wrongLatex": "T = 2\\pi\\sqrt{\\frac{g}{l}}",
     "errorHint": "Довший маятник гойдається повільніше (більший T), тому довжина l стоїть у чисельнику!",
-    "detectiveClue": "Визначення періоду годинникового маятника довжиною l (не залежить від маси!).",
-    "alchemistIngredients": ["2\\pi", "\\sqrt{l/g}"],
+    "detectiveClue": "Період математичного маятника довжиною l за малих коливань.",
+    "alchemistIngredients": [
+      "2\\pi",
+      "\\sqrt{l/g}"
+    ],
     "proportionality": {
       "variableLatex": "l",
       "changeLabel": "збільшити довжину нитки в 4 рази",
       "correctOutcome": "період збільшиться в 2 рази",
-      "distractors": ["збільшиться в 4 рази", "зменшиться в 2 рази", "не зміниться"],
+      "distractors": [
+        "збільшиться в 4 рази",
+        "зменшиться в 2 рази",
+        "не зміниться"
+      ],
       "explanation": "Довжина l під квадратним коренем: √4 = 2."
     },
     "variables": [
-      { "symbol": "l", "name": "Довжина нитки маятника", "unit": "м" },
-      { "symbol": "g", "name": "Прискорення вільного падіння", "unit": "м/с²" }
+      {
+        "symbol": "l",
+        "name": "Довжина нитки маятника",
+        "unit": "м"
+      },
+      {
+        "symbol": "g",
+        "name": "Прискорення вільного падіння",
+        "unit": "м/с²"
+      }
     ],
-    "intuition": "Маса вантажу взагалі не впливає на період математичного маятника."
+    "intuition": "Маса вантажу взагалі не впливає на період математичного маятника.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\text{малі кути},\\; l>0,\\; g>0"
+    }
   },
   {
     "id": "p-osc-3",
     "subject": "physics",
     "topicId": "phy-osc",
     "title": "Період коливань пружинного маятника",
-    "grade": 11,
+    "grade": 10,
     "difficulty": 1.4,
     "latex": "T = 2\\pi\\sqrt{\\frac{m}{k}}",
     "lhs": "T",
-    "rhsTokens": ["2\\pi", "\\sqrt{\\frac{m}{k}}"],
+    "rhsTokens": [
+      "2\\pi",
+      "\\sqrt{\\frac{m}{k}}"
+    ],
     "wrongLatex": "T = 2\\pi\\sqrt{\\frac{k}{m}}",
     "errorHint": "Важчий вантаж m коливається повільніше (більший T), а жорстка пружина k — швидше, отже m/k.",
     "detectiveClue": "Вантаж масою m на пружині жорсткістю k здійснює гармонічні коливання.",
-    "alchemistIngredients": ["2\\pi", "\\sqrt{m/k}"],
-    "variables": [
-      { "symbol": "m", "name": "Маса вантажу", "unit": "кг" },
-      { "symbol": "k", "name": "Жорсткість пружини", "unit": "Н/м" }
+    "alchemistIngredients": [
+      "2\\pi",
+      "\\sqrt{m/k}"
     ],
-    "intuition": "Не залежить від g — на Місяці пружинний маятник іде так само, як на Землі."
+    "variables": [
+      {
+        "symbol": "m",
+        "name": "Маса вантажу",
+        "unit": "кг"
+      },
+      {
+        "symbol": "k",
+        "name": "Жорсткість пружини",
+        "unit": "Н/м"
+      }
+    ],
+    "intuition": "Не залежить від g — на Місяці пружинний маятник іде так само, як на Землі.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "m>0,\\; k>0,\\; \\text{пружна деформація без тертя}"
+    }
   },
   {
     "id": "p-osc-4",

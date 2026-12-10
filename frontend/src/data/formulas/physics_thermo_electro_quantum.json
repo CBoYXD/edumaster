@@ -8,17 +8,34 @@
     "difficulty": 1.1,
     "latex": "\\nu = \\frac{m}{M} = \\frac{N}{N_A}",
     "lhs": "\\nu",
-    "rhsTokens": ["\\frac{m}{M}"],
+    "rhsTokens": [
+      "\\frac{m}{M}"
+    ],
     "wrongLatex": "\\nu = m \\cdot M",
     "errorHint": "Масу зразка m ділимо на молярну масу M (масу одного моля).",
     "detectiveClue": "Переведення маси газу або числа молекул у молі.",
-    "alchemistIngredients": ["m", "M"],
-    "variables": [
-      { "symbol": "\\nu", "name": "Кількість речовини", "unit": "моль" },
-      { "symbol": "M", "name": "Молярна маса", "unit": "кг/моль" },
-      { "symbol": "N_A", "name": "Стала Авогадро (6,02·10²³)", "unit": "моль⁻¹" }
+    "alchemistIngredients": [
+      "m",
+      "M"
     ],
-    "intuition": "1 моль будь-якої речовини містить рівно 6,02·10²³ частинок."
+    "variables": [
+      {
+        "symbol": "\\nu",
+        "name": "Кількість речовини",
+        "unit": "моль"
+      },
+      {
+        "symbol": "M",
+        "name": "Молярна маса",
+        "unit": "кг/моль"
+      },
+      {
+        "symbol": "N_A",
+        "name": "Стала Авогадро (6,02·10²³)",
+        "unit": "моль⁻¹"
+      }
+    ],
+    "intuition": "Один моль містить точно 6,02214076·10²³ елементарних частинок; 6,02·10²³ — наближення."
   },
   {
     "id": "p-mkt-2",
@@ -98,15 +115,29 @@
     "difficulty": 1.3,
     "latex": "\\frac{p_1 V_1}{T_1} = \\frac{p_2 V_2}{T_2} = \\text{const}",
     "lhs": "\\frac{p_1 V_1}{T_1}",
-    "rhsTokens": ["\\frac{p_2 V_2}{T_2}"],
+    "rhsTokens": [
+      "\\frac{p_2 V_2}{T_2}"
+    ],
     "wrongLatex": "\\frac{p_1 T_1}{V_1} = \\frac{p_2 T_2}{V_2}",
     "errorHint": "Зверху завжди добуток p·V, а знизу — температура в кельвінах T.",
     "detectiveClue": "Зміна стану незмінної маси газу: при T=const → pV=const; p=const → V/T=const; V=const → p/T=const.",
-    "alchemistIngredients": ["p_2 V_2", "T_2"],
-    "variables": [
-      { "symbol": "p, V, T", "name": "Макропараметри газу сталої маси", "unit": "Па, м³, К" }
+    "alchemistIngredients": [
+      "p_2 V_2",
+      "T_2"
     ],
-    "intuition": "Просто викресліть із дробу pV/T той параметр, який не змінюється в процесі!"
+    "variables": [
+      {
+        "symbol": "p, V, T",
+        "name": "Макропараметри газу сталої маси",
+        "unit": "Па, м³, К"
+      }
+    ],
+    "intuition": "Просто викресліть із дробу pV/T той параметр, який не змінюється в процесі!",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\nu=\\text{const},\\; \\text{ідеальний газ},\\; T_1,T_2>0"
+    }
   },
   {
     "id": "p-mkt-6",
@@ -194,19 +225,44 @@
     "title": "Перший закон термодинаміки та робота газу",
     "grade": 10,
     "difficulty": 1.3,
-    "latex": "Q = \\Delta U + A, \\quad A = p \\Delta V",
+    "latex": "Q = \\Delta U + A",
     "lhs": "Q",
-    "rhsTokens": ["\\Delta U", "+", "A"],
+    "rhsTokens": [
+      "\\Delta U",
+      "+",
+      "A"
+    ],
     "wrongLatex": "Q = \\Delta U - A",
     "errorHint": "Підведена теплота витрачається на зміну внутрішньої енергії ΔU І на виконання газом роботи A: Q = ΔU + A.",
     "detectiveClue": "Закон збереження енергії для теплових процесів у циліндрі з поршнем.",
-    "alchemistIngredients": ["\\Delta U", "+", "A"],
-    "variables": [
-      { "symbol": "Q", "name": "Отримана кількість теплоти", "unit": "Дж" },
-      { "symbol": "\\Delta U", "name": "Зміна внутрішньої енергії", "unit": "Дж" },
-      { "symbol": "A", "name": "Робота, виконана газом", "unit": "Дж" }
+    "alchemistIngredients": [
+      "\\Delta U",
+      "+",
+      "A"
     ],
-    "intuition": "При ізобарному розширенні робота газу дорівнює площі під графіком p(V): A = p·ΔV."
+    "variables": [
+      {
+        "symbol": "Q",
+        "name": "Отримана кількість теплоти",
+        "unit": "Дж"
+      },
+      {
+        "symbol": "\\Delta U",
+        "name": "Зміна внутрішньої енергії",
+        "unit": "Дж"
+      },
+      {
+        "symbol": "A",
+        "name": "Робота, виконана газом",
+        "unit": "Дж"
+      }
+    ],
+    "intuition": "Для ізобарного процесу робота газу A = pΔV; за змінного тиску потрібна площа під графіком p(V).",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "A\\text{ — робота газу},\\; Q\\text{ — отримана теплота}"
+    }
   },
   {
     "id": "p-th-5",
@@ -263,18 +319,36 @@
     "title": "Напруженість електричного поля",
     "grade": 10,
     "difficulty": 1.3,
-    "latex": "E = \\frac{F}{q} = k \\frac{|Q|}{\\varepsilon r^2} = \\frac{U}{d}",
+    "latex": "E = \\frac{F}{|q|}",
     "lhs": "E",
-    "rhsTokens": ["\\frac{F}{q}"],
-    "wrongLatex": "E = F \\cdot q",
-    "errorHint": "Напруженість — це сила, що діє на одиничний заряд: E = F / q (Н/Кл = В/м).",
-    "detectiveClue": "Силова характеристика електростатичного поля в даній точці.",
-    "alchemistIngredients": ["F", "q"],
-    "variables": [
-      { "symbol": "E", "name": "Напруженість поля", "unit": "В/м (Н/Кл)" },
-      { "symbol": "U, d", "name": "Напруга й відстань в однорідному полі", "unit": "В, м" }
+    "rhsTokens": [
+      "\\frac{F}{|q|}"
     ],
-    "intuition": "В однорідному полі конденсатора E = U/d — скільки вольт припадає на кожен метр."
+    "wrongLatex": "E = F \\cdot q",
+    "errorHint": "Модуль напруженості E = F/|q|; векторно E⃗ = F⃗/q, де q — знакований пробний заряд.",
+    "detectiveClue": "Модуль напруженості в точці за модулем сили на ненульовий пробний заряд.",
+    "alchemistIngredients": [
+      "F",
+      "q"
+    ],
+    "variables": [
+      {
+        "symbol": "E",
+        "name": "Напруженість поля",
+        "unit": "В/м (Н/Кл)"
+      },
+      {
+        "symbol": "U, d",
+        "name": "Напруга й відстань в однорідному полі",
+        "unit": "В, м"
+      }
+    ],
+    "intuition": "Для точкового заряду E = k|Q|/(εr²), а E = U/d — для однорідного поля вздовж поля.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "q\\ne 0,\\; F=|\\vec F|"
+    }
   },
   {
     "id": "p-es-3",
@@ -389,20 +463,38 @@
     "subject": "physics",
     "topicId": "phy-dc",
     "title": "Закон Ома для повного кола",
-    "grade": 10,
+    "grade": 11,
     "difficulty": 1.4,
     "latex": "I = \\frac{\\mathcal{E}}{R + r}",
     "lhs": "I",
-    "rhsTokens": ["\\frac{\\mathcal{E}}{R + r}"],
+    "rhsTokens": [
+      "\\frac{\\mathcal{E}}{R + r}"
+    ],
     "wrongLatex": "I = \\frac{\\mathcal{E}}{R - r}",
     "errorHint": "Внутрішній опір батарейки r з’єднаний ПОСЛІДОВНО із зовнішнім R, тому вони додаються: R + r.",
     "detectiveClue": "Струм у замкненому колі з урахуванням ЕРС джерела та його внутрішнього опору r.",
-    "alchemistIngredients": ["\\mathcal{E}", "R + r"],
-    "variables": [
-      { "symbol": "\\mathcal{E}", "name": "ЕРС джерела струму", "unit": "В" },
-      { "symbol": "r", "name": "Внутрішній опір джерела", "unit": "Ом" }
+    "alchemistIngredients": [
+      "\\mathcal{E}",
+      "R + r"
     ],
-    "intuition": "При короткому замиканні (R = 0) струм досягає максимуму I_кз = ЕРС / r."
+    "variables": [
+      {
+        "symbol": "\\mathcal{E}",
+        "name": "ЕРС джерела струму",
+        "unit": "В"
+      },
+      {
+        "symbol": "r",
+        "name": "Внутрішній опір джерела",
+        "unit": "Ом"
+      }
+    ],
+    "intuition": "При короткому замиканні (R = 0) та r > 0 струм досягає максимуму I_кз = ЕРС / r.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "R\\ge 0,\\; r\\ge 0,\\; R+r>0"
+    }
   },
   {
     "id": "p-dc-4",
@@ -411,17 +503,31 @@
     "title": "Послідовне та паралельне з’єднання резисторів",
     "grade": 8,
     "difficulty": 1.2,
-    "latex": "R_{\\text{посл}} = R_1 + R_2, \\quad \\frac{1}{R_{\\text{пар}}} = \\frac{1}{R_1} + \\frac{1}{R_2}",
+    "latex": "R_{\\text{пар}} = \\frac{R_1 R_2}{R_1 + R_2}",
     "lhs": "R_{\\text{пар}}",
-    "rhsTokens": ["\\frac{R_1 R_2}{R_1 + R_2}"],
+    "rhsTokens": [
+      "\\frac{R_1 R_2}{R_1 + R_2}"
+    ],
     "wrongLatex": "R_{\\text{пар}} = \\frac{R_1 + R_2}{R_1 R_2}",
     "errorHint": "Для двох паралельних резисторів добуток ділиться на суму (Ом²/Ом = Ом), і загальний опір менший за кожен із них!",
     "detectiveClue": "Еквівалентний опір розгалуженої ділянки електричного кола.",
-    "alchemistIngredients": ["R_1 R_2", "R_1 + R_2"],
-    "variables": [
-      { "symbol": "R_1, R_2", "name": "Опори резисторів", "unit": "Ом" }
+    "alchemistIngredients": [
+      "R_1 R_2",
+      "R_1 + R_2"
     ],
-    "intuition": "Паралельна гілка відкриває додатковий шлях для струму, тому загальний опір зменшується."
+    "variables": [
+      {
+        "symbol": "R_1, R_2",
+        "name": "Опори резисторів",
+        "unit": "Ом"
+      }
+    ],
+    "intuition": "Паралельна гілка відкриває додатковий шлях для струму, тому загальний опір зменшується. За послідовного з’єднання R = R₁ + R₂.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "R_1>0,\\; R_2>0"
+    }
   },
   {
     "id": "p-dc-5",
@@ -467,21 +573,39 @@
     "id": "p-mag-2",
     "subject": "physics",
     "topicId": "phy-mag",
-    "title": "Сила Лоренца",
+    "title": "Магнітна складова сили Лоренца",
     "grade": 11,
     "difficulty": 1.4,
     "latex": "F_{\\text{Л}} = |q| v B \\sin\\alpha",
     "lhs": "F_{\\text{Л}}",
-    "rhsTokens": ["|q|", "v", "B", "\\sin\\alpha"],
+    "rhsTokens": [
+      "|q|",
+      "v",
+      "B",
+      "\\sin\\alpha"
+    ],
     "wrongLatex": "F_{\\text{Л}} = |q| v B \\cos\\alpha",
     "errorHint": "Як і в силі Ампера, стоїть синус кута між швидкістю v та індукцією B.",
-    "detectiveClue": "Сила, яка викривлює траєкторію зарядженої частинки в магнітному полі по колу.",
-    "alchemistIngredients": ["|q|", "v", "B", "\\sin\\alpha"],
-    "variables": [
-      { "symbol": "q", "name": "Заряд частинки", "unit": "Кл" },
-      { "symbol": "v", "name": "Швидкість частинки", "unit": "м/с" }
+    "detectiveClue": "Магнітна складова сили на заряд у магнітному полі; α — кут між швидкістю і полем.",
+    "alchemistIngredients": [
+      "|q|",
+      "v",
+      "B",
+      "\\sin\\alpha"
     ],
-    "intuition": "Сила Лоренца завжди перпендикулярна до швидкості, тому вона не змінює її модуль і не виконує роботу!"
+    "variables": [
+      {
+        "symbol": "q",
+        "name": "Заряд частинки",
+        "unit": "Кл"
+      },
+      {
+        "symbol": "v",
+        "name": "Швидкість частинки",
+        "unit": "м/с"
+      }
+    ],
+    "intuition": "Магнітна складова перпендикулярна швидкості й не виконує роботи. Електрична складова qE⃗ може виконувати роботу."
   },
   {
     "id": "p-mag-3",
@@ -507,20 +631,36 @@
     "id": "p-mag-4",
     "subject": "physics",
     "topicId": "phy-mag",
-    "title": "Закон електромагнітної індукції Фарадея",
+    "title": "Середня ЕРС електромагнітної індукції",
     "grade": 11,
     "difficulty": 1.5,
-    "latex": "\\mathcal{E}_i = -\\frac{\\Delta\\Phi}{\\Delta t}",
-    "lhs": "\\mathcal{E}_i",
-    "rhsTokens": ["-", "\\frac{\\Delta\\Phi}{\\Delta t}"],
-    "wrongLatex": "\\mathcal{E}_i = -\\Delta\\Phi \\cdot \\Delta t",
-    "errorHint": "ЕРС індукції визначається ШВИДКІСТЮ зміни магнітного потоку (діленням на Δt).",
-    "detectiveClue": "Виникнення індукційної ЕРС при швидкому русі магніту в котушці (знак «−» — правило Ленца).",
-    "alchemistIngredients": ["-", "\\Delta\\Phi", "\\Delta t"],
-    "variables": [
-      { "symbol": "\\mathcal{E}_i", "name": "ЕРС індукції", "unit": "В" }
+    "latex": "\\overline{\\mathcal{E}}_i = -\\frac{\\Delta\\Phi}{\\Delta t}",
+    "lhs": "\\overline{\\mathcal{E}}_i",
+    "rhsTokens": [
+      "-",
+      "\\frac{\\Delta\\Phi}{\\Delta t}"
     ],
-    "intuition": "Для котушки з N витків результат множиться на N."
+    "wrongLatex": "\\overline{\\mathcal{E}}_i = -\\Delta\\Phi \\cdot \\Delta t",
+    "errorHint": "ЕРС індукції визначається ШВИДКІСТЮ зміни магнітного потоку (діленням на Δt).",
+    "detectiveClue": "Середня ЕРС індукції одного витка за інтервал часу; знак «−» виражає правило Ленца.",
+    "alchemistIngredients": [
+      "-",
+      "\\Delta\\Phi",
+      "\\Delta t"
+    ],
+    "variables": [
+      {
+        "symbol": "\\mathcal{E}_i",
+        "name": "ЕРС індукції",
+        "unit": "В"
+      }
+    ],
+    "intuition": "Для N однакових витків використовують зміну потокозчеплення NΦ; миттєва ЕРС визначається похідною.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\Delta t>0,\\; \\text{один виток}"
+    }
   },
   {
     "id": "p-mag-5",
@@ -578,16 +718,34 @@
     "difficulty": 1.4,
     "latex": "I_{\\text{д}} = \\frac{I_{\\max}}{\\sqrt{2}}, \\quad U_{\\text{д}} = \\frac{U_{\\max}}{\\sqrt{2}}",
     "lhs": "U_{\\text{д}}",
-    "rhsTokens": ["\\frac{U_{\\max}}{\\sqrt{2}}"],
+    "rhsTokens": [
+      "\\frac{U_{\\max}}{\\sqrt{2}}"
+    ],
     "wrongLatex": "U_{\\text{д}} = \\frac{U_{\\max}}{2}",
     "errorHint": "Ділиться на √2 (≈ 1,41), а не на 2! Тому в розетці 220 В амплітуда сягає ~311 В.",
     "detectiveClue": "Перехід від амплітудної напруги змінного струму до показів вольтметра.",
-    "alchemistIngredients": ["U_{\\max}", "\\sqrt{2}"],
-    "variables": [
-      { "symbol": "U_{\\text{д}}", "name": "Діюче (ефективне) значення", "unit": "В" },
-      { "symbol": "U_{\\max}", "name": "Амплітудне значення", "unit": "В" }
+    "alchemistIngredients": [
+      "U_{\\max}",
+      "\\sqrt{2}"
     ],
-    "intuition": "Діючий струм виділяє стільки ж тепла, скільки постійний струм такої самої величини."
+    "variables": [
+      {
+        "symbol": "U_{\\text{д}}",
+        "name": "Діюче (ефективне) значення",
+        "unit": "В"
+      },
+      {
+        "symbol": "U_{\\max}",
+        "name": "Амплітудне значення",
+        "unit": "В"
+      }
+    ],
+    "intuition": "Діючий струм виділяє стільки ж тепла, скільки постійний струм такої самої величини.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "\\text{синусоїдальні струм і напруга}"
+    }
   },
   {
     "id": "p-emw-3",
@@ -635,19 +793,44 @@
     "title": "Формула тонкої лінзи та оптична сила",
     "grade": 9,
     "difficulty": 1.4,
-    "latex": "D = \\frac{1}{F} = \\pm\\frac{1}{d} \\pm\\frac{1}{f}",
+    "latex": "D = \\frac{1}{F} = \\frac{1}{d} + \\frac{1}{f}",
     "lhs": "\\frac{1}{F}",
-    "rhsTokens": ["\\frac{1}{d}", "+", "\\frac{1}{f}"],
+    "rhsTokens": [
+      "\\frac{1}{d}",
+      "+",
+      "\\frac{1}{f}"
+    ],
     "wrongLatex": "F = d + f",
     "errorHint": "Додаються саме ОБЕРНЕНІ величини (1/d + 1/f = 1/F), а не самі відстані!",
-    "detectiveClue": "Пошук положення зображення f предмета на відстані d від збиральної лінзи з фокусом F.",
-    "alchemistIngredients": ["\\frac{1}{d}", "+", "\\frac{1}{f}"],
-    "variables": [
-      { "symbol": "D", "name": "Оптична сила лінзи", "unit": "дптр (м⁻¹)" },
-      { "symbol": "F", "name": "Фокусна відстань", "unit": "м" },
-      { "symbol": "d, f", "name": "Відстані до предмета та зображення", "unit": "м" }
+    "detectiveClue": "Положення зображення f реального предмета на відстані d від тонкої лінзи з фокусною відстанню F.",
+    "alchemistIngredients": [
+      "\\frac{1}{d}",
+      "+",
+      "\\frac{1}{f}"
     ],
-    "intuition": "Для розсіювальної лінзи перед 1/F ставлять мінус, для уявного зображення — мінус перед 1/f."
+    "variables": [
+      {
+        "symbol": "D",
+        "name": "Оптична сила лінзи",
+        "unit": "дптр (м⁻¹)"
+      },
+      {
+        "symbol": "F",
+        "name": "Фокусна відстань",
+        "unit": "м"
+      },
+      {
+        "symbol": "d, f",
+        "name": "Відстані до предмета та зображення",
+        "unit": "м"
+      }
+    ],
+    "intuition": "За обраною знаковою угодою F > 0 для збиральної і F < 0 для розсіювальної лінзи; f > 0 для дійсного і f < 0 для уявного зображення.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "d>0,\\; f\\ne 0,\\; F\\ne 0;\\; f,F\\text{ — знакові відстані}"
+    }
   },
   {
     "id": "p-opt-3",
@@ -658,15 +841,29 @@
     "difficulty": 1.1,
     "latex": "\\Gamma = \\frac{H}{h} = \\frac{|f|}{d}",
     "lhs": "\\Gamma",
-    "rhsTokens": ["\\frac{|f|}{d}"],
+    "rhsTokens": [
+      "\\frac{|f|}{d}"
+    ],
     "wrongLatex": "\\Gamma = \\frac{d}{|f|}",
     "errorHint": "Збільшення дорівнює відношенню розміру зображення H (відстані f) до розміру предмета h (відстані d).",
     "detectiveClue": "У скільки разів лінза збільшила або зменшила висоту предмета.",
-    "alchemistIngredients": ["|f|", "d"],
-    "variables": [
-      { "symbol": "\\Gamma", "name": "Лінійне збільшення", "unit": "безрозм." }
+    "alchemistIngredients": [
+      "|f|",
+      "d"
     ],
-    "intuition": "Прямо випливає з подібності трикутників, утворених променем через оптичний центр."
+    "variables": [
+      {
+        "symbol": "\\Gamma",
+        "name": "Лінійне збільшення",
+        "unit": "безрозм."
+      }
+    ],
+    "intuition": "Прямо випливає з подібності трикутників, утворених променем через оптичний центр.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "d>0,\\; f\\text{ — знакова відстань},\\; H,h\\text{ — модулі висот}"
+    }
   },
   {
     "id": "p-opt-4",
@@ -696,16 +893,30 @@
     "title": "Взаємозв’язок маси та енергії (Ейнштейна)",
     "grade": 11,
     "difficulty": 1.1,
-    "latex": "E = m c^2",
-    "lhs": "E",
-    "rhsTokens": ["m", "c^2"],
-    "wrongLatex": "E = \\frac{m c^2}{2}",
-    "errorHint": "У формулі енергії спокою Ейнштейна дільника ½ немає: E = mc².",
+    "latex": "E_0 = m c^2",
+    "lhs": "E_0",
+    "rhsTokens": [
+      "m",
+      "c^2"
+    ],
+    "wrongLatex": "E_0 = \\frac{m c^2}{2}",
+    "errorHint": "Енергія спокою тіла з інваріантною масою m дорівнює E₀ = mc².",
     "detectiveClue": "Повна енергія спокою тіла масою m у спеціальній теорії відносності.",
-    "alchemistIngredients": ["m", "c^2"],
+    "alchemistIngredients": [
+      "m",
+      "c^2"
+    ],
     "variables": [
-      { "symbol": "E", "name": "Енергія", "unit": "Дж" },
-      { "symbol": "c", "name": "Швидкість світла у вакуумі (3·10⁸)", "unit": "м/с" }
+      {
+        "symbol": "E_0",
+        "name": "Енергія спокою",
+        "unit": "Дж"
+      },
+      {
+        "symbol": "c",
+        "name": "Швидкість світла у вакуумі (≈ 3·10⁸)",
+        "unit": "м/с"
+      }
     ],
     "intuition": "Навіть 1 грам речовини містить колосальний запас енергії 9·10¹³ Дж."
   },
@@ -736,18 +947,39 @@
     "title": "Рівняння Ейнштейна для зовнішнього фотоефекту",
     "grade": 11,
     "difficulty": 1.6,
-    "latex": "h\\nu = A_{\\text{вих}} + \\frac{m v_{\\max}^2}{2} = A_{\\text{вих}} + e U_{\\text{з}}",
+    "latex": "h\\nu = A_{\\text{вих}} + E_{\\text{к max}}",
     "lhs": "h\\nu",
-    "rhsTokens": ["A_{\\text{вих}}", "+", "E_{\\text{к max}}"],
+    "rhsTokens": [
+      "A_{\\text{вих}}",
+      "+",
+      "E_{\\text{к max}}"
+    ],
     "wrongLatex": "h\\nu = A_{\\text{вих}} - \\frac{m v_{\\max}^2}{2}",
     "errorHint": "Енергія фотона hν витрачається на роботу виходу ПЛЮС кінетичну енергію електрона!",
     "detectiveClue": "Вибивання електронів із металу світлом і зв’язок із затримуючою напругою U_з.",
-    "alchemistIngredients": ["A_{\\text{вих}}", "+", "E_{\\text{к max}}"],
-    "variables": [
-      { "symbol": "A_{\\text{вих}}", "name": "Робота виходу електрона", "unit": "Дж / еВ" },
-      { "symbol": "U_{\\text{з}}", "name": "Затримуюча напруга", "unit": "В" }
+    "alchemistIngredients": [
+      "A_{\\text{вих}}",
+      "+",
+      "E_{\\text{к max}}"
     ],
-    "intuition": "Енергія вхідного квитка (фотона) = ціна виходу з металу + решта на розгін електрона."
+    "variables": [
+      {
+        "symbol": "A_{\\text{вих}}",
+        "name": "Робота виходу електрона",
+        "unit": "Дж / еВ"
+      },
+      {
+        "symbol": "U_{\\text{з}}",
+        "name": "Затримуюча напруга",
+        "unit": "В"
+      }
+    ],
+    "intuition": "Для нерелятивістських фотоелектронів Eк max = mv²max/2 = eUз, де e — модуль заряду електрона, Uз — модуль затримувальної напруги.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "h\\nu\\ge A_{\\text{вих}},\\; U_{\\text{з}}\\ge 0"
+    }
   },
   {
     "id": "p-rq-4",
@@ -756,17 +988,30 @@
     "title": "Постулат Бора (випромінювання й поглинання кванта атомом)",
     "grade": 11,
     "difficulty": 1.4,
-    "latex": "h\\nu = E_n - E_k",
+    "latex": "h\\nu = |E_n - E_k|",
     "lhs": "h\\nu",
-    "rhsTokens": ["E_n", "-", "E_k"],
+    "rhsTokens": [
+      "|E_n - E_k|"
+    ],
     "wrongLatex": "h\\nu = E_n + E_k",
     "errorHint": "Енергія фотона дорівнює саме РІЗНИЦІ енергій двох стаціонарних рівнів атома.",
-    "detectiveClue": "Перехід електрона з вищої орбіти E_n на нижчу E_k із випромінюванням кванта світла.",
-    "alchemistIngredients": ["E_n", "-", "E_k"],
-    "variables": [
-      { "symbol": "E_n, E_k", "name": "Енергії стаціонарних рівнів атома", "unit": "Дж / еВ" }
+    "detectiveClue": "Енергія фотона при випромінюванні або поглинанні між рівнями Eₙ та Eₖ.",
+    "alchemistIngredients": [
+      "|E_n - E_k|"
     ],
-    "intuition": "Атом випромінює світло лише чіткими порціями, що дорівнюють кроку між рівнями."
+    "variables": [
+      {
+        "symbol": "E_n, E_k",
+        "name": "Енергії стаціонарних рівнів атома",
+        "unit": "Дж / еВ"
+      }
+    ],
+    "intuition": "При випромінюванні атом переходить на нижчий рівень, при поглинанні — на вищий; енергія фотона додатна.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "E_n\\ne E_k"
+    }
   },
   {
     "id": "p-rq-5",
@@ -777,16 +1022,36 @@
     "difficulty": 1.6,
     "latex": "N = N_0 \\cdot 2^{-\\frac{t}{T}}",
     "lhs": "N",
-    "rhsTokens": ["N_0", "\\cdot", "2^{-t/T}"],
+    "rhsTokens": [
+      "N_0",
+      "\\cdot",
+      "2^{-\\frac{t}{T}}"
+    ],
     "wrongLatex": "N = N_0 \\cdot 2^{\\frac{t}{T}}",
     "errorHint": "Кількість ядер, що НЕ розпалися, зменшується вдвічі кожен період T, отже показник ВІД’ЄМНИЙ: −t/T.",
     "detectiveClue": "Скільки радіоактивних ядер залишиться через час t при періоді піврозпаду T.",
-    "alchemistIngredients": ["N_0", "2^{-t/T}"],
-    "variables": [
-      { "symbol": "N_0", "name": "Початкова кількість ядер", "unit": "шт." },
-      { "symbol": "T", "name": "Період піврозпаду", "unit": "с / роки" }
+    "alchemistIngredients": [
+      "N_0",
+      "2^{-t/T}"
     ],
-    "intuition": "Через 1 період залишається ½, через 2 періоди — ¼, через 3 — ⅛."
+    "variables": [
+      {
+        "symbol": "N_0",
+        "name": "Початкова кількість ядер",
+        "unit": "шт."
+      },
+      {
+        "symbol": "T",
+        "name": "Період піврозпаду",
+        "unit": "с / роки"
+      }
+    ],
+    "intuition": "Через 1 період залишається ½, через 2 періоди — ¼, через 3 — ⅛.",
+    "relation": {
+      "kind": "equality",
+      "connector": "=",
+      "conditions": "t\\ge 0,\\; T>0"
+    }
   },
   {
     "id": "p-rq-6",

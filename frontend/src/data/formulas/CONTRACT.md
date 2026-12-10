@@ -1,4 +1,4 @@
-# Formula catalog contract (steps 1–3)
+# Formula catalog contract (steps 1–3 and partial physics corrections)
 
 This file is the hand-over for the next catalog stages. It describes the rules the code enforces
 and what is still open. It is not a completion claim for the catalog.
@@ -77,12 +77,26 @@ grade placement of every step-2 card is unverified too.
 
 ## Physics handoff (step 3 → physics-and-integration stage)
 
-- Five validator issues remain open and belong to physics: `p-dc-4`, `p-opt-2`, `p-rq-3`, `p-rq-5`,
-  `p-ext-7` (`ledger.openValidationIssues`). Step 3 cleared the math ones (`m-trig-a13`, `m-vec-10`,
-  `m-str-2`, `m-ext-5`).
+- The token/LaTeX mismatches on `p-dc-4`, `p-opt-2`, `p-rq-3`, `p-rq-5` and `p-ext-7`
+  have been corrected. `ledger.openValidationIssues` is empty; this validator does not establish
+  scientific correctness or complete coverage.
 - None of the 78 physics cards has a `sources` field yet. `mathAdvanced.test.ts` filters to math and
   does not check physics.
 - `ledger.physicsHandoff` lists what the physics stage inherits.
+
+## Partial physics corrections; integration remains open
+
+Some inherited physics records now state the relevant signs and restrictions, and the three grade
+changes are recorded in `ledger.gradeChanges`. `physicsCorrections.test.ts` checks rendering and
+propagation of the revised conditions and feedback. No new physics cards were added. The 78 physics
+cards still need individual source audits and source links, the missing school and NMT outcomes
+still need cards or documented non-formula treatments, and the whole-catalog equivalence and
+browser evidence required for integration have not been completed. The existing open physics
+coverage entry remains open. Mechanical pendulums are assigned to grade 10 under the adopted audit
+program; full-circuit current is in grade 11 in the standard physics program.
+The latter placement is listed in the [MON standard-level physics program](https://mon.gov.ua/static-objects/mon/sites/1/zagalna%20serednya/programy-10-11-klas/2018-2019/fizika-10-11-avtorskij-kolektiv-pid-kerivnicztvom-lokteva-vm.pdf),
+page 20 of the PDF. The [UCEQA 2026 physics reference sheet](https://testportal.gov.ua/wp-content/uploads/2026/01/Fizyka_dovidkovi-materialy_2026.pdf)
+remains to be mapped row by row.
 
 ## Known limits (step 2)
 

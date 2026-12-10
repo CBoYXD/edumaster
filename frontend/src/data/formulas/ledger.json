@@ -1020,35 +1020,27 @@
       "from": 9,
       "to": 11,
       "reason": "Standard program 10–11, geometry Тема 3 (прямокутні координати в просторі) — grade 11; the card is a 3D statement."
+    },
+    {
+      "formulaId": "p-osc-2",
+      "from": 11,
+      "to": 10,
+      "reason": "Adopted physics audit program places mechanical pendulums in grade 10 and full-circuit current in grade 11."
+    },
+    {
+      "formulaId": "p-osc-3",
+      "from": 11,
+      "to": 10,
+      "reason": "Adopted physics audit program places mechanical pendulums in grade 10 and full-circuit current in grade 11."
+    },
+    {
+      "formulaId": "p-dc-3",
+      "from": 10,
+      "to": 11,
+      "reason": "Adopted physics audit program places mechanical pendulums in grade 10 and full-circuit current in grade 11."
     }
   ],
-  "openValidationIssues": [
-    {
-      "formulaId": "p-dc-4",
-      "code": "token-not-in-latex",
-      "note": "Token and latex differ in the fraction layout. Owner: physics-and-integration."
-    },
-    {
-      "formulaId": "p-opt-2",
-      "code": "token-not-in-latex",
-      "note": "Bare + token is not present in the latex. Owner: physics-and-integration."
-    },
-    {
-      "formulaId": "p-rq-3",
-      "code": "token-not-in-latex",
-      "note": "Subscript text differs between token and latex. Owner: physics-and-integration."
-    },
-    {
-      "formulaId": "p-rq-5",
-      "code": "token-not-in-latex",
-      "note": "Exponent layout differs between token and latex. Owner: physics-and-integration."
-    },
-    {
-      "formulaId": "p-ext-7",
-      "code": "token-not-in-latex",
-      "note": "Token and latex differ in the square-root layout. Owner: physics-and-integration."
-    }
-  ],
+  "openValidationIssues": [],
   "sourceCoverage": [
     {
       "row": "7: fraction addition and division with domain rules",
@@ -1903,11 +1895,6 @@
       "area": "Physics: missing topics, wrong records, physics sources, physics tests and the physics reference-sheet check (handed to the physics-and-integration stage, see physicsHandoff).",
       "stage": "physics-and-integration",
       "status": "open"
-    },
-    {
-      "area": "Validation issues p-dc-4, p-opt-2, p-rq-3, p-rq-5, p-ext-7 (physics token/latex mismatches).",
-      "stage": "physics-and-integration",
-      "status": "open"
     }
   ],
   "nmtMatching": [
@@ -2206,7 +2193,6 @@
     "stage": "physics-and-integration",
     "inherits": [
       "The physics catalog and its tests (the math-only checks in mathAdvanced.test.ts exclude physics).",
-      "Validation issues p-dc-4, p-opt-2, p-rq-3, p-rq-5, p-ext-7 (openValidationIssues).",
       "The sources field for physics cards (no physics card has sources yet).",
       "The physics program and reference-sheet rows of the spec (physics tables) and their card mapping.",
       "The same ledger rules: explicit relations, families for shared facts, and grade placement checked against the program."

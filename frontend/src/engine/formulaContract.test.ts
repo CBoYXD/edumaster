@@ -162,7 +162,7 @@ test('catalog validation issues equal the ledger open list exactly, and fixed ca
   const actual = validateFormulaSeeds(ALL_FORMULAS)
     .map((i) => `${i.formulaId}|${i.code}`)
     .sort();
-  const acknowledged = ledger.openValidationIssues
+  const acknowledged = (ledger.openValidationIssues as { formulaId: string; code: string }[])
     .map((i) => `${i.formulaId}|${i.code}`)
     .sort();
   assert.deepEqual(actual, acknowledged, 'a new catalog issue must be added to the ledger or fixed');
