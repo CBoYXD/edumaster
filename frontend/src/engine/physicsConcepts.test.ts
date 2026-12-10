@@ -24,6 +24,15 @@ test('current-in-media explanations distinguish carriers and discharge regimes',
   assert.match(discharge.body, /p–n-перехід/);
 });
 
+test('every grade-tagged explanation is reachable through a topic with formula cards', async () => {
+  const { ALL_FORMULAS } = await import('../data/formulas');
+  for (const concept of concepts) {
+    for (const grade of concept.grades) {
+      assert.ok(ALL_FORMULAS.some(card => card.topicId === concept.topicId && card.grade === grade), `${concept.id}: grade ${grade}`);
+    }
+  }
+});
+
 test('partial school and NMT mapping links real cards and explanations and retains open outcomes', async () => {
   const { default: coverage } = await import('../data/formulas/physics-program-coverage.json');
   const { FORMULA_MAP } = await import('../data/formulas');

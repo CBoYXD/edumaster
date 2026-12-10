@@ -421,3 +421,10 @@ identified as undefined in the topic explanation.
 Condition rendering wraps top-level comma- and semicolon-separated LaTeX
 clauses in the curriculum and session views. The underlying task condition is
 unchanged; the catalog test renders every resulting clause independently.
+
+The grade-10 standard program's harmonic-oscillation and vector-momentum
+outcomes place `p-osc-5` and `p-cons-1` in grade 10; their inherited IDs are
+unchanged and the moves are recorded in the ledger. The adopted grade-9 model
+program covers electromagnetic waves and their speed–frequency relationship,
+so `p-emw-6` is now grade 9. A grade-7 oscillation explanation sits with the
+existing grade-7 period cards, making it reachable through the grade filter.

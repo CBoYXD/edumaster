@@ -1134,6 +1134,18 @@
       "from": 11,
       "to": 10,
       "reason": "MON standard-level program, grade 10 special relativity (PDF p. 17)."
+    },
+    {
+      "formulaId": "p-cons-1",
+      "from": 9,
+      "to": 10,
+      "reason": "The adopted model program covers 1D momentum in grade 7; the general vector form belongs to MON standard grade 10 mechanics (PDF p. 16)."
+    },
+    {
+      "formulaId": "p-osc-5",
+      "from": 11,
+      "to": 10,
+      "reason": "MON standard grade 10 mechanics covers harmonic oscillations and their characteristics (PDF p. 16)."
     }
   ],
   "openValidationIssues": [],

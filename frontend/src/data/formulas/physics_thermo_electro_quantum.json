@@ -2416,7 +2416,7 @@
     "subject": "physics",
     "topicId": "phy-emw",
     "title": "Швидкість електромагнітної хвилі у вакуумі",
-    "grade": 11,
+    "grade": 9,
     "difficulty": 1.1,
     "latex": "c = \\lambda\\nu",
     "lhs": "c",
@@ -2438,7 +2438,8 @@
     ],
     "intuition": "У вакуумі швидкість електромагнітної хвилі дорівнює добутку довжини хвилі на частоту.",
     "sources": [
-      "nmt-physics-sheet-2026"
+      "nmt-physics-sheet-2026",
+      "mon-physics-7-9"
     ],
     "relation": {
       "kind": "equality",

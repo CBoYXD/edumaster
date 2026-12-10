@@ -237,7 +237,7 @@
     "rhsTokens": ["\\frac{v^2}{R}"],
     "wrongLatex": "a_{\\text{д}} = \\frac{v}{R^2}",
     "errorHint": "У квадраті стоїть швидкість v², а радіус R — у першому степені в знаменнику.",
-    "detectiveClue": "Прискорення тіла, що рухається рівномірно по колу радіуса R.",
+    "detectiveClue": "Модуль доцентрового прискорення тіла, що рухається рівномірно по колу радіуса R.",
     "alchemistIngredients": ["v^2", "R"],
     "proportionality": {
       "variableLatex": "v",
@@ -252,7 +252,7 @@
       { "symbol": "\\omega", "name": "Кутова швидкість", "unit": "рад/с" }
     ],
     "intuition": "На крутому повороті (малий R) або на великій швидкості перевантаження різко зростає.",
-    "relation": {"kind": "equality", "connector": "=", "conditions": "R>0,\\;\\text{рівномірний рух по колу}"}
+    "relation": {"kind": "equality", "connector": "=", "conditions": "R>0,\\;\\text{модуль прискорення},\\;\\text{рівномірний рух по колу}"}
   },
   {
     "id": "p-kin-7",
@@ -274,7 +274,7 @@
       { "symbol": "\\nu", "name": "Частота обертання (1/T)", "unit": "Гц (с⁻¹)" }
     ],
     "intuition": "За один період T точка проходить довжину кола 2πR.",
-    "relation": {"kind": "equality", "connector": "=", "conditions": "R>0,\\;T>0,\\;\\text{рівномірний рух по колу}"}
+    "relation": {"kind": "equality", "connector": "=", "conditions": "R>0,\\;T>0,\\;v,\\omega\\text{ — модулі швидкостей},\\;\\text{рівномірний рух по колу}"}
   },
   {
     "id": "p-kin-8",
@@ -631,7 +631,7 @@
   },
   {
     "id": "p-stat-4",
-    "sources": ["nmt-physics-sheet-2026"],
+    "sources": ["nmt-physics-sheet-2026", "openstax-buoyancy"],
     "subject": "physics",
     "topicId": "phy-stat",
     "title": "Сила Архімеда (виштовхувальна сила)",
@@ -642,14 +642,14 @@
     "rhsTokens": ["\\rho_{\\text{р}}", "g", "V_{\\text{зан}}"],
     "wrongLatex": "F_{\\text{А}} = \\rho_{\\text{р}} g (V_{\\text{зан}}+V_{\\text{тіла}})",
     "errorHint": "У законі Архімеда використовується лише об’єм витісненої рідини, а не сума зануреного та повного об’ємів тіла.",
-    "detectiveClue": "Умова плавання судна або повітряної кулі.",
+    "detectiveClue": "Модуль виштовхувальної сили на тіло, занурене в однорідну рідину або газ.",
     "alchemistIngredients": ["\\rho_{\\text{р}}", "g", "V_{\\text{зан}}"],
     "variables": [
       { "symbol": "\\rho_{\\text{р}}", "name": "Густина рідини або газу", "unit": "кг/м³" },
       { "symbol": "V_{\\text{зан}}", "name": "Об’єм зануреної частини тіла", "unit": "м³" }
     ],
-    "intuition": "Сила Архімеда дорівнює вазі витісненої тілом рідини.",
-    "relation": {"kind": "equality", "connector": "=", "conditions": "\\rho_{\\text{р}}>0,\\;g>0,\\;V_{\\text{зан}}\\ge0,\\;V_{\\text{тіла}}>0"}
+    "intuition": "Сила Архімеда дорівнює вазі витісненої тілом рідини або газу; тіло може плавати, тонути чи спливати.",
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\rho_{\\text{р}}>0,\\;g>0,\\;0\\le V_{\\text{зан}}\\le V_{\\text{тіла}},\\;V_{\\text{тіла}}>0,\\;\\text{однорідне середовище}"}
   },
   {
     "id": "p-stat-5",
@@ -694,11 +694,11 @@
   },
   {
     "id": "p-cons-1",
-    "sources": ["nmt-physics-sheet-2026"],
+    "sources": ["nmt-physics-sheet-2026", "mon-physics-10-11"],
     "subject": "physics",
     "topicId": "phy-cons",
     "title": "Імпульс тіла та імпульс сили",
-    "grade": 9,
+    "grade": 10,
     "difficulty": 1.1,
     "latex": "\\vec{p} = m\\vec{v}, \\quad \\Delta\\vec{p} = \\vec{F}\\Delta t",
     "lhs": "\\vec{p}",
@@ -866,7 +866,7 @@
       { "symbol": "x", "name": "Деформація пружини", "unit": "м" }
     ],
     "intuition": "Енергія взаємодії, готова перетворитися на рух.",
-    "relation": {"kind": "equality", "connector": "=", "conditions": "g=\\mathrm{const},\\;\\text{пружина в межах закону Гука}"}
+    "relation": {"kind": "equality", "connector": "=", "conditions": "g=\\mathrm{const},\\;h=0\\text{ — нуль енергії},\\;\\text{пружина в межах закону Гука}"}
   },
   {
     "id": "p-cons-6",
@@ -916,7 +916,7 @@
     "rhsTokens": ["\\frac{2\\pi}{T}"],
     "wrongLatex": "\\omega = 2\\pi T",
     "errorHint": "Чим коротший період T, тим швидше відбуваються коливання, тому T стоїть у знаменнику.",
-    "detectiveClue": "Перехід між періодом T, лінійною частотою ν та циклічною частотою ω.",
+    "detectiveClue": "Перехід між періодом T, частотою ν та циклічною частотою ω.",
     "alchemistIngredients": ["2\\pi", "T"],
     "variables": [
       { "symbol": "T", "name": "Період коливань", "unit": "с" },
@@ -1029,7 +1029,7 @@
     "lhs": "\\lambda",
     "rhsTokens": ["\\frac{v}{\\nu}"],
     "wrongLatex": "\\lambda = v \\cdot \\nu",
-    "errorHint": "Довжина хвилі — шлях за один період (v·T = v/ν); при зростанні частоти ν хвиля коротшає.",
+    "errorHint": "Довжина хвилі — шлях за один період (v·T = v/ν); при зростанні частоти ν за сталої швидкості поширення хвиля коротшає.",
     "detectiveClue": "Зв’язок довжини звукової або водної хвилі зі швидкістю поширення й частотою.",
     "alchemistIngredients": ["v", "\\nu"],
     "variables": [
@@ -1042,11 +1042,11 @@
   },
   {
     "id": "p-osc-5",
-    "sources": ["nmt-physics-sheet-2026"],
+    "sources": ["nmt-physics-sheet-2026", "mon-physics-10-11"],
     "subject": "physics",
     "topicId": "phy-osc",
     "title": "Максимальні швидкість і прискорення гармонічних коливань",
-    "grade": 11,
+    "grade": 10,
     "difficulty": 1.6,
     "latex": "v_{\\max} = \\omega x_{\\max}, \\quad a_{\\max} = \\omega^2 x_{\\max}",
     "lhs": "a_{\\max}",

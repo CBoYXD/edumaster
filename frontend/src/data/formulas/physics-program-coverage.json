@@ -43,7 +43,7 @@
       "conceptIds": [
         "motion-frame",
         "motion-graphs",
-        "waves"
+        "oscillation-basics-7"
       ],
       "open": "Practical graph and experiment activities need exercises."
     },
@@ -174,7 +174,8 @@
       "source": "mon-physics-7-9",
       "cardIds": [
         "p-osc-1",
-        "p-osc-4"
+        "p-osc-4",
+        "p-emw-6"
       ],
       "conceptIds": [
         "waves",
@@ -236,7 +237,9 @@
         "p-rq-8",
         "p-rq-12",
         "p-ext-7",
-        "p-stat-12"
+        "p-stat-12",
+        "p-cons-1",
+        "p-osc-5"
       ],
       "conceptIds": [
         "motion-graphs",
