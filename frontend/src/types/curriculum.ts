@@ -83,6 +83,8 @@ export interface FormulaSeed {
   answerScope?: string;
   /** Reviewed false statements, used only when the candidate pool cannot supply enough distractors. */
   vettedWrong?: string[];
+  /** Source ids from data/formulas/sources.json that support the card's content and grade placement. */
+  sources?: string[];
 }
 
 export interface FormulaItem extends FormulaSeed {

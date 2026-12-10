@@ -15,6 +15,39 @@ All are optional; the defaults are safe and checked by the validator.
 | `answerScope` | Ukrainian sentence appended to prompts that select an answer, e.g. a time-domain restriction on variables. |
 | `vettedWrong` | Reviewed false statements. Used only when the eligible candidate pool cannot supply enough wrong options. Never used by `find_error`, where every other option must be true. |
 
+## Card fields added in step 2
+
+| Field | Meaning |
+|---|---|
+| `sources` | Ids from `sources.json`. Every card in `math_algebra_7_9.json`, `math_geometry.json` and the grade-9 cards of `math_vectors_stereo.json` must list at least one resolvable id (`foundations.test.ts`). |
+
+`sources.json` records each named source with a `status`: `fetched`, `partial`, `unverified` or
+`derived`. The MON programs for grades 7–9 are `unverified` (HTTP 403 from the work host), so the
+grade placement of every step-2 card is unverified too.
+
+## Step 2 coverage (math foundations, grades 7–9 and NMT foundation items)
+
+- New topics: `alg-num`, `alg-linear`, `alg-rat`, `alg-func`, `geo-angles`, `geo-transf`. `topics.ts`
+  also drops the variance claim from `alg-comb`; grade-9 statistics cards sit under that topic.
+- Corrections of existing cards: domain conditions (`relation.conditions`) on powers, roots,
+  quadratic formulas, progressions and planimetry; `m-quad-10` is now the perpendicular product only;
+  `m-quad-g8` is now the tangential rule only (the cyclic rule is `m-quad-g12`); `m-vec-2` states
+  its three equalities. The `ledger.json` `fixed` list records each change.
+- Stable IDs: step 2 adds IDs and removes none. `ledger.addedCardIds` lists the new ones.
+- `ledger.sourceCoverage` maps each checklist row to its cards. Rows that belong to the senior
+  sweep are `handed-forward` with a stage, not duplicated as cards.
+
+## Known limits (step 2)
+
+- Two true statements about one shape can appear as each other's distractor, for example
+  `R = c/2` (`m-tri-11`) and `m_c = c/2` (`m-tri-30`) in a right triangle. They are different
+  facts, so neither is an alias of the other, but a learner can be misled. Tag them only if they
+  are the same fact under the same condition.
+- Diagrams (transformations, tangents, parallel lines, the frequency chart) have no card type.
+  Cards carry the description in `intuition` only.
+- A relation whose kind is `standalone` draws no connector. A card that uses `standalone` must have
+  a result that makes sense without a premise (the general line equation, `m-quad-17`).
+
 ## Relation inference (no `relation` field)
 
 `inferRelation` draws `=` only when every top-level connector in `latex` is `=` (a single equation

@@ -1,6 +1,7 @@
 [
   {
     "id": "m-fsu-1",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
     "subject": "math",
     "topicId": "alg-fsu",
     "title": "Квадрат суми",
@@ -21,6 +22,7 @@
   },
   {
     "id": "m-fsu-2",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
     "subject": "math",
     "topicId": "alg-fsu",
     "title": "Квадрат різниці",
@@ -41,6 +43,7 @@
   },
   {
     "id": "m-fsu-3",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
     "subject": "math",
     "topicId": "alg-fsu",
     "title": "Різниця квадратів",
@@ -61,6 +64,7 @@
   },
   {
     "id": "m-fsu-4",
+    "sources": ["mon-alg-7-9", "derived"],
     "subject": "math",
     "topicId": "alg-fsu",
     "title": "Куб суми",
@@ -80,6 +84,7 @@
   },
   {
     "id": "m-fsu-5",
+    "sources": ["mon-alg-7-9", "derived"],
     "subject": "math",
     "topicId": "alg-fsu",
     "title": "Куб різниці",
@@ -99,6 +104,7 @@
   },
   {
     "id": "m-fsu-6",
+    "sources": ["mon-alg-7-9", "derived"],
     "subject": "math",
     "topicId": "alg-fsu",
     "title": "Сума кубів",
@@ -118,6 +124,7 @@
   },
   {
     "id": "m-fsu-7",
+    "sources": ["mon-alg-7-9", "derived"],
     "subject": "math",
     "topicId": "alg-fsu",
     "title": "Різниця кубів",
@@ -137,6 +144,7 @@
   },
   {
     "id": "m-fsu-8",
+    "sources": ["mon-alg-7-9", "derived"],
     "subject": "math",
     "topicId": "alg-fsu",
     "title": "Квадрат тричлена",
@@ -156,6 +164,7 @@
   },
   {
     "id": "m-fsu-9",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9", "derived"],
     "subject": "math",
     "topicId": "alg-fsu",
     "title": "Основна властивість пропорції",
@@ -177,6 +186,7 @@
   },
   {
     "id": "m-fsu-10",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9"],
     "subject": "math",
     "topicId": "alg-fsu",
     "title": "Формула складних відсотків",
@@ -198,6 +208,7 @@
   },
   {
     "id": "m-fsu-11",
+    "sources": ["mon-alg-7-9", "derived"],
     "subject": "math",
     "topicId": "alg-fsu",
     "title": "Нерівність Коші (середнє арифметичне ≥ геометричного)",
@@ -218,6 +229,7 @@
   },
   {
     "id": "m-pow-1",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
     "subject": "math",
     "topicId": "alg-powers",
     "title": "Добуток степенів з однаковою основою",
@@ -238,6 +250,8 @@
   },
   {
     "id": "m-pow-2",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "a \\ne 0"},
     "subject": "math",
     "topicId": "alg-powers",
     "title": "Частка степенів з однаковою основою",
@@ -258,6 +272,7 @@
   },
   {
     "id": "m-pow-3",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
     "subject": "math",
     "topicId": "alg-powers",
     "title": "Піднесення степеня до степеня",
@@ -278,6 +293,7 @@
   },
   {
     "id": "m-pow-4",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
     "subject": "math",
     "topicId": "alg-powers",
     "title": "Степінь добутку",
@@ -298,6 +314,8 @@
   },
   {
     "id": "m-pow-5",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "a \\ne 0"},
     "subject": "math",
     "topicId": "alg-powers",
     "title": "Від’ємний показник степеня",
@@ -318,6 +336,8 @@
   },
   {
     "id": "m-pow-6",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "a \\ne 0,\\; b \\ne 0"},
     "subject": "math",
     "topicId": "alg-powers",
     "title": "Дріб у від’ємному степені",
@@ -338,6 +358,7 @@
   },
   {
     "id": "m-pow-7",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
     "subject": "math",
     "topicId": "alg-powers",
     "title": "Раціональний (дробовий) показник степеня",
@@ -358,6 +379,8 @@
   },
   {
     "id": "m-pow-8",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "a \\ge 0,\\; b \\ge 0"},
     "subject": "math",
     "topicId": "alg-powers",
     "title": "Корінь із добутку",
@@ -377,6 +400,8 @@
   },
   {
     "id": "m-pow-9",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "a \\ge 0,\\; b > 0"},
     "subject": "math",
     "topicId": "alg-powers",
     "title": "Корінь із частки",
@@ -397,6 +422,7 @@
   },
   {
     "id": "m-pow-10",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
     "subject": "math",
     "topicId": "alg-powers",
     "title": "Корінь із квадрата (зв’язок із модулем)",
@@ -416,6 +442,7 @@
   },
   {
     "id": "m-pow-11",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
     "subject": "math",
     "topicId": "alg-powers",
     "title": "Корінь парного степеня з парного степеня",
@@ -436,6 +463,7 @@
   },
   {
     "id": "m-pow-12",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
     "subject": "math",
     "topicId": "alg-powers",
     "title": "Корінь із кореня",
@@ -456,6 +484,7 @@
   },
   {
     "id": "m-pow-13",
+    "sources": ["mon-alg-7-9", "derived"],
     "subject": "math",
     "topicId": "alg-powers",
     "title": "Модуль добутку",
@@ -475,6 +504,7 @@
   },
   {
     "id": "m-quad-1",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
     "subject": "math",
     "topicId": "alg-quad",
     "title": "Дискримінант квадратного рівняння",
@@ -495,6 +525,8 @@
   },
   {
     "id": "m-quad-2",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "a \\ne 0,\\; D \\ge 0"},
     "subject": "math",
     "topicId": "alg-quad",
     "title": "Корені квадратного рівняння",
@@ -515,6 +547,8 @@
   },
   {
     "id": "m-quad-3",
+    "sources": ["mon-alg-7-9", "derived"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "b = 2k"},
     "subject": "math",
     "topicId": "alg-quad",
     "title": "Скорочений дискримінант (для парного b = 2k)",
@@ -535,6 +569,8 @@
   },
   {
     "id": "m-quad-4",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "a \\ne 0,\\; D \\ge 0"},
     "subject": "math",
     "topicId": "alg-quad",
     "title": "Теорема Вієта (сума коренів)",
@@ -555,6 +591,8 @@
   },
   {
     "id": "m-quad-5",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "a \\ne 0,\\; D \\ge 0"},
     "subject": "math",
     "topicId": "alg-quad",
     "title": "Теорема Вієта (добуток коренів)",
@@ -575,6 +613,8 @@
   },
   {
     "id": "m-quad-6",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "a \\ne 0,\\; D \\ge 0"},
     "subject": "math",
     "topicId": "alg-quad",
     "title": "Розклад квадратного тричлена на множники",
@@ -595,6 +635,8 @@
   },
   {
     "id": "m-quad-7",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "a \\ne 0"},
     "subject": "math",
     "topicId": "alg-quad",
     "title": "Абсциса вершини параболи",
@@ -615,6 +657,8 @@
   },
   {
     "id": "m-quad-8",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "a \\ne 0"},
     "subject": "math",
     "topicId": "alg-quad",
     "title": "Ордината вершини параболи через дискримінант",
@@ -635,6 +679,8 @@
   },
   {
     "id": "m-quad-9",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "x_2 \\ne x_1"},
     "subject": "math",
     "topicId": "alg-quad",
     "title": "Кутовий коефіцієнт прямої за двома точками",
@@ -654,6 +700,8 @@
   },
   {
     "id": "m-quad-10",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "k_1,\\; k_2 \\text{ існують: прямі не вертикальні}"},
     "subject": "math",
     "topicId": "alg-quad",
     "title": "Умова перпендикулярності двох прямих",
@@ -669,10 +717,11 @@
     "variables": [
       { "symbol": "k_1, k_2", "name": "Кутові коефіцієнти прямих", "unit": "безрозм." }
     ],
-    "intuition": "Якщо прямі паралельні, то k₁ = k₂; якщо перпендикулярні — k₂ = −1/k₁."
+    "intuition": "Для невертикальних перпендикулярних прямих добуток кутових коефіцієнтів дорівнює −1: k₂ = −1/k₁. Горизонтальна й вертикальна прямі — окремий випадок (m-quad-20)."
   },
   {
     "id": "m-prog-1",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
     "subject": "math",
     "topicId": "alg-prog",
     "title": "n-й член арифметичної прогресії",
@@ -694,6 +743,8 @@
   },
   {
     "id": "m-prog-2",
+    "sources": ["mon-alg-7-9", "derived"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\text{арифметична прогресія}"},
     "subject": "math",
     "topicId": "alg-prog",
     "title": "Характеристична властивість арифметичної прогресії",
@@ -713,6 +764,7 @@
   },
   {
     "id": "m-prog-3",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
     "subject": "math",
     "topicId": "alg-prog",
     "title": "Сума n членів арифметичної прогресії (через a₁ і aₙ)",
@@ -733,6 +785,7 @@
   },
   {
     "id": "m-prog-4",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
     "subject": "math",
     "topicId": "alg-prog",
     "title": "Сума n членів арифметичної прогресії (через a₁ і d)",
@@ -753,6 +806,7 @@
   },
   {
     "id": "m-prog-5",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
     "subject": "math",
     "topicId": "alg-prog",
     "title": "n-й член геометричної прогресії",
@@ -774,6 +828,8 @@
   },
   {
     "id": "m-prog-6",
+    "sources": ["mon-alg-7-9", "derived"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "b_n \\ne 0,\\; \\text{геометрична прогресія}"},
     "subject": "math",
     "topicId": "alg-prog",
     "title": "Характеристична властивість геометричної прогресії",
@@ -793,6 +849,8 @@
   },
   {
     "id": "m-prog-7",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "q \\ne 1"},
     "subject": "math",
     "topicId": "alg-prog",
     "title": "Сума n членів геометричної прогресії",
@@ -813,6 +871,8 @@
   },
   {
     "id": "m-prog-8",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "|q| < 1"},
     "subject": "math",
     "topicId": "alg-prog",
     "title": "Сума нескінченно спадної геометричної прогресії",
@@ -830,5 +890,1128 @@
       { "symbol": "q", "name": "Знаменник (|q| < 1)", "unit": "безрозм." }
     ],
     "intuition": "Коли n → ∞, доданок qⁿ прямує до нуля, і залишається b₁ / (1 − q)."
+  },
+  {
+    "id": "m-num-1",
+    "subject": "math",
+    "topicId": "alg-num",
+    "title": "Додавання дробів",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "\\frac{a}{b} + \\frac{c}{d} = \\frac{ad + bc}{bd}",
+    "lhs": "\\frac{a}{b} + \\frac{c}{d}",
+    "rhsTokens": ["\\frac{ad + bc}{bd}"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "b \\ne 0,\\; d \\ne 0"},
+    "wrongLatex": "\\frac{a}{b} + \\frac{c}{d} = \\frac{ac + bd}{bd}",
+    "errorHint": "Спільний знаменник bd: кожен чисельник множиться на знаменник іншого дробу.",
+    "detectiveClue": "Додавання звичайних дробів з різними знаменниками.",
+    "alchemistIngredients": ["\\frac{ad + bc}{bd}"],
+    "variables": [
+      {"symbol": "a", "name": "Чисельник першого дробу", "unit": "безрозм."},
+      {"symbol": "b", "name": "Знаменник першого дробу", "unit": "безрозм."},
+      {"symbol": "c", "name": "Чисельник другого дробу", "unit": "безрозм."},
+      {"symbol": "d", "name": "Знаменник другого дробу", "unit": "безрозм."}
+    ],
+    "intuition": "Множимо a/b на d/d, а c/d на b/b: знаменники стають однаковими, чисельники складаються.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9", "derived"]
+  },
+  {
+    "id": "m-num-2",
+    "subject": "math",
+    "topicId": "alg-num",
+    "title": "Ділення дробів",
+    "grade": 7,
+    "difficulty": 1.1,
+    "latex": "\\frac{a}{b} : \\frac{c}{d} = \\frac{ad}{bc}",
+    "lhs": "\\frac{a}{b} : \\frac{c}{d}",
+    "rhsTokens": ["\\frac{ad}{bc}"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "b \\ne 0,\\; c \\ne 0,\\; d \\ne 0"},
+    "wrongLatex": "\\frac{a}{b} : \\frac{c}{d} = \\frac{ac}{bd}",
+    "errorHint": "Ділення на дріб — множення на обернений. Перевірте, що c ≠ 0, інакше дільник дорівнює нулю.",
+    "detectiveClue": "Ділення дробів і область допустимих значень.",
+    "alchemistIngredients": ["\\frac{ad}{bc}"],
+    "variables": [
+      {"symbol": "a", "name": "Чисельник діленого", "unit": "безрозм."},
+      {"symbol": "b", "name": "Знаменник діленого", "unit": "безрозм."},
+      {"symbol": "c", "name": "Чисельник дільника", "unit": "безрозм."},
+      {"symbol": "d", "name": "Знаменник дільника", "unit": "безрозм."}
+    ],
+    "intuition": "a/b : c/d = a/b · d/c = ad/(bc). Умова c ≠ 0 потрібна, бо на нуль ділити не можна.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9", "derived"]
+  },
+  {
+    "id": "m-num-3",
+    "subject": "math",
+    "topicId": "alg-num",
+    "title": "Стандартний вигляд числа",
+    "grade": 7,
+    "difficulty": 1.2,
+    "latex": "a = b \\cdot 10^n",
+    "lhs": "a",
+    "rhsTokens": ["b \\cdot 10^n"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "1 \\le |b| < 10,\\; n \\in \\mathbb{Z}"},
+    "wrongLatex": "a = b \\cdot 10^n,\\; 10 \\le |b| < 100",
+    "errorHint": "Мантиса b має бути від 1 до 10 (не включно), а степінь n — цілим числом.",
+    "detectiveClue": "Запис дуже великих і дуже малих чисел у стандартному вигляді.",
+    "alchemistIngredients": ["b \\cdot 10^n"],
+    "variables": [
+      {"symbol": "a", "name": "Число", "unit": "безрозм."},
+      {"symbol": "b", "name": "Мантиса, 1 ≤ |b| < 10", "unit": "безрозм."},
+      {"symbol": "n", "name": "Ціле число — степінь десяти", "unit": "безрозм."}
+    ],
+    "intuition": "Зсув коми на один розряд множить або ділить число на 10; степінь n рахує ці зсуви.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9", "derived"]
+  },
+  {
+    "id": "m-num-4",
+    "subject": "math",
+    "topicId": "alg-num",
+    "title": "Відсоток від числа",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "x = a \\cdot \\frac{p}{100}",
+    "lhs": "x",
+    "rhsTokens": ["a \\cdot \\frac{p}{100}"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "x \\text{ — } p\\,\\% \\text{ від числа } a"},
+    "wrongLatex": "x = a \\cdot \\frac{100}{p}",
+    "errorHint": "Відсоток — це сота частина: p % = p/100, тому множимо на p/100.",
+    "detectiveClue": "Знайти p відсотків від числа.",
+    "alchemistIngredients": ["a \\cdot \\frac{p}{100}"],
+    "variables": [
+      {"symbol": "x", "name": "Частина (результат)", "unit": "безрозм."},
+      {"symbol": "a", "name": "Ціле число", "unit": "безрозм."},
+      {"symbol": "p", "name": "Відсоток", "unit": "безрозм."}
+    ],
+    "intuition": "25 % від 80 — це 80 · 25/100 = 20. Знак відсотка означає «із кожних 100».",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9", "derived"]
+  },
+  {
+    "id": "m-num-5",
+    "subject": "math",
+    "topicId": "alg-num",
+    "title": "Обернена відсоткова задача",
+    "grade": 7,
+    "difficulty": 1.6,
+    "latex": "a = \\frac{100x}{p}",
+    "lhs": "a",
+    "rhsTokens": ["\\frac{100x}{p}"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "p \\ne 0"},
+    "wrongLatex": "a = \\frac{px}{100}",
+    "errorHint": "Щоб знайти ціле за частиною, ділимо на p/100: відсоток опиняється у знаменнику.",
+    "detectiveClue": "Знайти ціле за відомою частиною і відсотком: ціна до знижки, сума з ростом.",
+    "alchemistIngredients": ["\\frac{100x}{p}"],
+    "variables": [
+      {"symbol": "a", "name": "Ціле число", "unit": "безрозм."},
+      {"symbol": "x", "name": "Відома частина", "unit": "безрозм."},
+      {"symbol": "p", "name": "Відсоток, p ≠ 0", "unit": "безрозм."}
+    ],
+    "intuition": "Якщо 20 — це 25 % числа, то число дорівнює 20 · 100/25 = 80.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9", "derived"]
+  },
+  {
+    "id": "m-lin-1",
+    "subject": "math",
+    "topicId": "alg-linear",
+    "title": "Пряма пропорційність",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "y = kx",
+    "lhs": "y",
+    "rhsTokens": ["kx"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "k \\ne 0"},
+    "wrongLatex": "y = \\frac{k}{x}",
+    "errorHint": "Пряма пропорційність: y змінюється в k разів разом із x; обернена — y = k/x. Не плутайте їх.",
+    "detectiveClue": "Залежність, у якій відношення y/x сталe.",
+    "alchemistIngredients": ["kx"],
+    "variables": [
+      {"symbol": "y", "name": "Залежна величина", "unit": "безрозм."},
+      {"symbol": "x", "name": "Незалежна величина", "unit": "безрозм."},
+      {"symbol": "k", "name": "Коефіцієнт пропорційності, k ≠ 0", "unit": "безрозм."}
+    ],
+    "intuition": "Якщо x збільшити вдвічі, то y теж збільшиться вдвічі: y/x = k для кожної пари значень.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9"]
+  },
+  {
+    "id": "m-lin-2",
+    "subject": "math",
+    "topicId": "alg-linear",
+    "title": "Лінійна функція y = kx + b",
+    "grade": 7,
+    "difficulty": 1.1,
+    "latex": "y = kx + b",
+    "lhs": "y",
+    "rhsTokens": ["kx + b"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "k, b \\text{ — сталі}"},
+    "wrongLatex": "y = kx^2 + b",
+    "errorHint": "Лінійна функція має x лише в першому степені: x² у формулі робить її квадратичною.",
+    "detectiveClue": "Графік — пряма; k — кутовий коефіцієнт, b — точка перетину з віссю y.",
+    "alchemistIngredients": ["kx + b"],
+    "variables": [
+      {"symbol": "y", "name": "Залежна величина", "unit": "безрозм."},
+      {"symbol": "x", "name": "Незалежна величина", "unit": "безрозм."},
+      {"symbol": "k", "name": "Кутовий коефіцієнт", "unit": "безрозм."},
+      {"symbol": "b", "name": "Відрізок, що відтинає пряма на осі y", "unit": "безрозм."}
+    ],
+    "intuition": "b — значення y при x = 0; k — зміна y при кроці x на одиницю вправо.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9"]
+  },
+  {
+    "id": "m-lin-3",
+    "subject": "math",
+    "topicId": "alg-linear",
+    "title": "Лінійне рівняння ax + b = 0 при a ≠ 0",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "ax + b = 0,\\; a \\ne 0 \\Rightarrow x = -\\frac{b}{a}",
+    "lhs": "ax + b = 0,\\; a \\ne 0",
+    "rhsTokens": ["x = -\\frac{b}{a}"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "x = \\frac{b}{a}",
+    "errorHint": "Перенесіть b з протилежним знаком, а потім поділіть на a. Знак мінус стоїть перед дробом.",
+    "detectiveClue": "Лінійне рівняння з одним невідомим.",
+    "alchemistIngredients": ["x = -\\frac{b}{a}"],
+    "variables": [
+      {"symbol": "a", "name": "Коефіцієнт при x", "unit": "безрозм."},
+      {"symbol": "b", "name": "Вільний член", "unit": "безрозм."},
+      {"symbol": "x", "name": "Невідоме", "unit": "безрозм."}
+    ],
+    "intuition": "Ділити на a можна лише тоді, коли a ≠ 0; інакше рівняння належить до іншого випадку.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9"]
+  },
+  {
+    "id": "m-lin-4",
+    "subject": "math",
+    "topicId": "alg-linear",
+    "title": "ax + b = 0 при a = 0 і b = 0",
+    "grade": 7,
+    "difficulty": 1.3,
+    "latex": "a = 0,\\; b = 0 \\Rightarrow x \\in \\mathbb{R}",
+    "lhs": "a = 0,\\; b = 0",
+    "rhsTokens": ["x \\in \\mathbb{R}"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "a = 0,\\; b = 0 \\Rightarrow x = 0",
+    "errorHint": "Коли a = 0 і b = 0, рівняння 0 · x = 0 виконується для кожного x.",
+    "detectiveClue": "Вироджений випадок лінійного рівняння: безліч розв’язків.",
+    "alchemistIngredients": ["x \\in \\mathbb{R}"],
+    "variables": [
+      {"symbol": "a", "name": "Коефіцієнт при x", "unit": "безрозм."},
+      {"symbol": "b", "name": "Вільний член", "unit": "безрозм."},
+      {"symbol": "x", "name": "Невідоме", "unit": "безрозм."}
+    ],
+    "intuition": "Підставте a = 0, b = 0: отримуємо 0 · x = 0, тож будь-яке дійсне x є розв’язком.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9", "derived"]
+  },
+  {
+    "id": "m-lin-5",
+    "subject": "math",
+    "topicId": "alg-linear",
+    "title": "ax + b = 0 при a = 0 і b ≠ 0",
+    "grade": 7,
+    "difficulty": 1.3,
+    "latex": "a = 0,\\; b \\ne 0 \\Rightarrow \\varnothing",
+    "lhs": "a = 0,\\; b \\ne 0",
+    "rhsTokens": ["\\varnothing"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "a = 0,\\; b \\ne 0 \\Rightarrow x = 0",
+    "errorHint": "0 · x = −b при b ≠ 0 не має розв’язків: жодне x не дає ненульового результату.",
+    "detectiveClue": "Вироджений випадок лінійного рівняння без коренів.",
+    "alchemistIngredients": ["\\varnothing"],
+    "variables": [
+      {"symbol": "a", "name": "Коефіцієнт при x", "unit": "безрозм."},
+      {"symbol": "b", "name": "Вільний член", "unit": "безрозм."}
+    ],
+    "intuition": "Ліва частина при a = 0 дорівнює нулю для будь-якого x, права — ні.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9", "derived"]
+  },
+  {
+    "id": "m-lin-6",
+    "subject": "math",
+    "topicId": "alg-linear",
+    "title": "Підстановка в систему рівнянь",
+    "grade": 8,
+    "difficulty": 1.4,
+    "latex": "\\begin{cases} y = f(x) \\\\ g(x, y) = 0 \\end{cases} \\Rightarrow g(x, f(x)) = 0",
+    "lhs": "\\begin{cases} y = f(x) \\\\ g(x, y) = 0 \\end{cases}",
+    "rhsTokens": ["g(x, f(x)) = 0"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "\\begin{cases} y = f(x) \\\\ g(x, y) = 0 \\end{cases} \\Rightarrow g(x, x) = 0",
+    "errorHint": "Підставляйте вираз для y у друге рівняння, а не в перше: перше вже використане для y = f(x).",
+    "detectiveClue": "Розв’язування системи методом підстановки.",
+    "alchemistIngredients": ["g(x, f(x)) = 0"],
+    "variables": [
+      {"symbol": "x", "name": "Невідоме", "unit": "безрозм."},
+      {"symbol": "y", "name": "Невідоме", "unit": "безрозм."},
+      {"symbol": "f", "name": "Вираз для y через x", "unit": "безрозм."},
+      {"symbol": "g", "name": "Друге рівняння", "unit": "безрозм."}
+    ],
+    "intuition": "Якщо одне рівняння виражає y через x, підставте цей вираз у друге — одержимо рівняння з однією змінною.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9"]
+  },
+  {
+    "id": "m-lin-7",
+    "subject": "math",
+    "topicId": "alg-linear",
+    "title": "Метод додавання: виключення змінної",
+    "grade": 8,
+    "difficulty": 1.5,
+    "latex": "\\begin{cases} a_1 x + b_1 y = c_1 \\\\ a_2 x + b_2 y = c_2 \\end{cases} \\Rightarrow (a_1 b_2 - a_2 b_1) x = c_1 b_2 - c_2 b_1",
+    "lhs": "\\begin{cases} a_1 x + b_1 y = c_1 \\\\ a_2 x + b_2 y = c_2 \\end{cases}",
+    "rhsTokens": ["(a_1 b_2 - a_2 b_1) x = c_1 b_2 - c_2 b_1"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "(a_1 b_2 + a_2 b_1) x = c_1 b_2 + c_2 b_1",
+    "errorHint": "Щоб виключити y, перше рівняння множимо на b₂, друге на b₁, і від першого віднімаємо другий: знак між добутками — мінус.",
+    "detectiveClue": "Система двох лінійних рівнянь: виключення змінної додаванням.",
+    "alchemistIngredients": ["(a_1 b_2 - a_2 b_1) x = c_1 b_2 - c_2 b_1"],
+    "variables": [
+      {"symbol": "a_1, a_2", "name": "Коефіцієнти при x", "unit": "безрозм."},
+      {"symbol": "b_1, b_2", "name": "Коефіцієнти при y", "unit": "безрозм."},
+      {"symbol": "c_1, c_2", "name": "Вільні члени", "unit": "безрозм."}
+    ],
+    "intuition": "Помножте перше рівняння на b₂, друге на b₁ і віднімте: доданки з y взаємно знищуються.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9", "derived"]
+  },
+  {
+    "id": "m-lin-8",
+    "subject": "math",
+    "topicId": "alg-linear",
+    "title": "Система з єдиним розв’язком",
+    "grade": 8,
+    "difficulty": 1.6,
+    "latex": "a_1 b_2 - a_2 b_1 \\ne 0 \\Rightarrow x = \\frac{c_1 b_2 - c_2 b_1}{a_1 b_2 - a_2 b_1}",
+    "lhs": "a_1 b_2 - a_2 b_1 \\ne 0",
+    "rhsTokens": ["x = \\frac{c_1 b_2 - c_2 b_1}{a_1 b_2 - a_2 b_1}"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "a_1 b_2 - a_2 b_1 \\ne 0 \\Rightarrow x = \\frac{c_1 b_2 + c_2 b_1}{a_1 b_2 - a_2 b_1}",
+    "errorHint": "Чисельник має той самий вигляд, що й у методі додавання; знаменник — визначник системи.",
+    "detectiveClue": "Система має єдиний розв’язок, коли визначник не дорівнює нулю.",
+    "alchemistIngredients": ["x = \\frac{c_1 b_2 - c_2 b_1}{a_1 b_2 - a_2 b_1}"],
+    "variables": [
+      {"symbol": "a_i, b_i", "name": "Коефіцієнти системи", "unit": "безрозм."},
+      {"symbol": "c_i", "name": "Вільні члени", "unit": "безрозм."}
+    ],
+    "intuition": "Прямі не паралельні, тому перетинаються в одній точці — розв’язок єдиний.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9", "derived"]
+  },
+  {
+    "id": "m-lin-9",
+    "subject": "math",
+    "topicId": "alg-linear",
+    "title": "Система без розв’язків",
+    "grade": 8,
+    "difficulty": 1.7,
+    "latex": "a_1 b_2 - a_2 b_1 = 0,\\; c_1 b_2 - c_2 b_1 \\ne 0 \\Rightarrow \\varnothing",
+    "lhs": "a_1 b_2 - a_2 b_1 = 0,\\; c_1 b_2 - c_2 b_1 \\ne 0",
+    "rhsTokens": ["\\varnothing"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "a_1 b_2 - a_2 b_1 = 0,\\; c_1 b_2 - c_2 b_1 \\ne 0 \\Rightarrow x = 0",
+    "errorHint": "Якщо визначник дорівнює нулю, а x-визначник ні, пара чисел не може задовольнити обидва рівняння.",
+    "detectiveClue": "Паралельні різні прямі: система несумісна.",
+    "alchemistIngredients": ["\\varnothing"],
+    "variables": [
+      {"symbol": "D", "name": "Визначник a₁b₂ − a₂b₁", "unit": "безрозм."},
+      {"symbol": "D_x", "name": "Визначник c₁b₂ − c₂b₁", "unit": "безрозм."}
+    ],
+    "intuition": "Якщо (x₀, y₀) — розв’язок, то c₁b₂ − c₂b₁ = x₀(a₁b₂ − a₂b₁) = 0; отже, при ненульовому x-визначнику розв’язку немає.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9", "derived"]
+  },
+  {
+    "id": "m-lin-10",
+    "subject": "math",
+    "topicId": "alg-linear",
+    "title": "Система з безліччю розв’язків",
+    "grade": 8,
+    "difficulty": 1.8,
+    "latex": "a_1 b_2 - a_2 b_1 = 0,\\; c_1 b_2 - c_2 b_1 = 0,\\; a_1 c_2 - a_2 c_1 = 0,\\; (a_1, b_1) \\ne (0, 0) \\Rightarrow \\text{нескінченно багато розв’язків}",
+    "lhs": "a_1 b_2 - a_2 b_1 = 0,\\; c_1 b_2 - c_2 b_1 = 0,\\; a_1 c_2 - a_2 c_1 = 0,\\; (a_1, b_1) \\ne (0, 0)",
+    "rhsTokens": ["\\text{нескінченно багато розв’язків}"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "a_1 b_2 - a_2 b_1 = 0,\\; c_1 b_2 - c_2 b_1 = 0,\\; a_1 c_2 - a_2 c_1 = 0 \\Rightarrow \\text{єдиний розв’язок}",
+    "errorHint": "Три визначники дорівнюють нулю, але це не означає єдиного розв’язку: рівняння можуть збігатися.",
+    "detectiveClue": "Рівняння збігаються — прямі співпадають.",
+    "alchemistIngredients": ["\\text{нескінченно багато розв’язків}"],
+    "variables": [
+      {"symbol": "D, D_x, D_y", "name": "Визначники системи", "unit": "безрозм."}
+    ],
+    "intuition": "Визначники D, D_x, D_y дорівнюють нулю, тоді друге рівняння є кратним першому, і прямі збігаються.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9", "derived"]
+  },
+  {
+    "id": "m-lin-11",
+    "subject": "math",
+    "topicId": "alg-linear",
+    "title": "Нелінійна система: пряма і коло",
+    "grade": 9,
+    "difficulty": 1.7,
+    "latex": "\\begin{cases} y = kx + m \\\\ x^2 + y^2 = R^2 \\end{cases} \\Rightarrow x^2 + (kx + m)^2 = R^2",
+    "lhs": "\\begin{cases} y = kx + m \\\\ x^2 + y^2 = R^2 \\end{cases}",
+    "rhsTokens": ["x^2 + (kx + m)^2 = R^2"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "\\begin{cases} y = kx + m \\\\ x^2 + y^2 = R^2 \\end{cases} \\Rightarrow x^2 + kx + m = R^2",
+    "errorHint": "Підставте y = kx + m у рівняння кола; квадрат (kx + m)² розкривається повністю.",
+    "detectiveClue": "Перетин прямої й кола зводиться до квадратного рівняння відносно x.",
+    "alchemistIngredients": ["x^2 + (kx + m)^2 = R^2"],
+    "variables": [
+      {"symbol": "k, m", "name": "Параметри прямої", "unit": "безрозм."},
+      {"symbol": "R", "name": "Радіус кола з центром у початку", "unit": "безрозм."}
+    ],
+    "intuition": "Рівняння однієї змінної після підстановки має не більше двох коренів, тож пряма перетинає коло не більш ніж у двох точках.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9", "derived"]
+  },
+  {
+    "id": "m-quad-11",
+    "subject": "math",
+    "topicId": "alg-quad",
+    "title": "Рівняння x² = a при a ≥ 0",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "x^2 = a,\\; a \\ge 0 \\Rightarrow x = \\pm\\sqrt{a}",
+    "lhs": "x^2 = a,\\; a \\ge 0",
+    "rhsTokens": ["x = \\pm\\sqrt{a}"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "x^2 = a,\\; a \\ge 0 \\Rightarrow x = \\pm a",
+    "errorHint": "Корінь із квадрата дає два значення ±√a; при a = 0 корінь один: x = 0.",
+    "detectiveClue": "Рівняння виду x² = a.",
+    "alchemistIngredients": ["x = \\pm\\sqrt{a}"],
+    "variables": [
+      {"symbol": "x", "name": "Невідоме", "unit": "безрозм."},
+      {"symbol": "a", "name": "Невід’ємне число", "unit": "безрозм."}
+    ],
+    "intuition": "Квадрат дійсного числа не від’ємний, тож для a ≥ 0 є два значення x: +√a і −√a.",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"]
+  },
+  {
+    "id": "m-quad-12",
+    "subject": "math",
+    "topicId": "alg-quad",
+    "title": "Рівняння x² = a при a < 0",
+    "grade": 8,
+    "difficulty": 1.0,
+    "latex": "x^2 = a,\\; a < 0 \\Rightarrow \\varnothing",
+    "lhs": "x^2 = a,\\; a < 0",
+    "rhsTokens": ["\\varnothing"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "x^2 = a,\\; a < 0 \\Rightarrow x = \\pm\\sqrt{-a}",
+    "errorHint": "Квадрат дійсного числа не від’ємний: x² = a < 0 не має дійсних розв’язків.",
+    "detectiveClue": "Рівняння x² = a при від’ємному a.",
+    "alchemistIngredients": ["\\varnothing"],
+    "variables": [
+      {"symbol": "x", "name": "Невідоме", "unit": "безрозм."},
+      {"symbol": "a", "name": "Від’ємне число", "unit": "безрозм."}
+    ],
+    "intuition": "Жодне дійсне число в квадраті не дає від’ємного результату.",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"]
+  },
+  {
+    "id": "m-quad-13",
+    "subject": "math",
+    "topicId": "alg-quad",
+    "title": "Дискримінант додатний: два різні корені",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "D > 0,\\; a \\ne 0 \\Rightarrow x_1 \\ne x_2",
+    "lhs": "D > 0,\\; a \\ne 0",
+    "rhsTokens": ["x_1 \\ne x_2"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "D > 0,\\; a \\ne 0 \\Rightarrow x_1 = x_2",
+    "errorHint": "Знак дискримінанта визначає кількість дійсних коренів; його перевіряють до обчислення коренів.",
+    "detectiveClue": "Кількість коренів за знаком дискримінанта.",
+    "alchemistIngredients": ["x_1 \\ne x_2"],
+    "variables": [
+      {"symbol": "D", "name": "Дискримінант b² − 4ac", "unit": "безрозм."},
+      {"symbol": "a", "name": "Старший коефіцієнт", "unit": "безрозм."}
+    ],
+    "intuition": "Формула x = (−b ± √D)/(2a) дає два різні значення, бо √D > 0.",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"]
+  },
+  {
+    "id": "m-quad-14",
+    "subject": "math",
+    "topicId": "alg-quad",
+    "title": "Дискримінант дорівнює нулю: один корінь",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "D = 0,\\; a \\ne 0 \\Rightarrow x_1 = x_2",
+    "lhs": "D = 0,\\; a \\ne 0",
+    "rhsTokens": ["x_1 = x_2"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "D = 0,\\; a \\ne 0 \\Rightarrow x_1 \\ne x_2",
+    "errorHint": "При D = 0 обидва корені збігаються: x = −b/(2a) — один корінь (кратності два).",
+    "detectiveClue": "Квадратне рівняння з однією розв’язною точкою.",
+    "alchemistIngredients": ["x_1 = x_2"],
+    "variables": [
+      {"symbol": "D", "name": "Дискримінант", "unit": "безрозм."},
+      {"symbol": "a", "name": "Старший коефіцієнт", "unit": "безрозм."}
+    ],
+    "intuition": "Парабола дотикається до осі x у вершині, тому корінь один.",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"]
+  },
+  {
+    "id": "m-quad-15",
+    "subject": "math",
+    "topicId": "alg-quad",
+    "title": "Дискримінант від’ємний: коренів немає",
+    "grade": 8,
+    "difficulty": 1.0,
+    "latex": "D < 0 \\Rightarrow \\varnothing",
+    "lhs": "D < 0",
+    "rhsTokens": ["\\varnothing"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "D < 0 \\Rightarrow x_1 \\ne x_2",
+    "errorHint": "Від’ємний дискримінант означає відсутність дійсних коренів; парабола не перетинає вісь x.",
+    "detectiveClue": "Квадратне рівняння без дійсних коренів.",
+    "alchemistIngredients": ["\\varnothing"],
+    "variables": [
+      {"symbol": "D", "name": "Дискримінант", "unit": "безрозм."}
+    ],
+    "intuition": "Вираз √D не є дійсним числом, якщо D < 0.",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"]
+  },
+  {
+    "id": "m-quad-16",
+    "subject": "math",
+    "topicId": "alg-quad",
+    "title": "Виділення повного квадрата",
+    "grade": 9,
+    "difficulty": 1.5,
+    "latex": "ax^2 + bx + c = a\\left(x + \\frac{b}{2a}\\right)^2 - \\frac{D}{4a}",
+    "lhs": "ax^2 + bx + c",
+    "rhsTokens": ["a\\left(x + \\frac{b}{2a}\\right)^2 - \\frac{D}{4a}"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "a \\ne 0"},
+    "wrongLatex": "ax^2 + bx + c = a\\left(x + \\frac{b}{2a}\\right)^2 + \\frac{D}{4a}",
+    "errorHint": "Коефіцієнт a виносимо за дужки; знак D/(4a) — мінус, бо D = b² − 4ac.",
+    "detectiveClue": "Виділення повного квадрата в квадратному тричлені.",
+    "alchemistIngredients": ["a\\left(x + \\frac{b}{2a}\\right)^2 - \\frac{D}{4a}"],
+    "variables": [
+      {"symbol": "a, b, c", "name": "Коефіцієнти тричлена", "unit": "безрозм."},
+      {"symbol": "D", "name": "Дискримінант", "unit": "безрозм."}
+    ],
+    "intuition": "Вершина x₀ = −b/(2a), а значення у вершині y₀ = −D/(4a), див. m-quad-8.",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9", "derived"]
+  },
+  {
+    "id": "m-quad-17",
+    "subject": "math",
+    "topicId": "alg-quad",
+    "title": "Загальне рівняння прямої",
+    "grade": 9,
+    "difficulty": 1.2,
+    "latex": "Ax + By + C = 0,\\; A^2 + B^2 \\ne 0",
+    "lhs": "Ax + By + C = 0",
+    "rhsTokens": ["Ax + By + C = 0"],
+    "relation": {"kind": "standalone", "connector": null, "conditions": "A^2 + B^2 \\ne 0"},
+    "wrongLatex": "Ax^2 + By + C = 0",
+    "errorHint": "Коефіцієнти A і B не можуть бути одночасно нульовими, інакше рівняння не задає пряму.",
+    "detectiveClue": "Загальний вигляд рівняння прямої на площині.",
+    "alchemistIngredients": ["Ax + By + C = 0"],
+    "variables": [
+      {"symbol": "A, B, C", "name": "Сталі рівняння прямої", "unit": "безрозм."}
+    ],
+    "intuition": "Кожна пряма записується у вигляді Ax + By + C = 0; таке рівняння при (A, B) ≠ (0, 0) задає пряму.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9", "derived"]
+  },
+  {
+    "id": "m-quad-18",
+    "subject": "math",
+    "topicId": "alg-quad",
+    "title": "Кутовий коефіцієнт з загального рівняння",
+    "grade": 9,
+    "difficulty": 1.4,
+    "latex": "Ax + By + C = 0,\\; B \\ne 0 \\Rightarrow k = -\\frac{A}{B}",
+    "lhs": "Ax + By + C = 0,\\; B \\ne 0",
+    "rhsTokens": ["k = -\\frac{A}{B}"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "k = \\frac{A}{B}",
+    "errorHint": "Виразіть y: y = −(A/B)x − C/B, тож k = −A/B. Знак мінус не можна пропустити.",
+    "detectiveClue": "Знайти кутовий коефіцієнт прямої за її загальним рівнянням.",
+    "alchemistIngredients": ["k = -\\frac{A}{B}"],
+    "variables": [
+      {"symbol": "A, B, C", "name": "Коефіцієнти прямої", "unit": "безрозм."},
+      {"symbol": "k", "name": "Кутовий коефіцієнт", "unit": "безрозм."}
+    ],
+    "intuition": "При B = 0 пряма вертикальна, і кутового коефіцієнта немає.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9", "derived"]
+  },
+  {
+    "id": "m-quad-19",
+    "subject": "math",
+    "topicId": "alg-quad",
+    "title": "Умова паралельності прямих за кутовими коефіцієнтами",
+    "grade": 9,
+    "difficulty": 1.3,
+    "latex": "\\ell_1 \\parallel \\ell_2 \\iff k_1 = k_2",
+    "lhs": "\\ell_1 \\parallel \\ell_2",
+    "rhsTokens": ["k_1 = k_2"],
+    "relation": {"kind": "equivalence", "connector": "\\iff", "conditions": "\\ell_1 \\ne \\ell_2,\\; \\text{обидві прямі не вертикальні}"},
+    "wrongLatex": "\\ell_1 \\parallel \\ell_2 \\iff k_1 = -k_2",
+    "errorHint": "Однаковий нахил не означає збігу: прямі мають різні відрізки b на осі y.",
+    "detectiveClue": "Умова паралельності двох прямих за кутовими коефіцієнтами.",
+    "alchemistIngredients": ["k_1 = k_2"],
+    "variables": [
+      {"symbol": "k_1, k_2", "name": "Кутові коефіцієнти прямих", "unit": "безрозм."}
+    ],
+    "intuition": "Паралельні прямі мають однаковий кут нахилу до осі x, тобто однаковий k.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9"]
+  },
+  {
+    "id": "m-quad-20",
+    "subject": "math",
+    "topicId": "alg-quad",
+    "title": "Горизонтальна і вертикальна прямі",
+    "grade": 9,
+    "difficulty": 1.5,
+    "latex": "k_2 = 0,\\; \\nexists\\, k_1 \\Rightarrow \\ell_1 \\perp \\ell_2",
+    "lhs": "k_2 = 0,\\; \\nexists\\, k_1",
+    "rhsTokens": ["\\ell_1 \\perp \\ell_2"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "k_2 = 0,\\; \\nexists\\, k_1 \\Rightarrow \\ell_1 \\parallel \\ell_2",
+    "errorHint": "Добуток k₁k₂ = −1 тут не застосовується: вертикальна пряма не має кутового коефіцієнта.",
+    "detectiveClue": "Перпендикулярність горизонтальної та вертикальної прямих.",
+    "alchemistIngredients": ["\\ell_1 \\perp \\ell_2"],
+    "variables": [
+      {"symbol": "k_1, k_2", "name": "Кутові коефіцієнти; k_1 не існує для вертикальної прямої", "unit": "безрозм."}
+    ],
+    "intuition": "Вісь x горизонтальна, вісь y вертикальна: вони перетинаються під прямим кутом.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9", "derived"]
+  },
+  {
+    "id": "m-rat-1",
+    "subject": "math",
+    "topicId": "alg-rat",
+    "title": "Скорочення раціонального дробу",
+    "grade": 8,
+    "difficulty": 1.2,
+    "latex": "\\frac{ac}{bc} = \\frac{a}{b}",
+    "lhs": "\\frac{ac}{bc}",
+    "rhsTokens": ["\\frac{a}{b}"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "b \\ne 0,\\; c \\ne 0"},
+    "wrongLatex": "\\frac{ac}{bc} = \\frac{a + c}{b + c}",
+    "errorHint": "Скорочувати можна лише на множник, відмінний від нуля; умову c ≠ 0 зберігаємо навіть після скорочення.",
+    "detectiveClue": "Скорочення раціонального виразу з областю допустимих значень.",
+    "alchemistIngredients": ["\\frac{a}{b}"],
+    "variables": [
+      {"symbol": "a, b, c", "name": "Вирази; b ≠ 0 і c ≠ 0", "unit": "безрозм."}
+    ],
+    "intuition": "Після скорочення c зникає, але вихідний вираз не визначений при c = 0 — це обмеження лишається.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9", "derived"]
+  },
+  {
+    "id": "m-rat-2",
+    "subject": "math",
+    "topicId": "alg-rat",
+    "title": "Рівняння-дріб: нуль частки",
+    "grade": 9,
+    "difficulty": 1.6,
+    "latex": "\\frac{A(x)}{B(x)} = 0 \\iff A(x) = 0 \\land B(x) \\ne 0",
+    "lhs": "\\frac{A(x)}{B(x)} = 0",
+    "rhsTokens": ["A(x) = 0 \\land B(x) \\ne 0"],
+    "relation": {"kind": "equivalence", "connector": "\\iff"},
+    "wrongLatex": "\\frac{A(x)}{B(x)} = 0 \\iff A(x) = 0 \\lor B(x) \\ne 0",
+    "errorHint": "Дріб дорівнює нулю, коли чисельник дорівнює нулю, а знаменник — ні; корінь знаменника — стороннє значення.",
+    "detectiveClue": "Розв’язування рівняння-дробу: знаменник не може бути нулем.",
+    "alchemistIngredients": ["A(x) = 0 \\land B(x) \\ne 0"],
+    "variables": [
+      {"symbol": "A(x)", "name": "Чисельник", "unit": "безрозм."},
+      {"symbol": "B(x)", "name": "Знаменник", "unit": "безрозм."}
+    ],
+    "intuition": "Розв’язки знаменника відкидаються, навіть якщо чисельник при них дорівнює нулю.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9", "derived"]
+  },
+  {
+    "id": "m-ineq-1",
+    "subject": "math",
+    "topicId": "alg-rat",
+    "title": "Множення нерівності на від’ємне число",
+    "grade": 8,
+    "difficulty": 1.2,
+    "latex": "a < b,\\; c < 0 \\Rightarrow ac > bc",
+    "lhs": "a < b,\\; c < 0",
+    "rhsTokens": ["ac > bc"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "a < b,\\; c < 0 \\Rightarrow ac < bc",
+    "errorHint": "Множення на від’ємне число міняє знак нерівності на протилежний.",
+    "detectiveClue": "Правило знаку при множенні нерівності на від’ємне число.",
+    "alchemistIngredients": ["ac > bc"],
+    "variables": [
+      {"symbol": "a, b, c", "name": "Дійсні числа", "unit": "безрозм."}
+    ],
+    "intuition": "Від’ємне число змінює порядок: більше стає меншим, тому знак перевертається.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9", "derived"]
+  },
+  {
+    "id": "m-ineq-2",
+    "subject": "math",
+    "topicId": "alg-rat",
+    "title": "Перетин двох проміжків",
+    "grade": 9,
+    "difficulty": 1.6,
+    "latex": "(a; b) \\cap (c; d) = (\\max(a; c); \\min(b; d))",
+    "lhs": "(a; b) \\cap (c; d)",
+    "rhsTokens": ["(\\max(a; c); \\min(b; d))"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "\\max(a; c) < \\min(b; d)"},
+    "wrongLatex": "(a; b) \\cap (c; d) = (\\min(a; c); \\max(b; d))",
+    "errorHint": "Ліва межа перетину — більша з лівих меж, права — менша з правих; порожній, якщо ліва не менша за праву.",
+    "detectiveClue": "Розв’язок системи нерівностей — перетин проміжків на числовій прямій.",
+    "alchemistIngredients": ["(\\max(a; c); \\min(b; d))"],
+    "variables": [
+      {"symbol": "a, b, c, d", "name": "Межі проміжків", "unit": "безрозм."}
+    ],
+    "intuition": "Перетин проміжків — спільна частина; об’єднання б’є більший відрізок, а не спільний.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9", "derived"]
+  },
+  {
+    "id": "m-ineq-3",
+    "subject": "math",
+    "topicId": "alg-rat",
+    "title": "Знак квадратного тричлена між коренями",
+    "grade": 9,
+    "difficulty": 1.6,
+    "latex": "(x - x_1)(x - x_2) > 0,\\; x_1 < x_2 \\Rightarrow x < x_1 \\lor x > x_2",
+    "lhs": "(x - x_1)(x - x_2) > 0,\\; x_1 < x_2",
+    "rhsTokens": ["x < x_1 \\lor x > x_2"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "(x - x_1)(x - x_2) > 0,\\; x_1 < x_2 \\Rightarrow x_1 < x < x_2",
+    "errorHint": "Добуток додатний, коли обидві дужки одного знаку — поза проміжком між коренями.",
+    "detectiveClue": "Метод інтервалів для квадратної нерівності.",
+    "alchemistIngredients": ["x < x_1 \\lor x > x_2"],
+    "variables": [
+      {"symbol": "x_1, x_2", "name": "Корені, x_1 < x_2", "unit": "безрозм."}
+    ],
+    "intuition": "Між коренями добуток від’ємний: одна дужка від’ємна, інша додатна.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9", "derived"]
+  },
+  {
+    "id": "m-ineq-4",
+    "subject": "math",
+    "topicId": "alg-rat",
+    "title": "Знак дробу за знаками чисельника і знаменника",
+    "grade": 9,
+    "difficulty": 1.5,
+    "latex": "\\frac{A}{B} > 0 \\iff A \\cdot B > 0",
+    "lhs": "\\frac{A}{B} > 0",
+    "rhsTokens": ["A \\cdot B > 0"],
+    "relation": {"kind": "equivalence", "connector": "\\iff", "conditions": "B \\ne 0"},
+    "wrongLatex": "\\frac{A}{B} > 0 \\iff A + B > 0",
+    "errorHint": "Знак частки збігається зі знаком добутку, якщо знаменник не дорівнює нулю.",
+    "detectiveClue": "Знак раціонального дробу без зайвих перетворень.",
+    "alchemistIngredients": ["A \\cdot B > 0"],
+    "variables": [
+      {"symbol": "A, B", "name": "Вирази; B ≠ 0", "unit": "безрозм."}
+    ],
+    "intuition": "Дріб і добуток мають однаковий знак, бо sign(A/B) = sign(A·B) при B ≠ 0.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9", "derived"]
+  },
+  {
+    "id": "m-fun-1",
+    "subject": "math",
+    "topicId": "alg-func",
+    "title": "Область визначення y = k/x",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "y = \\frac{k}{x} \\iff x \\ne 0",
+    "lhs": "y = \\frac{k}{x}",
+    "rhsTokens": ["x \\ne 0"],
+    "relation": {"kind": "equivalence", "connector": "\\iff"},
+    "wrongLatex": "y = \\frac{k}{x} \\iff x \\ne k",
+    "errorHint": "Знаменник x не може дорівнювати нулю — це визначає область, а не значення функції.",
+    "detectiveClue": "Область визначення функції y = k/x.",
+    "alchemistIngredients": ["x \\ne 0"],
+    "variables": [
+      {"symbol": "k", "name": "Стала", "unit": "безрозм."},
+      {"symbol": "x", "name": "Незалежна змінна", "unit": "безрозм."}
+    ],
+    "intuition": "Гіпербола має дві гілки; x = 0 — вертикальна асимптота, тож область визначення — всі x, крім нуля.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9"]
+  },
+  {
+    "id": "m-fun-2",
+    "subject": "math",
+    "topicId": "alg-func",
+    "title": "Область визначення y = √x",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "y = \\sqrt{x} \\iff x \\ge 0",
+    "lhs": "y = \\sqrt{x}",
+    "rhsTokens": ["x \\ge 0"],
+    "relation": {"kind": "equivalence", "connector": "\\iff"},
+    "wrongLatex": "y = \\sqrt{x} \\iff x > 0",
+    "errorHint": "Арифметичний корінь парного степеня визначений для невід’ємного підкореневого виразу, включно з нулем.",
+    "detectiveClue": "Область визначення кореня квадратного.",
+    "alchemistIngredients": ["x \\ge 0"],
+    "variables": [
+      {"symbol": "x", "name": "Підкореневий вираз", "unit": "безрозм."}
+    ],
+    "intuition": "При x = 0 значення √0 = 0 існує, тому нерівність нестрога.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9", "nmt-ref-sheet"]
+  },
+  {
+    "id": "m-fun-3",
+    "subject": "math",
+    "topicId": "alg-func",
+    "title": "Область значень y = |x|",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "y = |x| \\Rightarrow y \\ge 0",
+    "lhs": "y = |x|",
+    "rhsTokens": ["y \\ge 0"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "y = |x| \\Rightarrow y > 0",
+    "errorHint": "Модуль невід’ємний, і при x = 0 він дорівнює нулю; тож нестрога нерівність.",
+    "detectiveClue": "Область значень функції модуля.",
+    "alchemistIngredients": ["y \\ge 0"],
+    "variables": [
+      {"symbol": "x", "name": "Незалежна змінна", "unit": "безрозм."}
+    ],
+    "intuition": "Область визначення — усі дійсні x; графік — два промені з вершиною в початку.",
+    "sources": ["nmt-ref-sheet", "nmt-scope-2026", "mon-alg-7-9"]
+  },
+  {
+    "id": "m-fun-4",
+    "subject": "math",
+    "topicId": "alg-func",
+    "title": "Область значень y = k/x",
+    "grade": 9,
+    "difficulty": 1.3,
+    "latex": "y = \\frac{k}{x},\\; k \\ne 0 \\Rightarrow y \\ne 0",
+    "lhs": "y = \\frac{k}{x},\\; k \\ne 0",
+    "rhsTokens": ["y \\ne 0"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "y = \\frac{k}{x},\\; k \\ne 0 \\Rightarrow y \\ge 0",
+    "errorHint": "Частка k/x ніколи не дорівнює нулю при k ≠ 0; значення можуть бути і додатними, і від’ємними.",
+    "detectiveClue": "Область значень оберненої пропорційності.",
+    "alchemistIngredients": ["y \\ne 0"],
+    "variables": [
+      {"symbol": "k", "name": "Стала, k ≠ 0", "unit": "безрозм."},
+      {"symbol": "y", "name": "Значення функції", "unit": "безрозм."}
+    ],
+    "intuition": "Значення y можуть бути довільного знаку, але нуля не буває: y = 0 вимагає k = 0.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9", "derived"]
+  },
+  {
+    "id": "m-fun-5",
+    "subject": "math",
+    "topicId": "alg-func",
+    "title": "Область значень y = √x",
+    "grade": 9,
+    "difficulty": 1.1,
+    "latex": "y = \\sqrt{x},\\; x \\ge 0 \\Rightarrow y \\ge 0",
+    "lhs": "y = \\sqrt{x},\\; x \\ge 0",
+    "rhsTokens": ["y \\ge 0"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow"},
+    "wrongLatex": "y = \\sqrt{x},\\; x \\ge 0 \\Rightarrow y > 0",
+    "errorHint": "Корінь не від’ємний; при x = 0 значення дорівнює нулю, тож відрізок закритий зліва.",
+    "detectiveClue": "Область значень кореня квадратного.",
+    "alchemistIngredients": ["y \\ge 0"],
+    "variables": [
+      {"symbol": "x", "name": "Незалежна змінна", "unit": "безрозм."},
+      {"symbol": "y", "name": "Значення функції", "unit": "безрозм."}
+    ],
+    "intuition": "Функція зростає від 0 до +∞, тому E(f) = [0; +∞).",
+    "sources": ["nmt-ref-sheet", "nmt-scope-2026", "mon-alg-7-9"]
+  },
+  {
+    "id": "m-fun-6",
+    "subject": "math",
+    "topicId": "alg-func",
+    "title": "Парабола з a > 0: область значень",
+    "grade": 9,
+    "difficulty": 1.5,
+    "latex": "y = ax^2 + bx + c,\\; a > 0 \\Rightarrow y \\ge y_0",
+    "lhs": "y = ax^2 + bx + c,\\; a > 0",
+    "rhsTokens": ["y \\ge y_0"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow", "conditions": "y_0 = -\\frac{D}{4a}"},
+    "wrongLatex": "y = ax^2 + bx + c,\\; a > 0 \\Rightarrow y \\le y_0",
+    "errorHint": "При a > 0 вітки вгору, і найменше значення функції — це значення у вершині.",
+    "detectiveClue": "Область значень квадратичної функції при a > 0.",
+    "alchemistIngredients": ["y \\ge y_0"],
+    "variables": [
+      {"symbol": "a, b, c", "name": "Коефіцієнти, a > 0", "unit": "безрозм."},
+      {"symbol": "y_0", "name": "Значення у вершині, y_0 = −D/(4a)", "unit": "безрозм."}
+    ],
+    "intuition": "Вершина x₀ = −b/(2a) дає найменше значення y₀ = −D/(4a); більші значення досягаються на вітках.",
+    "sources": ["nmt-ref-sheet", "nmt-scope-2026", "mon-alg-7-9"]
+  },
+  {
+    "id": "m-fun-7",
+    "subject": "math",
+    "topicId": "alg-func",
+    "title": "Парабола з a < 0: область значень",
+    "grade": 9,
+    "difficulty": 1.4,
+    "latex": "y = ax^2 + bx + c,\\; a < 0 \\Rightarrow y \\le y_0",
+    "lhs": "y = ax^2 + bx + c,\\; a < 0",
+    "rhsTokens": ["y \\le y_0"],
+    "relation": {"kind": "implication", "connector": "\\Rightarrow", "conditions": "y_0 = -\\frac{D}{4a}"},
+    "wrongLatex": "y = ax^2 + bx + c,\\; a < 0 \\Rightarrow y \\ge y_0",
+    "errorHint": "При a < 0 вітки вниз, і найбільше значення — у вершині.",
+    "detectiveClue": "Область значень квадратичної функції при a < 0.",
+    "alchemistIngredients": ["y \\le y_0"],
+    "variables": [
+      {"symbol": "a, b, c", "name": "Коефіцієнти, a < 0", "unit": "безрозм."},
+      {"symbol": "y_0", "name": "Значення у вершині", "unit": "безрозм."}
+    ],
+    "intuition": "Вершина дає найбільше значення y₀ = −D/(4a); решта значень менші.",
+    "sources": ["nmt-ref-sheet", "nmt-scope-2026", "mon-alg-7-9"]
+  },
+  {
+    "id": "m-prog-9",
+    "subject": "math",
+    "topicId": "alg-prog",
+    "title": "Сума геометричної прогресії при q = 1",
+    "grade": 9,
+    "difficulty": 1.3,
+    "latex": "S_n = n b_1",
+    "lhs": "S_n",
+    "rhsTokens": ["n b_1"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "q = 1"},
+    "wrongLatex": "S_n = b_1",
+    "errorHint": "При q = 1 формула з дробом не працює (знаменник q − 1 = 0); кожен із n членів дорівнює b₁.",
+    "detectiveClue": "Сума прогресії, коли знаменник дорівнює одиниці.",
+    "alchemistIngredients": ["n b_1"],
+    "variables": [
+      {"symbol": "S_n", "name": "Сума перших n членів", "unit": "безрозм."},
+      {"symbol": "b_1", "name": "Перший член", "unit": "безрозм."},
+      {"symbol": "n", "name": "Кількість членів", "unit": "безрозм."}
+    ],
+    "intuition": "Усі члени рівні b₁, тож сума — n · b₁.",
+    "sources": ["nmt-ref-sheet", "nmt-scope-2026", "derived"]
+  },
+  {
+    "id": "m-pow-14",
+    "subject": "math",
+    "topicId": "alg-powers",
+    "title": "Нульовий степінь",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "a^0 = 1",
+    "lhs": "a^0",
+    "rhsTokens": ["1"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "a \\ne 0"},
+    "wrongLatex": "a^0 = a",
+    "errorHint": "Нульовий степінь дорівнює одиниці для a ≠ 0; 0⁰ не визначено.",
+    "detectiveClue": "Нульовий показник степеня.",
+    "alchemistIngredients": ["1"],
+    "variables": [
+      {"symbol": "a", "name": "Основа, a ≠ 0", "unit": "безрозм."}
+    ],
+    "intuition": "Частка aⁿ/aⁿ = 1 для будь-якого n, тож a⁰ = 1 для a ≠ 0.",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"]
+  },
+  {
+    "id": "m-pow-15",
+    "subject": "math",
+    "topicId": "alg-powers",
+    "title": "Натуральний степінь",
+    "grade": 7,
+    "difficulty": 1.0,
+    "latex": "a^n = a \\cdot a \\cdot \\ldots \\cdot a",
+    "lhs": "a^n",
+    "rhsTokens": ["a \\cdot a \\cdot \\ldots \\cdot a"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "a \\in \\mathbb{R},\\; n \\in \\mathbb{N}"},
+    "wrongLatex": "a^n = n \\cdot a",
+    "errorHint": "Степінь із натуральним показником — добуток n однакових множників, а не добуток n і a.",
+    "detectiveClue": "Означення степеня з натуральним показником.",
+    "alchemistIngredients": ["a \\cdot a \\cdot \\ldots \\cdot a"],
+    "variables": [
+      {"symbol": "a", "name": "Основа", "unit": "безрозм."},
+      {"symbol": "n", "name": "Натуральний показник", "unit": "безрозм."}
+    ],
+    "intuition": "aⁿ — це n множників a; для n = 1 одержимо a¹ = a.",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"]
+  },
+  {
+    "id": "m-pow-16",
+    "subject": "math",
+    "topicId": "alg-powers",
+    "title": "Степінь частки",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "\\left(\\frac{a}{b}\\right)^n = \\frac{a^n}{b^n}",
+    "lhs": "\\left(\\frac{a}{b}\\right)^n",
+    "rhsTokens": ["\\frac{a^n}{b^n}"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "b \\ne 0,\\; n \\in \\mathbb{N}"},
+    "wrongLatex": "\\left(\\frac{a}{b}\\right)^n = \\frac{a}{b^n}",
+    "errorHint": "Степінь частки дорівнює частці степенів: степінь діє на чисельник і знаменник окремо.",
+    "detectiveClue": "Степінь дробу для натурального показника.",
+    "alchemistIngredients": ["\\frac{a^n}{b^n}"],
+    "variables": [
+      {"symbol": "a, b", "name": "Основа дробу", "unit": "безрозм."},
+      {"symbol": "n", "name": "Натуральний показник", "unit": "безрозм."}
+    ],
+    "intuition": "Чисельник і знаменник мають однакову кількість множників, тож степінь розподіляється на обидва.",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"]
+  },
+  {
+    "id": "m-pow-17",
+    "subject": "math",
+    "topicId": "alg-powers",
+    "title": "Модуль від’ємного числа",
+    "grade": 8,
+    "difficulty": 1.1,
+    "latex": "|a| = -a \\text{ при } a < 0",
+    "lhs": "|a|,\\; a < 0",
+    "rhsTokens": ["-a"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "a < 0"},
+    "wrongLatex": "|a| = a \\text{ при } a < 0",
+    "errorHint": "Модуль від’ємного числа — протилежне число: |a| = −a при a < 0.",
+    "detectiveClue": "Кусково задана функція модуля, від’ємна гілка.",
+    "alchemistIngredients": ["-a"],
+    "variables": [
+      {"symbol": "a", "name": "Дійсне число", "unit": "безрозм."}
+    ],
+    "intuition": "На відрізку a < 0 модуль змінює знак, щоб результат був невід’ємним.",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"]
+  },
+  {
+    "id": "m-pow-18",
+    "subject": "math",
+    "topicId": "alg-powers",
+    "title": "Модуль невід’ємного числа",
+    "grade": 8,
+    "difficulty": 1.0,
+    "latex": "|a| = a \\text{ при } a \\ge 0",
+    "lhs": "|a|,\\; a \\ge 0",
+    "rhsTokens": ["a"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "a \\ge 0"},
+    "wrongLatex": "|a| = -a \\text{ при } a \\ge 0",
+    "errorHint": "Для a ≥ 0 модуль не змінює число: |a| = a.",
+    "detectiveClue": "Кусково задана функція модуля, невід’ємна гілка.",
+    "alchemistIngredients": ["a"],
+    "variables": [
+      {"symbol": "a", "name": "Дійсне число", "unit": "безрозм."}
+    ],
+    "intuition": "Разом з m-pow-17 це повне кускове означення |a|.",
+    "sources": ["nmt-ref-sheet", "mon-alg-7-9"]
+  },
+  {
+    "id": "m-stat-1",
+    "subject": "math",
+    "topicId": "alg-comb",
+    "title": "Відносна частота",
+    "grade": 9,
+    "difficulty": 1.0,
+    "latex": "w_i = \\frac{n_i}{n}",
+    "lhs": "w_i",
+    "rhsTokens": ["\\frac{n_i}{n}"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "n = \\sum n_i"},
+    "wrongLatex": "w_i = \\frac{n}{n_i}",
+    "errorHint": "Відносна частота — частка від загальної кількості спостережень, а не навпаки.",
+    "detectiveClue": "Відносна частота варіанти в ряді даних.",
+    "alchemistIngredients": ["\\frac{n_i}{n}"],
+    "variables": [
+      {"symbol": "w_i", "name": "Відносна частота", "unit": "безрозм."},
+      {"symbol": "n_i", "name": "Частота варіанти", "unit": "безрозм."},
+      {"symbol": "n", "name": "Загальна кількість спостережень", "unit": "безрозм."}
+    ],
+    "intuition": "Частка n_i/n показує, яку частину всіх спостережень становить варіанта.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9"]
+  },
+  {
+    "id": "m-stat-2",
+    "subject": "math",
+    "topicId": "alg-comb",
+    "title": "Сума відносних частот",
+    "grade": 9,
+    "difficulty": 1.0,
+    "latex": "\\sum w_i = 1",
+    "lhs": "\\sum w_i",
+    "rhsTokens": ["1"],
+    "relation": {"kind": "equality", "connector": "="},
+    "wrongLatex": "\\sum w_i = n",
+    "errorHint": "Сума відносних частот дорівнює одиниці, а не кількості спостережень.",
+    "detectiveClue": "Перевірка ряду відносних частот.",
+    "alchemistIngredients": ["1"],
+    "variables": [
+      {"symbol": "w_i", "name": "Відносні частоти", "unit": "безрозм."},
+      {"symbol": "n", "name": "Кількість спостережень", "unit": "безрозм."}
+    ],
+    "intuition": "Частини всіх варіант разом складають ціле, тому сума дорівнює 1.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9", "derived"]
+  },
+  {
+    "id": "m-stat-3",
+    "subject": "math",
+    "topicId": "alg-comb",
+    "title": "Зважене середнє",
+    "grade": 9,
+    "difficulty": 1.3,
+    "latex": "\\bar{x} = \\frac{\\sum x_i n_i}{\\sum n_i}",
+    "lhs": "\\bar{x}",
+    "rhsTokens": ["\\frac{\\sum x_i n_i}{\\sum n_i}"],
+    "relation": {"kind": "equality", "connector": "="},
+    "wrongLatex": "\\bar{x} = \\frac{\\sum x_i}{\\sum n_i}",
+    "errorHint": "Кожна варіанта множиться на власну частоту; ділимо на суму частот, а не на суму варіант.",
+    "detectiveClue": "Середнє арифметичне для ряду з частотами.",
+    "alchemistIngredients": ["\\frac{\\sum x_i n_i}{\\sum n_i}"],
+    "variables": [
+      {"symbol": "x_i", "name": "Варіанти", "unit": "безрозм."},
+      {"symbol": "n_i", "name": "Частоти", "unit": "безрозм."}
+    ],
+    "intuition": "Варіанта з більшою частотою важить більше; якщо всі n_i = 1, одержимо звичайне середнє.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9"]
+  },
+  {
+    "id": "m-stat-4",
+    "subject": "math",
+    "topicId": "alg-comb",
+    "title": "Медіана для непарної кількості даних",
+    "grade": 9,
+    "difficulty": 1.4,
+    "latex": "Me = x_{\\frac{n+1}{2}}",
+    "lhs": "Me",
+    "rhsTokens": ["x_{\\frac{n+1}{2}}"],
+    "relation": {"kind": "equality", "connector": "=", "conditions": "n \\text{ непарне},\\; x_1 \\le x_2 \\le \\dots \\le x_n"},
+    "wrongLatex": "Me = x_{\\frac{n}{2}}",
+    "errorHint": "Медіану шукають у впорядкованому ряді, а не в початковому; для непарного n це середній елемент.",
+    "detectiveClue": "Медіана впорядкованого ряду з непарною кількістю значень.",
+    "alchemistIngredients": ["x_{\\frac{n+1}{2}}"],
+    "variables": [
+      {"symbol": "Me", "name": "Медіана", "unit": "безрозм."},
+      {"symbol": "n", "name": "Непарна кількість значень", "unit": "безрозм."}
+    ],
+    "intuition": "Положення середнього елемента (n + 1)/2 — половина ряду лівіше, половина правіше.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9"]
+  },
+  {
+    "id": "m-stat-5",
+    "subject": "math",
+    "topicId": "alg-comb",
+    "title": "Розмах ряду даних",
+    "grade": 9,
+    "difficulty": 1.0,
+    "latex": "R = x_{\\max} - x_{\\min}",
+    "lhs": "R",
+    "rhsTokens": ["x_{\\max} - x_{\\min}"],
+    "relation": {"kind": "equality", "connector": "="},
+    "wrongLatex": "R = x_{\\max} + x_{\\min}",
+    "errorHint": "Розмах — різниця між найбільшим і найменшим значенням, а не їх сума.",
+    "detectiveClue": "Розмах як різниця крайніх значень ряду.",
+    "alchemistIngredients": ["x_{\\max} - x_{\\min}"],
+    "variables": [
+      {"symbol": "R", "name": "Розмах", "unit": "безрозм."},
+      {"symbol": "x_max, x_min", "name": "Найбільше і найменше значення", "unit": "безрозм."}
+    ],
+    "intuition": "Розмах показує, наскільки широко розкидані дані.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9"]
+  },
+  {
+    "id": "m-stat-6",
+    "subject": "math",
+    "topicId": "alg-comb",
+    "title": "Мода ряду даних",
+    "grade": 9,
+    "difficulty": 1.0,
+    "latex": "Mo = x_k,\\; n_k = \\max_i n_i",
+    "lhs": "Mo",
+    "rhsTokens": ["x_k"],
+    "relation": {"kind": "equality", "connector": "="},
+    "wrongLatex": "Mo = x_k,\\; n_k = \\min_i n_i",
+    "errorHint": "Мода — значення з найбільшою частотою; ряд може мати кілька мод або не мати жодної.",
+    "detectiveClue": "Мода ряду даних.",
+    "alchemistIngredients": ["\\text{значення з найбільшою частотою}"],
+    "variables": [
+      {"symbol": "Mo", "name": "Мода", "unit": "безрозм."}
+    ],
+    "intuition": "Мода визначається частотою, а не розміром значення.",
+    "sources": ["nmt-scope-2026", "mon-alg-7-9"]
   }
 ]

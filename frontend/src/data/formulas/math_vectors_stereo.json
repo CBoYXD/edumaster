@@ -1,6 +1,7 @@
 [
   {
     "id": "m-vec-1",
+    "sources": ["nmt-ref-sheet"],
     "subject": "math",
     "topicId": "geo-vec",
     "title": "Координати вектора за початком і кінцем",
@@ -20,12 +21,13 @@
   },
   {
     "id": "m-vec-2",
+    "sources": ["nmt-ref-sheet"],
     "subject": "math",
     "topicId": "geo-vec",
     "title": "Координати середини відрізка",
     "grade": 9,
     "difficulty": 1.0,
-    "latex": "M\\left(\\frac{x_1+x_2}{2};\\; \\frac{y_1+y_2}{2};\\; \\frac{z_1+z_2}{2}\\right)",
+    "latex": "x_M = \\frac{x_1 + x_2}{2}, \\quad y_M = \\frac{y_1 + y_2}{2}, \\quad z_M = \\frac{z_1 + z_2}{2}",
     "lhs": "x_M",
     "rhsTokens": ["\\frac{x_1 + x_2}{2}"],
     "wrongLatex": "x_M = \\frac{x_2 - x_1}{2}",
@@ -39,6 +41,7 @@
   },
   {
     "id": "m-vec-3",
+    "sources": ["nmt-ref-sheet"],
     "subject": "math",
     "topicId": "geo-vec",
     "title": "Довжина (модуль) вектора у 2D та 3D",
@@ -58,6 +61,7 @@
   },
   {
     "id": "m-vec-4",
+    "sources": ["nmt-ref-sheet"],
     "subject": "math",
     "topicId": "geo-vec",
     "title": "Відстань між двома точками",
@@ -77,6 +81,7 @@
   },
   {
     "id": "m-vec-5",
+    "sources": ["nmt-ref-sheet", "derived"],
     "subject": "math",
     "topicId": "geo-vec",
     "title": "Додавання векторів і множення вектора на число",
@@ -98,6 +103,7 @@
   },
   {
     "id": "m-vec-6",
+    "sources": ["nmt-scope-2026", "derived"],
     "subject": "math",
     "topicId": "geo-vec",
     "title": "Умова колінеарності (паралельності) векторів",
@@ -118,6 +124,7 @@
   },
   {
     "id": "m-vec-7",
+    "sources": ["nmt-ref-sheet"],
     "subject": "math",
     "topicId": "geo-vec",
     "title": "Скалярний добуток (геометричне означення)",
@@ -137,6 +144,7 @@
   },
   {
     "id": "m-vec-8",
+    "sources": ["nmt-ref-sheet"],
     "subject": "math",
     "topicId": "geo-vec",
     "title": "Скалярний добуток у координатах (2D і 3D)",
@@ -156,6 +164,7 @@
   },
   {
     "id": "m-vec-9",
+    "sources": ["nmt-scope-2026", "derived"],
     "subject": "math",
     "topicId": "geo-vec",
     "title": "Умова перпендикулярності векторів",
@@ -194,6 +203,7 @@
   },
   {
     "id": "m-vec-11",
+    "sources": ["nmt-ref-sheet"],
     "subject": "math",
     "topicId": "geo-vec",
     "title": "Рівняння кола та рівняння сфери",

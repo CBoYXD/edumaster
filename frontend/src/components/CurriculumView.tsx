@@ -37,7 +37,7 @@ interface CurriculumViewProps {
 }
 
 const PRESETS: Array<{ label: string; topicIds: string[] }> = [
-  { label: 'Повний курс (280)', topicIds: [] },
+  { label: `Повний курс (${ALL_FORMULAS.length})`, topicIds: [] },
   {
     label: 'Уся математика',
     topicIds: TOPICS.filter((t) => t.subject === 'math').map((t) => t.id),
@@ -56,11 +56,29 @@ const PRESETS: Array<{ label: string; topicIds: string[] }> = [
   },
   {
     label: 'Планіметрія + Стереометрія',
-    topicIds: ['geo-tri', 'geo-quad', 'geo-circ', 'geo-vec', 'geo-stereo-poly', 'geo-stereo-round'],
+    topicIds: [
+      'geo-angles',
+      'geo-tri',
+      'geo-quad',
+      'geo-circ',
+      'geo-transf',
+      'geo-vec',
+      'geo-stereo-poly',
+      'geo-stereo-round',
+    ],
   },
   {
     label: 'Алгебра 7–9 кл.',
-    topicIds: ['alg-fsu', 'alg-powers', 'alg-quad', 'alg-prog'],
+    topicIds: [
+      'alg-num',
+      'alg-fsu',
+      'alg-powers',
+      'alg-linear',
+      'alg-quad',
+      'alg-rat',
+      'alg-func',
+      'alg-prog',
+    ],
   },
 ];
 

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "$comment": "Named sources for formula cards. A card's `sources` lists ids from this file. `status` says what was checked: fetched (content read), partial (only a summary or an extract was read), unverified (could not be retrieved; placement or wording is not checked), derived (the statement follows from the sources by an identity or definition, shown in the card's intuition).",
+  "sources": [
+    {
+      "id": "nmt-ref-sheet",
+      "title": "НМТ з математики: довідкові матеріали (PDF, testportal.gov.ua, файл 2022-04)",
+      "url": "https://testportal.gov.ua/wp-content/uploads/2022/04/ZNO_Math_dovidkovy-materialy.pdf",
+      "status": "partial",
+      "checked": "Текст витягнуто з PDF локально (pdftotext) 2026-12-10. Розділи алгебри, степенів, квадратних рівнянь, прогресій, тригонометрії, трикутників і координат читаються; таблиці частково нечитабельні. Розділи про дроби, відсотки, лінійні системи, нерівності, функції, дотичні й перетворення на аркуші відсутні."
+    },
+    {
+      "id": "nmt-scope-2026",
+      "title": "УЦОЯО: НМТ 2026, математика (перелік розділів)",
+      "url": "https://testportal.gov.ua/matematyka-2026/",
+      "status": "partial",
+      "checked": "Сторінку отримано 2026-12-10 через резюме. Шість розділів: «Числа і вирази»; «Рівняння, нерівності і їх системи»; «Функції»; «Елементи комбінаторики, початки теорії ймовірностей та елементи математичної статистики»; «Планіметрія»; «Стереометрія». Підтеми за класами на сторінці не наведено."
+    },
+    {
+      "id": "mon-alg-7-9",
+      "title": "МОН: модельна навчальна програма «Алгебра. 7–9 класи» (Мерзляк та ін.), 2023",
+      "url": "https://mon.gov.ua/static-objects/mon/sites/1/zagalna%20serednya/Navchalni.prohramy/2023/Model.navch.prohr.5-9.klas/Matem.osv.galuz-2023/Alhebra.7-9.klas.Merzlyak.30.08.2023.pdf",
+      "status": "unverified",
+      "checked": "Не отримано: HTTP 403 із робочого середовища (два запити: через WebFetch і curl). Пошук дзеркала дав лише фрагменти без розподілу тем по класах. Класи карток узято зі специфікації етапу й не перевірені."
+    },
+    {
+      "id": "mon-geo-7-9",
+      "title": "МОН: модельна навчальна програма «Геометрія. 7–9 класи» (Мерзляк та ін.), 2023",
+      "url": "https://mon.gov.ua/static-objects/mon/sites/1/zagalna%20serednya/Navchalni.prohramy/2023/Model.navch.prohr.5-9.klas/Matem.osv.galuz-2023/Heometriya.7-9.kl.Mierzliak.ta.in.30.08.2023.pdf",
+      "status": "unverified",
+      "checked": "Не отримано: HTTP 403 із робочого середовища (два запити: через WebFetch і curl). Класи карток узято зі специфікації етапу й не перевірені."
+    },
+    {
+      "id": "derived",
+      "title": "Вивід із перелічених джерел: тотожність, означення або алгебраїчне перетворення",
+      "url": null,
+      "status": "derived",
+      "checked": "Не окреме джерело. Картка, позначена цим id, спирається на перелічені вище джерела; вивід записано в полі intuition або errorHint."
+    }
+  ]
+}
