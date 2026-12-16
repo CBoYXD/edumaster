@@ -8,6 +8,7 @@ identified by seat index; `isYou` marks the viewer's own seat.
 
 from pydantic import Field
 
+from src.ratings.elo import effective_elo_multiplier
 from src.ratings.schemas import SettledBattle
 from src.schemas import WireModel
 from src.team import constants as c
@@ -82,6 +83,9 @@ class BattleView(WireModel):
     seed: int
     format: str | None = None
     mode: str | None = None
+    topic: str | None = None
+    difficulty: str | None = None
+    elo_multiplier: float = 1.0
     origin: str | None = None
     status: str
     cancel_reason: str | None = None
@@ -99,6 +103,9 @@ class BattleView(WireModel):
 class QueueView(WireModel):
     format: str
     mode: str = c.DEFAULT_MODE
+    topic: str = c.DEFAULT_TOPIC
+    difficulty: str = c.DEFAULT_DIFFICULTY
+    elo_multiplier: float = 1.0
     expires_in_ms: int
     server_now: int
 
@@ -183,6 +190,9 @@ def battle_view(match: Match, viewer_id: str | None, now: int) -> BattleView:
         seed=match.seed,
         format=match.format,
         mode=match.mode,
+        topic=match.topic,
+        difficulty=match.difficulty,
+        elo_multiplier=effective_elo_multiplier(match.topic, match.difficulty),
         origin=match.origin.value,
         status=match.status.value,
         cancel_reason=match.cancel_reason,
@@ -266,5 +276,15 @@ def lost_battle_view(room_code: str, seed: int, now: int) -> BattleView:
     )
 
 
-def queue_view(format: str, mode: str, expires_at: int, now: int) -> QueueView:
-    return QueueView(format=format, mode=mode, expires_in_ms=max(0, expires_at - now), server_now=now)
+def queue_view(
+    format: str, mode: str, topic: str, difficulty: str, expires_at: int, now: int
+) -> QueueView:
+    return QueueView(
+        format=format,
+        mode=mode,
+        topic=topic,
+        difficulty=difficulty,
+        elo_multiplier=effective_elo_multiplier(topic, difficulty),
+        expires_in_ms=max(0, expires_at - now),
+        server_now=now,
+    )

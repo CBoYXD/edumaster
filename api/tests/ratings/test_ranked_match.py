@@ -71,14 +71,14 @@ async def test_duel_win_and_loss_deltas_and_stored_participants(
     settled = await record_ranked_match(sessionmaker, battle([(winner, 'alpha', 150), (loser, 'omega', 90)]))
     assert settled.created is True and settled.winner_team_id == 'alpha'
     by_user = {seat.user_id: seat for seat in settled.seats}
-    assert (by_user[winner].rating_delta, by_user[winner].rating_after) == (35, 1035)
-    assert (by_user[loser].rating_delta, by_user[loser].rating_after) == (-15, 985)
+    assert (by_user[winner].rating_delta, by_user[winner].rating_after) == (20, 1020)
+    assert (by_user[loser].rating_delta, by_user[loser].rating_after) == (-20, 980)
 
     won = await online(sessionmaker, winner)
     lost = await online(sessionmaker, loser)
     assert won and lost
-    assert (won.rating_points, won.wins, won.matches_played, won.total_online_score) == (1035, 1, 1, 150)
-    assert (lost.rating_points, lost.wins, lost.matches_played, lost.total_online_score) == (985, 0, 1, 90)
+    assert (won.rating_points, won.wins, won.matches_played, won.total_online_score) == (1020, 1, 1, 150)
+    assert (lost.rating_points, lost.wins, lost.matches_played, lost.total_online_score) == (980, 0, 1, 90)
 
     async with sessionmaker() as session:
         match = (await session.execute(select(TeamMatch))).scalar_one()
@@ -88,8 +88,8 @@ async def test_duel_win_and_loss_deltas_and_stored_participants(
         assert match.host_user_id == winner
         rows = {row.user_id: row for row in (await session.execute(select(TeamMatchParticipant))).scalars()}
         assert set(rows) == {winner, loser}
-        assert (rows[winner].team_id, rows[winner].score, rows[winner].rating_delta) == ('alpha', 150, 35)
-        assert (rows[loser].team_id, rows[loser].score, rows[loser].rating_after) == ('omega', 90, 985)
+        assert (rows[winner].team_id, rows[winner].score, rows[winner].rating_delta) == ('alpha', 150, 20)
+        assert (rows[loser].team_id, rows[loser].score, rows[loser].rating_after) == ('omega', 90, 980)
 
 
 async def test_two_versus_two_win_updates_each_winning_seat_once(
@@ -100,7 +100,7 @@ async def test_two_versus_two_win_updates_each_winning_seat_once(
     settled = await record_ranked_match(sessionmaker, battle(seats, code='ROOM2V2'))
     assert settled.created is True
     assert len(settled.seats) == 4
-    for user, expected in ((a1, 1035), (a2, 1035), (b1, 985), (b2, 985)):
+    for user, expected in ((a1, 1020), (a2, 1020), (b1, 980), (b2, 980)):
         row = await online(sessionmaker, user)
         assert row is not None and row.rating_points == expected and row.matches_played == 1
     assert await count_rows(sessionmaker) == (1, 4)
@@ -116,7 +116,7 @@ async def test_draw_uses_the_draw_delta_and_is_stored_as_draw(
     assert settled.winner_team_id is None
     for user in (a, b):
         row = await online(sessionmaker, user)
-        assert row is not None and (row.rating_points, row.wins, row.matches_played) == (1010, 0, 1)
+        assert row is not None and (row.rating_points, row.wins, row.matches_played) == (1000, 0, 1)
     async with sessionmaker() as session:
         match = (await session.execute(select(TeamMatch).where(TeamMatch.room_code == 'DRAW01'))).scalar_one()
         assert (match.winner_team_id, match.winner_team_name) == ('draw', 'Нічия')
@@ -129,6 +129,7 @@ async def test_rating_floor_bounds_the_stored_rating_and_the_reported_change(
     (other,) = await accounts(app, 1)
     async with sessionmaker() as session, session.begin():
         session.add(OnlineRating(user_id=low, callsign='Гравець', rating_points=105))
+        session.add(OnlineRating(user_id=other, callsign='Гравець 2', rating_points=105))
     settled = await record_ranked_match(
         sessionmaker, battle([(low, 'omega', 1), (other, 'alpha', 9)], code='FLOOR1')
     )
@@ -136,7 +137,7 @@ async def test_rating_floor_bounds_the_stored_rating_and_the_reported_change(
     assert (loser.rating_after, loser.rating_delta) == (
         100,
         -5,
-    )  # the change actually made, not the nominal -15
+    )  # the change actually made, not the nominal -20
     row = await online(sessionmaker, low)
     assert row is not None and row.rating_points == 100
 
@@ -148,7 +149,7 @@ async def test_accounts_without_a_rating_row_start_from_the_starting_rating(
     assert await online(sessionmaker, a) is None  # registration creates no rating row; the first match does
     await record_ranked_match(sessionmaker, battle([(a, 'alpha', 5), (b, 'omega', 5)], code='FIRST1'))
     row = await online(sessionmaker, a)
-    assert row is not None and row.rating_points == 1035
+    assert row is not None and row.rating_points == 1020
 
 
 async def test_repeated_and_concurrent_settlements_write_one_result(
@@ -166,7 +167,7 @@ async def test_repeated_and_concurrent_settlements_write_one_result(
         seat.user_id: seat.rating_after for seat in first.seats
     }
     row = await online(sessionmaker, a)
-    assert row is not None and (row.rating_points, row.matches_played) == (1035, 1)
+    assert row is not None and (row.rating_points, row.matches_played) == (1020, 1)
     assert await count_rows(sessionmaker) == (1, 2)
 
 
@@ -212,7 +213,7 @@ async def test_failure_before_any_write_leaves_no_match(
 ) -> None:
     a, b = await accounts(app, 2)
 
-    async def boom(*_args: object) -> dict[UUID, int]:
+    async def boom(*_args: object) -> dict[UUID, tuple[int, int]]:
         raise RuntimeError('lock timeout')
 
     monkeypatch.setattr(repo, 'lock_online_rows', boom)
@@ -227,7 +228,7 @@ async def test_failed_settlement_can_be_retried_to_a_single_result(
     a, b = await accounts(app, 2)
     state = battle([(a, 'alpha', 1), (b, 'omega', 0)], code='RETRY1')
 
-    async def boom(*_args: object) -> dict[UUID, int]:
+    async def boom(*_args: object) -> dict[UUID, tuple[int, int]]:
         raise RuntimeError('connection reset')
 
     monkeypatch.setattr(repo, 'lock_online_rows', boom)

@@ -26,6 +26,8 @@ class Hello:
 class QueueJoin:
     format: str
     mode: str = c.DEFAULT_MODE
+    topic: str = c.DEFAULT_TOPIC
+    difficulty: str = c.DEFAULT_DIFFICULTY
 
 
 @dataclass(frozen=True)
@@ -37,6 +39,8 @@ class QueueLeave:
 class CreateRoom:
     format: str
     mode: str = c.DEFAULT_MODE
+    topic: str = c.DEFAULT_TOPIC
+    difficulty: str = c.DEFAULT_DIFFICULTY
 
 
 @dataclass(frozen=True)
@@ -125,6 +129,24 @@ def _mode(data: dict[str, object]) -> str:
     return value
 
 
+def _topic(data: dict[str, object]) -> str:
+    value = data.get('topic')
+    if value is None:
+        return c.DEFAULT_TOPIC
+    if not isinstance(value, str) or value not in c.DUEL_TOPICS:
+        raise ProtocolError('bad_topic', 'Невідома тема дуелі.')
+    return value
+
+
+def _difficulty(data: dict[str, object]) -> str:
+    value = data.get('difficulty')
+    if value is None:
+        return c.DEFAULT_DIFFICULTY
+    if not isinstance(value, str) or value not in c.DIFFICULTIES:
+        raise ProtocolError('bad_difficulty', 'Невідома складність.')
+    return value
+
+
 def _seed(data: dict[str, object]) -> int:
     value = data.get('seed')
     if isinstance(value, bool) or not isinstance(value, int) or not 1 <= value <= c.MAX_SEED:
@@ -149,11 +171,21 @@ def parse_client_message(raw: str) -> Command:
         case 'hello':
             return Hello()
         case 'queue_join':
-            return QueueJoin(format=_format(data), mode=_mode(data))
+            return QueueJoin(
+                format=_format(data),
+                mode=_mode(data),
+                topic=_topic(data),
+                difficulty=_difficulty(data),
+            )
         case 'queue_leave':
             return QueueLeave()
         case 'create_room':
-            return CreateRoom(format=_format(data), mode=_mode(data))
+            return CreateRoom(
+                format=_format(data),
+                mode=_mode(data),
+                topic=_topic(data),
+                difficulty=_difficulty(data),
+            )
         case 'join_room':
             return JoinRoom(code=_room_code(data))
         case 'switch_team':

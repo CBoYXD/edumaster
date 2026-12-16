@@ -188,7 +188,9 @@ function FormulariumApp() {
               soundEngine.playClick();
               setSelectedWorld(world);
             }}
-            onStartSandbox={(world) => launchSession('sandbox', world, 'timed', [])}
+            onStartSandbox={(world, difficulty) =>
+              launchSession('sandbox', world, 'timed', [], difficulty)
+            }
             onOpenTutorial={(world) => setTutorialWorld(world)}
             profile={profile}
             connection={battleSocket.connection}

@@ -47,11 +47,13 @@ async def add_offline_session(
     return row
 
 
-async def lock_online_rows(session: AsyncSession, seats: list[tuple[UUID, str]]) -> dict[UUID, int]:
+async def lock_online_rows(
+    session: AsyncSession, seats: list[tuple[UUID, str]]
+) -> dict[UUID, tuple[int, int]]:
     """Creates missing online rating rows at the start rating, then locks every row in user-id order.
 
-    Returns the rating each account holds before this match. Locking in one fixed order keeps concurrent
-    settlements that share players from deadlocking, and makes the before-value exact.
+    Returns `(rating_points, matches_played)` each account holds before this match. Locking in one fixed
+    order keeps concurrent settlements that share players from deadlocking.
     """
     if seats:
         await session.execute(
@@ -65,12 +67,12 @@ async def lock_online_rows(session: AsyncSession, seats: list[tuple[UUID, str]])
             .on_conflict_do_nothing(index_elements=[OnlineRating.user_id])
         )
     rows = await session.execute(
-        select(OnlineRating.user_id, OnlineRating.rating_points)
+        select(OnlineRating.user_id, OnlineRating.rating_points, OnlineRating.matches_played)
         .where(OnlineRating.user_id.in_([user_id for user_id, _ in seats]))
         .order_by(OnlineRating.user_id)
         .with_for_update()
     )
-    return {user_id: points for user_id, points in rows.all()}
+    return {user_id: (points, matches) for user_id, points, matches in rows.all()}
 
 
 async def add_online_match(

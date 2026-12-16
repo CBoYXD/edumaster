@@ -46,6 +46,8 @@ class QueueEntry:
     joined_ms: int
     expires_ms: int
     mode: str = 'sapper'
+    topic: str = 'all'
+    difficulty: str = 'medium'
 
 
 @dataclass
@@ -119,6 +121,8 @@ class Match:
     # Bumped on every phase change so a stale timer can tell it is out of date.
     phase_seq: int = 0
     mode: str = 'sapper'
+    topic: str = 'all'
+    difficulty: str = 'medium'
     cancel_reason: str | None = None
     result: Result | None = None
 

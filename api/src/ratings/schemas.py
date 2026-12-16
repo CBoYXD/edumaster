@@ -50,6 +50,8 @@ class RankedBattle:
     winner_team_name: str
     top_team_score: int
     seats: tuple[RankedSeat, ...]
+    topic: str = 'all'
+    difficulty: str = 'medium'
 
 
 @dataclass(frozen=True)

@@ -1,9 +1,17 @@
 // Wire types for the online battle socket (`/ws/team`). Mirrors api/src/team/schemas.py and protocol.py.
 // The server is authoritative: the client renders these views and sends intents, never scores or answer keys.
 
-import type { WorldMode } from './curriculum';
+import type { ModeDifficulty, WorldMode } from './curriculum';
 
 export type BattleFormat = 'duel' | 'team2v2';
+export type DuelTopic =
+  | 'all'
+  | 'math'
+  | 'physics'
+  | 'algebra'
+  | 'geometry'
+  | 'mechanics'
+  | 'thermo_electro';
 export type BattleTeamId = 'alpha' | 'omega';
 export type BattleStatus = 'waiting' | 'playing' | 'settling' | 'failed' | 'finished' | 'cancelled';
 export type BattleOrigin = 'queue' | 'friend';
@@ -85,6 +93,9 @@ export interface BattleView {
   seed: number;
   format: BattleFormat | null;
   mode?: WorldMode | null;
+  topic?: DuelTopic | null;
+  difficulty?: ModeDifficulty | null;
+  eloMultiplier?: number;
   origin: BattleOrigin | null;
   status: BattleStatus;
   cancelReason: BattleCancelReason | null;
@@ -102,6 +113,9 @@ export interface BattleView {
 export interface BattleQueue {
   format: BattleFormat;
   mode?: WorldMode;
+  topic?: DuelTopic;
+  difficulty?: ModeDifficulty;
+  eloMultiplier?: number;
   expiresInMs: number;
   serverNow: number;
 }
@@ -114,9 +128,9 @@ export type ServerFrame =
 
 export type ClientFrame =
   | { type: 'hello' }
-  | { type: 'queue_join'; format: BattleFormat; mode?: WorldMode }
+  | { type: 'queue_join'; format: BattleFormat; mode?: WorldMode; topic?: DuelTopic; difficulty?: ModeDifficulty }
   | { type: 'queue_leave' }
-  | { type: 'create_room'; format: BattleFormat; mode?: WorldMode }
+  | { type: 'create_room'; format: BattleFormat; mode?: WorldMode; topic?: DuelTopic; difficulty?: ModeDifficulty }
   | { type: 'join_room'; roomCode: string }
   | { type: 'switch_team'; team: BattleTeamId }
   | { type: 'set_ready'; ready: boolean }

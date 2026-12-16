@@ -530,7 +530,9 @@ def test_matchmaking_queues_are_separated_by_mode_and_mode_reaches_battle_view()
 
     view = battle_view(match, 'u1', NOW)
     assert view.mode == 'terminal'
-    assert queue_view('duel', 'tower', NOW + 10_000, NOW).mode == 'tower'
+    assert view.topic == 'all'
+    assert view.difficulty == 'medium'
+    assert queue_view('duel', 'tower', 'all', 'medium', NOW + 10_000, NOW).mode == 'tower'
 
 
 def test_unknown_mode_is_rejected_by_queue_and_room_creation() -> None:
@@ -542,3 +544,54 @@ def test_unknown_mode_is_rejected_by_queue_and_room_creation() -> None:
     with pytest.raises(service.BattleError) as r_err:
         service.create_room(store, player(1), 'duel', NOW, mode='unknown')
     assert r_err.value.code == 'bad_mode'
+
+
+def test_queues_are_separated_by_topic_and_difficulty_and_timer_scales_with_difficulty() -> None:
+    from src.team.schemas import battle_view
+
+    store = Store()
+    assert (
+        service.queue_join(store, player(1), 'duel', NOW, mode='classic', topic='algebra', difficulty='hard')
+        is None
+    )
+    assert (
+        service.queue_join(store, player(2), 'duel', NOW, mode='classic', topic='geometry', difficulty='hard')
+        is None
+    )
+    assert (
+        service.queue_join(store, player(3), 'duel', NOW, mode='classic', topic='algebra', difficulty='easy')
+        is None
+    )
+
+    hard_match = service.queue_join(
+        store, player(4), 'duel', NOW, mode='classic', topic='algebra', difficulty='hard'
+    )
+    assert hard_match is not None
+    assert hard_match.mode == 'classic'
+    assert hard_match.topic == 'algebra'
+    assert hard_match.difficulty == 'hard'
+    assert [seat.user_id for seat in hard_match.seats] == ['u1', 'u4']
+
+    hard_view = battle_view(hard_match, 'u1', NOW)
+    assert hard_view.topic == 'algebra'
+    assert hard_view.difficulty == 'hard'
+    assert hard_view.elo_multiplier == round(0.65 * 1.15, 3)
+    service.start_match(hard_match, NOW)
+    assert hard_match.round is not None
+    assert hard_match.round.deadline_ms == NOW + c.ROUND_MS_BY_DIFFICULTY['hard']
+
+    easy_match = service.queue_join(
+        store, player(5), 'duel', NOW, mode='classic', topic='algebra', difficulty='easy'
+    )
+    assert easy_match is not None
+    service.start_match(easy_match, NOW)
+    assert easy_match.round is not None
+    assert easy_match.round.deadline_ms == NOW + c.ROUND_MS_BY_DIFFICULTY['easy']
+
+    with pytest.raises(service.BattleError) as topic_err:
+        service.queue_join(store, player(6), 'duel', NOW, topic='astronomy')
+    assert topic_err.value.code == 'bad_topic'
+
+    with pytest.raises(service.BattleError) as diff_err:
+        service.create_room(store, player(6), 'duel', NOW, difficulty='insane')
+    assert diff_err.value.code == 'bad_difficulty'

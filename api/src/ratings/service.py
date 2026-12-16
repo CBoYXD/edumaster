@@ -8,14 +8,12 @@ from src.database.models.ratings import TeamMatch, TeamMatchParticipant
 from src.database.models.users import User
 from src.ratings import repo
 from src.ratings.constants import (
-    DRAW_DELTA,
     DRAW_TEAM_ID,
-    LOSS_DELTA,
     MAX_ANSWERED,
     MAX_SESSION_SCORE,
     MAX_STREAK,
-    WIN_DELTA,
 )
+from src.ratings.elo import calculate_elo_delta
 from src.ratings.schemas import OfflineResult, OfflineStats, RankedBattle, SettledBattle, SettledSeat
 
 
@@ -72,15 +70,31 @@ async def record_ranked_match(
 
         seats = sorted(battle.seats, key=lambda seat: seat.user_id)
         before = await repo.lock_online_rows(session, [(seat.user_id, seat.callsign) for seat in seats])
+        team_ratings: dict[str, list[int]] = {}
+        for seat in seats:
+            team_ratings.setdefault(seat.team_id, []).append(before[seat.user_id][0])
+        team_avg = {tid: sum(vals) / len(vals) for tid, vals in team_ratings.items() if vals}
+
         settled: list[SettledSeat] = []
         for seat in seats:
+            player_rating, matches_played = before[seat.user_id]
+            opp_ratings = [avg for tid, avg in team_avg.items() if tid != seat.team_id]
+            opp_avg = sum(opp_ratings) / len(opp_ratings) if opp_ratings else float(player_rating)
             won = not draw and seat.team_id == battle.winner_team_id
-            delta = DRAW_DELTA if draw else WIN_DELTA if won else LOSS_DELTA
+            actual_score = 0.5 if draw else 1.0 if won else 0.0
+            delta = calculate_elo_delta(
+                player_rating,
+                opp_avg,
+                actual_score,
+                matches_played=matches_played,
+                topic=battle.topic,
+                difficulty=battle.difficulty,
+            )
             after = await repo.add_online_match(
                 session, seat.user_id, seat.callsign, delta=delta, score=seat.score, won=won
             )
             # The starting rating is 1000 for accounts without a row; the rating floor is already in `after`.
-            change = after - before[seat.user_id]
+            change = after - player_rating
             session.add(
                 TeamMatchParticipant(
                     match_id=inserted,

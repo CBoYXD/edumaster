@@ -74,7 +74,7 @@ test('shows all duel modes as selectable cards with test ids', () => {
     assert.ok(html.includes(world.mechanicPrimary), world.mechanicPrimary);
   }
   assert.equal(html.match(/data-testid="world-card-/g)?.length, WORLD_CONFIGS.length);
-  assert.equal(html.match(/aria-pressed="true"/g)?.length, 1);
+  assert.equal(html.match(/aria-pressed="true"/g)?.length, 3);
   assert.ok(html.includes(WORLD_MAP.terminal.tagline));
 });
 
@@ -95,7 +95,7 @@ test('offers format toggle, matchmaking, room creation, and scoreless sandbox fo
   assert.ok(html.includes('Код кімнати від друга'));
   assert.match(html, /data-testid="sandbox-start-btn"/);
   assert.match(html, /data-testid="open-tutorial-btn"/);
-  assert.ok(html.includes('Пробний раунд режиму (без очок)'));
+  assert.ok(html.includes('Пробний раунд (середня)'));
 });
 
 test('prompts guests to sign in for online duels while keeping sandbox accessible', () => {
@@ -103,4 +103,15 @@ test('prompts guests to sign in for online duels while keeping sandbox accessibl
   assert.ok(html.includes('Увійти для дуелей'));
   assert.ok(!html.includes('Знайти суперника'));
   assert.match(html, /data-testid="sandbox-start-btn"/);
+});
+
+test('renders duel topic chips, per-mode difficulty buttons, and ELO multiplier badge', () => {
+  const html = renderDuels('classic', AUTH_PROFILE);
+  assert.match(html, /data-testid="duel-topic-all"/);
+  assert.match(html, /data-testid="duel-topic-algebra"/);
+  assert.match(html, /data-testid="duel-topic-thermo_electro"/);
+  assert.match(html, /data-testid="duel-diff-easy"/);
+  assert.match(html, /data-testid="duel-diff-medium"/);
+  assert.match(html, /data-testid="duel-diff-hard"/);
+  assert.match(html, /data-testid="elo-multiplier-badge"/);
 });

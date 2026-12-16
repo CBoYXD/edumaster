@@ -11,7 +11,9 @@ import type {
   BattleTeam,
   BattleTeamId,
   BattleView,
+  DuelTopic,
 } from '../../types/battle';
+import type { ModeDifficulty } from '../../types/curriculum';
 
 export type ConnectionState = 'idle' | 'connecting' | 'open' | 'reconnecting' | 'closed';
 
@@ -88,6 +90,42 @@ export const FORMAT_LABELS: Record<BattleFormat, string> = {
   team2v2: 'Команди 2 на 2',
 };
 
+export const DUEL_TOPICS_ORDER: DuelTopic[] = [
+  'all',
+  'math',
+  'physics',
+  'algebra',
+  'geometry',
+  'mechanics',
+  'thermo_electro',
+];
+
+export const DUEL_TOPIC_META: Record<
+  DuelTopic,
+  { label: string; shortLabel: string; weight: number }
+> = {
+  all: { label: 'Повний курс (мікс)', shortLabel: 'Повний курс', weight: 1.0 },
+  math: { label: 'Уся математика', shortLabel: 'Математика', weight: 0.85 },
+  physics: { label: 'Уся фізика', shortLabel: 'Фізика', weight: 0.85 },
+  algebra: { label: 'Алгебра та аналіз', shortLabel: 'Алгебра', weight: 0.65 },
+  geometry: { label: 'Геометрія та тригонометрія', shortLabel: 'Геометрія', weight: 0.65 },
+  mechanics: { label: 'Механіка', shortLabel: 'Механіка', weight: 0.65 },
+  thermo_electro: { label: 'Термодинаміка й Електрика', shortLabel: 'Термо / Електро', weight: 0.65 },
+};
+
+export const DIFFICULTY_META: Record<
+  ModeDifficulty,
+  { label: string; roundSec: number; weight: number }
+> = {
+  easy: { label: 'Легка', roundSec: 20, weight: 0.8 },
+  medium: { label: 'Середня', roundSec: 15, weight: 1.0 },
+  hard: { label: 'Складна', roundSec: 10, weight: 1.15 },
+};
+
+export function effectiveEloPct(topic: DuelTopic, difficulty: ModeDifficulty): number {
+  return Math.round(DUEL_TOPIC_META[topic].weight * DIFFICULTY_META[difficulty].weight * 100);
+}
+
 const CANCEL_TEXT: Record<BattleCancelReason, string> = {
   player_left: 'Хтось вийшов з матчу. Результат не зараховано до рейтингу.',
   disconnected: 'Гравець не повернувся вчасно. Результат не зараховано до рейтингу.',
@@ -103,10 +141,11 @@ export function cancelReasonText(reason: BattleCancelReason | null): string {
 
 export function describeQueue(queue: BattleQueue, remainingMs: number): { title: string; subtitle: string } {
   const modeName = queue.mode ? WORLD_MAP[queue.mode]?.name : undefined;
+  const topicName = queue.topic ? DUEL_TOPIC_META[queue.topic]?.shortLabel : undefined;
+  const diffName = queue.difficulty ? DIFFICULTY_META[queue.difficulty]?.label : undefined;
+  const details = [modeName, topicName, diffName, FORMAT_LABELS[queue.format]].filter(Boolean).join(' · ');
   return {
-    title: modeName
-      ? `Шукаємо суперника: ${modeName} · ${FORMAT_LABELS[queue.format]}`
-      : `Шукаємо суперника: ${FORMAT_LABELS[queue.format]}`,
+    title: `Шукаємо суперника: ${details}`,
     subtitle: `Пошук триватиме ще ${secondsOf(remainingMs)} с. Можна скасувати в будь-який момент.`,
   };
 }

@@ -1,12 +1,21 @@
 import React, { useState } from 'react';
-import { Check, Compass, FlaskConical, LogIn, Swords, Users } from 'lucide-react';
+import { BookOpen, Check, Compass, FlaskConical, Gauge, LogIn, Shield, Swords, Users } from 'lucide-react';
 import { WORLD_CONFIGS, WORLD_MAP } from '../data/topics';
 import type { BattleActions, QueueNotice } from '../hooks/useBattleSocket';
-import type { BattleFormat, BattleQueue } from '../types/battle';
-import type { PlayerProfile, WorldMode } from '../types/curriculum';
+import type { BattleFormat, BattleQueue, DuelTopic } from '../types/battle';
+import {
+  MODE_DIFFICULTIES,
+  type ModeDifficulty,
+  type PlayerProfile,
+  type WorldMode,
+} from '../types/curriculum';
 import { useElapsed } from './battle/BattleView';
 import {
   describeQueue,
+  DIFFICULTY_META,
+  DUEL_TOPIC_META,
+  DUEL_TOPICS_ORDER,
+  effectiveEloPct,
   FORMAT_LABELS,
   ratingTier,
   remainingForQueue,
@@ -17,7 +26,7 @@ import { WorldArt } from './worldArt';
 interface DuelsHubProps {
   selectedWorld: WorldMode;
   onSelectWorld: (world: WorldMode) => void;
-  onStartSandbox: (world: WorldMode) => void;
+  onStartSandbox: (world: WorldMode, difficulty: ModeDifficulty) => void;
   onOpenTutorial: (world: WorldMode) => void;
   profile: PlayerProfile;
   connection: ConnectionState;
@@ -36,7 +45,7 @@ const QUEUE_NOTICE_TEXT: Record<QueueNotice, string> = {
   interrupted: 'Пошук перервано: зв’язок із сервером втрачено. Почніть пошук знову.',
 };
 
-/** Unified Duels hub: pick a mode, choose 1v1 or 2v2, find an opponent / create a friend room, or launch a scoreless sandbox trial. */
+/** Unified Duels hub: pick mode (Classic Kahoot or 3D), topic, difficulty (with weighted Elo), and format. */
 export const DuelsHub: React.FC<DuelsHubProps> = ({
   selectedWorld,
   onSelectWorld,
@@ -52,6 +61,8 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
   onSignIn,
 }) => {
   const [format, setFormat] = useState<BattleFormat>('duel');
+  const [topic, setTopic] = useState<DuelTopic>('all');
+  const [difficulty, setDifficulty] = useState<ModeDifficulty>('medium');
   const [code, setCode] = useState('');
   const elapsed = useElapsed(syncedAt);
 
@@ -59,6 +70,7 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
   const live = connection === 'open';
   const searching = queue !== null;
   const tier = ratingTier(profile.onlineRatingPoints);
+  const eloPct = effectiveEloPct(topic, difficulty);
 
   return (
     <main className="ui-sheet space-y-6">
@@ -71,8 +83,8 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
           </span>
           <h1 className="ui-title mt-1 text-2xl sm:text-3xl lg:text-4xl">Дуелі в режимах</h1>
           <p className="mt-1 max-w-[66ch] text-sm text-ink-2">
-            Вивчайте формули у розділі «Навчання», обирайте один із 6 інтерактивних режимів і
-            змагайтеся з гравцями на рейтинг або з друзями за кодом.
+            Формули в усіх режимах однакові, але кожен режим має свою механіку та складність.
+            Можна змагатися по обраній темі з чесним зваженим ELO-рейтингом.
           </p>
         </div>
 
@@ -80,7 +92,7 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
           {profile.isAuthenticated ? (
             <div className="ui-card flex items-center gap-3 px-4 py-2.5">
               <div>
-                <div className="ui-label !text-[10px]">Ваш рейтинг</div>
+                <div className="ui-label !text-[10px]">Ваш ELO-рейтинг</div>
                 <div className="font-mono text-base font-extrabold text-mark tabular-nums">
                   {profile.onlineRatingPoints} · {tier.name}
                 </div>
@@ -110,10 +122,7 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
           {WORLD_CONFIGS.map((world) => {
             const isSelected = world.id === selectedWorld;
             return (
-              <li
-                key={world.id}
-                style={{ '--c': world.accentHex } as React.CSSProperties}
-              >
+              <li key={world.id} style={{ '--c': world.accentHex } as React.CSSProperties}>
                 <button
                   type="button"
                   data-testid={`world-card-${world.id}`}
@@ -142,7 +151,7 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
         </ul>
       </section>
 
-      {/* Step 2: Duel Launch Panel */}
+      {/* Step 2: Topic, Difficulty, Format & Launch */}
       <section
         aria-labelledby="duels-launch-heading"
         style={{ borderTopColor: activeWorld.accentHex, borderTopWidth: '3px' }}
@@ -176,11 +185,11 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
               <button
                 type="button"
                 data-testid="sandbox-start-btn"
-                onClick={() => onStartSandbox(selectedWorld)}
+                onClick={() => onStartSandbox(selectedWorld, difficulty)}
                 className="ui-btn ui-btn-secondary flex-1"
               >
                 <FlaskConical className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                Пробний раунд режиму (без очок)
+                Пробний раунд ({DIFFICULTY_META[difficulty].label.toLowerCase()})
               </button>
               <button
                 type="button"
@@ -189,12 +198,12 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
                 className="ui-btn ui-btn-secondary shrink-0"
               >
                 <Compass className="h-4 w-4 shrink-0 text-mark" aria-hidden="true" />
-                Як грати · 3D-туторіал
+                Як грати · туторіал
               </button>
             </div>
           </div>
 
-          {/* Matchmaking / Friend room / Sign-in */}
+          {/* Topic, Difficulty, Format & Matchmaking */}
           <div className="flex flex-col justify-between gap-4 border-t border-hair pt-4 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
             {queueNotice !== null && !searching && (
               <p role="status" className="ui-notice p-3 text-sm">
@@ -202,33 +211,112 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
               </p>
             )}
 
-            <fieldset className="flex flex-col gap-2">
-              <legend className="ui-label mb-1">2. Формат матчу</legend>
-              <div className="grid grid-cols-2 gap-2.5">
-                {FORMATS.map((option) => (
-                  <label
-                    key={option}
-                    className={`ui-choice min-h-12 cursor-pointer px-4 py-2 ${
-                      format === option
-                        ? '!border-accent !bg-accent/15 !text-ink shadow-[inset_0_0_0_1px_var(--ui-accent)]'
-                        : ''
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="battle-format"
-                      value={option}
-                      checked={format === option}
-                      onChange={() => setFormat(option)}
+            {/* Topic Selector */}
+            <fieldset className="space-y-2">
+              <legend className="ui-label flex items-center gap-1.5">
+                <BookOpen className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                2. Тематика питань
+              </legend>
+              <div className="flex flex-wrap gap-1.5">
+                {DUEL_TOPICS_ORDER.map((t) => {
+                  const meta = DUEL_TOPIC_META[t];
+                  const active = topic === t;
+                  return (
+                    <button
+                      key={t}
+                      type="button"
                       disabled={searching}
-                      className="sr-only"
-                    />
-                    <Users className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    {FORMAT_LABELS[option]}
-                  </label>
-                ))}
+                      data-testid={`duel-topic-${t}`}
+                      aria-pressed={active}
+                      onClick={() => setTopic(t)}
+                      className="ui-choice !min-h-9 !gap-1.5 !px-2.5 !text-xs"
+                    >
+                      <span>{meta.shortLabel}</span>
+                      <span className="font-mono text-[10px] text-ink-2">
+                        {Math.round(meta.weight * 100)}%
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </fieldset>
+
+            {/* Difficulty & Format row */}
+            <div className="grid gap-4 sm:grid-cols-2">
+              <fieldset className="flex flex-col gap-2">
+                <legend className="ui-label flex items-center gap-1.5">
+                  <Gauge className="h-3.5 w-3.5 text-mark" aria-hidden="true" />
+                  3. Складність
+                </legend>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {MODE_DIFFICULTIES.map((diff) => {
+                    const meta = DIFFICULTY_META[diff];
+                    return (
+                      <button
+                        key={diff}
+                        type="button"
+                        disabled={searching}
+                        data-testid={`duel-diff-${diff}`}
+                        aria-pressed={difficulty === diff}
+                        onClick={() => setDifficulty(diff)}
+                        className="ui-choice !min-h-11 !flex-col !gap-0.5 !px-1.5 !py-1.5"
+                      >
+                        <span className="text-xs font-extrabold">{meta.label}</span>
+                        <span className="font-mono text-[10px] text-ink-2">
+                          {meta.roundSec}с · {Math.round(meta.weight * 100)}%
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
+
+              <fieldset className="flex flex-col gap-2">
+                <legend className="ui-label flex items-center gap-1.5">
+                  <Users className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                  4. Формат матчу
+                </legend>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {FORMATS.map((option) => (
+                    <label
+                      key={option}
+                      className={`ui-choice min-h-11 cursor-pointer px-3 py-1.5 ${
+                        format === option
+                          ? '!border-accent !bg-accent/15 !text-ink shadow-[inset_0_0_0_1px_var(--ui-accent)]'
+                          : ''
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="battle-format"
+                        value={option}
+                        checked={format === option}
+                        onChange={() => setFormat(option)}
+                        disabled={searching}
+                        className="sr-only"
+                      />
+                      <span className="text-xs font-extrabold">{FORMAT_LABELS[option]}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            </div>
+
+            {/* Weighted Elo Explanation Strip */}
+            <div
+              data-testid="elo-multiplier-badge"
+              className="ui-notice flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-xs"
+            >
+              <span className="flex items-center gap-1.5 font-semibold text-ink">
+                <Shield className="h-3.5 w-3.5 shrink-0 text-mark" aria-hidden="true" />
+                Множник ELO: <strong className="font-mono text-mark">{eloPct}%</strong>
+              </span>
+              <span className="text-ink-2">
+                {topic === 'all'
+                  ? 'Повний курс дає 100% приріст ELO з урахуванням сили суперника.'
+                  : 'Вузька тема має меншу вагу ELO і м’яке обмеження росту після 1400.'}
+              </span>
+            </div>
 
             {!profile.isAuthenticated ? (
               <div className="ui-notice flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
@@ -239,11 +327,7 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
                     входу доступний пробний раунд ліворуч.
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={onSignIn}
-                  className="ui-btn ui-btn-gold shrink-0"
-                >
+                <button type="button" onClick={onSignIn} className="ui-btn ui-btn-gold shrink-0">
                   <LogIn className="h-4 w-4" aria-hidden="true" />
                   Увійти для дуелей
                 </button>
@@ -270,18 +354,18 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
                   <button
                     type="button"
                     disabled={!live}
-                    onClick={() => actions.queueJoin(format, selectedWorld)}
+                    onClick={() => actions.queueJoin(format, selectedWorld, topic, difficulty)}
                     className="ui-btn ui-btn-gold min-h-14 flex-col !items-start"
                   >
                     <span className="block font-extrabold">Знайти суперника</span>
                     <span className="block text-xs font-semibold opacity-85">
-                      Рейтингова черга · {activeWorld.name}
+                      {activeWorld.name} · {DUEL_TOPIC_META[topic].shortLabel} · ELO {eloPct}%
                     </span>
                   </button>
                   <button
                     type="button"
                     disabled={!live}
-                    onClick={() => actions.createRoom(format, selectedWorld)}
+                    onClick={() => actions.createRoom(format, selectedWorld, topic, difficulty)}
                     className="ui-btn ui-btn-primary min-h-14 flex-col !items-start"
                   >
                     <span className="block font-extrabold">Створити кімнату</span>

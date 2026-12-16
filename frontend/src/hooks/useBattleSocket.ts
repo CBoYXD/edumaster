@@ -6,9 +6,10 @@ import type {
   BattleTeamId,
   BattleView,
   ClientFrame,
+  DuelTopic,
   ServerFrame,
 } from '../types/battle';
-import type { WorldMode } from '../types/curriculum';
+import type { ModeDifficulty, WorldMode } from '../types/curriculum';
 
 const CONNECTION_ERROR = 'Не вдалося підключитися до сервера. Перевірте з’єднання.';
 const SESSION_ENDED_MESSAGE = 'Сесію завершено. Увійдіть знову, щоб продовжити.';
@@ -80,9 +81,19 @@ function parseFrame(raw: unknown): ServerFrame | null {
 }
 
 export interface BattleActions {
-  queueJoin: (format: BattleFormat, mode?: WorldMode) => void;
+  queueJoin: (
+    format: BattleFormat,
+    mode?: WorldMode,
+    topic?: DuelTopic,
+    difficulty?: ModeDifficulty,
+  ) => void;
   queueLeave: () => void;
-  createRoom: (format: BattleFormat, mode?: WorldMode) => void;
+  createRoom: (
+    format: BattleFormat,
+    mode?: WorldMode,
+    topic?: DuelTopic,
+    difficulty?: ModeDifficulty,
+  ) => void;
   joinRoom: (roomCode: string) => void;
   switchTeam: (team: BattleTeamId) => void;
   setReady: (ready: boolean) => void;
@@ -308,9 +319,15 @@ export function useBattleSocket(enabled: boolean): BattleSocket {
       if (!send(frame)) setError(CONNECTION_ERROR);
     };
     return {
-      queueJoin: (format, mode) => {
+      queueJoin: (format, mode, topic, difficulty) => {
         setQueueNotice(null);
-        command({ type: 'queue_join', format, ...(mode ? { mode } : {}) });
+        command({
+          type: 'queue_join',
+          format,
+          ...(mode ? { mode } : {}),
+          ...(topic ? { topic } : {}),
+          ...(difficulty ? { difficulty } : {}),
+        });
       },
       queueLeave: () => {
         // Local first: the search is cancelled on this device at once, and the server hears about it when it can.
@@ -318,7 +335,14 @@ export function useBattleSocket(enabled: boolean): BattleSocket {
         setQueueNotice(null);
         if (!send({ type: 'queue_leave' })) pendingLeaveRef.current = true;
       },
-      createRoom: (format, mode) => command({ type: 'create_room', format, ...(mode ? { mode } : {}) }),
+      createRoom: (format, mode, topic, difficulty) =>
+        command({
+          type: 'create_room',
+          format,
+          ...(mode ? { mode } : {}),
+          ...(topic ? { topic } : {}),
+          ...(difficulty ? { difficulty } : {}),
+        }),
       joinRoom: (roomCode) => command({ type: 'join_room', roomCode }),
       switchTeam: (team) => command({ type: 'switch_team', team }),
       setReady: (ready) => command({ type: 'set_ready', ready }),

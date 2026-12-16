@@ -4,6 +4,8 @@ import type { BattleActions } from '../../hooks/useBattleSocket';
 import type { BattleView as BattleSnapshot } from '../../types/battle';
 import {
   describeBattle,
+  DIFFICULTY_META,
+  DUEL_TOPIC_META,
   FORMAT_LABELS,
   otherTeam,
   remainingFor,
@@ -39,6 +41,8 @@ export function BattleView({ battle, connection, syncedAt, error, actions }: Bat
   const you = battle.youSeatIndex === null ? undefined : battle.seats[battle.youSeatIndex];
   const round = battle.round;
   const modeCfg = battle.mode ? WORLD_MAP[battle.mode] : undefined;
+  const topicMeta = battle.topic ? DUEL_TOPIC_META[battle.topic] : undefined;
+  const diffMeta = battle.difficulty ? DIFFICULTY_META[battle.difficulty] : undefined;
 
   return (
     <section aria-labelledby="battle-title" className="ui-sheet mx-auto flex w-full max-w-4xl flex-col gap-4">
@@ -48,14 +52,23 @@ export function BattleView({ battle, connection, syncedAt, error, actions }: Bat
             Кімната {battle.roomCode}
             {battle.format ? ` · ${FORMAT_LABELS[battle.format]}` : ''}
           </p>
-          {modeCfg && (
-            <span
-              style={{ borderColor: modeCfg.accentHex, color: modeCfg.accentHex }}
-              className="ui-tag font-mono"
-            >
-              Режим: {modeCfg.name}
-            </span>
-          )}
+          <div className="flex flex-wrap items-center gap-1.5 font-mono">
+            {modeCfg && (
+              <span
+                style={{ borderColor: modeCfg.accentHex, color: modeCfg.accentHex }}
+                className="ui-tag"
+              >
+                {modeCfg.name}
+              </span>
+            )}
+            {topicMeta && <span className="ui-tag text-ink-2">{topicMeta.shortLabel}</span>}
+            {diffMeta && <span className="ui-tag text-ink-2">{diffMeta.label}</span>}
+            {typeof battle.eloMultiplier === 'number' && (
+              <span className="ui-tag text-mark">
+                ELO {Math.round(battle.eloMultiplier * 100)}%
+              </span>
+            )}
+          </div>
         </div>
         <h2 id="battle-title" className="ui-title mt-1 text-2xl sm:text-4xl">
           {screen.title}

@@ -114,33 +114,53 @@ def is_terminal(match: Match) -> bool:
 # --- Queue and rooms ----------------------------------------------------------
 
 
-def _queue_key(format: str, mode: str) -> str:
-    return format if mode == c.DEFAULT_MODE else f'{format}:{mode}'
+def _queue_key(format: str, mode: str, topic: str, difficulty: str) -> str:
+    if mode == c.DEFAULT_MODE and topic == c.DEFAULT_TOPIC and difficulty == c.DEFAULT_DIFFICULTY:
+        return format
+    return f'{format}:{mode}:{topic}:{difficulty}'
 
 
 def queue_join(
-    store: Store, profile: Profile, format: str, now: int, mode: str = c.DEFAULT_MODE
+    store: Store,
+    profile: Profile,
+    format: str,
+    now: int,
+    mode: str = c.DEFAULT_MODE,
+    topic: str = c.DEFAULT_TOPIC,
+    difficulty: str = c.DEFAULT_DIFFICULTY,
 ) -> Match | None:
     """Enqueue for a stranger match. Returns the new match once a full FIFO group has formed."""
     if format not in c.FORMAT_SEATS:
         raise BattleError('bad_format', 'Невідомий формат матчу.')
     if mode not in c.WORLD_MODES:
         raise BattleError('bad_mode', 'Невідомий режим гри.')
+    if topic not in c.DUEL_TOPICS:
+        raise BattleError('bad_topic', 'Невідома тема дуелі.')
+    if difficulty not in c.DIFFICULTIES:
+        raise BattleError('bad_difficulty', 'Невідома складність.')
     _ensure_free(store, profile.user_id)
-    key = _queue_key(format, mode)
+    key = _queue_key(format, mode, topic, difficulty)
     queue = store.queue(key)
     seats_needed = c.FORMAT_SEATS[format]
     if len(queue) + 1 < seats_needed:
         if len(queue) >= c.MAX_QUEUE_LENGTH:
             raise BattleError('queue_full', 'Черга переповнена. Спробуйте пізніше.')
-        queue.append(QueueEntry(profile, format, now, now + c.QUEUE_TTL_MS, mode=mode))
+        queue.append(
+            QueueEntry(
+                profile, format, now, now + c.QUEUE_TTL_MS, mode=mode, topic=topic, difficulty=difficulty
+            )
+        )
         store.presence[profile.user_id] = Presence('queue', key)
         return None
 
     _ensure_room_capacity(store)
     # FIFO: the longest-waiting entries come first; the newcomer takes the last seat of the group.
     group = [queue.popleft() for _ in range(seats_needed - 1)]
-    group.append(QueueEntry(profile, format, now, now + c.QUEUE_TTL_MS, mode=mode))
+    group.append(
+        QueueEntry(
+            profile, format, now, now + c.QUEUE_TTL_MS, mode=mode, topic=topic, difficulty=difficulty
+        )
+    )
     seats = [_seat(entry.profile, c.TEAM_IDS[index % 2]) for index, entry in enumerate(group)]
     seed = new_seed()
     match = Match(
@@ -148,11 +168,13 @@ def queue_join(
         seed=seed,
         format=format,
         mode=mode,
+        topic=topic,
+        difficulty=difficulty,
         origin=Origin.QUEUE,
         host_id=None,
         status=Status.WAITING,
         seats=seats,
-        questions=pick_questions(seed, c.ROUNDS),
+        questions=pick_questions(seed, c.ROUNDS, topic=topic, difficulty=difficulty),
         created_ms=now,
         deadline_ms=now + c.MATCH_READY_TTL_MS,
     )
@@ -180,12 +202,24 @@ def queue_leave(store: Store, user_id: str) -> bool:
     return True
 
 
-def create_room(store: Store, profile: Profile, format: str, now: int, mode: str = c.DEFAULT_MODE) -> Match:
+def create_room(
+    store: Store,
+    profile: Profile,
+    format: str,
+    now: int,
+    mode: str = c.DEFAULT_MODE,
+    topic: str = c.DEFAULT_TOPIC,
+    difficulty: str = c.DEFAULT_DIFFICULTY,
+) -> Match:
     """A friend room: the creator takes the first seat, and others join with the room code."""
     if format not in c.FORMAT_SEATS:
         raise BattleError('bad_format', 'Невідомий формат матчу.')
     if mode not in c.WORLD_MODES:
         raise BattleError('bad_mode', 'Невідомий режим гри.')
+    if topic not in c.DUEL_TOPICS:
+        raise BattleError('bad_topic', 'Невідома тема дуелі.')
+    if difficulty not in c.DIFFICULTIES:
+        raise BattleError('bad_difficulty', 'Невідома складність.')
     _ensure_free(store, profile.user_id)
     _ensure_room_capacity(store)
     seed = new_seed()
@@ -194,11 +228,13 @@ def create_room(store: Store, profile: Profile, format: str, now: int, mode: str
         seed=seed,
         format=format,
         mode=mode,
+        topic=topic,
+        difficulty=difficulty,
         origin=Origin.FRIEND,
         host_id=profile.user_id,
         status=Status.WAITING,
         seats=[_seat(profile, c.TEAM_IDS[0])],
-        questions=pick_questions(seed, c.ROUNDS),
+        questions=pick_questions(seed, c.ROUNDS, topic=topic, difficulty=difficulty),
         created_ms=now,
         deadline_ms=now + c.FRIEND_ROOM_TTL_MS,
     )
@@ -371,6 +407,10 @@ def on_grace_expired(store: Store, room_code: str, user_id: str) -> Match | None
 # --- Rounds ---------------------------------------------------------------------
 
 
+def _round_ms(match: Match) -> int:
+    return c.ROUND_MS_BY_DIFFICULTY.get(match.difficulty, c.ROUND_MS)
+
+
 def _start_round(match: Match, index: int, now: int) -> None:
     question = match.questions[index]
     order = list(range(len(question.options)))
@@ -383,15 +423,15 @@ def _start_round(match: Match, index: int, now: int) -> None:
         question=question,
         choices=choices,
         correct_choice_id=choices[correct_position][0],
-        deadline_ms=now + c.ROUND_MS,
+        deadline_ms=now + _round_ms(match),
     )
     match.phase_seq += 1
 
 
-def round_bonus(remaining_ms: int) -> int:
+def round_bonus(remaining_ms: int, round_ms: int = c.ROUND_MS) -> int:
     """Speed bonus for a correct answer: linear in the time left, rounded to the nearest point."""
-    remaining = max(0, min(remaining_ms, c.ROUND_MS))
-    return (c.SPEED_BONUS_MAX * remaining + c.ROUND_MS // 2) // c.ROUND_MS
+    remaining = max(0, min(remaining_ms, round_ms))
+    return (c.SPEED_BONUS_MAX * remaining + round_ms // 2) // round_ms
 
 
 def answer(store: Store, user_id: str, round_id: str, choice_id: str, now: int) -> None:
@@ -412,7 +452,7 @@ def answer(store: Store, user_id: str, round_id: str, choice_id: str, now: int) 
         raise BattleError('bad_choice', 'Такої відповіді немає в цьому питанні.')
 
     correct = choice_id == current.correct_choice_id
-    points = c.BASE_POINTS + round_bonus(current.deadline_ms - now) if correct else 0
+    points = c.BASE_POINTS + round_bonus(current.deadline_ms - now, _round_ms(match)) if correct else 0
     current.answers[user_id] = Answer(choice_id=choice_id, correct=correct, points=points)
     if len(current.answers) == len(match.seats):
         _end_round(match, now)
