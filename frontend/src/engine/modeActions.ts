@@ -609,6 +609,68 @@ export function scoreTreasureCatch(
   };
 }
 
+export type VaultLootKind = 'coin' | 'emerald' | 'chest' | 'crown' | 'multiplier' | 'bomb';
+
+export interface VaultLootItem {
+  id: string;
+  kind: VaultLootKind;
+  x: number; // -2.8 .. 2.8
+  z: number; // -1.2 .. 1.6
+  radius: number;
+  weight: number; // 1.0 (fast) .. 2.4 (heavy)
+  basePoints: number;
+  isTrap: boolean;
+  isMultiplier?: boolean;
+  labelUk: string;
+  colorHex: string;
+  collected: boolean;
+}
+
+export function createTreasureVaultItems(seed: number, roundIndex: number): VaultLootItem[] {
+  const rng = createRng(seed + roundIndex * 5381);
+  const specs: Array<{
+    kind: VaultLootKind;
+    radius: number;
+    weight: number;
+    basePoints: number;
+    isTrap: boolean;
+    isMultiplier?: boolean;
+    labelUk: string;
+    colorHex: string;
+  }> = [
+    { kind: 'crown', radius: 0.28, weight: 2.2, basePoints: 220, isTrap: false, labelUk: 'Золота корона', colorHex: '#FBBF24' },
+    { kind: 'chest', radius: 0.3, weight: 2.4, basePoints: 180, isTrap: false, labelUk: 'Скриня злиток', colorHex: '#F59E0B' },
+    { kind: 'emerald', radius: 0.21, weight: 1.3, basePoints: 110, isTrap: false, labelUk: 'Смарагд', colorHex: '#10B981' },
+    { kind: 'emerald', radius: 0.21, weight: 1.3, basePoints: 110, isTrap: false, labelUk: 'Смарагд', colorHex: '#10B981' },
+    { kind: 'coin', radius: 0.19, weight: 1.0, basePoints: 70, isTrap: false, labelUk: 'Золотий злиток', colorHex: '#FACC15' },
+    { kind: 'coin', radius: 0.19, weight: 1.0, basePoints: 70, isTrap: false, labelUk: 'Золотий злиток', colorHex: '#FACC15' },
+    { kind: 'multiplier', radius: 0.2, weight: 1.1, basePoints: 40, isTrap: false, isMultiplier: true, labelUk: 'Призма ×2', colorHex: '#D946EF' },
+    { kind: 'bomb', radius: 0.24, weight: 1.5, basePoints: -100, isTrap: true, labelUk: 'Вибухова бочка', colorHex: '#EF4444' },
+    { kind: 'bomb', radius: 0.24, weight: 1.5, basePoints: -100, isTrap: true, labelUk: 'Вибухова бочка', colorHex: '#EF4444' },
+  ];
+
+  // Spread across clean non-overlapping slots in the 3D chamber
+  const slots: Array<[number, number]> = rng.shuffle([
+    [-2.2, 0.3],
+    [-1.4, 1.15],
+    [-0.65, 0.45],
+    [0.05, 1.28],
+    [0.72, 0.4],
+    [1.48, 1.18],
+    [2.18, 0.35],
+    [-1.1, -0.35],
+    [1.15, -0.32],
+  ]);
+
+  return specs.map((spec, idx) => ({
+    id: `vault-${roundIndex}-${idx}`,
+    ...spec,
+    x: slots[idx][0] + (rng.next() - 0.5) * 0.18,
+    z: slots[idx][1] + (rng.next() - 0.5) * 0.14,
+    collected: false,
+  }));
+}
+
 // ==================== 4. TALLEST TOWER (ВЕЖА — KAHOOT) ====================
 
 export interface TowerFloor {
@@ -725,31 +787,62 @@ const BUREAU_BOARDS: Array<{
 }> = [
   {
     clueSummary:
-      'Формула підтверджує час зупинки механізму — прикріпіть доказ до картки з міткою «ЧАС».',
-    correctTag: 'ЧАС',
+      'Радар зафіксував швидкість 90 км/год на всій дистанції. Знайдіть свідчення, що суперечить фізиці!',
+    correctTag: 'БРЕХНЯ',
     nodes: [
-      { id: 'n1', label: 'Підозрюваний А · Алібі в лабораторії', tag: 'ЧАС' },
-      { id: 'n2', label: 'Свідок Б · Витрати реактивів', tag: 'БЮДЖЕТ' },
-      { id: 'n3', label: 'Схема В · План евакуації', tag: 'МАРШРУТ' },
+      { id: 'n1', label: 'Свідок А · «Я їхав 2 год і подолав 120 км»', tag: 'БРЕХНЯ' },
+      { id: 'n2', label: 'Свідок Б · «Я був на станції за 45 км, доїхав за 0,5 год»', tag: 'АЛІБІ Б' },
+      { id: 'n3', label: 'Свідок В · «Світло вимкнули рівно о 21:00»', tag: 'АЛІБІ В' },
     ],
   },
   {
     clueSummary:
-      'Експертиза виявила підміну розрахунків енергії — зв’яжіть ниткою вузол «ЕНЕРГІЯ».',
-    correctTag: 'ЕНЕРГІЯ',
+      'Лічильник у лабораторії показав потужність нагрівача 220 Вт при напрузі 220 В. Хто дає хибні дані?',
+    correctTag: 'БРЕХНЯ',
     nodes: [
-      { id: 'n1', label: 'Журнал охорони · Вхідні перепустки', tag: 'ДОСТУП' },
-      { id: 'n2', label: 'Протокол вимірів · Споживання струму', tag: 'ЕНЕРГІЯ' },
-      { id: 'n3', label: 'Лист експерта · Підпис свідка', tag: 'ПОЧЕРК' },
+      { id: 'n1', label: 'Звіт А · «Струм у колі становив рівно 1 А»', tag: 'АЛІБІ А' },
+      { id: 'n2', label: 'Звіт Б · «Прилад споживав 0,5 А при 220 В»', tag: 'БРЕХНЯ' },
+      { id: 'n3', label: 'Звіт В · «Опір спіралі склав 220 Ом»', tag: 'АЛІБІ В' },
     ],
   },
   {
-    clueSummary: 'Траєкторія руху доведена формулою — прикріпіть доказ до вузла «ТРАЄКТОРІЯ».',
-    correctTag: 'ТРАЄКТОРІЯ',
+    clueSummary:
+      'Креслення свідка описує трикутну раму сейфа. У якій версії порушено нерівність трикутника?',
+    correctTag: 'БРЕХНЯ',
     nodes: [
-      { id: 'n1', label: 'Фото з камер · Вектор руху об’єкта', tag: 'ТРАЄКТОРІЯ' },
-      { id: 'n2', label: 'Архів накладних · Вага вантажу', tag: 'ВАГА' },
-      { id: 'n3', label: 'Ключ від сейфа · Код доступу', tag: 'ШИФР' },
+      { id: 'n1', label: 'Версія А · «Сторони рами: 5 см, 6 см і 9 см»', tag: 'АЛІБІ А' },
+      { id: 'n2', label: 'Версія Б · «Сторони рами: 6 см, 8 см і 10 см»', tag: 'АЛІБІ Б' },
+      { id: 'n3', label: 'Версія В · «Сторони рами: 3 см, 4 см і 8 см»', tag: 'БРЕХНЯ' },
+    ],
+  },
+  {
+    clueSummary:
+      'Камера показала, що візок масою 4 кг стояв нерухомо (v = 0). Де в протоколі підробка?',
+    correctTag: 'БРЕХНЯ',
+    nodes: [
+      { id: 'n1', label: 'Запис А · «Імпульс візка дорівнював 0 кг·м/с»', tag: 'АЛІБІ А' },
+      { id: 'n2', label: 'Запис Б · «Кінетична енергія візка була 50 Дж»', tag: 'БРЕХНЯ' },
+      { id: 'n3', label: 'Запис В · «Сила тяжіння діяла вертикально вниз»', tag: 'АЛІБІ В' },
+    ],
+  },
+  {
+    clueSummary:
+      'Експертиза виміряла злиток: маса m = 2 кг, об’єм V = 0,002 м³. Яка картка суперечить густині?',
+    correctTag: 'БРЕХНЯ',
+    nodes: [
+      { id: 'n1', label: 'Картка А · «Густина зразка становить 2000 кг/м³»', tag: 'БРЕХНЯ' },
+      { id: 'n2', label: 'Картка Б · «Зразок має густину води — 1000 кг/м³»', tag: 'АЛІБІ Б' },
+      { id: 'n3', label: 'Картка В · «Сила тяжіння близько 20 Н»', tag: 'АЛІБІ В' },
+    ],
+  },
+  {
+    clueSummary:
+      'Геодезист перевірив кути трикутної ділянки. Яке свідчення геометрично неможливе?',
+    correctTag: 'БРЕХНЯ',
+    nodes: [
+      { id: 'n1', label: 'План А · «Кути ділянки: 50°, 60° та 70°»', tag: 'АЛІБІ А' },
+      { id: 'n2', label: 'План Б · «Кути ділянки: 65°, 75° та 50°»', tag: 'БРЕХНЯ' },
+      { id: 'n3', label: 'План В · «Один із кутів прямий — 90°»', tag: 'АЛІБІ В' },
     ],
   },
 ];
@@ -759,13 +852,17 @@ export function generateBureauBoardChallenge(
   seed: number,
 ): BureauBoardChallenge {
   const rng = createRng(seed + roundIndex * 2311);
-  const template = BUREAU_BOARDS[(roundIndex + rng.int(0, 2)) % BUREAU_BOARDS.length];
-  const shuffled = rng.shuffle([...template.nodes]);
-  const correct = shuffled.find((n) => n.tag === template.correctTag) ?? shuffled[0];
+  const template = BUREAU_BOARDS[(roundIndex + rng.int(0, 5)) % BUREAU_BOARDS.length];
+  const shuffled = rng.shuffle([...template.nodes]).map((n, idx) => ({
+    ...n,
+    tag: `АЛІБІ ${['А', 'Б', 'В'][idx]}`,
+    _isTarget: n.tag === template.correctTag,
+  }));
+  const correct = shuffled.find((n) => n._isTarget) ?? shuffled[0];
   return {
     evidenceCode: `ДОКАЗ #${101 + roundIndex}`,
     clueSummary: template.clueSummary,
-    nodes: shuffled,
+    nodes: shuffled.map(({ id, label, tag }) => ({ id, label, tag })),
     correctNodeId: correct.id,
   };
 }
@@ -813,5 +910,93 @@ export function evaluateReactorStabilize(
     success: false,
     bonusPoints: 0,
     message: 'Тиск вийшов за межі золотої зони — пара розсіялася.',
+  };
+}
+
+export interface AlchemistReagent {
+  id: string;
+  name: string;
+  colorHex: string;
+  deltaTemp: number;
+  deltaPressure: number;
+}
+
+export interface AlchemistSynthesisPuzzle {
+  elixirName: string;
+  startTemp: number;
+  startPressure: number;
+  targetTempMin: number;
+  targetTempMax: number;
+  targetPressureMin: number;
+  targetPressureMax: number;
+  reagents: [AlchemistReagent, AlchemistReagent, AlchemistReagent];
+  maxPours: number;
+}
+
+const REAGENT_SETS: Array<[AlchemistReagent, AlchemistReagent, AlchemistReagent]> = [
+  [
+    { id: 'r1', name: 'Вогняна сіль', colorHex: '#F97316', deltaTemp: 22, deltaPressure: 10 },
+    { id: 'r2', name: 'Лід-ефір', colorHex: '#38BDF8', deltaTemp: -16, deltaPressure: 18 },
+    { id: 'r3', name: 'Вакуум-крапля', colorHex: '#A855F7', deltaTemp: 6, deltaPressure: -22 },
+  ],
+  [
+    { id: 'r1', name: 'Плазма ртуті', colorHex: '#EF4444', deltaTemp: 24, deltaPressure: -12 },
+    { id: 'r2', name: 'Кріо-кварц', colorHex: '#22D3EE', deltaTemp: -18, deltaPressure: -10 },
+    { id: 'r3', name: 'Екстракт тиску', colorHex: '#EAB308', deltaTemp: -4, deltaPressure: 24 },
+  ],
+];
+
+export function generateAlchemistPuzzle(roundIndex: number, seed: number): AlchemistSynthesisPuzzle {
+  const rng = createRng(seed + roundIndex * 6133);
+  const reagents = REAGENT_SETS[roundIndex % REAGENT_SETS.length];
+  const startTemp = rng.int(34, 52);
+  const startPressure = rng.int(34, 52);
+
+  // Pick a guaranteed 2-pour combination that keeps target comfortably inside [16..84]
+  let solvedTemp = startTemp;
+  let solvedPressure = startPressure;
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const first = reagents[rng.int(0, 2)];
+    const second = reagents[rng.int(0, 2)];
+    const t = startTemp + first.deltaTemp + second.deltaTemp;
+    const p = startPressure + first.deltaPressure + second.deltaPressure;
+    if (t >= 20 && t <= 80 && p >= 20 && p <= 80) {
+      solvedTemp = t;
+      solvedPressure = p;
+      break;
+    }
+  }
+
+  return {
+    elixirName: ELIXIR_NAMES[roundIndex % ELIXIR_NAMES.length],
+    startTemp,
+    startPressure,
+    targetTempMin: Math.max(8, solvedTemp - 11),
+    targetTempMax: Math.min(92, solvedTemp + 11),
+    targetPressureMin: Math.max(8, solvedPressure - 11),
+    targetPressureMax: Math.min(92, solvedPressure + 11),
+    reagents,
+    maxPours: 4,
+  };
+}
+
+export function evaluateAlchemistSynthesis(
+  temp: number,
+  pressure: number,
+  puzzle: AlchemistSynthesisPuzzle,
+): { success: boolean; bonusPoints: number; message: string } {
+  const tempOk = temp >= puzzle.targetTempMin && temp <= puzzle.targetTempMax;
+  const pressOk = pressure >= puzzle.targetPressureMin && pressure <= puzzle.targetPressureMax;
+  if (tempOk && pressOk) {
+    return {
+      success: true,
+      bonusPoints: 185,
+      message: `${puzzle.elixirName} синтезовано ідеально (${temp}° / ${pressure} атм)!`,
+    };
+  }
+  return {
+    success: false,
+    bonusPoints: 0,
+    message: `Реакція нестабільна (${temp}° / ${pressure} атм) — суміш не потрапила в золоту зону.`,
   };
 }

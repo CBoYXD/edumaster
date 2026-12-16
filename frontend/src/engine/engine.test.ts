@@ -19,13 +19,16 @@ import {
   createBombHardware,
   createInitialTower,
   createTerminalNetwork,
+  createTreasureVaultItems,
   createTreasureWave,
+  evaluateAlchemistSynthesis,
   evaluateReactorStabilize,
   evaluateSapperSwitches,
   evaluateSapperWireCut,
   evaluateTerminalCommand,
   evaluateTerminalPuzzle,
   evaluateTowerDrop,
+  generateAlchemistPuzzle,
   generateAlchemistReactor,
   generateBureauBoardChallenge,
   generateSapperChallenge,
@@ -269,15 +272,27 @@ test('Tallest Tower (Вежа) block alignment handles perfect snap, partial tri
   assert.equal(miss.pointsAwarded, 0);
 });
 
-test('Bureau forensic board and Alchemist reactor pressure stabilizer behave accurately', () => {
+test('Bureau forensic board, Treasure vault, and Alchemist 2-axis synthesis behave accurately', () => {
   const board = generateBureauBoardChallenge(0, 555);
   assert.equal(board.nodes.length, 3);
   assert.ok(board.nodes.some((n) => n.id === board.correctNodeId));
+  assert.ok(board.nodes.every((n) => n.tag.startsWith('АЛІБІ')));
+
+  const vault = createTreasureVaultItems(42, 0);
+  assert.equal(vault.length, 9);
+  assert.ok(vault.some((v) => v.isMultiplier));
+  assert.ok(vault.some((v) => v.isTrap));
 
   const reactor = generateAlchemistReactor(0, 555);
   const mid = (reactor.zoneMin + reactor.zoneMax) / 2;
   assert.equal(evaluateReactorStabilize(mid, reactor).success, true);
   assert.equal(evaluateReactorStabilize(5, reactor).success, false);
+
+  const puzzle = generateAlchemistPuzzle(0, 555);
+  const midT = Math.round((puzzle.targetTempMin + puzzle.targetTempMax) / 2);
+  const midP = Math.round((puzzle.targetPressureMin + puzzle.targetPressureMax) / 2);
+  assert.equal(evaluateAlchemistSynthesis(midT, midP, puzzle).success, true);
+  assert.equal(evaluateAlchemistSynthesis(5, 5, puzzle).success, false);
 });
 
 test('SRS updates intervals and mastery accurately after right and wrong reviews', () => {

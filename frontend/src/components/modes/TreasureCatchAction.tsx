@@ -1,202 +1,163 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AlertTriangle, Bomb, Coins, Crown, Gem, Zap } from 'lucide-react';
-import {
-  createTreasureWave,
-  scoreTreasureCatch,
-  type TreasureDrop,
-} from '../../engine/modeActions';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
+import { Anchor, Coins, Sparkles } from 'lucide-react';
+import { createTreasureVaultItems } from '../../engine/modeActions';
 import { soundEngine } from '../../services/sound';
 import { useGameHotkeys } from '../useGameHotkeys';
+import { ThreeStage, type ThreeStageContext } from './three/ThreeStage';
+import {
+  mountTreasureVaultScene,
+  type GrappleCatchEvent,
+  type TreasureVaultHandle,
+} from './three/TreasureVaultScene';
 import type { ModeActionResult } from './types';
 
-// Treasure trove (скарбничка — kahoot interactive loot catching)
-const TREASURE_ROUND_MS = 5500;
+const MAX_LAUNCHES = 3;
 
+/** Treasure trove: 3D chamber with swinging magnetic grapple hook, ×2 prism, and trap barrels. */
 export const TreasureCatchAction: React.FC<{
   paused: boolean;
   roundIndex: number;
   seed: number;
   onComplete: (result: ModeActionResult) => void;
 }> = ({ paused, roundIndex, seed, onComplete }) => {
-  const [drops, setDrops] = useState<TreasureDrop[]>(() =>
-    createTreasureWave(seed, roundIndex, 11),
+  const initialItems = useMemo(
+    () => createTreasureVaultItems(seed, roundIndex),
+    [seed, roundIndex],
   );
-  const [elapsedMs, setElapsedMs] = useState(0);
   const [vaultGold, setVaultGold] = useState(0);
-  const [combo, setCombo] = useState(0);
+  const [launchesLeft, setLaunchesLeft] = useState(MAX_LAUNCHES);
+  const [multiplierActive, setMultiplierActive] = useState(false);
   const [caughtCount, setCaughtCount] = useState(0);
   const [lastPop, setLastPop] = useState<string | null>(null);
-  const finishedRef = useRef(false);
+
+  const sceneRef = useRef<TreasureVaultHandle | null>(null);
   const goldRef = useRef(0);
   const caughtRef = useRef(0);
-  const elapsedRef = useRef(0);
+  const launchesUsedRef = useRef(0);
+  const finishedRef = useRef(false);
 
-  const finishWave = useCallback(() => {
+  const finishVault = useCallback(() => {
     if (finishedRef.current) return;
     finishedRef.current = true;
     const finalBonus = Math.max(0, goldRef.current);
     onComplete({
       success: true,
       bonusPoints: finalBonus,
-      summaryText: `Скарбничка поповнена: +${finalBonus} очок (зібрано ${caughtRef.current} скарбів)!`,
+      summaryText: `Скарбничка поповнена: +${finalBonus} золота (піднято ${caughtRef.current} реліквій)!`,
       progressDelta: Math.max(1, caughtRef.current),
     });
   }, [onComplete]);
 
-  // Smooth clamped rAF simulation for falling treasures
-  useEffect(() => {
-    if (paused) return;
-    let rafId = 0;
-    let lastTime = performance.now();
-    let totalElapsed = elapsedRef.current;
+  const handleLaunchStart = useCallback(() => {
+    soundEngine.playClick();
+    launchesUsedRef.current += 1;
+    setLaunchesLeft(Math.max(0, MAX_LAUNCHES - launchesUsedRef.current));
+  }, []);
 
-    const tick = (now: number) => {
-      const dtSec = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
-      totalElapsed += dtSec * 1000;
-      elapsedRef.current = totalElapsed;
-      setElapsedMs(totalElapsed);
-
-      setDrops((prev) =>
-        prev.map((item) => {
-          if (item.caught || item.missed) return item;
-          if (totalElapsed < item.spawnAtMs) return item;
-          const nextY = item.yPct + item.speedPctPerSec * dtSec;
-          if (nextY >= 102) {
-            return { ...item, yPct: 102, missed: true };
-          }
-          return { ...item, yPct: nextY };
-        }),
-      );
-
-      if (totalElapsed >= TREASURE_ROUND_MS) {
-        finishWave();
-        return;
-      }
-      rafId = requestAnimationFrame(tick);
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [paused, finishWave]);
-
-  const handleCatch = useCallback(
-    (dropId: string) => {
+  const handleItemResolved = useCallback(
+    (ev: GrappleCatchEvent) => {
       if (finishedRef.current) return;
-      setDrops((prev) => {
-        const target = prev.find((d) => d.id === dropId);
-        if (!target || target.caught || target.missed) return prev;
-        const outcome = scoreTreasureCatch(target, combo);
-        setCombo(outcome.nextCombo);
-        setVaultGold((g) => {
-          const next = Math.max(0, g + outcome.deltaPoints);
-          goldRef.current = next;
-          return next;
-        });
-        if (!outcome.isTrap) {
-          caughtRef.current += 1;
-          setCaughtCount(caughtRef.current);
-          soundEngine.playCoinPickup(outcome.nextCombo);
-        } else {
-          soundEngine.playWrong('sapper');
-        }
-        setLastPop(outcome.text);
-        return prev.map((d) => (d.id === dropId ? { ...d, caught: true } : d));
-      });
+      setMultiplierActive(ev.nextMultiplierActive);
+
+      if (ev.item.isTrap) {
+        soundEngine.playWrong('sapper');
+        goldRef.current = Math.max(0, goldRef.current + ev.deltaPoints);
+        setVaultGold(goldRef.current);
+        setLastPop(`БУМ! ${ev.item.labelUk} (${ev.deltaPoints})`);
+      } else {
+        caughtRef.current += 1;
+        setCaughtCount(caughtRef.current);
+        goldRef.current = Math.max(0, goldRef.current + ev.deltaPoints);
+        setVaultGold(goldRef.current);
+        soundEngine.playCoinPickup(ev.multiplierUsed ? 5 : caughtRef.current);
+        setLastPop(
+          ev.item.isMultiplier
+            ? `Активовано множник ×2 для наступного скарбу!`
+            : `+${ev.deltaPoints} (${ev.item.labelUk}${ev.multiplierUsed ? ' ×2!' : ''})`,
+        );
+      }
+
+      if (launchesUsedRef.current >= MAX_LAUNCHES) {
+        setTimeout(() => finishVault(), 550);
+      }
     },
-    [combo],
+    [finishVault],
   );
 
-  // Keyboard 1-5 to catch lowest active item in lane
+  const handleLaunch = useCallback(() => {
+    if (finishedRef.current || launchesUsedRef.current >= MAX_LAUNCHES) return;
+    sceneRef.current?.launchGrapple();
+  }, []);
+
   const onKey = useCallback(
     (e: KeyboardEvent) => {
       if (paused) return;
-      if (!['1', '2', '3', '4', '5'].includes(e.key)) return;
-      const lane = Number(e.key) - 1;
-      const candidates = drops
-        .filter((d) => d.lane === lane && !d.caught && !d.missed && d.yPct > -4 && d.yPct < 96)
-        .sort((a, b) => b.yPct - a.yPct);
-      if (candidates[0]) {
-        handleCatch(candidates[0].id);
+      if (e.code === 'Space' || e.key === 'Enter') {
+        e.preventDefault();
+        handleLaunch();
       }
     },
-    [paused, drops, handleCatch],
+    [paused, handleLaunch],
   );
   useGameHotkeys(onKey);
 
-  const timeLeftSec = Math.max(0, (TREASURE_ROUND_MS - elapsedMs) / 1000);
+  const handleStageReady = useCallback(
+    (ctx: ThreeStageContext) => {
+      const handle = mountTreasureVaultScene(ctx, initialItems, {
+        onLaunchStart: handleLaunchStart,
+        onItemResolved: handleItemResolved,
+      });
+      sceneRef.current = handle;
+      return () => {
+        sceneRef.current = null;
+      };
+    },
+    [initialItems, handleLaunchStart, handleItemResolved],
+  );
 
   return (
-    <div data-testid="mode-action-treasure" className="ui-card mt-5 p-3 sm:p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
+    <div data-testid="mode-action-treasure" className="ui-card mt-5 space-y-3 p-3 sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
         <div className="ui-label flex items-center gap-2">
-          <Coins className="h-4 w-4 shrink-0" />
-          СКАРБНИЧКА ВІДКРИТА · НАТИСКАЙТЕ НА СКАРБИ (АБО КЛАВІШІ 1–5)
+          <Coins className="h-4 w-4 shrink-0 text-mark" />
+          3D-СКАРБНИЧКА · ЗАПУСКАЙТЕ ГАК (ПРОБІЛ АБО КЛІК)
         </div>
-        <div className="flex items-center gap-3 font-mono text-xs font-bold">
+        <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-bold">
+          {multiplierActive && (
+            <span className="ui-tag border-fuchsia-400 text-fuchsia-300">
+              <Sparkles className="h-3 w-3" aria-hidden="true" />
+              МНОЖНИК ×2
+            </span>
+          )}
           <span className="text-good">БАНК: +{vaultGold}</span>
-          <span>КОМБО ×{combo}</span>
-          <span className="ui-mark py-0.5 tabular-nums">{timeLeftSec.toFixed(1)} с</span>
+          <span className="ui-mark">ЗАПУСКІВ: {launchesLeft}</span>
         </div>
       </div>
 
-      {/* Live Falling Treasure Vault Arena */}
-      <div className="relative h-64 w-full overflow-hidden border border-line bg-sheet-2">
-        {/* 5 subtle lane guides */}
-        <div className="pointer-events-none absolute inset-0 grid grid-cols-5">
-          {[1, 2, 3, 4, 5].map((num) => (
-            <div
-              key={num}
-              className="flex flex-col justify-end border-r border-hair pb-2 text-center last:border-r-0"
-            >
-              <span className="font-mono text-xs font-bold text-ink-2">[{num}]</span>
-            </div>
-          ))}
+      <ThreeStage
+        paused={paused}
+        heightClass="h-64 sm:h-80"
+        ariaLabel="3D-підземелля зі скарбами та магнітним гаком"
+        onReady={handleStageReady}
+      />
+
+      {lastPop && (
+        <div role="status" className="ui-notice px-3 py-2 text-center font-mono text-xs font-bold">
+          {lastPop}
         </div>
+      )}
 
-        {/* Active falling loot buttons */}
-        {drops.map((item) => {
-          if (item.caught || item.missed || elapsedMs < item.spawnAtMs) return null;
-          const leftPct = item.lane * 20 + 10;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => handleCatch(item.id)}
-              aria-label={item.labelUk}
-              style={{
-                left: `${leftPct}%`,
-                top: `${item.yPct}%`,
-                transform: 'translate(-50%, -50%)',
-              }}
-              className={`absolute flex h-12 w-12 items-center justify-center rounded-[var(--ui-radius)] transition-transform active:scale-90 ${
-                item.isTrap
-                  ? 'border-[3px] border-dashed border-bad bg-sheet text-bad hover:scale-105'
-                  : 'border-2 border-ink bg-mark text-on-mark hover:scale-110'
-              }`}
-            >
-              {item.kind === 'coin' && <Coins className="h-6 w-6" />}
-              {item.kind === 'emerald' && <Gem className="h-6 w-6" />}
-              {item.kind === 'chest' && <Zap className="h-6 w-6" />}
-              {item.kind === 'crown' && <Crown className="h-6 w-6" />}
-              {item.kind === 'bomb' && <Bomb className="h-6 w-6" />}
-              {item.kind === 'boot' && <AlertTriangle className="h-5 w-5" />}
-            </button>
-          );
-        })}
-
-        {lastPop && (
-          <div className="ui-tag ui-tag-solid pointer-events-none absolute left-1/2 top-3 w-max max-w-[calc(100%-1rem)] -translate-x-1/2 font-mono">
-            {lastPop}
-          </div>
-        )}
-      </div>
-
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span className="text-ink-2">
-          Ловіть монети, смарагди й корони — оминайте червоні пастки!
-        </span>
-        <button type="button" onClick={finishWave} className="ui-btn ui-btn-secondary">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <button
+          type="button"
+          disabled={launchesLeft <= 0}
+          onClick={handleLaunch}
+          className="ui-btn ui-btn-gold flex-1"
+        >
+          <Anchor className="h-4 w-4" aria-hidden="true" />
+          Запустити магнітний гак (Space)
+        </button>
+        <button type="button" onClick={finishVault} className="ui-btn ui-btn-secondary">
           Забрати скарби ({caughtCount})
         </button>
       </div>
