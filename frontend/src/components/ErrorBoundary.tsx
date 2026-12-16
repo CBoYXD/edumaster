@@ -27,16 +27,16 @@ export class ErrorBoundary extends React.Component<
     if (this.state.hasError) {
       return (
         <div className="flex min-h-screen items-center justify-center bg-page p-6 text-ink">
-          <div className="ui-panel w-full max-w-md p-6 shadow-lg">
+          <div className="ui-panel w-full max-w-md p-6">
             <div className="flex items-center gap-2 text-bad">
               <AlertTriangle className="h-5 w-5 shrink-0" />
-              <h1 className="ui-heading text-xl">Сталася помилка інтерфейсу</h1>
+              <h1 className="ui-heading text-lg">Сталася помилка інтерфейсу</h1>
             </div>
-            <p className="mt-3 text-sm text-ink-2">
+            <p className="mt-2.5 text-sm leading-relaxed text-ink-2">
               Непередбачена помилка під час відображення екрана. Спробуйте оновити інтерфейс.
             </p>
             {this.state.message && (
-              <p className="mt-2 rounded border border-hair bg-well px-2.5 py-1.5 font-mono text-xs text-ink-2 break-words">
+              <p className="mt-3 rounded-lg border border-hair bg-well px-3 py-2 font-mono text-xs text-ink-2 break-words">
                 {this.state.message}
               </p>
             )}

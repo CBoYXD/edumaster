@@ -43,18 +43,18 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onAuthenticated }
   return (
     <Modal label={isRegister ? 'Реєстрація' : 'Вхід'} onClose={onClose} className="max-w-sm">
       <form onSubmit={(event) => void handleSubmit(event)} className="flex min-h-0 flex-col">
-        <div className="flex items-center justify-between gap-3 border-b-2 border-ink px-4 py-3 sm:px-6">
-          <h2 className="ui-heading text-xl">{isRegister ? 'Створити акаунт' : 'Вхід в акаунт'}</h2>
+        <div className="flex items-center justify-between gap-3 border-b border-hair px-4 py-3.5 sm:px-6">
+          <h2 className="ui-heading text-lg">{isRegister ? 'Створити акаунт' : 'Вхід в акаунт'}</h2>
           <button type="button" onClick={onClose} aria-label="Закрити" className="ui-icon-btn">
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="min-h-0 space-y-4 overflow-y-auto p-4 sm:p-6">
-          <label className="block text-sm font-bold">
+          <label className="block text-xs font-semibold text-ink-2">
             Логін
             <input
-              className={`${INPUT_CLASS} mt-1`}
+              className={`${INPUT_CLASS} mt-1.5`}
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               autoComplete="username"
@@ -65,10 +65,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onAuthenticated }
           </label>
 
           {isRegister && (
-            <label className="block text-sm font-bold">
+            <label className="block text-xs font-semibold text-ink-2">
               Позивний (ім’я в рейтингу)
               <input
-                className={`${INPUT_CLASS} mt-1`}
+                className={`${INPUT_CLASS} mt-1.5`}
                 value={callsign}
                 onChange={(e) => setCallsign(e.target.value)}
                 minLength={2}
@@ -78,10 +78,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onAuthenticated }
             </label>
           )}
 
-          <label className="block text-sm font-bold">
+          <label className="block text-xs font-semibold text-ink-2">
             Пароль
             <input
-              className={`${INPUT_CLASS} mt-1`}
+              className={`${INPUT_CLASS} mt-1.5`}
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}

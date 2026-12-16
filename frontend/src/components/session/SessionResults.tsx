@@ -32,14 +32,14 @@ export const SessionResults: React.FC<SessionResultsProps> = ({
   return (
     <div className={theme.pageBg}>
       <div className="mx-auto max-w-2xl">
-        <div className={`p-4 sm:p-7 ${theme.cardBg}`}>
+        <div className={`p-5 sm:p-8 ${theme.cardBg}`}>
           <div className="flex items-center justify-between gap-3">
-            <span className={theme.badgeBg}>Самоперевірка SRS · без очок</span>
-            <CheckCircle2 className="h-6 w-6 shrink-0 text-good" aria-hidden="true" />
+            <span className="ui-label">Самоперевірка SRS · без очок</span>
+            <CheckCircle2 className="h-5 w-5 shrink-0 text-good" aria-hidden="true" />
           </div>
 
           <h1 className="ui-title mt-3 text-2xl sm:text-3xl">Самоперевірку завершено</h1>
-          <p className="mt-1.5 text-sm text-ink-2">
+          <p className="mt-2 text-sm leading-relaxed text-ink-2">
             Ваш прогрес засвоєння формул (SRS) оновлено. Готові перевірити себе проти суперника?
           </p>
 

@@ -339,36 +339,36 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
     <main className="ui-sheet">
       <div data-book-paper={bookPaper} className="ui-book-sheet">
         {/* Header & Search */}
-        <div className="flex flex-col gap-4 border-b border-line pb-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-5 border-b border-hair pb-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <span className="ui-label !text-accent">
+            <span className="ui-label">
               Книжковий довідник · 7–11 класи та підготовка до НМТ
             </span>
-            <h1 className="ui-book-title mt-1 text-2xl sm:text-3xl lg:text-4xl">
+            <h1 className="ui-book-title mt-1.5 text-3xl sm:text-4xl">
               Навчальна програма та довідник формул
             </h1>
-            <p className="mt-1.5 max-w-[70ch] text-sm text-ink-2">
+            <p className="mt-2 max-w-[66ch] text-sm leading-relaxed text-ink-2">
               Читайте пояснення та флешкартки у книжковому форматі, закріплюйте знання через
               самоперевірку SRS, а потім переходьте в онлайн-дуелі.
             </p>
           </div>
 
-          <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={toggleBookPaper}
               aria-pressed={bookPaper === 'light'}
-              className="ui-btn ui-btn-secondary !px-3"
+              className="ui-btn ui-btn-secondary !px-3 !text-xs"
               title="Перемкнути вигляд сторінок підручника"
             >
               {bookPaper === 'light' ? (
                 <>
-                  <Moon className="h-4 w-4" aria-hidden="true" />
+                  <Moon className="h-3.5 w-3.5" aria-hidden="true" />
                   Темний аркуш
                 </>
               ) : (
                 <>
-                  <Sun className="h-4 w-4" aria-hidden="true" />
+                  <Sun className="h-3.5 w-3.5" aria-hidden="true" />
                   Світлий аркуш
                 </>
               )}
@@ -389,11 +389,11 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
         </div>
 
       {/* Filters + Presets */}
-      <div className="mt-4 space-y-3">
-        <div className="grid gap-3 lg:grid-cols-12">
-          <div className="relative lg:col-span-5">
+      <div className="mt-5 space-y-3">
+        <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
+          <div className="relative min-w-0 flex-1">
             <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-2"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-3"
               aria-hidden="true"
             />
             <input
@@ -402,14 +402,14 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Пошук формули, величини чи теми"
               aria-label="Пошук формули"
-              className="ui-input !pl-10"
+              className="ui-input !pl-9"
             />
           </div>
 
-          <div role="group" aria-label="Предмет" className="flex gap-1.5 lg:col-span-3">
+          <div role="group" aria-label="Предмет" className="ui-segment-track shrink-0">
             {(
               [
-                { id: 'all', label: 'Усі предмети' },
+                { id: 'all', label: 'Усі' },
                 { id: 'math', label: 'Математика' },
                 { id: 'physics', label: 'Фізика' },
               ] as const
@@ -419,21 +419,21 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                 type="button"
                 aria-pressed={subjectFilter === item.id}
                 onClick={() => setSubjectFilter(item.id)}
-                className="ui-choice flex-1 !px-1"
+                className="ui-choice flex-1 whitespace-nowrap !min-h-8 !px-3 !text-xs lg:flex-none"
               >
                 {item.label}
               </button>
             ))}
           </div>
 
-          <div role="group" aria-label="Клас" className="flex gap-1.5 lg:col-span-4">
+          <div role="group" aria-label="Клас" className="ui-segment-track shrink-0">
             {(['all', 7, 8, 9, 10, 11] as const).map((g) => (
               <button
                 key={String(g)}
                 type="button"
                 aria-pressed={gradeFilter === g}
                 onClick={() => setGradeFilter(g)}
-                className="ui-choice flex-1 whitespace-nowrap !px-0.5"
+                className="ui-choice flex-1 whitespace-nowrap !min-h-8 !px-2.5 !text-xs lg:flex-none"
               >
                 {g === 'all' ? 'Усі' : `${g} кл`}
               </button>
@@ -442,8 +442,8 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
         </div>
 
         {/* Quick Topic Presets */}
-        <div role="group" aria-label="Швидкі набори" className="flex flex-wrap items-center gap-2">
-          <span className="ui-label flex items-center gap-1">
+        <div role="group" aria-label="Швидкі набори" className="flex flex-wrap items-center gap-1.5">
+          <span className="ui-label mr-1 flex items-center gap-1">
             <Layers className="h-3.5 w-3.5" aria-hidden="true" />
             Швидкі набори:
           </span>
@@ -459,7 +459,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                 type="button"
                 aria-pressed={isExact}
                 onClick={() => onChangeSelectedTopics(preset.topicIds)}
-                className="ui-choice"
+                className="ui-choice !min-h-8 !px-2.5 !text-xs"
               >
                 {preset.label}
               </button>
@@ -472,17 +472,16 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
       {searchResults === null && (
         <section
           aria-label="Інтерактивний туторіал 3D-режимів"
-          className="ui-card mt-5 flex flex-col gap-3 p-4 lg:flex-row lg:items-center lg:justify-between"
+          className="mt-5 flex flex-col gap-3 border-y border-hair py-3.5 xl:flex-row xl:items-center xl:justify-between"
         >
-          <div className="space-y-1">
-            <div className="ui-label flex items-center gap-1.5 !text-accent">
-              <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+          <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+            <span className="ui-label flex items-center gap-1.5 text-ink-2">
+              <Compass className="h-3.5 w-3.5 text-mark" aria-hidden="true" />
               Інтерактивний туторіал 3D-режимів
-            </div>
-            <p className="text-xs leading-relaxed text-ink-2">
-              Хочете зрозуміти, як працюють 3D-режими дуелей? Спробуйте будь-яку механіку наживо
-              без очок і таймера.
-            </p>
+            </span>
+            <span className="text-xs text-ink-2">
+              Спробуйте механіки дуелей наживо без очок і таймера.
+            </span>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
             {WORLD_CONFIGS.map((w) => (
@@ -491,10 +490,10 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                 type="button"
                 data-testid={`study-tutorial-${w.id}`}
                 onClick={() => onOpenTutorial(w.id)}
-                className="ui-choice !min-h-9 !gap-1.5 !px-2.5 !text-xs"
+                className="ui-choice whitespace-nowrap !min-h-8 !gap-1.5 !px-2.5 !text-xs"
               >
                 <span
-                  className="h-2 w-2 shrink-0 rounded-full"
+                  className="h-1.5 w-1.5 shrink-0 rounded-full"
                   style={{ backgroundColor: w.accentHex }}
                   aria-hidden="true"
                 />
@@ -504,9 +503,9 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
             <button
               type="button"
               onClick={() => onOpenTutorial()}
-              className="ui-btn ui-btn-secondary !min-h-9 !px-3 !text-xs"
+              className="ui-link whitespace-nowrap !min-h-8 px-2 !text-xs"
             >
-              Відкрити туторіал
+              Відкрити туторіал →
             </button>
           </div>
         </section>
@@ -569,10 +568,10 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
         </section>
       ) : (
         /* Structured Branches & 29 Topics Map */
-        <div className="mt-5 space-y-7">
+        <div className="mt-7 space-y-8">
           {branches.map((group) => (
             <section key={group.branch}>
-              <div className="mb-3 flex flex-wrap items-end justify-between gap-x-3 border-b border-line pb-1.5">
+              <div className="mb-3.5 flex flex-wrap items-end justify-between gap-x-3 border-b border-hair pb-2">
                 <h2 className="ui-book-heading text-xl">{group.branch}</h2>
                 <span className="ui-label">
                   {group.subject === 'math' ? 'Математика' : 'Фізика'} · {group.topics.length}{' '}
@@ -593,8 +592,10 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                   return (
                     <div
                       key={topic.id}
-                      className={`ui-card flex min-w-0 flex-col justify-between p-3.5 ${
-                        isChecked ? '!border-[3px] !border-accent' : ''
+                      className={`ui-card flex min-w-0 flex-col justify-between p-4 transition-colors ${
+                        isChecked
+                          ? 'border-ink/50 bg-sheet-2'
+                          : 'hover:border-line'
                       }`}
                     >
                       <div>
@@ -603,38 +604,38 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                           onClick={() => toggleTopic(topic.id)}
                           aria-pressed={isChecked}
                           aria-label={`Обрати тему ${topic.title}`}
-                          className="flex min-h-11 w-full cursor-pointer items-start gap-2.5 text-left"
+                          className="flex min-h-10 w-full cursor-pointer items-start gap-2.5 text-left"
                         >
                           {isChecked ? (
                             <CheckSquare
-                              className="mt-0.5 h-5 w-5 shrink-0 text-accent"
+                              className="mt-0.5 h-4 w-4 shrink-0 text-ink"
                               aria-hidden="true"
                             />
                           ) : (
                             <Square
-                              className="mt-0.5 h-5 w-5 shrink-0 text-ink-2"
+                              className="mt-0.5 h-4 w-4 shrink-0 text-ink-3"
                               aria-hidden="true"
                             />
                           )}
                           <span>
-                            <span className="block text-[15px] font-extrabold leading-snug">
-                              <span className={isChecked ? 'ui-mark' : ''}>{topic.title}</span>
+                            <span className="block text-[15px] font-semibold leading-snug text-ink">
+                              {topic.title}
                             </span>
-                            <span className="mt-0.5 block font-mono text-xs text-ink-2">
+                            <span className="mt-0.5 block font-mono text-[11px] text-ink-3">
                               {topic.grades} · {count} {pluralFormulas(count)}
                             </span>
                           </span>
                         </button>
 
-                        <p className="mt-2 text-[13px] leading-relaxed text-ink-2">
+                        <p className="mt-2.5 text-[13px] leading-relaxed text-ink-2">
                           {topic.description}
                         </p>
                       </div>
 
-                      <div className="mt-3">
+                      <div className="mt-4 space-y-2.5">
                         <MasteryMeter percent={mastery} />
 
-                        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-hair pt-2.5">
                           <button
                             type="button"
                             onClick={() => {
@@ -643,15 +644,15 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                               setFlashcardFlipped(false);
                               setConceptsOpen(false);
                             }}
-                            className="ui-link"
+                            className="ui-link !min-h-8"
                           >
                             Довідник і картки
-                            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                            <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
                           <button
                             type="button"
                             onClick={() => onStartWithTopics([topic.id], 'training')}
-                            className="ui-btn ui-btn-secondary"
+                            className="ui-btn ui-btn-secondary !min-h-8 !px-2.5 !text-xs"
                           >
                             Самоперевірка
                           </button>
@@ -674,7 +675,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
           className="max-w-4xl"
         >
           <div data-book-paper={bookPaper} className="flex min-h-0 flex-1 flex-col">
-            <div className="flex items-start justify-between gap-3 border-b border-line px-4 py-3 sm:px-6">
+            <div className="flex items-start justify-between gap-3 border-b border-hair px-4 py-3.5 sm:px-6">
               <div>
                 <div className="ui-label">
                   {openTopic.branch} · {openTopic.grades} · {openTopicFormulas.length}{' '}
@@ -703,19 +704,19 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                   aria-label="Закрити довідник"
                   className="ui-icon-btn"
                 >
-                  <X className="h-5 w-5" />
+                  <X className="h-4 w-4" />
                 </button>
               </div>
             </div>
 
             {/* Sub-bar: Codex vs Flashcards */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hair bg-sheet-2 px-4 py-2 sm:px-6">
-              <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hair bg-well px-4 py-2.5 sm:px-6">
+              <div className="ui-segment-track flex-wrap">
                 <button
                   type="button"
                   aria-pressed={flashcardIndex === null && !conceptsOpen}
                   onClick={() => { setFlashcardIndex(null); setConceptsOpen(false); }}
-                  className="ui-choice"
+                  className="ui-choice !min-h-8 !px-2.5 !text-xs"
                 >
                   Усі формули ({openTopicFormulas.length})
                 </button>
@@ -727,13 +728,18 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                     setFlashcardFlipped(false);
                     setConceptsOpen(false);
                   }}
-                  className="ui-choice"
+                  className="ui-choice !min-h-8 !px-2.5 !text-xs"
                 >
                   <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                   Флешкартки SRS
                 </button>
                 {openConcepts.length > 0 && (
-                  <button type="button" aria-pressed={conceptsOpen} className="ui-choice" onClick={() => { setFlashcardIndex(null); setConceptsOpen(true); }}>
+                  <button
+                    type="button"
+                    aria-pressed={conceptsOpen}
+                    className="ui-choice !min-h-8 !px-2.5 !text-xs"
+                    onClick={() => { setFlashcardIndex(null); setConceptsOpen(true); }}
+                  >
                     Пояснення ({openConcepts.length})
                   </button>
                 )}
@@ -745,7 +751,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                   setOpenTopicId(null);
                   onStartWithTopics([tid], 'training');
                 }}
-                className="ui-btn ui-btn-primary"
+                className="ui-btn ui-btn-primary !min-h-8 !px-3 !text-xs"
               >
                 Самоперевірка теми
               </button>

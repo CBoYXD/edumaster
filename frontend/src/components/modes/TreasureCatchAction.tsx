@@ -105,65 +105,74 @@ export const TreasureCatchAction: React.FC<{
   const pct = Math.max(0, Math.min(100, (timeLeftMs / (cfg.durationSec * 1000)) * 100));
 
   return (
-    <div data-testid="mode-action-treasure" className="ui-card mt-5 space-y-3 p-3 sm:p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
-        <div className="ui-label flex items-center gap-2">
-          <Coins className="h-4 w-4 shrink-0 text-mark" />
-          3D-СКАРБНИЧКА · ЗБИРАЙТЕ СКАРБИ, УНИКАЙТЕ СМІТТЯ
+    <div
+      data-testid="mode-action-treasure"
+      className="mt-5 overflow-hidden rounded-xl border border-hair bg-sheet"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hair bg-well px-4 py-2.5">
+        <div className="ui-label flex items-center gap-2 text-ink-2">
+          <Coins className="h-3.5 w-3.5 shrink-0 text-mark" />
+          3D-скарбничка · Збирайте скарби, уникайте сміття
         </div>
-        <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-bold">
+        <div className="flex flex-wrap items-center gap-3 font-mono text-xs font-semibold">
           <span className="text-good">СКРИНЯ: +{vaultGold}</span>
-          <span className="ui-tag">Скарбів: {treasuresCaught}</span>
-          {trashHit > 0 && <span className="ui-tag text-bad">Сміття: {trashHit}</span>}
+          <span className="text-ink-2">Скарбів: {treasuresCaught}</span>
+          {trashHit > 0 && <span className="text-bad">Сміття: {trashHit}</span>}
           <span className="ui-mark tabular-nums">{(timeLeftMs / 1000).toFixed(1)} с</span>
         </div>
       </div>
 
       {/* Countdown bar */}
-      <div className="h-2 w-full overflow-hidden rounded-full bg-well">
+      <div className="h-1 w-full overflow-hidden bg-hair">
         <div
           className="h-full bg-mark transition-[width] duration-100"
           style={{ width: `${pct}%` }}
         />
       </div>
 
-      <ThreeStage
-        paused={paused}
-        heightClass="h-64 sm:h-80"
-        ariaLabel="3D-зала з падаючими скарбами та сміттям"
-        onReady={handleStageReady}
-      />
+      <div className="space-y-3.5 p-3.5 sm:p-5">
+        <ThreeStage
+          paused={paused}
+          heightClass="h-64 sm:h-80"
+          ariaLabel="3D-зала з падаючими скарбами та сміттям"
+          onReady={handleStageReady}
+        />
 
-      {lastPop && (
-        <div
-          role="status"
-          className={`px-3 py-2 text-center font-mono text-xs font-bold ${
-            lastPop.isTrash ? 'ui-alert text-bad' : 'ui-notice text-good'
-          }`}
-        >
-          {lastPop.text}
+        {lastPop && (
+          <div
+            role="status"
+            className={`px-3 py-2 text-center font-mono text-xs font-semibold ${
+              lastPop.isTrash ? 'ui-alert text-bad' : 'ui-notice text-good'
+            }`}
+          >
+            {lastPop.text}
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-hair pt-3 text-xs">
+          <div className="flex flex-wrap items-center gap-2 text-ink-2">
+            <span className="inline-flex items-center gap-1 font-medium text-mark">
+              <Skull className="h-3.5 w-3.5" aria-hidden="true" />
+              Золотий череп +60
+            </span>
+            <span className="text-ink-3">·</span>
+            <span>Монети й самоцвіти +15..+45</span>
+            <span className="text-ink-3">·</span>
+            <span className="inline-flex items-center gap-1 font-medium text-bad">
+              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+              Сміття −25
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={finishVault}
+            className="ui-btn ui-btn-secondary !min-h-8 !px-3 !text-xs"
+          >
+            <Check className="h-3.5 w-3.5" aria-hidden="true" />
+            Забрати скарби (+{vaultGold})
+          </button>
         </div>
-      )}
-
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div className="flex flex-wrap items-center gap-2 text-ink-2">
-          <span className="inline-flex items-center gap-1 font-semibold text-mark">
-            <Skull className="h-3.5 w-3.5" aria-hidden="true" />
-            Золотий череп +60
-          </span>
-          <span>·</span>
-          <span>Монети й самоцвіти +15..+45</span>
-          <span>·</span>
-          <span className="inline-flex items-center gap-1 font-semibold text-bad">
-            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-            Сміття −25
-          </span>
-        </div>
-
-        <button type="button" onClick={finishVault} className="ui-btn ui-btn-secondary !min-h-9 !px-3 !text-xs">
-          <Check className="h-3.5 w-3.5" aria-hidden="true" />
-          Забрати скарби (+{vaultGold})
-        </button>
       </div>
     </div>
   );

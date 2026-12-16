@@ -2,7 +2,6 @@ import React, { useCallback, useState } from 'react';
 import {
   ArrowLeft,
   CheckCircle2,
-  Compass,
   Keyboard,
   RefreshCw,
   RotateCcw,
@@ -163,36 +162,43 @@ export const ModeTutorialView: React.FC<ModeTutorialViewProps> = ({
   const guide = MODE_TUTORIALS[activeWorld];
 
   return (
-    <main className="ui-sheet space-y-5">
+    <main className="ui-sheet space-y-6">
       {/* Header */}
-      <header className="flex flex-col gap-3 border-b border-hair pb-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-start gap-3">
+      <header className="flex flex-col gap-4 border-b border-hair pb-5 sm:flex-row sm:items-end sm:justify-between">
+        <div>
           <button
             type="button"
             onClick={onClose}
-            className="ui-btn ui-btn-secondary shrink-0 !px-3"
+            className="ui-link mb-2 !min-h-7 !text-xs"
           >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Назад
           </button>
-          <div>
-            <span className="ui-label flex items-center gap-1.5 !text-accent">
-              <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-              Жива 3D-пісочниця режимів
-            </span>
-            <h1 className="ui-title mt-0.5 text-2xl sm:text-3xl">
-              Туторіал режимів: {worldCfg.name}
-            </h1>
-            <p className="mt-1 text-sm text-ink-2">
-              Протестуйте кожну 3D-механіку прямо тут без таймера і рейтингу, щоб упевнено грати в
-              дуелях.
-            </p>
-          </div>
+          <div className="ui-label">Інтерактивний туторіал режимів</div>
+          <h1 className="ui-title mt-1 text-2xl sm:text-3xl">
+            Туторіал режимів: {worldCfg.name}
+          </h1>
+          <p className="mt-1.5 text-sm text-ink-2">
+            Протестуйте кожну 3D-механіку прямо тут без таймера і рейтингу, щоб упевнено грати в
+            дуелях.
+          </p>
         </div>
+
+        <button
+          type="button"
+          onClick={() => onGoToDuel(activeWorld)}
+          className="ui-btn ui-btn-gold shrink-0"
+        >
+          <Swords className="h-4 w-4" aria-hidden="true" />
+          У дуель «{worldCfg.name}» →
+        </button>
       </header>
 
-      {/* 4 Mode Switcher */}
-      <nav aria-label="Перемикач режимів туторіалу" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      {/* Recessed 4 Mode Switcher */}
+      <nav
+        aria-label="Перемикач режимів туторіалу"
+        className="ui-segment-track grid grid-cols-2 sm:grid-cols-4"
+      >
         {WORLD_CONFIGS.map((w) => {
           const active = w.id === activeWorld;
           return (
@@ -202,10 +208,10 @@ export const ModeTutorialView: React.FC<ModeTutorialViewProps> = ({
               data-testid={`tutorial-tab-${w.id}`}
               aria-pressed={active}
               onClick={() => handleSelectWorld(w.id)}
-              className="ui-choice !justify-start !gap-2 !px-3"
+              className="ui-choice !min-h-9 !gap-2 !px-3"
             >
               <span
-                className="h-2.5 w-2.5 shrink-0 rounded-full"
+                className="h-1.5 w-1.5 shrink-0 rounded-full"
                 style={{ backgroundColor: w.accentHex }}
                 aria-hidden="true"
               />
@@ -215,33 +221,32 @@ export const ModeTutorialView: React.FC<ModeTutorialViewProps> = ({
         })}
       </nav>
 
-      {/* 3-Step Guide Card */}
+      {/* 3-Column Editorial Guide (1px vertical dividers, no stacked nested boxes) */}
       <section
         aria-label="Правила режиму"
-        style={{ borderTopColor: worldCfg.accentHex, borderTopWidth: '3px' }}
-        className="ui-panel p-4 sm:p-5"
+        className="overflow-hidden rounded-xl border border-hair bg-sheet"
       >
-        <div className="grid gap-3 md:grid-cols-3">
-          <div className="ui-notice p-3">
-            <div className="ui-label !text-[11px] !text-accent">Крок 1 · Формула</div>
-            <p className="mt-1 text-xs leading-relaxed text-ink-2">{guide.step1}</p>
+        <div className="grid divide-y divide-hair md:grid-cols-3 md:divide-x md:divide-y-0">
+          <div className="p-4">
+            <div className="ui-label">Крок 1 · Формула</div>
+            <p className="mt-1.5 text-xs leading-relaxed text-ink-2">{guide.step1}</p>
           </div>
-          <div className="ui-notice p-3">
-            <div className="ui-label !text-[11px] !text-mark">Крок 2 · Дія в 3D</div>
-            <p className="mt-1 text-xs leading-relaxed text-ink">{guide.step2}</p>
+          <div className="p-4">
+            <div className="ui-label text-mark">Крок 2 · Дія в 3D</div>
+            <p className="mt-1.5 text-xs leading-relaxed text-ink">{guide.step2}</p>
           </div>
-          <div className="ui-notice p-3">
-            <div className="ui-label !text-[11px] !text-good">Крок 3 · У дуелі</div>
-            <p className="mt-1 text-xs leading-relaxed text-ink-2">{guide.step3}</p>
+          <div className="p-4">
+            <div className="ui-label text-good">Крок 3 · У дуелі</div>
+            <p className="mt-1.5 text-xs leading-relaxed text-ink-2">{guide.step3}</p>
           </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-hair bg-well px-4 py-2.5 text-xs text-ink-2">
           <span className="inline-flex items-center gap-1.5 font-mono">
-            <Keyboard className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-            Керування: <strong className="text-ink">{guide.controls}</strong>
+            <Keyboard className="h-3.5 w-3.5 text-ink-3" aria-hidden="true" />
+            Керування: <strong className="font-medium text-ink">{guide.controls}</strong>
           </span>
-          <span className="font-mono text-ink-2">{worldCfg.subtitle}</span>
+          <span className="font-mono text-ink-3">{worldCfg.subtitle}</span>
         </div>
       </section>
 
@@ -250,24 +255,24 @@ export const ModeTutorialView: React.FC<ModeTutorialViewProps> = ({
         {activeWorld === 'classic' ? (
           <div
             data-testid="mode-action-classic"
-            className="ui-card space-y-3 p-5 text-center sm:p-7"
+            className="rounded-xl border border-hair bg-sheet p-6 text-center sm:p-8"
           >
-            <Zap className="mx-auto h-9 w-9 text-sky-400" aria-hidden="true" />
-            <h2 className="ui-heading text-xl">Класичний режим без 3D-сцен</h2>
-            <p className="mx-auto max-w-[54ch] text-sm text-ink-2">
+            <Zap className="mx-auto h-8 w-8 text-sky-400" aria-hidden="true" />
+            <h2 className="ui-heading mt-3 text-xl">Класичний режим без 3D-сцен</h2>
+            <p className="mx-auto mt-1.5 max-w-[52ch] text-sm text-ink-2">
               У режимі «Класика» формули однакові для всіх, але вирішує лише час таймера:
             </p>
-            <div className="mx-auto grid max-w-lg grid-cols-3 gap-2 font-mono text-xs">
-              <div className="ui-notice p-2.5">
-                <div className="font-bold text-good">Легка</div>
+            <div className="mx-auto mt-5 grid max-w-lg grid-cols-3 divide-x divide-hair overflow-hidden rounded-lg border border-hair bg-well font-mono text-xs">
+              <div className="p-3">
+                <div className="font-semibold text-good">Легка</div>
                 <div className="mt-0.5 text-ink-2">20 с · 80% ELO</div>
               </div>
-              <div className="ui-notice p-2.5">
-                <div className="font-bold text-accent">Середня</div>
+              <div className="p-3">
+                <div className="font-semibold text-ink">Середня</div>
                 <div className="mt-0.5 text-ink-2">15 с · 100% ELO</div>
               </div>
-              <div className="ui-notice p-2.5">
-                <div className="font-bold text-mark">Складна</div>
+              <div className="p-3">
+                <div className="font-semibold text-mark">Складна</div>
                 <div className="mt-0.5 text-ink-2">10 с · 115% ELO</div>
               </div>
             </div>
@@ -275,7 +280,7 @@ export const ModeTutorialView: React.FC<ModeTutorialViewProps> = ({
         ) : (
           <>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
                 {guide.variants ? (
                   guide.variants.map((v) => (
                     <button
@@ -283,7 +288,7 @@ export const ModeTutorialView: React.FC<ModeTutorialViewProps> = ({
                       type="button"
                       aria-pressed={roundIndex % guide.variants!.length === v.roundIndex}
                       onClick={() => handleSelectVariant(v.roundIndex)}
-                      className="ui-choice !min-h-9 !px-3 !text-xs"
+                      className="ui-choice !min-h-8 !px-3 !text-xs"
                     >
                       {v.label}
                     </button>
@@ -292,7 +297,7 @@ export const ModeTutorialView: React.FC<ModeTutorialViewProps> = ({
                   <button
                     type="button"
                     onClick={handleNextVariant}
-                    className="ui-btn ui-btn-secondary !min-h-9 !px-3 !text-xs"
+                    className="ui-btn ui-btn-secondary !min-h-8 !px-3 !text-xs"
                   >
                     <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                     Новий варіант
@@ -303,7 +308,7 @@ export const ModeTutorialView: React.FC<ModeTutorialViewProps> = ({
               <button
                 type="button"
                 onClick={handleReplay}
-                className="ui-btn ui-btn-secondary !min-h-9 !px-3 !text-xs"
+                className="ui-btn ui-btn-secondary !min-h-8 !px-3 !text-xs"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Скинути сцену
@@ -313,22 +318,22 @@ export const ModeTutorialView: React.FC<ModeTutorialViewProps> = ({
             {lastResult && (
               <div
                 role="status"
-                className={`flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm font-bold ${
-                  lastResult.success ? 'ui-notice border-good text-good' : 'ui-alert text-bad'
+                className={`flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm font-semibold ${
+                  lastResult.success ? 'ui-notice border-good/50 text-good' : 'ui-alert text-bad'
                 }`}
               >
                 <span className="flex items-center gap-2">
                   {lastResult.success ? (
-                    <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                   ) : (
-                    <XCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+                    <XCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                   )}
                   {lastResult.summaryText}
                 </span>
                 <button
                   type="button"
                   onClick={handleNextVariant}
-                  className="ui-btn ui-btn-primary !min-h-9 !px-3 !text-xs"
+                  className="ui-btn ui-btn-primary !min-h-8 !px-3 !text-xs"
                 >
                   <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                   Наступна спроба

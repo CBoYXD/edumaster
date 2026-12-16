@@ -72,10 +72,10 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
 
   return (
     <Modal label="Профіль гравця" onClose={onClose} className="max-w-lg">
-      <div className="flex items-center justify-between gap-3 border-b border-hair px-4 py-3 sm:px-6">
+      <div className="flex items-center justify-between gap-3 border-b border-hair px-4 py-3.5 sm:px-6">
         <div className="flex items-center gap-2.5">
-          <User className="h-5 w-5 text-accent" aria-hidden="true" />
-          <h2 className="ui-heading text-xl">Профіль гравця</h2>
+          <User className="h-4 w-4 text-ink-2" aria-hidden="true" />
+          <h2 className="ui-heading text-lg">Профіль гравця</h2>
         </div>
         <button
           type="button"
@@ -83,7 +83,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
           aria-label="Закрити профіль"
           className="ui-icon-btn"
         >
-          <X className="h-5 w-5" />
+          <X className="h-4 w-4" />
         </button>
       </div>
 

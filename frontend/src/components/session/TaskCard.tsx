@@ -23,13 +23,13 @@ export const TaskCard: React.FC<TaskCardProps> = ({
   children,
 }) => (
   <section
-    className={`p-3.5 transition-transform sm:p-6 ${theme.cardBg} ${shake ? 'animate-shake-x' : ''}`}
+    className={`p-4 transition-transform sm:p-7 ${theme.cardBg} ${shake ? 'animate-shake-x' : ''}`}
   >
-    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-hair pb-2.5">
+    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-hair pb-3">
       <div className="ui-label flex flex-wrap items-center gap-2">
         <span
           aria-current={phase === 'question' ? 'step' : undefined}
-          className={phase === 'question' ? 'ui-mark' : ''}
+          className={phase === 'question' ? 'text-ink' : 'text-good'}
         >
           {phase === 'question' ? '' : '✓ '}
           {showStepTwo ? 'Крок 1: Формула' : 'Самоперевірка формули'}
@@ -39,7 +39,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({
             <span aria-hidden="true">→</span>
             <span
               aria-current={phase === 'mode_action' ? 'step' : undefined}
-              className={phase === 'mode_action' ? 'ui-mark' : ''}
+              className={phase === 'mode_action' ? 'text-ink' : ''}
             >
               Крок 2: {actionVerb}
             </span>

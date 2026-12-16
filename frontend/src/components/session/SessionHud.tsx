@@ -15,34 +15,34 @@ export const SessionHud: React.FC<SessionHudProps> = ({
   streak,
   onExit,
 }) => (
-  <div className="mb-3 space-y-2">
-    <div className="flex flex-wrap items-center gap-3">
+  <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-hair pb-3">
+    <div className="flex items-center gap-3">
       <button
         type="button"
         onClick={onExit}
         aria-label="Вийти із сесії"
-        className="ui-btn ui-btn-secondary !px-3"
+        className="ui-link !min-h-8 !text-xs"
       >
-        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
         Вийти
       </button>
-      <span className="ui-heading min-w-0 flex-1 text-base sm:text-lg">
+      <span className="h-4 w-px bg-hair" aria-hidden="true" />
+      <span className="ui-heading text-sm text-ink sm:text-base">
         Самоперевірка формул (SRS)
       </span>
-      <span className="ui-tag font-mono text-ink-2">Самоперевірка SRS · без очок</span>
     </div>
 
-    <dl className="ui-board">
-      <div>
-        <dt>Завдання</dt>
-        <dd>
-          {index + 1} з {taskCount}
-        </dd>
-      </div>
-      <div>
-        <dt>Серія</dt>
-        <dd>{streak}</dd>
-      </div>
-    </dl>
+    <div className="flex items-center gap-4 font-mono text-xs tabular-nums">
+      <span className="text-ink-2">
+        Завдання{' '}
+        <strong className="text-ink">
+          {index + 1}/{taskCount}
+        </strong>
+      </span>
+      <span className="text-ink-2">
+        Серія <strong className="text-mark">{streak}</strong>
+      </span>
+      <span className="hidden text-ink-3 sm:inline">без очок</span>
+    </div>
   </div>
 );
