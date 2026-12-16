@@ -19,6 +19,7 @@ interface QuestionStepProps {
   selectedTokens: number[];
   numericInput: string;
   inputRef: RefObject<HTMLInputElement | null>;
+  isPractice?: boolean;
   onSelectOption: (optionId: string) => void;
   onAddToken: (tokenIndex: number) => void;
   onRemoveToken: (position: number) => void;
@@ -41,6 +42,7 @@ export const QuestionStep: React.FC<QuestionStepProps> = ({
   selectedTokens,
   numericInput,
   inputRef,
+  isPractice = false,
   onSelectOption,
   onAddToken,
   onRemoveToken,
@@ -158,10 +160,12 @@ export const QuestionStep: React.FC<QuestionStepProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 font-extrabold text-good">
               <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
-              <span>Правильно! Формулу закріплено в SRS</span>
+              <span>
+                {isPractice ? 'Правильно! Розв’язання задачі' : 'Правильно! Формулу закріплено в SRS'}
+              </span>
             </div>
             <button type="button" onClick={onNext} className="ui-btn ui-btn-primary">
-              Наступна формула
+              {isPractice ? 'Наступна задача' : 'Наступна формула'}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>

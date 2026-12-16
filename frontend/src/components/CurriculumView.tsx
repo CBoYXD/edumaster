@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
+  Calculator,
   Check,
   CheckSquare,
   ChevronRight,
@@ -15,9 +16,12 @@ import {
   Swords,
   X,
 } from 'lucide-react';
-import { TOPICS, ALL_TOPIC_IDS, WORLD_CONFIGS } from '../data/topics';
-import { ALL_FORMULAS } from '../data/formulas';
-import sources from '../data/formulas/sources.json';
+import { WORLD_CONFIGS } from '../data/topics';
+import {
+  CORE_FORMULAS,
+  CORE_TOPIC_IDS,
+  CORE_TOPICS,
+} from '../data/curatedCatalog';
 import physicsConcepts from '../data/formulas/physics-concepts.json';
 import type { FormulaItem, SessionType, SrsMap, Subject, WorldMode } from '../types/curriculum';
 import { getTopicMastery } from '../engine/srs';
@@ -36,37 +40,16 @@ function pluralFormulas(n: number): string {
   return 'формул';
 }
 
+function formatVarUnit(unit: string, bracket: 'paren' | 'square'): string {
+  if (!unit || unit === '—' || unit.toLowerCase().includes('безрозм')) return '';
+  return bracket === 'paren' ? ` (${unit})` : ` [${unit}]`;
+}
+
 function FormulaConditions({ formula }: { formula: FormulaItem }) {
   if (!formula.relation?.conditions) return null;
   return (
     <div key={formula.id} ref={fitInlineSegments} className="my-2 text-xs text-ink-2">
       Умови: <MathConditions latex={formula.relation.conditions} />
-    </div>
-  );
-}
-
-function FormulaSources({ formula }: { formula: Pick<FormulaItem, 'sources'> }) {
-  const references = (formula.sources ?? [])
-    .map((id) => sources.sources.find((source) => source.id === id))
-    .filter((source) => source !== undefined);
-  if (!references.length) return null;
-  return (
-    <div className="mt-2 text-xs text-ink-2">
-      Джерела:{' '}
-      {references.map((source, index) => (
-        <React.Fragment key={source.id}>
-          {index > 0 && ', '}
-          {source.url ? (
-            <a className="underline" href={source.url} target="_blank" rel="noreferrer">
-              {source.title}
-              {source.status === 'unverified' && ' (не перевірено)'}
-              {source.status === 'partial' && ' (частково перевірено)'}
-            </a>
-          ) : (
-            <span>{source.title}</span>
-          )}
-        </React.Fragment>
-      ))}
     </div>
   );
 }
@@ -195,14 +178,14 @@ function loadBookPaper(): 'dark' | 'light' {
 }
 
 const PRESETS: Array<{ label: string; topicIds: string[] }> = [
-  { label: `Повний курс (${ALL_FORMULAS.length})`, topicIds: [] },
+  { label: `Повний курс (${CORE_FORMULAS.length})`, topicIds: [] },
   {
     label: 'Уся математика',
-    topicIds: TOPICS.filter((t) => t.subject === 'math').map((t) => t.id),
+    topicIds: CORE_TOPICS.filter((t) => t.subject === 'math').map((t) => t.id),
   },
   {
     label: 'Уся фізика',
-    topicIds: TOPICS.filter((t) => t.subject === 'physics').map((t) => t.id),
+    topicIds: CORE_TOPICS.filter((t) => t.subject === 'physics').map((t) => t.id),
   },
   {
     label: 'Уся тригонометрія',
@@ -215,29 +198,17 @@ const PRESETS: Array<{ label: string; topicIds: string[] }> = [
   {
     label: 'Планіметрія + Стереометрія',
     topicIds: [
-      'geo-angles',
       'geo-tri',
       'geo-quad',
       'geo-circ',
-      'geo-transf',
       'geo-vec',
-      'geo-space',
       'geo-stereo-poly',
       'geo-stereo-round',
     ],
   },
   {
     label: 'Алгебра 7–9 кл.',
-    topicIds: [
-      'alg-num',
-      'alg-fsu',
-      'alg-powers',
-      'alg-linear',
-      'alg-quad',
-      'alg-rat',
-      'alg-func',
-      'alg-prog',
-    ],
+    topicIds: ['alg-fsu', 'alg-powers', 'alg-quad', 'alg-prog'],
   },
 ];
 
@@ -273,7 +244,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
 
   const formulasByTopic = useMemo(() => {
     const map: Record<string, FormulaItem[]> = {};
-    for (const f of ALL_FORMULAS) {
+    for (const f of CORE_FORMULAS) {
       if (!map[f.topicId]) map[f.topicId] = [];
       map[f.topicId].push(f);
     }
@@ -283,11 +254,11 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
   const searchResults = useMemo(() => {
     const q = search.trim().toLowerCase();
     if (!q) return null;
-    return searchFormulas(ALL_FORMULAS, q, subjectFilter, gradeFilter);
+    return searchFormulas(CORE_FORMULAS, q, subjectFilter, gradeFilter);
   }, [search, subjectFilter, gradeFilter]);
 
   const filteredTopics = useMemo(() => {
-    return TOPICS.filter((t) => {
+    return CORE_TOPICS.filter((t) => {
       if (subjectFilter !== 'all' && t.subject !== subjectFilter) return false;
       if (gradeFilter !== 'all') {
         const list = formulasByTopic[t.id] ?? [];
@@ -324,7 +295,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
     return list.filter((f) => f.grade === gradeFilter);
   }, [openTopicId, formulasByTopic, gradeFilter]);
 
-  const openTopic = openTopicId ? TOPICS.find((t) => t.id === openTopicId) : null;
+  const openTopic = openTopicId ? CORE_TOPICS.find((t) => t.id === openTopicId) : null;
   const openConcepts = physicsConcepts.filter(
     (concept) => concept.topicId === openTopicId &&
       (gradeFilter === 'all' || concept.grades.includes(gradeFilter)),
@@ -332,8 +303,8 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
 
   const activeSelectionCount =
     selectedTopicIds.length === 0
-      ? ALL_FORMULAS.length
-      : ALL_FORMULAS.filter((f) => selectedSet.has(f.topicId)).length;
+      ? CORE_FORMULAS.length
+      : CORE_FORMULAS.filter((f) => selectedSet.has(f.topicId)).length;
 
   return (
     <main className="ui-sheet">
@@ -348,8 +319,8 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
               Навчальна програма та довідник формул
             </h1>
             <p className="mt-2 max-w-[66ch] text-sm leading-relaxed text-ink-2">
-              Читайте пояснення та флешкартки у книжковому форматі, закріплюйте знання через
-              самоперевірку SRS, а потім переходьте в онлайн-дуелі.
+              Лише ключові формули без води — розв’язуйте свіжі задачі в генераторі або перевіряйте
+              формули через SRS перед онлайн-дуелями.
             </p>
           </div>
 
@@ -375,11 +346,20 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => onStartWithTopics(selectedTopicIds, 'training')}
+              data-testid="start-practice-btn"
+              onClick={() => onStartWithTopics(selectedTopicIds, 'practice')}
               className="ui-btn ui-btn-primary"
             >
+              <Calculator className="h-4 w-4" aria-hidden="true" />
+              Генератор задач
+            </button>
+            <button
+              type="button"
+              onClick={() => onStartWithTopics(selectedTopicIds, 'training')}
+              className="ui-btn ui-btn-secondary"
+            >
               <BookOpen className="h-4 w-4" aria-hidden="true" />
-              Самоперевірка SRS ({activeSelectionCount})
+              Формули SRS ({activeSelectionCount})
             </button>
             <button type="button" onClick={onOpenDuels} className="ui-btn ui-btn-gold">
               <Swords className="h-4 w-4" aria-hidden="true" />
@@ -450,7 +430,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
           {PRESETS.map((preset) => {
             const isExact =
               preset.topicIds.length === 0
-                ? selectedTopicIds.length === 0 || selectedTopicIds.length === ALL_TOPIC_IDS.length
+                ? selectedTopicIds.length === 0 || selectedTopicIds.length === CORE_TOPIC_IDS.length
                 : preset.topicIds.length === selectedTopicIds.length &&
                   preset.topicIds.every((id) => selectedSet.has(id));
             return (
@@ -546,7 +526,6 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                     </div>
                     <FormulaConditions formula={f} />
                     <p className="text-[13px] leading-relaxed text-ink-2">{f.intuition}</p>
-                    <FormulaSources formula={f} />
                     <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 border-t border-hair pt-2 text-xs text-ink-2">
                       {f.variables.map((v, idx) => (
                         <span key={idx} className="inline-flex items-baseline gap-1">
@@ -555,7 +534,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                           </span>
                           <span>
                             — {v.name}
-                            {v.unit && v.unit !== '—' ? ` (${v.unit})` : ''}
+                            {formatVarUnit(v.unit, 'paren')}
                           </span>
                         </span>
                       ))}
@@ -567,7 +546,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
           )}
         </section>
       ) : (
-        /* Structured Branches & 29 Topics Map */
+        /* Structured Branches & Core Topics Map */
         <div className="mt-7 space-y-8">
           {branches.map((group) => (
             <section key={group.branch}>
@@ -586,7 +565,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
               <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
                 {group.topics.map((topic) => {
                   const count = (formulasByTopic[topic.id] ?? []).length;
-                  const mastery = getTopicMastery(topic.id, ALL_FORMULAS, srs);
+                  const mastery = getTopicMastery(topic.id, CORE_FORMULAS, srs);
                   const isChecked = selectedSet.has(topic.id);
 
                   return (
@@ -651,10 +630,11 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                           </button>
                           <button
                             type="button"
-                            onClick={() => onStartWithTopics([topic.id], 'training')}
+                            onClick={() => onStartWithTopics([topic.id], 'practice')}
                             className="ui-btn ui-btn-secondary !min-h-8 !px-2.5 !text-xs"
                           >
-                            Самоперевірка
+                            <Calculator className="h-3.5 w-3.5" aria-hidden="true" />
+                            Задачі
                           </button>
                         </div>
                       </div>
@@ -744,17 +724,30 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                   </button>
                 )}
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  const tid = openTopic.id;
-                  setOpenTopicId(null);
-                  onStartWithTopics([tid], 'training');
-                }}
-                className="ui-btn ui-btn-primary !min-h-8 !px-3 !text-xs"
-              >
-                Самоперевірка теми
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const tid = openTopic.id;
+                    setOpenTopicId(null);
+                    onStartWithTopics([tid], 'training');
+                  }}
+                  className="ui-btn ui-btn-secondary !min-h-8 !px-3 !text-xs"
+                >
+                  Формули SRS
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const tid = openTopic.id;
+                    setOpenTopicId(null);
+                    onStartWithTopics([tid], 'practice');
+                  }}
+                  className="ui-btn ui-btn-primary !min-h-8 !px-3 !text-xs"
+                >
+                  Задачі з теми
+                </button>
+              </div>
             </div>
 
           <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
@@ -768,7 +761,6 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                     {'diagram' in concept && concept.diagram === 'motion-graph' && <MotionGraphExample />}
                     {'diagram' in concept && concept.diagram === 'gas-graph' && <GasGraphExample />}
                     {'diagram' in concept && concept.diagram === 'lens-ray-example' && <LensRayExample />}
-                    <FormulaSources formula={concept} />
                   </article>
                 ))}
               </div>
@@ -817,7 +809,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                                 </span>
                                 <span>
                                   — {v.name}
-                                  {v.unit && v.unit !== '—' ? ` (${v.unit})` : ''}
+                                  {formatVarUnit(v.unit, 'paren')}
                                 </span>
                               </span>
                             ))}
@@ -825,8 +817,6 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                         </>
                       )}
                     </button>
-
-                    {flashcardFlipped && <FormulaSources formula={card} />}
 
                     <div className="mt-4 grid grid-cols-2 gap-3">
                       <button
@@ -880,7 +870,6 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
 
                       <FormulaConditions formula={f} />
                       <p className="text-[13px] leading-relaxed text-ink-2">{f.intuition}</p>
-                      <FormulaSources formula={f} />
 
                       <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 border-t border-hair pt-2 text-xs text-ink-2">
                         {f.variables.map((v, i) => (
@@ -890,7 +879,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                             </span>
                             <span>
                               — {v.name}
-                              {v.unit && v.unit !== '—' ? ` [${v.unit}]` : ''}
+                              {formatVarUnit(v.unit, 'square')}
                             </span>
                           </span>
                         ))}

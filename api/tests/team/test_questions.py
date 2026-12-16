@@ -46,3 +46,21 @@ def test_pick_questions_filters_by_topic_and_subject() -> None:
     physics_picked = pick_questions(seed=11, count=c.ROUNDS, topic='physics', difficulty='easy')
     assert len(physics_picked) == c.ROUNDS
     assert all(q.subject == 'physics' for q in physics_picked)
+
+
+def test_generated_duel_questions_have_valid_distinct_options_and_fresh_numbers() -> None:
+    for topic in ('all', 'math', 'physics', 'algebra', 'geometry', 'mechanics', 'thermo_electro'):
+        for diff in ('easy', 'medium', 'hard'):
+            for seed in (1, 17, 42, 999):
+                picked = pick_questions(seed=seed, count=c.ROUNDS, topic=topic, difficulty=diff)
+                assert len(picked) == c.ROUNDS
+                assert len({q.id for q in picked}) == c.ROUNDS
+                for q in picked:
+                    assert q.stem.strip(), q.id
+                    assert len(q.options) == 4, q.id
+                    assert len(set(q.options)) == 4, (q.id, q.options)
+                    assert 0 <= q.correct < 4, q.id
+
+    stems_seed_1 = {q.stem for q in pick_questions(seed=101, count=c.ROUNDS, topic='algebra')}
+    stems_seed_2 = {q.stem for q in pick_questions(seed=202, count=c.ROUNDS, topic='algebra')}
+    assert stems_seed_1 != stems_seed_2

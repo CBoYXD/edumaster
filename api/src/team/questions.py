@@ -5,8 +5,9 @@ messages carry the prompt and opaque choice IDs only. Every topic (`algebra`, `g
 `thermo_electro`) has at least 12 distinct questions so topic-scoped 8-round duels always have rich variety.
 """
 
-import random
 from dataclasses import dataclass
+
+from src.team.problem_generator import generate_duel_questions
 
 
 @dataclass(frozen=True)
@@ -545,40 +546,23 @@ BANK: tuple[Question, ...] = (
 QUESTIONS_BY_ID: dict[str, Question] = {question.id: question for question in BANK}
 
 
-def _filter_by_topic(topic: str) -> list[Question]:
-    if topic == 'all':
-        return list(BANK)
-    if topic in ('math', 'physics'):
-        return [q for q in BANK if q.subject == topic]
-    filtered = [q for q in BANK if q.topic == topic]
-    return filtered if filtered else list(BANK)
-
-
 def pick_questions(
     seed: int,
     count: int,
     topic: str = 'all',
     difficulty: str = 'medium',
 ) -> tuple[Question, ...]:
-    """Deterministic sample of `count` distinct bank entries matching topic and difficulty preference."""
-    pool = _filter_by_topic(topic)
-    rng = random.Random(seed)
-
-    if difficulty == 'easy':
-        preferred = [q for q in pool if q.difficulty <= 2]
-        rest = [q for q in pool if q.difficulty > 2]
-    elif difficulty == 'hard':
-        preferred = [q for q in pool if q.difficulty >= 2]
-        rest = [q for q in pool if q.difficulty < 2]
-    else:
-        preferred = list(pool)
-        rest = []
-
-    if len(preferred) >= count:
-        return tuple(rng.sample(preferred, count))
-
-    picked = list(preferred)
-    rng.shuffle(picked)
-    remainder = rng.sample(rest, min(len(rest), count - len(picked)))
-    picked.extend(remainder)
-    return tuple(picked[:count])
+    """Deterministic procedural duel questions with randomized numbers per `(seed, topic, difficulty)`."""
+    generated = generate_duel_questions(seed=seed, count=count, topic=topic, difficulty=difficulty)
+    return tuple(
+        Question(
+            id=q.id,
+            stem=q.stem,
+            options=q.options,
+            correct=q.correct,
+            subject=q.subject,
+            topic=q.topic,
+            difficulty=q.difficulty,
+        )
+        for q in generated
+    )

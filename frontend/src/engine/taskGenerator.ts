@@ -7,8 +7,10 @@ import type {
   WorldMode,
 } from '../types/curriculum';
 import { ALL_FORMULAS, getFormulasByTopics } from '../data/formulas';
+import { getCoreFormulasByTopics } from '../data/curatedCatalog';
 import { createRng, type Rng } from './prng';
 import { splitConditionLatex } from './conditionLatex';
+import { generateProblemTasks } from './problemGenerator';
 import { getFormulaPriority } from './srs';
 import {
   answerKey,
@@ -509,9 +511,20 @@ export function generateSessionTasks(params: {
   difficulty?: ModeDifficulty;
 }): GameTask[] {
   const { sessionType, topicIds, srs, seed, difficulty = 'medium' } = params;
+  if (sessionType === 'practice') {
+    return generateProblemTasks({
+      topicIds,
+      seed,
+      count: params.count ?? 12,
+      difficulty,
+    });
+  }
+
   const rng = createRng(seed);
-  const pool = getFormulasByTopics(topicIds);
-  const effectivePool = pool.length > 0 ? pool : ALL_FORMULAS;
+  const corePool = getCoreFormulasByTopics(topicIds);
+  const fallbackPool = getFormulasByTopics(topicIds);
+  const effectivePool =
+    corePool.length > 0 ? corePool : fallbackPool.length > 0 ? fallbackPool : ALL_FORMULAS;
 
   const totalCount =
     params.count ??

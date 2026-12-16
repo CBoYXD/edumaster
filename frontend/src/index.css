@@ -871,6 +871,7 @@
  */
 .ui-formula-wrap {
   overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .ui-formula-wrap .katex-display > .katex {

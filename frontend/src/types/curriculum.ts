@@ -16,7 +16,7 @@ export function isWorldMode(value: unknown): value is WorldMode {
   return typeof value === 'string' && (WORLD_MODES as readonly string[]).includes(value);
 }
 
-export type SessionType = 'training' | 'timed' | 'survival' | 'team';
+export type SessionType = 'practice' | 'training' | 'timed' | 'survival' | 'team';
 
 export type TeamId = 'alpha' | 'omega' | 'sigma' | 'delta';
 

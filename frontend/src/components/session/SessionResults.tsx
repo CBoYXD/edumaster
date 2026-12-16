@@ -7,6 +7,7 @@ interface SessionResultsProps {
   correctCount: number;
   answeredCount: number;
   bestStreak: number;
+  isPractice?: boolean;
   onExit: () => void;
   onOpenDuels: () => void;
   onPlayAgain: () => void;
@@ -17,6 +18,7 @@ export const SessionResults: React.FC<SessionResultsProps> = ({
   correctCount,
   answeredCount,
   bestStreak,
+  isPractice = false,
   onExit,
   onOpenDuels,
   onPlayAgain,
@@ -26,7 +28,7 @@ export const SessionResults: React.FC<SessionResultsProps> = ({
   const stats = [
     { label: `Точність (${correctCount}/${answeredCount})`, value: `${accuracy}%` },
     { label: 'Найкраща серія', value: `${bestStreak}` },
-    { label: 'Оновлено карток SRS', value: `${answeredCount}` },
+    { label: isPractice ? 'Розв’язано задач' : 'Оновлено карток SRS', value: `${answeredCount}` },
   ];
 
   return (
@@ -34,13 +36,19 @@ export const SessionResults: React.FC<SessionResultsProps> = ({
       <div className="mx-auto max-w-2xl">
         <div className={`p-5 sm:p-8 ${theme.cardBg}`}>
           <div className="flex items-center justify-between gap-3">
-            <span className="ui-label">Самоперевірка SRS · без очок</span>
+            <span className="ui-label">
+              {isPractice ? 'Генератор задач · без очок' : 'Самоперевірка SRS · без очок'}
+            </span>
             <CheckCircle2 className="h-5 w-5 shrink-0 text-good" aria-hidden="true" />
           </div>
 
-          <h1 className="ui-title mt-3 text-2xl sm:text-3xl">Самоперевірку завершено</h1>
+          <h1 className="ui-title mt-3 text-2xl sm:text-3xl">
+            {isPractice ? 'Тренування задач завершено' : 'Самоперевірку завершено'}
+          </h1>
           <p className="mt-2 text-sm leading-relaxed text-ink-2">
-            Ваш прогрес засвоєння формул (SRS) оновлено. Готові перевірити себе проти суперника?
+            {isPractice
+              ? 'Можете одразу згенерувати новий набір задач з іншими числами або перейти в дуель 1 на 1.'
+              : 'Ваш прогрес засвоєння формул (SRS) оновлено. Готові перевірити себе проти суперника?'}
           </p>
 
           <dl className="ui-board mt-5">
@@ -60,7 +68,7 @@ export const SessionResults: React.FC<SessionResultsProps> = ({
               className="ui-btn ui-btn-primary flex-1"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              Ще раз
+              {isPractice ? 'Нові задачі' : 'Ще раз'}
             </button>
             <button
               type="button"

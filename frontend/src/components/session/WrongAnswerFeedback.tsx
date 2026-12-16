@@ -33,7 +33,7 @@ export const WrongAnswerFeedback: React.FC<WrongAnswerFeedbackProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 font-extrabold">
           <XCircle className="h-5 w-5 shrink-0 text-bad" aria-hidden="true" />
-          <span>{message || 'Помилка! Дію режиму пропущено — перевірте формулу:'}</span>
+          <span>{message || 'Не зовсім точно — перевірте формулу та розв’язання:'}</span>
         </div>
         <button type="button" onClick={onNext} className={theme.accentBg}>
           Далі

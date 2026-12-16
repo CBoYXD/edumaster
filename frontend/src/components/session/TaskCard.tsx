@@ -9,6 +9,7 @@ interface TaskCardProps {
   actionVerb: string;
   difficulty: number;
   showStepTwo?: boolean;
+  isPractice?: boolean;
   children: React.ReactNode;
 }
 
@@ -20,6 +21,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({
   actionVerb,
   difficulty,
   showStepTwo = true,
+  isPractice = false,
   children,
 }) => (
   <section
@@ -32,7 +34,11 @@ export const TaskCard: React.FC<TaskCardProps> = ({
           className={phase === 'question' ? 'text-ink' : 'text-good'}
         >
           {phase === 'question' ? '' : '✓ '}
-          {showStepTwo ? 'Крок 1: Формула' : 'Самоперевірка формули'}
+          {showStepTwo
+            ? 'Крок 1: Формула'
+            : isPractice
+              ? 'Практична задача'
+              : 'Самоперевірка формули'}
         </span>
         {showStepTwo && (
           <>

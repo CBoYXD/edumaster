@@ -83,6 +83,8 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
     onSelectOption: answer.handleSelectOption,
   });
 
+  const isPractice = sessionType === 'practice';
+
   if (finished) {
     return (
       <SessionResults
@@ -90,6 +92,7 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
         correctCount={summary.correctCount}
         answeredCount={events.length}
         bestStreak={bestStreak}
+        isPractice={isPractice}
         onExit={onExit}
         onOpenDuels={onOpenDuels}
         onPlayAgain={onPlayAgain}
@@ -111,6 +114,7 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
           index={index}
           taskCount={tasks.length}
           streak={streak}
+          isPractice={isPractice}
           onExit={onExit}
         />
 
@@ -130,6 +134,7 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
           actionVerb={worldCfg.actionVerb}
           difficulty={currentTask.difficulty}
           showStepTwo={false}
+          isPractice={isPractice}
         >
           <QuestionStep
             world={world}
@@ -139,6 +144,7 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
             selectedTokens={answer.selectedTokens}
             numericInput={answer.numericInput}
             inputRef={answer.inputRef}
+            isPractice={isPractice}
             onSelectOption={answer.handleSelectOption}
             onAddToken={answer.addToken}
             onRemoveToken={answer.removeToken}

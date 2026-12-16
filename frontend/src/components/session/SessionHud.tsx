@@ -6,6 +6,7 @@ interface SessionHudProps {
   index: number;
   taskCount: number;
   streak: number;
+  isPractice?: boolean;
   onExit: () => void;
 }
 
@@ -13,6 +14,7 @@ export const SessionHud: React.FC<SessionHudProps> = ({
   index,
   taskCount,
   streak,
+  isPractice = false,
   onExit,
 }) => (
   <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-hair pb-3">
@@ -28,13 +30,13 @@ export const SessionHud: React.FC<SessionHudProps> = ({
       </button>
       <span className="h-4 w-px bg-hair" aria-hidden="true" />
       <span className="ui-heading text-sm text-ink sm:text-base">
-        Самоперевірка формул (SRS)
+        {isPractice ? 'Генератор задач' : 'Формули (SRS)'}
       </span>
     </div>
 
     <div className="flex items-center gap-4 font-mono text-xs tabular-nums">
       <span className="text-ink-2">
-        Завдання{' '}
+        {isPractice ? 'Задача' : 'Завдання'}{' '}
         <strong className="text-ink">
           {index + 1}/{taskCount}
         </strong>

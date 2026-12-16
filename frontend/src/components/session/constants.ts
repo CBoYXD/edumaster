@@ -30,6 +30,7 @@ export const LIFE_SLOTS = Array.from({ length: STARTING_LIVES }, (_, i) => i);
 export const TIMEOUT_MESSAGE = 'Час вичерпано!';
 
 export const SESSION_TYPE_LABELS: Record<SessionType, string> = {
+  practice: 'Генератор задач',
   team: 'Командна гра',
   timed: 'Забіг на час',
   survival: 'Виживання',

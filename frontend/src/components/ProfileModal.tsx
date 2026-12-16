@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { CheckCircle2, LogIn, LogOut, Trash2, User, X } from 'lucide-react';
 import type { PlayerProfile, SrsMap, WorldMode } from '../types/curriculum';
-import { ALL_FORMULAS } from '../data/formulas';
+import { CORE_FORMULAS } from '../data/curatedCatalog';
 import { updateAccount } from '../services/api';
 import { ratingTier } from './battle/battlePresenter';
 import { Modal } from './Modal';
@@ -34,7 +34,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
   const [confirmReset, setConfirmReset] = useState(false);
 
   const studiedCount = Object.keys(srs).length;
-  const masteredCount = ALL_FORMULAS.filter((f) => (srs[f.id]?.mastery ?? 0) >= 80).length;
+  const masteredCount = CORE_FORMULAS.filter((f) => (srs[f.id]?.mastery ?? 0) >= 80).length;
   const tier = ratingTier(profile.onlineRatingPoints);
 
   const handleSave = async (e: React.FormEvent) => {
@@ -101,7 +101,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
           <div className="!basis-24">
             <dt>Вивчено (80%+)</dt>
             <dd>
-              {masteredCount}/{ALL_FORMULAS.length}
+              {masteredCount}/{CORE_FORMULAS.length}
             </dd>
           </div>
         </dl>

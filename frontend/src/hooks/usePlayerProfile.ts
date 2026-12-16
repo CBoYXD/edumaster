@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ALL_FORMULAS } from '../data/formulas';
+import { CORE_FORMULAS } from '../data/curatedCatalog';
 import type { SessionStats } from '../engine/scoring';
 import { fetchAccount, logoutAccount, recordOfflineSession, updateAccount } from '../services/api';
 import {
@@ -126,7 +126,7 @@ export function usePlayerProfile({ srs, preferredWorld }: Options) {
       void updateAccount({
         preferredWorld: world,
         studiedCount: Object.keys(currentSrs).length,
-        masteredCount: ALL_FORMULAS.filter(
+        masteredCount: CORE_FORMULAS.filter(
           (f) => (currentSrs[f.id]?.mastery ?? 0) >= MASTERED_THRESHOLD,
         ).length,
       }).catch(() => {});
