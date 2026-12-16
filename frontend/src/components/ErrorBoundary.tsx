@@ -19,6 +19,10 @@ export class ErrorBoundary extends React.Component<
     return { hasError: true, message: error?.message || 'Непередбачена помилка застосунку.' };
   }
 
+  componentDidCatch(error: Error, info: React.ErrorInfo): void {
+    console.error('[ErrorBoundary]', error, info.componentStack);
+  }
+
   render() {
     if (this.state.hasError) {
       return (
@@ -26,18 +30,23 @@ export class ErrorBoundary extends React.Component<
           <div className="ui-panel w-full max-w-md p-6 shadow-lg">
             <div className="flex items-center gap-2 text-bad">
               <AlertTriangle className="h-5 w-5 shrink-0" />
-              <h1 className="ui-heading text-xl">Помилка підключення або даних</h1>
+              <h1 className="ui-heading text-xl">Сталася помилка інтерфейсу</h1>
             </div>
             <p className="mt-3 text-sm text-ink-2">
-              Сталася помилка під час роботи з базою даних. Спробуйте перезавантажити інтерфейс.
+              Непередбачена помилка під час відображення екрана. Спробуйте оновити інтерфейс.
             </p>
+            {this.state.message && (
+              <p className="mt-2 rounded border border-hair bg-well px-2.5 py-1.5 font-mono text-xs text-ink-2 break-words">
+                {this.state.message}
+              </p>
+            )}
             <button
               type="button"
-              onClick={() => this.setState({ hasError: false, message: '' })}
+              onClick={() => window.location.reload()}
               className="ui-btn ui-btn-primary mt-5 w-full"
             >
               <RotateCcw className="h-4 w-4" />
-              Спробувати ще раз
+              Перезавантажити сторінку
             </button>
           </div>
         </div>
