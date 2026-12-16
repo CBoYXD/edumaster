@@ -7,7 +7,6 @@ import {
   DIFFICULTY_META,
   DUEL_TOPIC_META,
   FORMAT_LABELS,
-  otherTeam,
   remainingFor,
   type ChoiceModel,
   type ConnectionState,
@@ -89,22 +88,6 @@ export function BattleView({ battle, connection, syncedAt, error, actions }: Bat
         </p>
       )}
 
-      {battle.format === 'team2v2' && (
-        <ul className="ui-board" aria-label="Команди">
-          {battle.teams.map((team) => (
-            <li key={team.id} className="min-w-0 p-3">
-              <span className="text-sm font-bold [overflow-wrap:anywhere]">
-                {team.name}
-              </span>
-              {you?.teamId === team.id && (
-                <span className="ml-2 text-xs text-ink-2">(ваша команда)</span>
-              )}
-              <span className="ml-2 font-mono text-lg">{team.score}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-
       {round && screen.stem && (
         <div className="ui-panel p-4 sm:p-5">
           <p className="mt-2 text-lg font-bold [overflow-wrap:anywhere]">{screen.stem}</p>
@@ -172,15 +155,6 @@ export function BattleView({ battle, connection, syncedAt, error, actions }: Bat
             className="ui-btn ui-btn-primary"
           >
             {screen.readyLabel}
-          </button>
-        )}
-        {screen.canSwitchTeam && you && (
-          <button
-            type="button"
-            onClick={() => actions.switchTeam(otherTeam(you.teamId))}
-            className="ui-btn ui-btn-secondary"
-          >
-            Перейти до іншої команди
           </button>
         )}
         {screen.canRetry && (

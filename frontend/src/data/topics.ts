@@ -60,30 +60,16 @@ export const WORLD_CONFIGS: WorldConfig[] = [
   {
     id: 'treasure',
     name: 'Скарбничка',
-    subtitle: '3D-підземелля · Магнітний гак',
+    subtitle: '3D-скарбничка · Падаючі скарби',
     tagline:
-      'Правильна формула запускає 3D-магнітний гак у підземеллі скарбів! Підхоплюйте злитки, смарагди й призму ×2 у потрібний момент, уникаючи вибухових бочок.',
-    mechanicPrimary: '3D-гак у залі скарбів',
-    mechanicSecondary: 'Кристали ×2 та вибухові пастки',
+      'Точна відповідь на формулу відкриває дощ 3D-скарбів! Клікайте по падаючих монетах, самоцвітах і золотих черепах (+60), але не зачепіть сміття (−25 зі скрині), як у Kahoot! Treasure Trove.',
+    mechanicPrimary: 'Збір падаючих 3D-скарбів на час',
+    mechanicSecondary: 'Золотий череп +60 та уникнення сміття',
     actionVerb: 'Збирати скарби',
     teamGoalLabel: 'Скарбів у банку',
     image: '/images/worlds/treasure.jpg',
     accentHex: '#F59E0B',
     surfaceClass: 'bg-[#171209] text-amber-50',
-  },
-  {
-    id: 'tower',
-    name: 'Вежа',
-    subtitle: '3D-хмарочос · Точне скидання',
-    tagline:
-      'Заробляйте будівельні блоки за знання формул і скидайте їх із 3D-крана точно на вежу. Нерівний край фізично сколюється й падає вниз!',
-    mechanicPrimary: '3D-будівництво зі сколом країв',
-    mechanicSecondary: 'Ідеальне суміщення та висота',
-    actionVerb: 'Збудувати поверх',
-    teamGoalLabel: 'Поверхів збудовано',
-    image: '/images/worlds/tower.jpg',
-    accentHex: '#6366F1',
-    surfaceClass: 'bg-[#0F1326] text-indigo-50',
   },
   {
     id: 'bureau',
@@ -99,20 +85,6 @@ export const WORLD_CONFIGS: WorldConfig[] = [
     accentHex: '#B45309',
     surfaceClass: 'bg-[#231D19] text-amber-50',
   },
-  {
-    id: 'alchemist',
-    name: 'Алхімік',
-    subtitle: '3D-лабораторія · Синтез у тиглі',
-    tagline:
-      'Підтвердьте формулу, а потім змішайте реактиви з 3D-колб у тиглі так, щоб одночасно потрапити в золоту зону температури й тиску.',
-    mechanicPrimary: '3D-колби та вливання реактивів',
-    mechanicSecondary: 'Баланс температури й тиску',
-    actionVerb: 'Синтезувати еліксир',
-    teamGoalLabel: 'Еліксирів створено',
-    image: '/images/worlds/alchemist.jpg',
-    accentHex: '#D4A359',
-    surfaceClass: 'bg-[#101815] text-amber-50',
-  },
 ];
 
 export const WORLD_MAP: Record<WorldMode, WorldConfig> = {
@@ -120,9 +92,7 @@ export const WORLD_MAP: Record<WorldMode, WorldConfig> = {
   sapper: WORLD_CONFIGS[1],
   terminal: WORLD_CONFIGS[2],
   treasure: WORLD_CONFIGS[3],
-  tower: WORLD_CONFIGS[4],
-  bureau: WORLD_CONFIGS[5],
-  alchemist: WORLD_CONFIGS[6],
+  bureau: WORLD_CONFIGS[4],
 };
 
 export const TOPICS: TopicSection[] = [

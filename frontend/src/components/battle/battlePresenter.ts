@@ -87,7 +87,6 @@ export function ratingTier(points: number): RatingTier {
 
 export const FORMAT_LABELS: Record<BattleFormat, string> = {
   duel: '1 на 1',
-  team2v2: 'Команди 2 на 2',
 };
 
 export const DUEL_TOPICS_ORDER: DuelTopic[] = [
@@ -156,10 +155,7 @@ export function describeBattle(
   remainingMs: number | null,
 ): BattleScreen {
   const you = battle.youSeatIndex !== null ? battle.seats[battle.youSeatIndex] : undefined;
-  const teamNames = new Map(battle.teams.map((team) => [team.id, team.name]));
-  const seats = battle.seats.map((seat) =>
-    seatModel(seat, battle.format === 'team2v2' ? (teamNames.get(seat.teamId) ?? null) : null),
-  );
+  const seats = battle.seats.map((seat) => seatModel(seat, null));
   const choices = choiceModels(battle, connection, remainingMs);
   const base = {
     seats,
@@ -173,12 +169,7 @@ export function describeBattle(
     ratingLine: null as string | null,
     canToggleReady: battle.status === 'waiting' && you !== undefined && connection === 'open',
     readyLabel: you?.ready ? 'Скасувати готовність' : 'Я готовий',
-    canSwitchTeam:
-      battle.status === 'waiting' &&
-      battle.format === 'team2v2' &&
-      you !== undefined &&
-      connection === 'open' &&
-      hasFreeSeatOnOtherTeam(battle, you.teamId),
+    canSwitchTeam: false,
     canRetry: battle.status === 'failed' && battle.settleRetryable && connection === 'open',
     canLeave: battle.status !== 'settling',
     leaveLabel: leaveLabel(battle.status),
@@ -281,14 +272,6 @@ function seatModel(seat: BattleSeat, teamName: string | null): SeatModel {
   };
 }
 
-/** Seats per team in the two-versus-two format; a team with no free seat cannot take a switch. */
-const TEAM2V2_SEATS_PER_TEAM = 2;
-
-function hasFreeSeatOnOtherTeam(battle: BattleView, myTeam: BattleTeamId): boolean {
-  const other = battle.teams.find((team) => team.id === otherTeam(myTeam));
-  return other !== undefined && other.seatCount < TEAM2V2_SEATS_PER_TEAM;
-}
-
 function choiceModels(
   battle: BattleView,
   connection: ConnectionState,
@@ -337,7 +320,7 @@ function waitingSubtitle(battle: BattleView): string {
       : 'Чекаємо на перепідключення. Якщо гравець не повернеться протягом 20 с після втрати зв’язку, його місце звільниться.';
   }
   const seats = battle.seats.length;
-  const needed = battle.format === 'team2v2' ? 4 : 2;
+  const needed = 2;
   if (seats < needed) return `Гравців ${seats} з ${needed}. Чекаємо на решту.`;
   const ready = battle.seats.filter((seat) => seat.ready).length;
   if (ready < seats) return `Готові ${ready} з ${seats}. Матч стартує, коли всі позначать готовність.`;

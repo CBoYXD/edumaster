@@ -14,7 +14,6 @@ interface SessionResultsProps {
   answeredCount: number;
   bestStreak: number;
   bombState: BombHardwareState;
-  towerFloorCount: number;
   treasureBank: number;
   modeActionsDone: number;
   onExit: () => void;
@@ -31,7 +30,6 @@ export const SessionResults: React.FC<SessionResultsProps> = ({
   answeredCount,
   bestStreak,
   bombState,
-  towerFloorCount,
   treasureBank,
   modeActionsDone,
   onExit,
@@ -52,13 +50,11 @@ export const SessionResults: React.FC<SessionResultsProps> = ({
         : 'Пробний раунд завершено';
 
   const goalValue =
-    world === 'tower'
-      ? `${Math.max(0, towerFloorCount - 1)} пов.`
-      : world === 'treasure'
-        ? `${treasureBank}`
-        : world === 'sapper'
-          ? `${bombState.modulesDefused}`
-          : `${modeActionsDone}`;
+    world === 'treasure'
+      ? `${treasureBank}`
+      : world === 'sapper'
+        ? `${bombState.modulesDefused}`
+        : `${modeActionsDone}`;
 
   const stats = [
     { label: `Точність (${correctCount}/${answeredCount})`, value: `${accuracy}%` },

@@ -276,19 +276,8 @@ def set_ready(store: Store, user_id: str, ready: bool, now: int) -> Match:
 
 
 def switch_team(store: Store, user_id: str, team_id: str) -> Match:
-    match = _room_of(store, user_id)
-    _ensure_waiting(match)
-    if team_id not in c.TEAM_IDS:
-        raise BattleError('bad_team', 'Такої команди немає.')
-    seat = match.seat_of(user_id)
-    assert seat is not None
-    if seat.team_id == team_id:
-        return match
-    if match.team_size(team_id) >= c.FORMAT_SEATS[match.format] // 2:
-        raise BattleError('team_full', 'Ця команда вже заповнена.')
-    seat.team_id = team_id
-    seat.ready = False  # a changed roster needs fresh readiness
-    return match
+    _room_of(store, user_id)
+    raise BattleError('not_supported', 'Зміна команди недоступна у дуелі 1 на 1.')
 
 
 def _can_start(match: Match) -> bool:

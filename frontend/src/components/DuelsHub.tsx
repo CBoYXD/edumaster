@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { BookOpen, Check, Compass, FlaskConical, Gauge, LogIn, Shield, Swords, Users } from 'lucide-react';
+import { BookOpen, Check, Compass, FlaskConical, Gauge, LogIn, Shield, Swords } from 'lucide-react';
 import { WORLD_CONFIGS, WORLD_MAP } from '../data/topics';
 import type { BattleActions, QueueNotice } from '../hooks/useBattleSocket';
-import type { BattleFormat, BattleQueue, DuelTopic } from '../types/battle';
+import type { BattleQueue, DuelTopic } from '../types/battle';
 import {
   MODE_DIFFICULTIES,
   type ModeDifficulty,
@@ -16,7 +16,6 @@ import {
   DUEL_TOPIC_META,
   DUEL_TOPICS_ORDER,
   effectiveEloPct,
-  FORMAT_LABELS,
   ratingTier,
   remainingForQueue,
   type ConnectionState,
@@ -38,14 +37,13 @@ interface DuelsHubProps {
   onSignIn: () => void;
 }
 
-const FORMATS: BattleFormat[] = ['duel', 'team2v2'];
 const ROOM_CODE_MAX = 8;
 const QUEUE_NOTICE_TEXT: Record<QueueNotice, string> = {
   expired: 'Пошук завершився без суперника. Спробуйте ще раз.',
   interrupted: 'Пошук перервано: зв’язок із сервером втрачено. Почніть пошук знову.',
 };
 
-/** Unified Duels hub: pick mode (Classic Kahoot or 3D), topic, difficulty (with weighted Elo), and format. */
+/** Unified Duels hub: pick mode (Classic Kahoot or 3D), topic, and difficulty (with weighted Elo) for 1v1 duels. */
 export const DuelsHub: React.FC<DuelsHubProps> = ({
   selectedWorld,
   onSelectWorld,
@@ -60,7 +58,6 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
   actions,
   onSignIn,
 }) => {
-  const [format, setFormat] = useState<BattleFormat>('duel');
   const [topic, setTopic] = useState<DuelTopic>('all');
   const [difficulty, setDifficulty] = useState<ModeDifficulty>('medium');
   const [code, setCode] = useState('');
@@ -79,7 +76,7 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
         <div>
           <span className="ui-label flex items-center gap-1.5 !text-mark">
             <Swords className="h-3.5 w-3.5" aria-hidden="true" />
-            Змагальна арена · 1 на 1 або 2 на 2
+            Змагальна арена · Дуелі 1 на 1
           </span>
           <h1 className="ui-title mt-1 text-2xl sm:text-3xl lg:text-4xl">Дуелі в режимах</h1>
           <p className="mt-1 max-w-[66ch] text-sm text-ink-2">
@@ -241,66 +238,34 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
               </div>
             </fieldset>
 
-            {/* Difficulty & Format row */}
-            <div className="grid gap-4 sm:grid-cols-2">
-              <fieldset className="flex flex-col gap-2">
-                <legend className="ui-label flex items-center gap-1.5">
-                  <Gauge className="h-3.5 w-3.5 text-mark" aria-hidden="true" />
-                  3. Складність
-                </legend>
-                <div className="grid grid-cols-3 gap-1.5">
-                  {MODE_DIFFICULTIES.map((diff) => {
-                    const meta = DIFFICULTY_META[diff];
-                    return (
-                      <button
-                        key={diff}
-                        type="button"
-                        disabled={searching}
-                        data-testid={`duel-diff-${diff}`}
-                        aria-pressed={difficulty === diff}
-                        onClick={() => setDifficulty(diff)}
-                        className="ui-choice !min-h-11 !flex-col !gap-0.5 !px-1.5 !py-1.5"
-                      >
-                        <span className="text-xs font-extrabold">{meta.label}</span>
-                        <span className="font-mono text-[10px] text-ink-2">
-                          {meta.roundSec}с · {Math.round(meta.weight * 100)}%
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </fieldset>
-
-              <fieldset className="flex flex-col gap-2">
-                <legend className="ui-label flex items-center gap-1.5">
-                  <Users className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                  4. Формат матчу
-                </legend>
-                <div className="grid grid-cols-2 gap-1.5">
-                  {FORMATS.map((option) => (
-                    <label
-                      key={option}
-                      className={`ui-choice min-h-11 cursor-pointer px-3 py-1.5 ${
-                        format === option
-                          ? '!border-accent !bg-accent/15 !text-ink shadow-[inset_0_0_0_1px_var(--ui-accent)]'
-                          : ''
-                      }`}
+            {/* Difficulty Selector */}
+            <fieldset className="flex flex-col gap-2">
+              <legend className="ui-label flex items-center gap-1.5">
+                <Gauge className="h-3.5 w-3.5 text-mark" aria-hidden="true" />
+                3. Складність раунду
+              </legend>
+              <div className="grid grid-cols-3 gap-2">
+                {MODE_DIFFICULTIES.map((diff) => {
+                  const meta = DIFFICULTY_META[diff];
+                  return (
+                    <button
+                      key={diff}
+                      type="button"
+                      disabled={searching}
+                      data-testid={`duel-diff-${diff}`}
+                      aria-pressed={difficulty === diff}
+                      onClick={() => setDifficulty(diff)}
+                      className="ui-choice !min-h-11 !flex-col !gap-0.5 !px-2 !py-1.5"
                     >
-                      <input
-                        type="radio"
-                        name="battle-format"
-                        value={option}
-                        checked={format === option}
-                        onChange={() => setFormat(option)}
-                        disabled={searching}
-                        className="sr-only"
-                      />
-                      <span className="text-xs font-extrabold">{FORMAT_LABELS[option]}</span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-            </div>
+                      <span className="text-xs font-extrabold">{meta.label}</span>
+                      <span className="font-mono text-[10px] text-ink-2">
+                        {meta.roundSec}с · ELO {Math.round(meta.weight * 100)}%
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
 
             {/* Weighted Elo Explanation Strip */}
             <div
@@ -354,7 +319,7 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
                   <button
                     type="button"
                     disabled={!live}
-                    onClick={() => actions.queueJoin(format, selectedWorld, topic, difficulty)}
+                    onClick={() => actions.queueJoin('duel', selectedWorld, topic, difficulty)}
                     className="ui-btn ui-btn-gold min-h-14 flex-col !items-start"
                   >
                     <span className="block font-extrabold">Знайти суперника</span>
@@ -365,7 +330,7 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
                   <button
                     type="button"
                     disabled={!live}
-                    onClick={() => actions.createRoom(format, selectedWorld, topic, difficulty)}
+                    onClick={() => actions.createRoom('duel', selectedWorld, topic, difficulty)}
                     className="ui-btn ui-btn-primary min-h-14 flex-col !items-start"
                   >
                     <span className="block font-extrabold">Створити кімнату</span>

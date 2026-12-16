@@ -3,7 +3,7 @@
 
 import type { ModeDifficulty, WorldMode } from './curriculum';
 
-export type BattleFormat = 'duel' | 'team2v2';
+export type BattleFormat = 'duel';
 export type DuelTopic =
   | 'all'
   | 'math'

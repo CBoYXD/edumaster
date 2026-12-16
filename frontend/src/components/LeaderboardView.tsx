@@ -65,7 +65,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ profile, onSig
   const rows = onlineRows.map(toOnlineRow);
   const emptyText = loading
     ? 'Завантаження рейтингу дуелей...'
-    : 'Рейтинг дуелей поки порожній. Зіграйте першу дуель (1 на 1 або 2 на 2), щоб очолити лігу!';
+    : 'Рейтинг дуелей поки порожній. Зіграйте першу дуель 1 на 1, щоб очолити лігу!';
 
   return (
     <main className="ui-sheet">
@@ -73,11 +73,11 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ profile, onSig
         <div>
           <span className="ui-label flex items-center gap-1.5 !text-mark">
             <Swords className="h-3.5 w-3.5" aria-hidden="true" />
-            Спільна ліга для всіх 6 режимів
+            Спільна ліга для всіх 5 режимів
           </span>
           <h1 className="ui-title mt-1 text-2xl sm:text-3xl lg:text-4xl">Рейтинг дуелей</h1>
           <p className="mt-1 max-w-[62ch] text-sm text-ink-2">
-            Єдина таблиця гравців за результатами онлайн-дуелей 1 на 1 та командних матчів 2 на 2.
+            Єдина таблиця гравців за результатами онлайн-дуелей 1 на 1.
             Вивчення формул у розділі «Навчання» не впливає на рейтинг.
           </p>
         </div>

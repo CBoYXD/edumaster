@@ -460,22 +460,20 @@ async def test_friend_room_drops_a_leaver_before_the_match_starts(
     assert host.status() == 'waiting'
 
 
-async def test_two_versus_two_starts_only_when_all_four_are_ready(
+async def test_duel_starts_only_when_both_players_are_ready(
     fast_clock: PhaseClock, new_hub: Callable[[], Hub], sessionmaker: async_sessionmaker[AsyncSession]
 ) -> None:
     hub = new_hub()
-    players = [await player(hub, sessionmaker, f'Гравець {index}') for index in range(4)]
-    await players[0].send(CreateRoom(format='team2v2'))
+    players = [await player(hub, sessionmaker, f'Гравець {index}') for index in range(2)]
+    await players[0].send(CreateRoom(format='duel'))
     code = players[0].view()['roomCode']
-    for joiner in players[1:]:
-        await joiner.send(JoinRoom(code=code))
-    assert [seat['teamId'] for seat in players[0].view()['seats']] == ['alpha', 'omega', 'alpha', 'omega']
-    assert [team['seatCount'] for team in players[0].view()['teams']] == [2, 2]
+    await players[1].send(JoinRoom(code=code))
+    assert [seat['teamId'] for seat in players[0].view()['seats']] == ['alpha', 'omega']
+    assert [team['seatCount'] for team in players[0].view()['teams']] == [1, 1]
 
-    for ready_player in players[:3]:
-        await ready_player.send(SetReady(ready=True))
+    await players[0].send(SetReady(ready=True))
     assert players[0].status() == 'waiting'
-    await players[3].send(SetReady(ready=True))
+    await players[1].send(SetReady(ready=True))
     assert players[0].status() == 'playing'
 
 

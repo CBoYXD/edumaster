@@ -1,6 +1,6 @@
 import React from 'react';
 import { CheckCircle2 } from 'lucide-react';
-import type { BombHardwareState, TerminalNetworkState, TowerFloor } from '../../engine/modeActions';
+import type { BombHardwareState, TerminalNetworkState } from '../../engine/modeActions';
 import type { ModeDifficulty, WorldMode } from '../../types/curriculum';
 import { ModeActionPanel, type ModeActionResult } from '../ModeActionPanel';
 
@@ -13,7 +13,6 @@ interface ModeActionStepProps {
   seed: number;
   bombState: BombHardwareState;
   terminalState: TerminalNetworkState;
-  towerFloors: TowerFloor[];
   onComplete: (result: ModeActionResult) => void;
 }
 
@@ -27,7 +26,6 @@ export const ModeActionStep: React.FC<ModeActionStepProps> = ({
   seed,
   bombState,
   terminalState,
-  towerFloors,
   onComplete,
 }) => (
   <div>
@@ -47,7 +45,6 @@ export const ModeActionStep: React.FC<ModeActionStepProps> = ({
       seed={seed}
       bombState={bombState}
       terminalState={terminalState}
-      towerFloors={towerFloors}
       onComplete={onComplete}
     />
   </div>

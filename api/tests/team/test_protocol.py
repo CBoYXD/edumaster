@@ -31,7 +31,7 @@ def test_valid_commands_parse_to_typed_values() -> None:
     assert parse_client_message('{"type":"hello"}') == Hello()
     assert parse_client_message('{"type":"queue_join","format":"duel"}') == QueueJoin(format='duel')
     assert parse_client_message('{"type":"queue_leave"}') == QueueLeave()
-    assert parse_client_message('{"type":"create_room","format":"team2v2"}') == CreateRoom(format='team2v2')
+    assert parse_client_message('{"type":"create_room","format":"duel"}') == CreateRoom(format='duel')
     assert parse_client_message('{"type":"join_room","roomCode":"  ab23cd "}') == JoinRoom(code='AB23CD')
     assert parse_client_message('{"type":"switch_team","team":"omega"}') == SwitchTeam(team_id='omega')
     assert parse_client_message('{"type":"set_ready","ready":true}') == SetReady(ready=True)
@@ -132,8 +132,11 @@ def test_mode_is_parsed_when_valid_and_rejected_when_unknown() -> None:
         '{"type":"queue_join","format":"duel","mode":"classic","topic":"algebra","difficulty":"hard"}'
     ) == QueueJoin(format='duel', mode='classic', topic='algebra', difficulty='hard')
     assert parse_client_message(
-        '{"type":"create_room","format":"team2v2","mode":"alchemist","topic":"physics","difficulty":"easy"}'
-    ) == CreateRoom(format='team2v2', mode='alchemist', topic='physics', difficulty='easy')
+        '{"type":"create_room","format":"duel","mode":"bureau","topic":"physics","difficulty":"easy"}'
+    ) == CreateRoom(format='duel', mode='bureau', topic='physics', difficulty='easy')
+    assert fail('{"type":"queue_join","format":"team2v2"}') == 'bad_format'
+    assert fail('{"type":"queue_join","format":"duel","mode":"tower"}') == 'bad_mode'
+    assert fail('{"type":"create_room","format":"duel","mode":"alchemist"}') == 'bad_mode'
     assert fail('{"type":"queue_join","format":"duel","mode":"chess"}') == 'bad_mode'
     assert fail('{"type":"create_room","format":"duel","mode":123}') == 'bad_mode'
     assert fail('{"type":"queue_join","format":"duel","topic":"history"}') == 'bad_topic'

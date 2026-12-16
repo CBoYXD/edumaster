@@ -7,7 +7,7 @@ import { ModeTutorialView } from './ModeTutorialView';
 
 const noop = () => {};
 
-test('ModeTutorialView renders 6 mode tabs, 3-step guide, live 3D panel, and action CTAs for every mode', () => {
+test('ModeTutorialView renders 5 mode tabs, 3-step guide, live 3D panel, and action CTAs for every mode', () => {
   for (const world of WORLD_CONFIGS) {
     const html = renderToStaticMarkup(
       <ModeTutorialView

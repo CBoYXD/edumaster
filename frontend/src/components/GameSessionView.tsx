@@ -162,7 +162,6 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
         answeredCount={events.length}
         bestStreak={bestStreak}
         bombState={mode.bombState}
-        towerFloorCount={mode.towerFloors.length}
         treasureBank={mode.treasureBank}
         modeActionsDone={mode.modeActionsDone}
         onExit={onExit}
@@ -198,7 +197,6 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
             world={world}
             bombState={mode.bombState}
             terminalState={mode.terminalState}
-            towerFloors={mode.towerFloors}
             treasureBank={mode.treasureBank}
             modeActionsDone={mode.modeActionsDone}
           />
@@ -237,7 +235,6 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
               seed={seed}
               bombState={mode.bombState}
               terminalState={mode.terminalState}
-              towerFloors={mode.towerFloors}
               onComplete={completeVisibleAction}
             />
           ) : (

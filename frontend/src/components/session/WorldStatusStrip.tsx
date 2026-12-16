@@ -1,13 +1,12 @@
 import React from 'react';
-import { Beaker, Bomb, Building2, Coins, Terminal, Zap } from 'lucide-react';
-import type { BombHardwareState, TerminalNetworkState, TowerFloor } from '../../engine/modeActions';
+import { Bomb, Coins, Terminal, Zap } from 'lucide-react';
+import type { BombHardwareState, TerminalNetworkState } from '../../engine/modeActions';
 import type { WorldMode } from '../../types/curriculum';
 
 interface WorldStatusStripProps {
   world: WorldMode;
   bombState: BombHardwareState;
   terminalState: TerminalNetworkState;
-  towerFloors: TowerFloor[];
   treasureBank: number;
   modeActionsDone: number;
 }
@@ -17,7 +16,6 @@ export const WorldStatusStrip: React.FC<WorldStatusStripProps> = ({
   world,
   bombState,
   terminalState,
-  towerFloors,
   treasureBank,
   modeActionsDone,
 }) => (
@@ -72,22 +70,10 @@ export const WorldStatusStrip: React.FC<WorldStatusStripProps> = ({
     {world === 'treasure' && (
       <>
         <div className="flex items-center gap-2">
-          <Coins className="h-4 w-4" aria-hidden="true" />
+          <Coins className="h-4 w-4 text-mark" aria-hidden="true" />
           <span>СКАРБНИЧКА: +{treasureBank.toLocaleString('uk-UA')} золота</span>
         </div>
-        <span className="text-ink-2">Відповідайте точно, щоб відкривати потік скарбів!</span>
-      </>
-    )}
-
-    {world === 'tower' && (
-      <>
-        <div className="flex items-center gap-2">
-          <Building2 className="h-4 w-4" aria-hidden="true" />
-          <span>ВИСОТА ВЕЖІ: {towerFloors.length - 1} поверхів</span>
-        </div>
-        <span className="text-ink-2">
-          Ширина верхнього блоку: {Math.round(towerFloors[towerFloors.length - 1].width)}%
-        </span>
+        <span className="text-ink-2">Збирайте падаючі скарби та уникайте сміття!</span>
       </>
     )}
 
@@ -95,16 +81,6 @@ export const WorldStatusStrip: React.FC<WorldStatusStripProps> = ({
       <>
         <span>ДОШКА СЛІДСТВА · ЗАФІКСОВАНО ДОКАЗІВ: {modeActionsDone}</span>
         <span className="text-ink-2">Кожна формула відкриває нову зачіпку</span>
-      </>
-    )}
-
-    {world === 'alchemist' && (
-      <>
-        <span className="flex items-center gap-1.5">
-          <Beaker className="h-4 w-4" aria-hidden="true" />
-          КРИСТАЛІЗОВАНО ЕЛІКСИРІВ: {modeActionsDone}
-        </span>
-        <span className="text-ink-2">Стабілізуйте тиск у реакторі після формули</span>
       </>
     )}
   </div>

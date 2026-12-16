@@ -126,8 +126,7 @@ describe('waiting room', () => {
     assert.equal(ready.readyLabel, 'Скасувати готовність');
   });
 
-  test('team switching is offered only in the two-versus-two format', () => {
-    assert.equal(describeBattle(battle({ format: 'team2v2' }), 'open', 1000).canSwitchTeam, true);
+  test('team switching is disabled in one-versus-one duels', () => {
     assert.equal(describeBattle(battle({ format: 'duel' }), 'open', 1000).canSwitchTeam, false);
   });
 
@@ -234,7 +233,7 @@ describe('timers and copy', () => {
 
   test('queue time left counts down from the server expiry', () => {
     assert.equal(remainingForQueue({ format: 'duel', expiresInMs: 300000, serverNow: 0 }, 10000), 290000);
-    assert.ok(describeQueue({ format: 'team2v2', expiresInMs: 0, serverNow: 0 }, 0).title.includes('2 на 2'));
+    assert.ok(describeQueue({ format: 'duel', expiresInMs: 0, serverNow: 0 }, 0).title.includes('1 на 1'));
   });
 
   test('rating tiers switch at the server thresholds', () => {
@@ -272,31 +271,9 @@ describe('live connection and two-versus-two readability', () => {
     assert.equal(waiting.canToggleReady, false);
   });
 
-  test('team switching needs a free seat on the other team', () => {
-    const full = battle({
-      format: 'team2v2',
-      teams: [
-        { ...TEAMS[0], seatCount: 2 },
-        { ...TEAMS[1], seatCount: 2 },
-      ],
-    });
-    assert.equal(describeBattle(full, 'open', 1000).canSwitchTeam, false);
-
-    const free = battle({
-      format: 'team2v2',
-      teams: [
-        { ...TEAMS[0], seatCount: 2 },
-        { ...TEAMS[1], seatCount: 1 },
-      ],
-    });
-    assert.equal(describeBattle(free, 'open', 1000).canSwitchTeam, true);
-  });
-
-  test('seats name their team only in a two-versus-two battle', () => {
-    const teamBattle = battle({ format: 'team2v2' });
-    assert.equal(describeBattle(teamBattle, 'open', 1000).seats[0]?.teamName, 'Команда Альфа');
-    assert.equal(describeBattle(teamBattle, 'open', 1000).seats[1]?.teamName, 'Команда Омега');
-    assert.equal(describeBattle(battle(), 'open', 1000).seats[0]?.teamName, null);
+  test('seats omit team labels in one-versus-one duels', () => {
+    assert.equal(describeBattle(battle({ format: 'duel' }), 'open', 1000).seats[0]?.teamName, null);
+    assert.equal(describeBattle(battle({ format: 'duel' }), 'open', 1000).seats[1]?.teamName, null);
   });
 
   test('revealed answers say in words which option is correct and which was mine', () => {

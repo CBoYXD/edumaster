@@ -86,10 +86,11 @@ test('has no offline point sessions or solo timed/survival buttons', () => {
   assert.ok(!html.includes('Офлайн-сесія'));
 });
 
-test('offers format toggle, matchmaking, room creation, and scoreless sandbox for signed-in players', () => {
+test('offers 1v1 matchmaking, room creation, and scoreless sandbox without 2v2 or removed modes', () => {
   const html = renderDuels('sapper', AUTH_PROFILE);
-  assert.ok(html.includes('1 на 1'));
-  assert.ok(html.includes('Команди 2 на 2'));
+  assert.ok(!html.includes('Команди 2 на 2'));
+  assert.ok(!html.includes('world-card-tower'));
+  assert.ok(!html.includes('world-card-alchemist'));
   assert.ok(html.includes('Знайти суперника'));
   assert.ok(html.includes('Створити кімнату'));
   assert.ok(html.includes('Код кімнати від друга'));
@@ -99,7 +100,7 @@ test('offers format toggle, matchmaking, room creation, and scoreless sandbox fo
 });
 
 test('prompts guests to sign in for online duels while keeping sandbox accessible', () => {
-  const html = renderDuels('tower', GUEST_PROFILE);
+  const html = renderDuels('bureau', GUEST_PROFILE);
   assert.ok(html.includes('Увійти для дуелей'));
   assert.ok(!html.includes('Знайти суперника'));
   assert.match(html, /data-testid="sandbox-start-btn"/);

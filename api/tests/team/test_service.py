@@ -65,25 +65,22 @@ def test_duel_queue_pairs_the_first_waiting_stranger_with_the_next_arrival() -> 
     assert store.presence['u1'].kind == 'room' and store.presence['u2'].key == match.room_code
 
 
-def test_team_queue_waits_for_four_and_alternates_teams_in_arrival_order() -> None:
+def test_team2v2_format_is_rejected_and_only_duel_is_supported() -> None:
     store = Store()
-    for number in (1, 2, 3):
-        assert service.queue_join(store, player(number), 'team2v2', NOW) is None
-    match = service.queue_join(store, player(4), 'team2v2', NOW)
-    assert match is not None
-    assert [(seat.user_id, seat.team_id) for seat in match.seats] == [
-        ('u1', 'alpha'),
-        ('u2', 'omega'),
-        ('u3', 'alpha'),
-        ('u4', 'omega'),
-    ]
+    with pytest.raises(service.BattleError) as q_err:
+        service.queue_join(store, player(1), 'team2v2', NOW)
+    assert q_err.value.code == 'bad_format'
+
+    with pytest.raises(service.BattleError) as r_err:
+        service.create_room(store, player(1), 'team2v2', NOW)
+    assert r_err.value.code == 'bad_format'
 
 
 def test_one_active_queue_or_room_per_account() -> None:
     store = Store()
     service.queue_join(store, player(1), 'duel', NOW)
     with pytest.raises(service.BattleError) as busy:
-        service.queue_join(store, player(1), 'team2v2', NOW)
+        service.queue_join(store, player(1), 'duel', NOW)
     assert busy.value.code == 'busy'
     with pytest.raises(service.BattleError):
         service.create_room(store, player(1), 'duel', NOW)
@@ -91,23 +88,20 @@ def test_one_active_queue_or_room_per_account() -> None:
 
 def test_queue_leave_removes_only_that_entry_and_reports_it() -> None:
     store = Store()
-    service.queue_join(store, player(1), 'team2v2', NOW)
-    service.queue_join(store, player(2), 'team2v2', NOW)
+    service.queue_join(store, player(1), 'duel', NOW)
     assert service.queue_leave(store, 'u1') is True
     assert service.queue_leave(store, 'u1') is False
-    assert [entry.profile.user_id for entry in store.queue('team2v2')] == ['u2']
-    assert 'u1' not in store.presence and 'u2' in store.presence
+    assert [entry.profile.user_id for entry in store.queue('duel')] == []
+    assert 'u1' not in store.presence
 
 
 def test_queue_is_bounded(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(c, 'MAX_QUEUE_LENGTH', 2)
+    monkeypatch.setattr(c, 'MAX_QUEUE_LENGTH', 0)
     store = Store()
-    service.queue_join(store, player(1), 'team2v2', NOW)
-    service.queue_join(store, player(2), 'team2v2', NOW)
     with pytest.raises(service.BattleError) as full:
-        service.queue_join(store, player(3), 'team2v2', NOW)
+        service.queue_join(store, player(1), 'duel', NOW, mode='sapper')
     assert full.value.code == 'queue_full'
-    assert 'u3' not in store.presence
+    assert 'u1' not in store.presence
 
 
 def test_bad_format_is_rejected_before_any_state_changes() -> None:
@@ -118,18 +112,15 @@ def test_bad_format_is_rejected_before_any_state_changes() -> None:
     assert store.presence == {} and store.rooms == {}
 
 
-def test_friend_room_fills_the_least_crowded_team_and_rejects_extra_players() -> None:
+def test_friend_room_assigns_opposite_teams_and_rejects_third_player() -> None:
     store = Store()
-    host = service.create_room(store, player(1), 'team2v2', NOW)
+    host = service.create_room(store, player(1), 'duel', NOW)
     assert host.origin is Origin.FRIEND and host.host_id == 'u1'
     assert host.deadline_ms == NOW + c.FRIEND_ROOM_TTL_MS
     service.join_room(store, player(2), host.room_code)
-    service.join_room(store, player(3), host.room_code)
-    service.join_room(store, player(4), host.room_code)
-    # Least crowded team first; a tie goes to alpha.
-    assert [seat.team_id for seat in host.seats] == ['alpha', 'omega', 'alpha', 'omega']
+    assert [seat.team_id for seat in host.seats] == ['alpha', 'omega']
     with pytest.raises(service.BattleError) as full:
-        service.join_room(store, player(5), host.room_code)
+        service.join_room(store, player(3), host.room_code)
     assert full.value.code == 'room_full'
 
 
@@ -167,15 +158,13 @@ def test_join_errors_for_unknown_queued_and_started_rooms() -> None:
 
 def test_no_premature_start_for_an_incomplete_roster_or_partial_readiness() -> None:
     store = Store()
-    host = service.create_room(store, player(1), 'team2v2', NOW)
-    for number in (2, 3):
-        service.join_room(store, player(number), host.room_code)
-    for number in (1, 2, 3):
-        service.set_ready(store, f'u{number}', True, NOW)
-    assert host.status is Status.WAITING  # three of four seats
+    host = service.create_room(store, player(1), 'duel', NOW)
+    service.set_ready(store, 'u1', True, NOW)
+    assert host.status is Status.WAITING  # only one of two seats
 
-    service.join_room(store, player(4), host.room_code)
-    service.set_ready(store, 'u4', True, NOW)
+    service.join_room(store, player(2), host.room_code)
+    assert host.status is Status.WAITING
+    service.set_ready(store, 'u2', True, NOW)
     assert host.status is Status.PLAYING
 
 
@@ -196,24 +185,13 @@ def test_match_waits_until_every_seat_is_ready_and_connected() -> None:
     assert host.round is not None and host.round.index == 0
 
 
-def test_switching_team_needs_room_capacity_and_clears_readiness() -> None:
+def test_switching_team_is_rejected_in_one_versus_one_duels() -> None:
     store = Store()
-    host = service.create_room(store, player(1), 'team2v2', NOW)
-    service.join_room(store, player(2), host.room_code)  # omega
-    service.join_room(store, player(3), host.room_code)  # alpha: a tie goes to alpha
-    service.join_room(store, player(4), host.room_code)  # omega, which now holds two seats
-    service.set_ready(store, 'u3', True, NOW)
-    with pytest.raises(service.BattleError) as full:
+    host = service.create_room(store, player(1), 'duel', NOW)
+    service.join_room(store, player(2), host.room_code)
+    with pytest.raises(service.BattleError) as err:
         service.switch_team(store, 'u1', 'omega')
-    assert full.value.code == 'team_full'
-    with pytest.raises(service.BattleError) as unknown:
-        service.switch_team(store, 'u1', 'sigma')
-    assert unknown.value.code == 'bad_team'
-
-    service.leave(store, 'u4', NOW)  # omega now holds one seat
-    service.switch_team(store, 'u3', 'omega')
-    seat = host.seat_of('u3')
-    assert seat is not None and seat.team_id == 'omega' and seat.ready is False
+    assert err.value.code == 'not_supported'
 
 
 def test_host_passes_on_when_the_host_leaves_a_waiting_room() -> None:
@@ -521,7 +499,7 @@ def test_matchmaking_queues_are_separated_by_mode_and_mode_reaches_battle_view()
 
     store = Store()
     assert service.queue_join(store, player(1), 'duel', NOW, mode='terminal') is None
-    assert service.queue_join(store, player(2), 'duel', NOW, mode='tower') is None
+    assert service.queue_join(store, player(2), 'duel', NOW, mode='bureau') is None
 
     match = service.queue_join(store, player(3), 'duel', NOW, mode='terminal')
     assert match is not None
@@ -532,7 +510,15 @@ def test_matchmaking_queues_are_separated_by_mode_and_mode_reaches_battle_view()
     assert view.mode == 'terminal'
     assert view.topic == 'all'
     assert view.difficulty == 'medium'
-    assert queue_view('duel', 'tower', 'all', 'medium', NOW + 10_000, NOW).mode == 'tower'
+    assert queue_view('duel', 'bureau', 'all', 'medium', NOW + 10_000, NOW).mode == 'bureau'
+
+    with pytest.raises(service.BattleError) as removed_tower:
+        service.queue_join(store, player(4), 'duel', NOW, mode='tower')
+    assert removed_tower.value.code == 'bad_mode'
+
+    with pytest.raises(service.BattleError) as removed_alch:
+        service.create_room(store, player(4), 'duel', NOW, mode='alchemist')
+    assert removed_alch.value.code == 'bad_mode'
 
 
 def test_unknown_mode_is_rejected_by_queue_and_room_creation() -> None:

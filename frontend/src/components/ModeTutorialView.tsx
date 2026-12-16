@@ -14,11 +14,9 @@ import {
 import { WORLD_CONFIGS, WORLD_MAP } from '../data/topics';
 import {
   createBombHardware,
-  createInitialTower,
   createTerminalNetwork,
   type BombHardwareState,
   type TerminalNetworkState,
-  type TowerFloor,
 } from '../engine/modeActions';
 import type { WorldMode } from '../types/curriculum';
 import { ModeActionPanel, type ModeActionResult } from './ModeActionPanel';
@@ -66,20 +64,12 @@ const MODE_TUTORIALS: Record<WorldMode, ModeTutorialGuide> = {
     ],
   },
   treasure: {
-    step1: 'Правильна формула запускає ваш 3D-гак у залі скарбів.',
+    step1: 'Правильна формула запускає дощ падаючих скарбів у 3D-залі (як у Kahoot! Treasure Trove).',
     step2:
-      'Дочекайтеся, поки магнітний гак наведеться на ціль, і натисніть `Space` або клікніть по сцені. Важкі корони й скрині тягнуться повільніше; фіолетова призма `×2` подвоює наступний улов, а червоних бочок треба уникати!',
+      'Поки триває таймер, швидко клікайте по падаючих золотих монетах, смарагдах, сапфірах, коронах та золотих черепах (+60). Уникайте іржавих бляшанок, старих чобіт і каміння — сміття забирає −25 зі скрині!',
     step3:
-      'У дуелі 3 точні запуски гака перетворюють ваші знання формул на максимальний приріст банку.',
-    controls: 'Space / Enter / клік по 3D-сцені',
-  },
-  tower: {
-    step1: 'Кожна правильна формула дає новий будівельний блок на 3D-крані.',
-    step2:
-      'Натисніть `Space` або клікніть по 3D-сцені, коли рухомий блок опиниться рівно над верхівкою вежі. Виступні краї фізично сколюються, а точне суміщення дає золоту хвилю та максимум балів.',
-    step3:
-      'Чим вища й рівніша ваша 3D-вежа порівняно з баштою суперника, тим більше переваги в рахунку.',
-    controls: 'Space / Enter / клік по 3D-сцені',
+      'У дуелі точні кліки швидко наповнюють вашу 3D-скриню та додають максимум очок.',
+    controls: 'Клік / тап по падаючих 3D-скарбах',
   },
   bureau: {
     step1: 'Відповідь на формулу відкриває новий криміналістичний доказ на столі детектива.',
@@ -88,14 +78,6 @@ const MODE_TUTORIALS: Record<WorldMode, ModeTutorialGuide> = {
     step3:
       'Безпомилковий ланцюжок червоних ниток приносить чисті бали за логіку в дуелі.',
     controls: 'Клік по 3D-картці на дошці або по картці алібі нижче',
-  },
-  alchemist: {
-    step1: 'Підтверджена формула відкриває 3D-реактор з трьома колбами реактивів.',
-    step2:
-      'Подивіться, як кожна колба змінює температуру (`°`) і тиск (`атм`), і клікайте по 3D-колбах (або кнопках), щоб за 2–4 вливання загнати ОБИДВА індикатори в зелену зону, після чого натисніть «Кристалізувати еліксир».',
-    step3:
-      'Ідеальний подвійний баланс в обох шкалах приносить максимальний бонус алхіміка.',
-    controls: 'Клік по 3D-колбі + кнопка «Кристалізувати еліксир»',
   },
 };
 
@@ -106,7 +88,7 @@ interface ModeTutorialViewProps {
   onGoToDuel: (world: WorldMode) => void;
 }
 
-/** Interactive 3D mode tutorial where players can read rules and immediately test all 6 3D mechanics live. */
+/** Interactive 3D mode tutorial where players can read rules and immediately test all 5 modes live. */
 export const ModeTutorialView: React.FC<ModeTutorialViewProps> = ({
   initialWorld,
   onClose,
@@ -123,7 +105,6 @@ export const ModeTutorialView: React.FC<ModeTutorialViewProps> = ({
   const [terminalState, setTerminalState] = useState<TerminalNetworkState>(() =>
     createTerminalNetwork(),
   );
-  const [towerFloors, setTowerFloors] = useState<TowerFloor[]>(() => createInitialTower());
 
   const resetPlayground = useCallback(
     (nextWorld: WorldMode, nextRound: number, nextSeed: number) => {
@@ -134,7 +115,6 @@ export const ModeTutorialView: React.FC<ModeTutorialViewProps> = ({
       setLastResult(null);
       setBombState(createBombHardware(nextSeed, 5));
       setTerminalState(createTerminalNetwork());
-      setTowerFloors(createInitialTower());
     },
     [],
   );
@@ -169,9 +149,6 @@ export const ModeTutorialView: React.FC<ModeTutorialViewProps> = ({
   const handleActionComplete = useCallback(
     (result: ModeActionResult) => {
       setLastResult(result);
-      if (activeWorld === 'tower' && result.newTowerFloor) {
-        setTowerFloors((prev) => [...prev, result.newTowerFloor!]);
-      }
       if (activeWorld === 'terminal' && result.terminalLogLine) {
         setTerminalState((prev) => ({
           ...prev,
@@ -225,8 +202,8 @@ export const ModeTutorialView: React.FC<ModeTutorialViewProps> = ({
         </div>
       </header>
 
-      {/* 6 Mode Switcher */}
-      <nav aria-label="Перемикач режимів туторіалу" className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+      {/* 5 Mode Switcher */}
+      <nav aria-label="Перемикач режимів туторіалу" className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
         {WORLD_CONFIGS.map((w) => {
           const active = w.id === activeWorld;
           return (
@@ -378,7 +355,6 @@ export const ModeTutorialView: React.FC<ModeTutorialViewProps> = ({
               seed={seed}
               bombState={bombState}
               terminalState={terminalState}
-              towerFloors={towerFloors}
               onComplete={handleActionComplete}
             />
           </>

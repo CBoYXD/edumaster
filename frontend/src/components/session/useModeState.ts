@@ -1,11 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   createBombHardware,
-  createInitialTower,
   createTerminalNetwork,
   type BombHardwareState,
   type TerminalNetworkState,
-  type TowerFloor,
 } from '../../engine/modeActions';
 import type { WorldMode } from '../../types/curriculum';
 import type { ModeActionResult } from '../ModeActionPanel';
@@ -39,7 +37,6 @@ export function useModeState({
   const [terminalState, setTerminalState] = useState<TerminalNetworkState>(() =>
     createTerminalNetwork(),
   );
-  const [towerFloors, setTowerFloors] = useState<TowerFloor[]>(() => createInitialTower());
   const [treasureBank, setTreasureBank] = useState(0);
   const [modeActionsDone, setModeActionsDone] = useState(0);
   const [lastActionBanner, setLastActionBanner] = useState<string | null>(null);
@@ -67,7 +64,6 @@ export function useModeState({
       }
 
       let bombDetonated = false;
-      const newFloor = result.newTowerFloor;
       if (world === 'sapper') {
         setBombState((prev) => {
           const nextStrikes = prev.strikes + (result.sapperStrike ? 1 : 0);
@@ -98,9 +94,7 @@ export function useModeState({
           };
         });
       } else if (world === 'treasure') {
-        setTreasureBank((g) => g + result.bonusPoints);
-      } else if (world === 'tower' && newFloor) {
-        setTowerFloors((prev) => [...prev, newFloor]);
+        setTreasureBank((g) => Math.max(0, g + result.bonusPoints));
       }
       return bombDetonated;
     },
@@ -110,7 +104,6 @@ export function useModeState({
   return {
     bombState,
     terminalState,
-    towerFloors,
     treasureBank,
     modeActionsDone,
     lastActionBanner,

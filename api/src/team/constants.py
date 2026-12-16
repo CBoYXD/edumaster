@@ -4,18 +4,15 @@ ROOM_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 ROOM_CODE_LENGTH = 6
 MAX_SEED = 1_000_000_000
 
-# Formats: total seats. Each format has two teams with an equal number of seats.
+# Formats: total seats. Only 1v1 duels are currently enabled.
 FORMAT_DUEL = 'duel'
-FORMAT_TEAM = 'team2v2'
-FORMAT_SEATS: dict[str, int] = {FORMAT_DUEL: 2, FORMAT_TEAM: 4}
+FORMAT_SEATS: dict[str, int] = {FORMAT_DUEL: 2}
 WORLD_MODES: tuple[str, ...] = (
     'classic',
     'sapper',
     'terminal',
     'treasure',
-    'tower',
     'bureau',
-    'alchemist',
 )
 DEFAULT_MODE = 'sapper'
 

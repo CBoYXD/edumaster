@@ -53,9 +53,6 @@ class SoundEngine {
     } else if (world === 'treasure') {
       this.tone(660 + boost, 0.08, 'sine', 0.065, 0);
       this.tone(990 + boost, 0.14, 'triangle', 0.07, 0.06);
-    } else if (world === 'tower') {
-      this.tone(494 + boost, 0.08, 'triangle', 0.06, 0);
-      this.tone(740 + boost, 0.14, 'sine', 0.07, 0.07);
     } else if (world === 'bureau') {
       this.tone(330 + boost * 0.5, 0.09, 'triangle', 0.07, 0);
       this.tone(495 + boost * 0.5, 0.14, 'sine', 0.07, 0.08);
