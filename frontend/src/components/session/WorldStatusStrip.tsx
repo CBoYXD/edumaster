@@ -1,5 +1,5 @@
 import React from 'react';
-import { Beaker, Bomb, Building2, Coins, Terminal } from 'lucide-react';
+import { Beaker, Bomb, Building2, Coins, Terminal, Zap } from 'lucide-react';
 import type { BombHardwareState, TerminalNetworkState, TowerFloor } from '../../engine/modeActions';
 import type { WorldMode } from '../../types/curriculum';
 
@@ -22,6 +22,16 @@ export const WorldStatusStrip: React.FC<WorldStatusStripProps> = ({
   modeActionsDone,
 }) => (
   <div className="ui-card mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-3 py-2 font-mono text-xs font-semibold">
+    {world === 'classic' && (
+      <>
+        <div className="flex items-center gap-2">
+          <Zap className="h-4 w-4 text-sky-400" aria-hidden="true" />
+          <span>КЛАСИЧНА БЛІЦ-ДУЕЛЬ · КАХУТ-ФОРМАТ</span>
+        </div>
+        <span className="text-ink-2">Швидкість і точність без 3D-мініігор</span>
+      </>
+    )}
+
     {world === 'sapper' && (
       <>
         <div className="flex items-center gap-2">

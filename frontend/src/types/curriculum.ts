@@ -1,6 +1,7 @@
 export type Subject = 'math' | 'physics';
 
 export const WORLD_MODES = [
+  'classic',
   'sapper',
   'terminal',
   'treasure',
@@ -10,6 +11,9 @@ export const WORLD_MODES = [
 ] as const;
 
 export type WorldMode = (typeof WORLD_MODES)[number];
+
+export const MODE_DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
+export type ModeDifficulty = (typeof MODE_DIFFICULTIES)[number];
 
 export function isWorldMode(value: unknown): value is WorldMode {
   return typeof value === 'string' && (WORLD_MODES as readonly string[]).includes(value);

@@ -9,6 +9,7 @@ import {
   RotateCcw,
   Swords,
   XCircle,
+  Zap,
 } from 'lucide-react';
 import { WORLD_CONFIGS, WORLD_MAP } from '../data/topics';
 import {
@@ -31,6 +32,14 @@ interface ModeTutorialGuide {
 }
 
 const MODE_TUTORIALS: Record<WorldMode, ModeTutorialGuide> = {
+  classic: {
+    step1: 'Швидкісний раунд як у Kahoot: на екрані одразу з’являється формула та 4 варіанти або складання.',
+    step2:
+      'У цьому режимі немає 3D-мініігор — ви змагаєтесь суто у швидкості та точності знання формул. Таймер залежить від обраної складності: Легка (20 с), Середня (15 с), Складна (10 с).',
+    step3:
+      'Чим швидше ви даєте правильну відповідь, тим більше балів отримуєте в раунді дуелі.',
+    controls: 'Клавіші 1–4 або клік по варіанту (Enter для продовження)',
+  },
   terminal: {
     step1: 'У дуелі або тренуванні правильна формула відкриває 3D-ноутбук із SSH-сесією.',
     step2:
@@ -271,80 +280,109 @@ export const ModeTutorialView: React.FC<ModeTutorialViewProps> = ({
       </section>
 
       {/* Interactive 3D Practice Controls + Live ModeActionPanel */}
-      <section aria-label="Інтерактивний стенд 3D-режиму" className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            {guide.variants ? (
-              guide.variants.map((v) => (
-                <button
-                  key={v.label}
-                  type="button"
-                  aria-pressed={roundIndex % guide.variants!.length === v.roundIndex}
-                  onClick={() => handleSelectVariant(v.roundIndex)}
-                  className="ui-choice !min-h-9 !px-3 !text-xs"
-                >
-                  {v.label}
-                </button>
-              ))
-            ) : (
+      <section aria-label="Інтерактивний стенд режиму" className="space-y-3">
+        {activeWorld === 'classic' ? (
+          <div
+            data-testid="mode-action-classic"
+            className="ui-card space-y-3 p-5 text-center sm:p-7"
+          >
+            <Zap className="mx-auto h-9 w-9 text-sky-400" aria-hidden="true" />
+            <h2 className="ui-heading text-xl">Класичний режим без 3D-сцен</h2>
+            <p className="mx-auto max-w-[54ch] text-sm text-ink-2">
+              У режимі «Класика» формули однакові для всіх, але вирішує лише час таймера:
+            </p>
+            <div className="mx-auto grid max-w-lg grid-cols-3 gap-2 font-mono text-xs">
+              <div className="ui-notice p-2.5">
+                <div className="font-bold text-good">Легка</div>
+                <div className="mt-0.5 text-ink-2">20 с · 80% ELO</div>
+              </div>
+              <div className="ui-notice p-2.5">
+                <div className="font-bold text-accent">Середня</div>
+                <div className="mt-0.5 text-ink-2">15 с · 100% ELO</div>
+              </div>
+              <div className="ui-notice p-2.5">
+                <div className="font-bold text-mark">Складна</div>
+                <div className="mt-0.5 text-ink-2">10 с · 115% ELO</div>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                {guide.variants ? (
+                  guide.variants.map((v) => (
+                    <button
+                      key={v.label}
+                      type="button"
+                      aria-pressed={roundIndex % guide.variants!.length === v.roundIndex}
+                      onClick={() => handleSelectVariant(v.roundIndex)}
+                      className="ui-choice !min-h-9 !px-3 !text-xs"
+                    >
+                      {v.label}
+                    </button>
+                  ))
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleNextVariant}
+                    className="ui-btn ui-btn-secondary !min-h-9 !px-3 !text-xs"
+                  >
+                    <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                    Новий варіант
+                  </button>
+                )}
+              </div>
+
               <button
                 type="button"
-                onClick={handleNextVariant}
+                onClick={handleReplay}
                 className="ui-btn ui-btn-secondary !min-h-9 !px-3 !text-xs"
               >
-                <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-                Новий варіант
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                Скинути сцену
               </button>
+            </div>
+
+            {lastResult && (
+              <div
+                role="status"
+                className={`flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm font-bold ${
+                  lastResult.success ? 'ui-notice border-good text-good' : 'ui-alert text-bad'
+                }`}
+              >
+                <span className="flex items-center gap-2">
+                  {lastResult.success ? (
+                    <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  ) : (
+                    <XCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  )}
+                  {lastResult.summaryText}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleNextVariant}
+                  className="ui-btn ui-btn-primary !min-h-9 !px-3 !text-xs"
+                >
+                  <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                  Наступна спроба
+                </button>
+              </div>
             )}
-          </div>
 
-          <button
-            type="button"
-            onClick={handleReplay}
-            className="ui-btn ui-btn-secondary !min-h-9 !px-3 !text-xs"
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            Скинути сцену
-          </button>
-        </div>
-
-        {lastResult && (
-          <div
-            role="status"
-            className={`flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm font-bold ${
-              lastResult.success ? 'ui-notice border-good text-good' : 'ui-alert text-bad'
-            }`}
-          >
-            <span className="flex items-center gap-2">
-              {lastResult.success ? (
-                <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
-              ) : (
-                <XCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
-              )}
-              {lastResult.summaryText}
-            </span>
-            <button
-              type="button"
-              onClick={handleNextVariant}
-              className="ui-btn ui-btn-primary !min-h-9 !px-3 !text-xs"
-            >
-              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-              Наступна спроба
-            </button>
-          </div>
+            <ModeActionPanel
+              key={`tut-${activeWorld}-${roundIndex}-${seed}-${attemptKey}`}
+              paused={false}
+              world={activeWorld}
+              roundIndex={roundIndex}
+              seed={seed}
+              bombState={bombState}
+              terminalState={terminalState}
+              towerFloors={towerFloors}
+              onComplete={handleActionComplete}
+            />
+          </>
         )}
-
-        <ModeActionPanel
-          key={`tut-${activeWorld}-${roundIndex}-${seed}-${attemptKey}`}
-          paused={false}
-          world={activeWorld}
-          roundIndex={roundIndex}
-          seed={seed}
-          bombState={bombState}
-          terminalState={terminalState}
-          towerFloors={towerFloors}
-          onComplete={handleActionComplete}
-        />
       </section>
 
       {/* Bottom CTAs */}

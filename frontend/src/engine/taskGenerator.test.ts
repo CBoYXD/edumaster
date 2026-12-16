@@ -433,3 +433,23 @@ test('the card ID in an SRS record matches the task formulaId', () => {
     if (task.formulaId) assert.ok(FORMULA_MAP[task.formulaId], `unknown formulaId ${task.formulaId}`);
   }
 });
+
+test('all modes receive identical formula tasks for the same seed and topic pool', () => {
+  const baseline = generateSessionTasks({
+    world: 'classic',
+    sessionType: 'timed',
+    topicIds: PHYSICS_SCOPE,
+    srs: {},
+    seed: 99,
+  });
+  for (const world of WORLDS) {
+    const other = generateSessionTasks({
+      world,
+      sessionType: 'timed',
+      topicIds: PHYSICS_SCOPE,
+      srs: {},
+      seed: 99,
+    });
+    assert.deepEqual(other, baseline, `mode ${world} should have identical formula tasks`);
+  }
+});

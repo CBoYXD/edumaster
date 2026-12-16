@@ -1,13 +1,14 @@
 import React from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import type { BombHardwareState, TerminalNetworkState, TowerFloor } from '../../engine/modeActions';
-import type { WorldMode } from '../../types/curriculum';
+import type { ModeDifficulty, WorldMode } from '../../types/curriculum';
 import { ModeActionPanel, type ModeActionResult } from '../ModeActionPanel';
 
 interface ModeActionStepProps {
   paused: boolean;
   world: WorldMode;
   worldName: string;
+  difficulty?: ModeDifficulty;
   index: number;
   seed: number;
   bombState: BombHardwareState;
@@ -21,6 +22,7 @@ export const ModeActionStep: React.FC<ModeActionStepProps> = ({
   paused,
   world,
   worldName,
+  difficulty = 'medium',
   index,
   seed,
   bombState,
@@ -40,6 +42,7 @@ export const ModeActionStep: React.FC<ModeActionStepProps> = ({
       paused={paused}
       key={`action-${world}-${index}`}
       world={world}
+      difficulty={difficulty}
       roundIndex={index}
       seed={seed}
       bombState={bombState}

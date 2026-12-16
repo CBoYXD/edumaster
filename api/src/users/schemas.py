@@ -7,7 +7,7 @@ from src.ratings.schemas import OfflineStats, OnlineStats
 from src.schemas import WireModel
 from src.users.constants import CALLSIGN_MAX_LENGTH, CALLSIGN_MIN_LENGTH, MAX_COUNT
 
-type World = Literal['sapper', 'terminal', 'treasure', 'tower', 'bureau', 'alchemist']
+type World = Literal['classic', 'sapper', 'terminal', 'treasure', 'tower', 'bureau', 'alchemist']
 
 
 def clean_callsign(value: Any) -> Any:

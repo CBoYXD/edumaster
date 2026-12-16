@@ -1,6 +1,12 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { WORLD_MAP } from '../data/topics';
-import type { GameTask, SessionType, TaskAnswerEvent, WorldMode } from '../types/curriculum';
+import type {
+  GameTask,
+  ModeDifficulty,
+  SessionType,
+  TaskAnswerEvent,
+  WorldMode,
+} from '../types/curriculum';
 import type { ModeActionResult } from './ModeActionPanel';
 import { ActionToast } from './session/ActionToast';
 import { BossBanner } from './session/BossBanner';
@@ -24,6 +30,7 @@ interface GameSessionViewProps {
   paused: boolean;
   sessionKind: 'study' | 'sandbox';
   world: WorldMode;
+  difficulty?: ModeDifficulty;
   sessionType: SessionType;
   tasks: GameTask[];
   seed: number;
@@ -42,6 +49,7 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
   paused,
   sessionKind,
   world,
+  difficulty = 'medium',
   sessionType,
   tasks,
   seed,
@@ -73,7 +81,7 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
   const answer = useTaskAnswer({
     world,
     paused,
-    skipModeAction: sessionKind === 'study',
+    skipModeAction: sessionKind === 'study' || world === 'classic',
     isTimed,
     task: currentTask,
     index,
@@ -217,13 +225,14 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
           shake={answer.shake}
           actionVerb={worldCfg.actionVerb}
           difficulty={currentTask.difficulty}
-          showStepTwo={sessionKind === 'sandbox'}
+          showStepTwo={sessionKind === 'sandbox' && world !== 'classic'}
         >
           {phase === 'mode_action' ? (
             <ModeActionStep
               paused={paused}
               world={world}
               worldName={worldCfg.name}
+              difficulty={difficulty}
               index={index}
               seed={seed}
               bombState={mode.bombState}

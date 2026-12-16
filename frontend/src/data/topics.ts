@@ -16,6 +16,20 @@ export interface WorldConfig {
 
 export const WORLD_CONFIGS: WorldConfig[] = [
   {
+    id: 'classic',
+    name: 'Класика',
+    subtitle: 'Швидкісна дуель як у Kahoot',
+    tagline:
+      'Чисте змагання на швидкість і точність знання формул без 3D-мініігор — вирішує лише ваша реакція та знання.',
+    mechanicPrimary: 'Швидкісні раунди на точність',
+    mechanicSecondary: 'Серії відповідей та бліц-таймер',
+    actionVerb: 'Швидка відповідь',
+    teamGoalLabel: 'Точних відповідей',
+    image: '',
+    accentHex: '#38BDF8',
+    surfaceClass: 'bg-[#0F172A] text-sky-50',
+  },
+  {
     id: 'sapper',
     name: 'Сапер',
     subtitle: '3D-кейс · Знешкодження бомби',
@@ -102,12 +116,13 @@ export const WORLD_CONFIGS: WorldConfig[] = [
 ];
 
 export const WORLD_MAP: Record<WorldMode, WorldConfig> = {
-  sapper: WORLD_CONFIGS[0],
-  terminal: WORLD_CONFIGS[1],
-  treasure: WORLD_CONFIGS[2],
-  tower: WORLD_CONFIGS[3],
-  bureau: WORLD_CONFIGS[4],
-  alchemist: WORLD_CONFIGS[5],
+  classic: WORLD_CONFIGS[0],
+  sapper: WORLD_CONFIGS[1],
+  terminal: WORLD_CONFIGS[2],
+  treasure: WORLD_CONFIGS[3],
+  tower: WORLD_CONFIGS[4],
+  bureau: WORLD_CONFIGS[5],
+  alchemist: WORLD_CONFIGS[6],
 };
 
 export const TOPICS: TopicSection[] = [

@@ -1,9 +1,15 @@
-import type { FormulaItem, GameTask, SessionType, SrsMap, WorldMode } from '../types/curriculum';
+import type {
+  FormulaItem,
+  GameTask,
+  ModeDifficulty,
+  SessionType,
+  SrsMap,
+  WorldMode,
+} from '../types/curriculum';
 import { ALL_FORMULAS, getFormulasByTopics } from '../data/formulas';
 import { createRng, type Rng } from './prng';
 import { splitConditionLatex } from './conditionLatex';
 import { getFormulaPriority } from './srs';
-import { generateInterrogationCase, generateMentalMath } from './mentalMath';
 import {
   answerKey,
   isDistractorCandidate,
@@ -206,6 +212,7 @@ function buildFindErrorTask(
   pool: FormulaItem[],
   rng: Rng,
   idx: number,
+  isBoss = false,
 ): GameTask {
   // Every option besides the wrong one must be a true card, so vetted wrong statements are not used.
   const trueOthers = pickDistractorLabels(formula, pool, rng, 2, 'latex', false, ALL_FORMULAS, true);
@@ -222,6 +229,7 @@ function buildFindErrorTask(
     topicId: formula.topicId,
     subject: formula.subject,
     difficulty: Math.min(2.5, Number((formula.difficulty + 0.15).toFixed(2))),
+    isBoss,
     title: 'Пошук помилки у формулі',
     questionText: `Знайдіть один хибний запис. Умови нижче стосуються «${formula.title}»; інші записи мають власні умови поруч.`,
     conditionLatex: resolveRelation(formula).conditions,
@@ -230,7 +238,7 @@ function buildFindErrorTask(
     explanation: `${formula.errorHint} Правильно: ${formula.title}.`,
     answerDisplayLatex: formula.latex,
     variables: formula.variables,
-    timeLimitSec: 22,
+    timeLimitSec: isBoss ? 12 : 22,
   };
 }
 
@@ -442,7 +450,7 @@ export function buildFormulaTask(
     case 'crucible':
       return buildAssembleTask(formula, pool, rng, idx, true, isBoss);
     case 'find_error':
-      return buildFindErrorTask(formula, pool, rng, idx);
+      return buildFindErrorTask(formula, pool, rng, idx, isBoss);
     case 'terminal_patch':
       return buildTerminalPatchTask(formula, pool, rng, idx, isBoss);
     case 'sapper_wire':
@@ -458,48 +466,35 @@ export function buildFormulaTask(
   }
 }
 
-function buildMentalTask(
-  world: WorldMode,
+function buildNeutralFormulaQuizTask(
+  formula: FormulaItem,
+  pool: FormulaItem[],
   rng: Rng,
   idx: number,
-  preferredSubject?: 'math' | 'physics',
   isBoss = false,
 ): GameTask {
-  if (world === 'bureau') {
-    const ic = generateInterrogationCase(rng, preferredSubject);
-    return {
-      id: `task-${idx}-interrog`,
-      kind: 'bureau_interrogation',
-      topicId: ic.topicId,
-      subject: ic.subject,
-      difficulty: ic.difficulty,
-      isBoss,
-      title: `Допит: ${ic.title}`,
-      questionText: 'Перевірте числа у свідченнях і натисніть «Брехня!» або «Правда»:',
-      suspectStatement: ic.statement,
-      suspectFormulaLatex: ic.formulaLatex,
-      isLie: ic.isLie,
-      explanation: ic.explanation,
-      answerDisplayLatex: ic.formulaLatex,
-      timeLimitSec: isBoss ? 11 : 16,
-    };
-  }
+  const distractors = pickDistractorLabels(formula, pool, rng, 3, 'latex', true);
+  const options = rng.shuffle([
+    { id: 'correct', label: formula.latex, isLatex: true },
+    ...distractors.map((label, i) => ({ id: `d-${i}`, label, isLatex: true })),
+  ]);
 
-  const mm = generateMentalMath(rng, preferredSubject);
   return {
-    id: `task-${idx}-mental`,
-    kind: world === 'sapper' ? 'sapper_keypad' : 'terminal_ddos',
-    topicId: mm.topicId,
-    subject: mm.subject,
-    difficulty: mm.difficulty,
+    id: `task-${idx}-${formula.id}`,
+    kind: 'tower_quiz',
+    formulaId: formula.id,
+    topicId: formula.topicId,
+    subject: formula.subject,
+    difficulty: formula.difficulty,
     isBoss,
-    title: world === 'sapper' ? `Кодовий замок · ${mm.title}` : `Усний розрахунок · ${mm.title}`,
-    questionText: mm.prompt,
-    numericPrompt: mm.prompt,
-    numericPromptLatex: mm.latex,
-    expectedNumeric: mm.answer,
-    explanation: mm.explanation,
-    answerDisplayLatex: mm.latex.replace('?', mm.answer),
+    title: formula.title,
+    questionText: promptFor(`Оберіть правильну формулу «${formula.title}»:`, formula),
+    conditionLatex: resolveRelation(formula).conditions,
+    options,
+    correctOptionId: 'correct',
+    explanation: formula.intuition,
+    answerDisplayLatex: formula.latex,
+    variables: formula.variables,
     timeLimitSec: isBoss ? 11 : 18,
   };
 }
@@ -511,16 +506,12 @@ export function generateSessionTasks(params: {
   srs: SrsMap;
   seed: number;
   count?: number;
+  difficulty?: ModeDifficulty;
 }): GameTask[] {
-  const { world, sessionType, topicIds, srs, seed } = params;
+  const { sessionType, topicIds, srs, seed, difficulty = 'medium' } = params;
   const rng = createRng(seed);
   const pool = getFormulasByTopics(topicIds);
   const effectivePool = pool.length > 0 ? pool : ALL_FORMULAS;
-
-  const hasMath = effectivePool.some((f) => f.subject === 'math');
-  const hasPhysics = effectivePool.some((f) => f.subject === 'physics');
-  const preferredSubject =
-    hasMath && !hasPhysics ? 'math' : !hasMath && hasPhysics ? 'physics' : undefined;
 
   const totalCount =
     params.count ??
@@ -542,76 +533,27 @@ export function generateSessionTasks(params: {
         })
       : rng.shuffle(effectivePool);
 
-  const propPool = effectivePool.filter((f) => Boolean(f.proportionality));
-  const fallbackPropPool = ALL_FORMULAS.filter((f) => Boolean(f.proportionality));
-
+  const timeDelta = difficulty === 'easy' ? 5 : difficulty === 'hard' ? -4 : 0;
   const tasks: GameTask[] = [];
 
   for (let i = 0; i < totalCount; i++) {
     const formula = orderedFormulas[i % orderedFormulas.length];
     const isBoss = sessionType === 'timed' && i >= totalCount - 3;
 
-    if (sessionType === 'training') {
-      const mod = i % 3;
-      if (mod === 0) {
-        const mode: FormulaMode = world === 'alchemist' ? 'crucible' : 'assemble';
-        tasks.push(buildFormulaTask(mode, formula, effectivePool, rng, i));
-      } else if (mod === 1) {
-        tasks.push(buildFormulaTask('find_error', formula, effectivePool, rng, i));
-      } else if (world === 'bureau') {
-        tasks.push(buildFormulaTask('bureau_evidence', formula, effectivePool, rng, i));
-      } else if (world === 'sapper') {
-        tasks.push(buildFormulaTask('sapper_wire', formula, effectivePool, rng, i));
-      } else if (world === 'treasure') {
-        tasks.push(buildFormulaTask('treasure_quiz', formula, effectivePool, rng, i));
-      } else if (world === 'tower') {
-        tasks.push(buildFormulaTask('tower_quiz', formula, effectivePool, rng, i));
-      } else if (world === 'alchemist' && formula.proportionality) {
-        tasks.push(buildFormulaTask('alchemist_valve', formula, effectivePool, rng, i));
-      } else {
-        tasks.push(buildFormulaTask('terminal_patch', formula, effectivePool, rng, i));
-      }
-      continue;
-    }
-
-    const useSecondary = i % 3 === 2;
-
-    if (world === 'terminal') {
-      if (useSecondary) {
-        tasks.push(buildMentalTask('terminal', rng, i, preferredSubject, isBoss));
-      } else {
-        tasks.push(buildFormulaTask('terminal_patch', formula, effectivePool, rng, i, isBoss));
-      }
-    } else if (world === 'sapper') {
-      if (useSecondary) {
-        tasks.push(buildMentalTask('sapper', rng, i, preferredSubject, isBoss));
-      } else {
-        tasks.push(buildFormulaTask('sapper_wire', formula, effectivePool, rng, i, isBoss));
-      }
-    } else if (world === 'treasure' || world === 'tower') {
-      if (useSecondary) {
-        tasks.push(buildMentalTask(world, rng, i, preferredSubject, isBoss));
-      } else {
-        const mode: FormulaMode = world === 'treasure' ? 'treasure_quiz' : 'tower_quiz';
-        tasks.push(buildFormulaTask(mode, formula, effectivePool, rng, i, isBoss));
-      }
-    } else if (world === 'bureau') {
-      if (useSecondary) {
-        tasks.push(buildMentalTask('bureau', rng, i, preferredSubject, isBoss));
-      } else {
-        tasks.push(buildFormulaTask('bureau_evidence', formula, effectivePool, rng, i, isBoss));
-      }
+    let task: GameTask;
+    const mod = i % 3;
+    if (mod === 0) {
+      task = buildNeutralFormulaQuizTask(formula, effectivePool, rng, i, isBoss);
+    } else if (mod === 1) {
+      task = buildFormulaTask('assemble', formula, effectivePool, rng, i, isBoss);
     } else {
-      if (useSecondary) {
-        const propFormula =
-          propPool.length > 0
-            ? propPool[i % propPool.length]
-            : fallbackPropPool[i % fallbackPropPool.length];
-        tasks.push(buildFormulaTask('alchemist_valve', propFormula, effectivePool, rng, i, isBoss));
-      } else {
-        tasks.push(buildFormulaTask('crucible', formula, effectivePool, rng, i, isBoss));
-      }
+      task = buildFormulaTask('find_error', formula, effectivePool, rng, i, isBoss);
     }
+
+    if (timeDelta !== 0) {
+      task = { ...task, timeLimitSec: Math.max(6, task.timeLimitSec + timeDelta) };
+    }
+    tasks.push(task);
   }
 
   return tasks;

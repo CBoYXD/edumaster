@@ -21,6 +21,7 @@ import { loadPrefs, savePrefs } from './services/storage';
 import {
   isWorldMode,
   type GameTask,
+  type ModeDifficulty,
   type SessionType,
   type WorldMode,
 } from './types/curriculum';
@@ -30,6 +31,7 @@ type LocalSessionKind = 'study' | 'sandbox';
 interface ActiveSession {
   kind: LocalSessionKind;
   world: WorldMode;
+  difficulty: ModeDifficulty;
   sessionType: SessionType;
   topicIds: string[];
   tasks: GameTask[];
@@ -99,11 +101,12 @@ function FormulariumApp() {
       world: WorldMode,
       sessionType: SessionType,
       customTopicIds?: string[],
+      difficulty: ModeDifficulty = 'medium',
     ) => {
       const topicIds = customTopicIds ?? selectedTopicIds;
       const seed = Math.floor(Math.random() * RANDOM_SEED_RANGE) + 1;
-      const tasks = generateSessionTasks({ world, sessionType, topicIds, srs, seed });
-      setActiveSession({ kind, world, sessionType, topicIds, tasks, seed });
+      const tasks = generateSessionTasks({ world, sessionType, topicIds, srs, seed, difficulty });
+      setActiveSession({ kind, world, difficulty, sessionType, topicIds, tasks, seed });
     },
     [selectedTopicIds, srs],
   );
@@ -239,10 +242,11 @@ function FormulariumApp() {
             </div>
           )}
           <GameSessionView
-            key={`${activeSession.kind}-${activeSession.world}-${activeSession.seed}`}
+            key={`${activeSession.kind}-${activeSession.world}-${activeSession.difficulty}-${activeSession.seed}`}
             paused={Boolean(battle && activeTab === 'duels')}
             sessionKind={activeSession.kind}
             world={activeSession.world}
+            difficulty={activeSession.difficulty}
             sessionType={activeSession.sessionType}
             tasks={activeSession.tasks}
             seed={activeSession.seed}
@@ -256,6 +260,7 @@ function FormulariumApp() {
                 activeSession.world,
                 activeSession.sessionType,
                 activeSession.topicIds,
+                activeSession.difficulty,
               )
             }
           />

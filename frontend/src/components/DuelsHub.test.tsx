@@ -66,14 +66,14 @@ function renderDuels(selectedWorld: WorldMode = 'terminal', profile: PlayerProfi
   );
 }
 
-test('shows all six duel modes as selectable cards with test ids', () => {
+test('shows all duel modes as selectable cards with test ids', () => {
   const html = renderDuels('terminal');
   for (const world of WORLD_CONFIGS) {
     assert.match(html, new RegExp(`data-testid="world-card-${world.id}"`));
     assert.ok(html.includes(world.name), world.name);
     assert.ok(html.includes(world.mechanicPrimary), world.mechanicPrimary);
   }
-  assert.equal(html.match(/data-testid="world-card-/g)?.length, 6);
+  assert.equal(html.match(/data-testid="world-card-/g)?.length, WORLD_CONFIGS.length);
   assert.equal(html.match(/aria-pressed="true"/g)?.length, 1);
   assert.ok(html.includes(WORLD_MAP.terminal.tagline));
 });

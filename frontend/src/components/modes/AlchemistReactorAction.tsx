@@ -5,6 +5,7 @@ import {
   generateAlchemistPuzzle,
 } from '../../engine/modeActions';
 import { soundEngine } from '../../services/sound';
+import type { ModeDifficulty } from '../../types/curriculum';
 import { ThreeStage, type ThreeStageContext } from './three/ThreeStage';
 import { mountAlchemistLabScene, type AlchemistLabHandle } from './three/AlchemistLabScene';
 import type { ModeActionResult } from './types';
@@ -16,11 +17,24 @@ function clampPct(v: number): number {
 /** Alchemist: 3D lab bench with reagent flasks pouring into the crucible to hit both temp & pressure zones. */
 export const AlchemistReactorAction: React.FC<{
   paused: boolean;
+  difficulty?: ModeDifficulty;
   roundIndex: number;
   seed: number;
   onComplete: (result: ModeActionResult) => void;
-}> = ({ paused, roundIndex, seed, onComplete }) => {
-  const puzzle = useMemo(() => generateAlchemistPuzzle(roundIndex, seed), [roundIndex, seed]);
+}> = ({ paused, difficulty = 'medium', roundIndex, seed, onComplete }) => {
+  const puzzle = useMemo(() => {
+    const base = generateAlchemistPuzzle(roundIndex, seed);
+    const pad = difficulty === 'easy' ? 4 : difficulty === 'hard' ? -3 : 0;
+    const maxPours = difficulty === 'easy' ? base.maxPours + 1 : difficulty === 'hard' ? Math.max(2, base.maxPours - 1) : base.maxPours;
+    return {
+      ...base,
+      targetTempMin: Math.max(4, base.targetTempMin - pad),
+      targetTempMax: Math.min(96, base.targetTempMax + pad),
+      targetPressureMin: Math.max(4, base.targetPressureMin - pad),
+      targetPressureMax: Math.min(96, base.targetPressureMax + pad),
+      maxPours,
+    };
+  }, [roundIndex, seed, difficulty]);
   const [temp, setTemp] = useState(puzzle.startTemp);
   const [pressure, setPressure] = useState(puzzle.startPressure);
   const [poursLeft, setPoursLeft] = useState(puzzle.maxPours);

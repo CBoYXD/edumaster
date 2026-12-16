@@ -1,6 +1,6 @@
 import React from 'react';
 import type { BombHardwareState, TerminalNetworkState, TowerFloor } from '../engine/modeActions';
-import type { WorldMode } from '../types/curriculum';
+import type { ModeDifficulty, WorldMode } from '../types/curriculum';
 import { AlchemistReactorAction } from './modes/AlchemistReactorAction';
 import { BureauForensicAction } from './modes/BureauForensicAction';
 import { SapperDefusalAction } from './modes/SapperDefusalAction';
@@ -14,6 +14,7 @@ export type { ModeActionResult } from './modes/types';
 interface ModeActionPanelProps {
   paused: boolean;
   world: WorldMode;
+  difficulty?: ModeDifficulty;
   roundIndex: number;
   seed: number;
   bombState: BombHardwareState;
@@ -25,6 +26,7 @@ interface ModeActionPanelProps {
 export const ModeActionPanel: React.FC<ModeActionPanelProps> = ({
   paused,
   world,
+  difficulty = 'medium',
   roundIndex,
   seed,
   bombState,
@@ -32,6 +34,7 @@ export const ModeActionPanel: React.FC<ModeActionPanelProps> = ({
   towerFloors,
   onComplete,
 }) => {
+  if (world === 'classic') return null;
   if (world === 'sapper') {
     return (
       <SapperDefusalAction
@@ -53,15 +56,37 @@ export const ModeActionPanel: React.FC<ModeActionPanelProps> = ({
     );
   }
   if (world === 'treasure') {
-    return <TreasureCatchAction paused={paused} roundIndex={roundIndex} seed={seed} onComplete={onComplete} />;
+    return (
+      <TreasureCatchAction
+        paused={paused}
+        difficulty={difficulty}
+        roundIndex={roundIndex}
+        seed={seed}
+        onComplete={onComplete}
+      />
+    );
   }
   if (world === 'tower') {
     return (
-      <TowerStackAction paused={paused} towerFloors={towerFloors} roundIndex={roundIndex} onComplete={onComplete} />
+      <TowerStackAction
+        paused={paused}
+        difficulty={difficulty}
+        towerFloors={towerFloors}
+        roundIndex={roundIndex}
+        onComplete={onComplete}
+      />
     );
   }
   if (world === 'bureau') {
     return <BureauForensicAction roundIndex={roundIndex} seed={seed} onComplete={onComplete} />;
   }
-  return <AlchemistReactorAction paused={paused} roundIndex={roundIndex} seed={seed} onComplete={onComplete} />;
+  return (
+    <AlchemistReactorAction
+      paused={paused}
+      difficulty={difficulty}
+      roundIndex={roundIndex}
+      seed={seed}
+      onComplete={onComplete}
+    />
+  );
 };

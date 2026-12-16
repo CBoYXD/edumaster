@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Building2 } from 'lucide-react';
 import { evaluateTowerDrop, type TowerFloor } from '../../engine/modeActions';
 import { soundEngine } from '../../services/sound';
+import type { ModeDifficulty } from '../../types/curriculum';
 import { useGameHotkeys } from '../useGameHotkeys';
 import { ThreeStage, type ThreeStageContext } from './three/ThreeStage';
 import { mountTower3DScene, type Tower3DHandle } from './three/Tower3DScene';
@@ -10,10 +11,11 @@ import type { ModeActionResult } from './types';
 /** Tallest tower: 3D crane block drop with real overhanging slice physics. */
 export const TowerStackAction: React.FC<{
   paused: boolean;
+  difficulty?: ModeDifficulty;
   towerFloors: TowerFloor[];
   roundIndex: number;
   onComplete: (result: ModeActionResult) => void;
-}> = ({ paused, towerFloors, roundIndex, onComplete }) => {
+}> = ({ paused, difficulty = 'medium', towerFloors, roundIndex, onComplete }) => {
   const prevTop = towerFloors[towerFloors.length - 1];
   const xRef = useRef(10);
   const dirRef = useRef(1);
@@ -27,7 +29,8 @@ export const TowerStackAction: React.FC<{
     newFloor: TowerFloor | null;
   } | null>(null);
 
-  const speedPctPerSec = Math.min(72, 36 + roundIndex * 4);
+  const speedMult = difficulty === 'easy' ? 0.72 : difficulty === 'hard' ? 1.38 : 1;
+  const speedPctPerSec = Math.min(92, (36 + roundIndex * 4) * speedMult);
 
   useEffect(() => {
     if (paused || droppedResult) return;

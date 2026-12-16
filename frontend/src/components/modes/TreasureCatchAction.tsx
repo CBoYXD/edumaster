@@ -2,6 +2,7 @@ import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { Anchor, Coins, Sparkles } from 'lucide-react';
 import { createTreasureVaultItems } from '../../engine/modeActions';
 import { soundEngine } from '../../services/sound';
+import type { ModeDifficulty } from '../../types/curriculum';
 import { useGameHotkeys } from '../useGameHotkeys';
 import { ThreeStage, type ThreeStageContext } from './three/ThreeStage';
 import {
@@ -16,16 +17,18 @@ const MAX_LAUNCHES = 3;
 /** Treasure trove: 3D chamber with swinging magnetic grapple hook, ×2 prism, and trap barrels. */
 export const TreasureCatchAction: React.FC<{
   paused: boolean;
+  difficulty?: ModeDifficulty;
   roundIndex: number;
   seed: number;
   onComplete: (result: ModeActionResult) => void;
-}> = ({ paused, roundIndex, seed, onComplete }) => {
+}> = ({ paused, difficulty = 'medium', roundIndex, seed, onComplete }) => {
+  const maxLaunches = difficulty === 'easy' ? 4 : difficulty === 'hard' ? 2 : MAX_LAUNCHES;
   const initialItems = useMemo(
     () => createTreasureVaultItems(seed, roundIndex),
     [seed, roundIndex],
   );
   const [vaultGold, setVaultGold] = useState(0);
-  const [launchesLeft, setLaunchesLeft] = useState(MAX_LAUNCHES);
+  const [launchesLeft, setLaunchesLeft] = useState(maxLaunches);
   const [multiplierActive, setMultiplierActive] = useState(false);
   const [caughtCount, setCaughtCount] = useState(0);
   const [lastPop, setLastPop] = useState<string | null>(null);
@@ -51,8 +54,8 @@ export const TreasureCatchAction: React.FC<{
   const handleLaunchStart = useCallback(() => {
     soundEngine.playClick();
     launchesUsedRef.current += 1;
-    setLaunchesLeft(Math.max(0, MAX_LAUNCHES - launchesUsedRef.current));
-  }, []);
+    setLaunchesLeft(Math.max(0, maxLaunches - launchesUsedRef.current));
+  }, [maxLaunches]);
 
   const handleItemResolved = useCallback(
     (ev: GrappleCatchEvent) => {
@@ -77,17 +80,17 @@ export const TreasureCatchAction: React.FC<{
         );
       }
 
-      if (launchesUsedRef.current >= MAX_LAUNCHES) {
+      if (launchesUsedRef.current >= maxLaunches) {
         setTimeout(() => finishVault(), 550);
       }
     },
-    [finishVault],
+    [finishVault, maxLaunches],
   );
 
   const handleLaunch = useCallback(() => {
-    if (finishedRef.current || launchesUsedRef.current >= MAX_LAUNCHES) return;
+    if (finishedRef.current || launchesUsedRef.current >= maxLaunches) return;
     sceneRef.current?.launchGrapple();
-  }, []);
+  }, [maxLaunches]);
 
   const onKey = useCallback(
     (e: KeyboardEvent) => {
