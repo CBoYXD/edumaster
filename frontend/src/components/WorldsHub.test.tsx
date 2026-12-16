@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 import { TOPICS, WORLD_CONFIGS, WORLD_MAP } from '../data/topics';
@@ -115,4 +116,15 @@ test('only the chosen session description is visible; the others only hold the s
   }
   assert.equal(html.match(/<p[^>]*invisible[^>]*aria-hidden="true"/g)?.length, SESSION_MODES.length - 1);
   assert.ok(!/<p[^>]*invisible[^>]*>Нескінченний/.test(html));
+});
+
+// jsdom has no layout, so the first-screen fit on a 320x568 phone is measured in a real browser; this
+// only keeps the short-phone rule from being dropped from the stylesheet.
+test('the stylesheet lets the phone sheet use the full height and a slimmer picture on short phones', () => {
+  const css = readFileSync(new URL('../index.css', import.meta.url), 'utf8');
+  const rule = css.match(/@media \(width < 40rem\) and \(height <= 40rem\) \{([\s\S]*?)\n  \}\n/);
+  assert.ok(rule, 'short-phone media rule');
+  const body = rule[1] ?? '';
+  assert.match(body, /\.ui-dialog\.ui-mode-panel \{[^}]*max-height: 100dvh/);
+  assert.match(body, /\.ui-mode-panel-art \{[^}]*height: 4\.5rem/);
 });
