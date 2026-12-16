@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   BookOpen,
   Calculator,
@@ -7,12 +7,10 @@ import {
   ChevronRight,
   Compass,
   Layers,
-  Moon,
   RotateCw,
   Search,
   Sparkles,
   Square,
-  Sun,
   Swords,
   X,
 } from 'lucide-react';
@@ -167,16 +165,6 @@ interface CurriculumViewProps {
   selectedWorld: WorldMode;
 }
 
-const BOOK_PAPER_KEY = 'formulariumBookPaper';
-
-function loadBookPaper(): 'dark' | 'light' {
-  try {
-    return window.localStorage.getItem(BOOK_PAPER_KEY) === 'light' ? 'light' : 'dark';
-  } catch {
-    return 'dark';
-  }
-}
-
 const PRESETS: Array<{ label: string; topicIds: string[] }> = [
   { label: `Повний курс (${CORE_FORMULAS.length})`, topicIds: [] },
   {
@@ -228,17 +216,6 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
   const [flashcardIndex, setFlashcardIndex] = useState<number | null>(null);
   const [flashcardFlipped, setFlashcardFlipped] = useState(false);
   const [conceptsOpen, setConceptsOpen] = useState(false);
-  const [bookPaper, setBookPaper] = useState<'dark' | 'light'>(loadBookPaper);
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(BOOK_PAPER_KEY, bookPaper);
-    } catch {
-      // Ignore private-storage quota errors.
-    }
-  }, [bookPaper]);
-
-  const toggleBookPaper = () => setBookPaper((p) => (p === 'dark' ? 'light' : 'dark'));
 
   const selectedSet = useMemo(() => new Set(selectedTopicIds), [selectedTopicIds]);
 
@@ -308,7 +285,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
 
   return (
     <main className="ui-sheet">
-      <div data-book-paper={bookPaper} className="ui-book-sheet">
+      <div className="ui-book-sheet">
         {/* Header & Search */}
         <div className="flex flex-col gap-5 border-b border-hair pb-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -325,25 +302,6 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
           </div>
 
           <div className="flex shrink-0 flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={toggleBookPaper}
-              aria-pressed={bookPaper === 'light'}
-              className="ui-btn ui-btn-secondary !px-3 !text-xs"
-              title="Перемкнути вигляд сторінок підручника"
-            >
-              {bookPaper === 'light' ? (
-                <>
-                  <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-                  Темний аркуш
-                </>
-              ) : (
-                <>
-                  <Sun className="h-3.5 w-3.5" aria-hidden="true" />
-                  Світлий аркуш
-                </>
-              )}
-            </button>
             <button
               type="button"
               data-testid="start-practice-btn"
@@ -654,7 +612,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
           onClose={() => setOpenTopicId(null)}
           className="max-w-4xl"
         >
-          <div data-book-paper={bookPaper} className="flex min-h-0 flex-1 flex-col">
+          <div className="flex min-h-0 flex-1 flex-col">
             <div className="flex items-start justify-between gap-3 border-b border-hair px-4 py-3.5 sm:px-6">
               <div>
                 <div className="ui-label">
@@ -663,30 +621,14 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                 </div>
                 <h2 className="ui-book-heading mt-0.5 text-xl sm:text-2xl">{openTopic.title}</h2>
               </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={toggleBookPaper}
-                  aria-pressed={bookPaper === 'light'}
-                  aria-label="Перемкнути світлий або темний аркуш"
-                  className="ui-icon-btn"
-                  title={bookPaper === 'light' ? 'Темний аркуш' : 'Світлий аркуш'}
-                >
-                  {bookPaper === 'light' ? (
-                    <Moon className="h-4 w-4" aria-hidden="true" />
-                  ) : (
-                    <Sun className="h-4 w-4" aria-hidden="true" />
-                  )}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setOpenTopicId(null)}
-                  aria-label="Закрити довідник"
-                  className="ui-icon-btn"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => setOpenTopicId(null)}
+                aria-label="Закрити довідник"
+                className="ui-icon-btn"
+              >
+                <X className="h-4 w-4" />
+              </button>
             </div>
 
             {/* Sub-bar: Codex vs Flashcards */}

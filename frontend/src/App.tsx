@@ -35,10 +35,23 @@ interface ActiveSession {
 
 const DEFAULT_WORLD: WorldMode = 'sapper';
 const RANDOM_SEED_RANGE = 1_000_000_000;
+const THEME_KEY = 'formulariumTheme';
+const LEGACY_PAPER_KEY = 'formulariumBookPaper';
+
+function loadTheme(): 'dark' | 'light' {
+  try {
+    const saved = window.localStorage.getItem(THEME_KEY);
+    if (saved === 'light' || saved === 'dark') return saved;
+    return window.localStorage.getItem(LEGACY_PAPER_KEY) === 'light' ? 'light' : 'dark';
+  } catch {
+    return 'dark';
+  }
+}
 
 function FormulariumApp() {
   const initialPrefs = useMemo(() => loadPrefs(), []);
   const [activeTab, setActiveTab] = useState<ActiveTab>('curriculum');
+  const [theme, setTheme] = useState<'dark' | 'light'>(loadTheme);
   const [selectedWorld, setSelectedWorld] = useState<WorldMode>(initialPrefs.world);
   const [selectedTopicIds, setSelectedTopicIds] = useState<string[]>(initialPrefs.selectedTopicIds);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(initialPrefs.soundEnabled);
@@ -46,6 +59,15 @@ function FormulariumApp() {
   const [authOpen, setAuthOpen] = useState(false);
   const [activeSession, setActiveSession] = useState<ActiveSession | null>(null);
   const [tutorialWorld, setTutorialWorld] = useState<WorldMode | null>(null);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      // Ignore private-storage quota errors.
+    }
+  }, [theme]);
 
   const { srs, recordResult: recordFormulaResult, reset: resetSrs } = useSrsProgress();
   const {
@@ -194,6 +216,7 @@ function FormulariumApp() {
 
   return (
     <div
+      data-theme={theme}
       data-area={getUiArea(battle && activeTab === 'duels' ? undefined : activeSession?.sessionType, activeTab)}
       className="flex min-h-screen flex-col bg-page text-ink selection:bg-mark selection:text-on-mark"
     >
@@ -205,6 +228,8 @@ function FormulariumApp() {
           setActiveTab(tab);
         }}
         profile={profile}
+        theme={theme}
+        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
         soundEnabled={soundEnabled}
         onToggleSound={() => setSoundEnabled((enabled) => !enabled)}
         onOpenProfile={() => setProfileOpen(true)}

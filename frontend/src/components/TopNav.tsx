@@ -2,6 +2,8 @@ import React from 'react';
 import {
   BookOpen,
   LogIn,
+  Moon,
+  Sun,
   Swords,
   Trophy,
   User,
@@ -18,6 +20,8 @@ interface TopNavProps {
   activeTab: ActiveTab;
   onSelectTab: (tab: ActiveTab) => void;
   profile: PlayerProfile;
+  theme: 'dark' | 'light';
+  onToggleTheme: () => void;
   soundEnabled: boolean;
   onToggleSound: () => void;
   onOpenProfile: () => void;
@@ -39,6 +43,8 @@ export const TopNav: React.FC<TopNavProps> = ({
   activeTab,
   onSelectTab,
   profile,
+  theme,
+  onToggleTheme,
   soundEnabled,
   onToggleSound,
   onOpenProfile,
@@ -79,7 +85,7 @@ export const TopNav: React.FC<TopNavProps> = ({
           {tabs(true)}
         </nav>
 
-        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+        <div className="flex min-w-0 items-center gap-1 sm:gap-1.5">
           {isOffline && (
             <span
               title="Офлайн-режим: навчання працює локально"
@@ -93,8 +99,25 @@ export const TopNav: React.FC<TopNavProps> = ({
 
           <button
             type="button"
+            data-testid="theme-toggle-btn"
+            onClick={onToggleTheme}
+            aria-pressed={theme === 'light'}
+            aria-label={theme === 'light' ? 'Увімкнути темну тему' : 'Увімкнути світлу тему'}
+            title={theme === 'light' ? 'Темна тема' : 'Світла тема'}
+            className="ui-icon-btn !border-transparent !bg-transparent hover:!bg-sheet-2"
+          >
+            {theme === 'light' ? (
+              <Moon className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Sun className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+
+          <button
+            type="button"
             onClick={onToggleSound}
             aria-label={soundEnabled ? 'Вимкнути звук' : 'Увімкнути звук'}
+            title={soundEnabled ? 'Вимкнути звук' : 'Увімкнути звук'}
             className="ui-icon-btn !border-transparent !bg-transparent hover:!bg-sheet-2"
           >
             {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
