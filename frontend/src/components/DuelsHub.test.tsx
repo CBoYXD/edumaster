@@ -53,6 +53,7 @@ function renderDuels(selectedWorld: WorldMode = 'terminal', profile: PlayerProfi
       selectedWorld={selectedWorld}
       onSelectWorld={noop}
       onStartSandbox={noop}
+      onOpenTutorial={noop}
       profile={profile}
       connection="open"
       queue={null}
@@ -93,6 +94,7 @@ test('offers format toggle, matchmaking, room creation, and scoreless sandbox fo
   assert.ok(html.includes('Створити кімнату'));
   assert.ok(html.includes('Код кімнати від друга'));
   assert.match(html, /data-testid="sandbox-start-btn"/);
+  assert.match(html, /data-testid="open-tutorial-btn"/);
   assert.ok(html.includes('Пробний раунд режиму (без очок)'));
 });
 

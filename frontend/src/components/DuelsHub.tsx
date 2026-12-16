@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, FlaskConical, LogIn, Swords, Users } from 'lucide-react';
+import { Check, Compass, FlaskConical, LogIn, Swords, Users } from 'lucide-react';
 import { WORLD_CONFIGS, WORLD_MAP } from '../data/topics';
 import type { BattleActions, QueueNotice } from '../hooks/useBattleSocket';
 import type { BattleFormat, BattleQueue } from '../types/battle';
@@ -18,6 +18,7 @@ interface DuelsHubProps {
   selectedWorld: WorldMode;
   onSelectWorld: (world: WorldMode) => void;
   onStartSandbox: (world: WorldMode) => void;
+  onOpenTutorial: (world: WorldMode) => void;
   profile: PlayerProfile;
   connection: ConnectionState;
   queue: BattleQueue | null;
@@ -40,6 +41,7 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
   selectedWorld,
   onSelectWorld,
   onStartSandbox,
+  onOpenTutorial,
   profile,
   connection,
   queue,
@@ -170,15 +172,26 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
               </div>
             </div>
 
-            <button
-              type="button"
-              data-testid="sandbox-start-btn"
-              onClick={() => onStartSandbox(selectedWorld)}
-              className="ui-btn ui-btn-secondary w-full"
-            >
-              <FlaskConical className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-              Пробний раунд режиму (без очок)
-            </button>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <button
+                type="button"
+                data-testid="sandbox-start-btn"
+                onClick={() => onStartSandbox(selectedWorld)}
+                className="ui-btn ui-btn-secondary flex-1"
+              >
+                <FlaskConical className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                Пробний раунд режиму (без очок)
+              </button>
+              <button
+                type="button"
+                data-testid="open-tutorial-btn"
+                onClick={() => onOpenTutorial(selectedWorld)}
+                className="ui-btn ui-btn-secondary shrink-0"
+              >
+                <Compass className="h-4 w-4 shrink-0 text-mark" aria-hidden="true" />
+                Як грати · 3D-туторіал
+              </button>
+            </div>
           </div>
 
           {/* Matchmaking / Friend room / Sign-in */}

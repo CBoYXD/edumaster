@@ -4,6 +4,7 @@ import {
   Check,
   CheckSquare,
   ChevronRight,
+  Compass,
   Layers,
   Moon,
   RotateCw,
@@ -14,7 +15,7 @@ import {
   Swords,
   X,
 } from 'lucide-react';
-import { TOPICS, ALL_TOPIC_IDS } from '../data/topics';
+import { TOPICS, ALL_TOPIC_IDS, WORLD_CONFIGS } from '../data/topics';
 import { ALL_FORMULAS } from '../data/formulas';
 import sources from '../data/formulas/sources.json';
 import physicsConcepts from '../data/formulas/physics-concepts.json';
@@ -177,6 +178,7 @@ interface CurriculumViewProps {
   onChangeSelectedTopics: (ids: string[]) => void;
   onStartWithTopics: (topicIds: string[], sessionType: SessionType) => void;
   onOpenDuels: () => void;
+  onOpenTutorial: (world?: WorldMode) => void;
   srs: SrsMap;
   onFlashcardReview: (formulaId: string, known: boolean) => void;
   selectedWorld: WorldMode;
@@ -244,6 +246,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
   onChangeSelectedTopics,
   onStartWithTopics,
   onOpenDuels,
+  onOpenTutorial,
   srs,
   onFlashcardReview,
 }) => {
@@ -464,6 +467,50 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
           })}
         </div>
       </div>
+
+      {/* Interactive 3D Modes Tutorial Strip (shown outside active search) */}
+      {searchResults === null && (
+        <section
+          aria-label="Інтерактивний туторіал 3D-режимів"
+          className="ui-card mt-5 flex flex-col gap-3 p-4 lg:flex-row lg:items-center lg:justify-between"
+        >
+          <div className="space-y-1">
+            <div className="ui-label flex items-center gap-1.5 !text-accent">
+              <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+              Інтерактивний туторіал 3D-режимів
+            </div>
+            <p className="text-xs leading-relaxed text-ink-2">
+              Хочете зрозуміти, як працюють 3D-режими дуелей? Спробуйте будь-яку механіку наживо
+              без очок і таймера.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {WORLD_CONFIGS.map((w) => (
+              <button
+                key={w.id}
+                type="button"
+                data-testid={`study-tutorial-${w.id}`}
+                onClick={() => onOpenTutorial(w.id)}
+                className="ui-choice !min-h-9 !gap-1.5 !px-2.5 !text-xs"
+              >
+                <span
+                  className="h-2 w-2 shrink-0 rounded-full"
+                  style={{ backgroundColor: w.accentHex }}
+                  aria-hidden="true"
+                />
+                {w.name}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => onOpenTutorial()}
+              className="ui-btn ui-btn-secondary !min-h-9 !px-3 !text-xs"
+            >
+              Відкрити туторіал
+            </button>
+          </div>
+        </section>
+      )}
 
       {/* Instant Search Results View */}
       {searchResults !== null ? (

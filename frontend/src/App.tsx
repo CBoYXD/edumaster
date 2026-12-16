@@ -5,6 +5,7 @@ import { DuelsHub } from './components/DuelsHub';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { GameSessionView } from './components/GameSessionView';
 import { LeaderboardView } from './components/LeaderboardView';
+import { ModeTutorialView } from './components/ModeTutorialView';
 import { ProfileModal } from './components/ProfileModal';
 import { PwaInstallBanner } from './components/PwaInstallBanner';
 import { BattleView } from './components/battle/BattleView';
@@ -47,6 +48,7 @@ function FormulariumApp() {
   const [profileOpen, setProfileOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
   const [activeSession, setActiveSession] = useState<ActiveSession | null>(null);
+  const [tutorialWorld, setTutorialWorld] = useState<WorldMode | null>(null);
 
   const { srs, recordResult: recordFormulaResult, reset: resetSrs } = useSrsProgress();
   const {
@@ -139,6 +141,25 @@ function FormulariumApp() {
       );
     }
 
+    if (tutorialWorld) {
+      return (
+        <ModeTutorialView
+          initialWorld={tutorialWorld}
+          onClose={() => setTutorialWorld(null)}
+          onPracticeWithMode={(world) => {
+            setSelectedWorld(world);
+            setTutorialWorld(null);
+            launchSession('sandbox', world, 'training', selectedTopicIds);
+          }}
+          onGoToDuel={(world) => {
+            setSelectedWorld(world);
+            setTutorialWorld(null);
+            setActiveTab('duels');
+          }}
+        />
+      );
+    }
+
     switch (activeTab) {
       case 'curriculum':
         return (
@@ -150,6 +171,7 @@ function FormulariumApp() {
               launchSession('study', selectedWorld, type, topicIds);
             }}
             onOpenDuels={() => setActiveTab('duels')}
+            onOpenTutorial={(w) => setTutorialWorld(w ?? selectedWorld)}
             srs={srs}
             onFlashcardReview={(formulaId, known) => recordFormulaResult(formulaId, known, 3500)}
             selectedWorld={selectedWorld}
@@ -164,6 +186,7 @@ function FormulariumApp() {
               setSelectedWorld(world);
             }}
             onStartSandbox={(world) => launchSession('sandbox', world, 'timed', [])}
+            onOpenTutorial={(world) => setTutorialWorld(world)}
             profile={profile}
             connection={battleSocket.connection}
             queue={battleSocket.queue}
@@ -188,6 +211,7 @@ function FormulariumApp() {
         activeTab={activeTab}
         onSelectTab={(tab) => {
           if (tab !== 'duels') leaveSession();
+          setTutorialWorld(null);
           setActiveTab(tab);
         }}
         profile={profile}
