@@ -1,6 +1,7 @@
 import React, { type FormEvent, type RefObject } from 'react';
-import { Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 import type { GameTask, WorldMode } from '../../types/curriculum';
+import { FitFormula } from '../FitFormula';
 import { MathConditions, MathFormula } from '../MathFormula';
 import { AnswerOptions } from './AnswerOptions';
 import { InterrogationChoice } from './InterrogationChoice';
@@ -147,6 +148,36 @@ export const QuestionStep: React.FC<QuestionStepProps> = ({
           explanation={task.explanation}
           onNext={onNext}
         />
+      )}
+
+      {feedback && feedback.correct && (
+        <div
+          role="status"
+          className="ui-notice mt-4 border-good/60 p-3.5 sm:p-5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2 font-extrabold text-good">
+              <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span>Правильно! Формулу закріплено в SRS</span>
+            </div>
+            <button type="button" onClick={onNext} className="ui-btn ui-btn-primary">
+              Наступна формула
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+
+          {task.answerDisplayLatex && (
+            <div className="ui-formula ui-formula-wrap mt-3 px-3 py-2.5 text-center text-lg">
+              <FitFormula latex={task.answerDisplayLatex} displayMode />
+            </div>
+          )}
+
+          {task.explanation && (
+            <p className="mt-2.5 text-[13px] leading-relaxed text-ink-2 sm:text-sm">
+              {task.explanation}
+            </p>
+          )}
+        </div>
       )}
     </>
   );

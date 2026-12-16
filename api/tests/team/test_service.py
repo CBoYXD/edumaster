@@ -514,3 +514,31 @@ def test_settled_result_records_team_scores_and_seat_results() -> None:
     assert match.result is not None
     assert match.result.team_scores == {'alpha': 150, 'omega': 0}
     assert match.result.winner_team_id == 'alpha'
+
+
+def test_matchmaking_queues_are_separated_by_mode_and_mode_reaches_battle_view() -> None:
+    from src.team.schemas import battle_view, queue_view
+
+    store = Store()
+    assert service.queue_join(store, player(1), 'duel', NOW, mode='terminal') is None
+    assert service.queue_join(store, player(2), 'duel', NOW, mode='tower') is None
+
+    match = service.queue_join(store, player(3), 'duel', NOW, mode='terminal')
+    assert match is not None
+    assert match.mode == 'terminal'
+    assert [seat.user_id for seat in match.seats] == ['u1', 'u3']
+
+    view = battle_view(match, 'u1', NOW)
+    assert view.mode == 'terminal'
+    assert queue_view('duel', 'tower', NOW + 10_000, NOW).mode == 'tower'
+
+
+def test_unknown_mode_is_rejected_by_queue_and_room_creation() -> None:
+    store = Store()
+    with pytest.raises(service.BattleError) as q_err:
+        service.queue_join(store, player(1), 'duel', NOW, mode='unknown')
+    assert q_err.value.code == 'bad_mode'
+
+    with pytest.raises(service.BattleError) as r_err:
+        service.create_room(store, player(1), 'duel', NOW, mode='unknown')
+    assert r_err.value.code == 'bad_mode'

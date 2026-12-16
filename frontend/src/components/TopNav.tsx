@@ -1,18 +1,18 @@
 import React from 'react';
 import {
   BookOpen,
-  Gamepad2,
   LogIn,
+  Swords,
   Trophy,
   User,
-  Users,
   Volume2,
   VolumeX,
   WifiOff,
 } from 'lucide-react';
 import type { PlayerProfile } from '../types/curriculum';
+import { ratingTier } from './battle/battlePresenter';
 
-export type ActiveTab = 'worlds' | 'curriculum' | 'team' | 'leaderboard';
+export type ActiveTab = 'curriculum' | 'duels' | 'leaderboard';
 
 interface TopNavProps {
   activeTab: ActiveTab;
@@ -30,10 +30,9 @@ const NAV_ITEMS: Array<{
   label: string;
   icon: React.ComponentType<{ className?: string }>;
 }> = [
-  { id: 'worlds', label: 'Режими', icon: Gamepad2 },
-  { id: 'curriculum', label: 'Програма', icon: BookOpen },
-  { id: 'team', label: 'Командна гра', icon: Users },
-  { id: 'leaderboard', label: 'Рейтинги', icon: Trophy },
+  { id: 'curriculum', label: 'Навчання', icon: BookOpen },
+  { id: 'duels', label: 'Дуелі', icon: Swords },
+  { id: 'leaderboard', label: 'Рейтинг', icon: Trophy },
 ];
 
 export const TopNav: React.FC<TopNavProps> = ({
@@ -46,6 +45,8 @@ export const TopNav: React.FC<TopNavProps> = ({
   onSignIn,
   isOffline,
 }) => {
+  const tier = ratingTier(profile.onlineRatingPoints);
+
   const tabs = (testIds: boolean) =>
     NAV_ITEMS.map(({ id, label, icon: Icon }) => (
       <button
@@ -54,9 +55,9 @@ export const TopNav: React.FC<TopNavProps> = ({
         data-testid={testIds ? `nav-tab-${id}` : undefined}
         onClick={() => onSelectTab(id)}
         aria-current={activeTab === id ? 'page' : undefined}
-        className="ui-tab min-w-0 !px-0.5 !text-[11px] sm:!text-xs md:px-2.5 lg:px-4 lg:!text-sm"
+        className="ui-tab min-w-0 !px-2 !text-xs sm:!px-3 lg:!px-4 lg:!text-sm"
       >
-        <Icon className="hidden h-4 w-4 shrink-0 lg:block" />
+        <Icon className="hidden h-4 w-4 shrink-0 sm:block" />
         {label}
       </button>
     ));
@@ -64,7 +65,7 @@ export const TopNav: React.FC<TopNavProps> = ({
   return (
     <header className="ui-bar top-0 z-30 lg:sticky">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-3 sm:px-6 md:gap-3">
-        <button type="button" onClick={() => onSelectTab('worlds')} className="ui-brand my-2.5">
+        <button type="button" onClick={() => onSelectTab('curriculum')} className="ui-brand my-2.5">
           <span className="ui-brand-mark" aria-hidden="true">
             Σ
           </span>
@@ -78,7 +79,7 @@ export const TopNav: React.FC<TopNavProps> = ({
         <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
           {isOffline && (
             <span
-              title="Офлайн-режим: прогрес зберігається локально"
+              title="Офлайн-режим: навчання працює локально"
               data-testid="offline-badge"
               className="ui-tag min-h-8 shrink-0 !px-1.5 sm:!px-2"
             >
@@ -111,18 +112,17 @@ export const TopNav: React.FC<TopNavProps> = ({
             type="button"
             onClick={onOpenProfile}
             aria-label="Відкрити профіль гравця"
-            className="flex min-h-11 min-w-0 cursor-pointer items-center gap-2 rounded-[var(--ui-radius)] border-[1.5px] border-line bg-sheet px-2 py-1 text-left sm:px-2.5"
+            className="flex min-h-11 min-w-0 cursor-pointer items-center gap-2 rounded-[var(--ui-radius)] border border-line bg-sheet px-2.5 py-1 text-left transition-colors hover:border-ink-2 sm:px-3"
           >
-            <User className="hidden h-4 w-4 shrink-0 sm:block" aria-hidden="true" />
+            <User className="hidden h-4 w-4 shrink-0 text-ink-2 sm:block" aria-hidden="true" />
             <span className="block min-w-0 leading-tight">
-              <span className="block max-w-[6.5rem] text-xs sm:max-w-[11rem] font-extrabold [overflow-wrap:anywhere] md:max-w-[8rem] lg:max-w-[11rem]">
+              <span className="block max-w-[6.5rem] text-xs font-extrabold [overflow-wrap:anywhere] sm:max-w-[11rem] md:max-w-[8rem] lg:max-w-[11rem]">
                 {profile.callsign}
               </span>
               <span className="mt-0.5 block font-mono text-[11px] font-semibold text-ink-2 tabular-nums">
-                {profile.isAuthenticated ? 'Акаунт · ' : 'Гість · '}
-                <span className="whitespace-nowrap">
-                  {profile.offlineTotalScore.toLocaleString('uk-UA')} очок
-                </span>
+                {profile.isAuthenticated
+                  ? `${tier.name} · ${profile.onlineRatingPoints}`
+                  : 'Гість · Без рейтингу'}
               </span>
             </span>
           </button>
@@ -131,7 +131,7 @@ export const TopNav: React.FC<TopNavProps> = ({
 
       <nav
         aria-label="Мобільна навігація"
-        className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.35fr)_minmax(0,1fr)] gap-1 px-2 lg:hidden"
+        className="grid grid-cols-3 gap-1 px-2 lg:hidden"
       >
         {tabs(false)}
       </nav>

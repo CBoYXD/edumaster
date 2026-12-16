@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { WORLD_MAP } from '../../data/topics';
 import type { BattleActions } from '../../hooks/useBattleSocket';
 import type { BattleView as BattleSnapshot } from '../../types/battle';
 import {
@@ -37,14 +38,25 @@ export function BattleView({ battle, connection, syncedAt, error, actions }: Bat
   const screen = describeBattle(battle, connection, remainingFor(battle, elapsed));
   const you = battle.youSeatIndex === null ? undefined : battle.seats[battle.youSeatIndex];
   const round = battle.round;
+  const modeCfg = battle.mode ? WORLD_MAP[battle.mode] : undefined;
 
   return (
     <section aria-labelledby="battle-title" className="ui-sheet mx-auto flex w-full max-w-4xl flex-col gap-4">
       <header className="ui-panel p-4">
-        <p className="ui-label">
-          Кімната {battle.roomCode}
-          {battle.format ? ` · ${FORMAT_LABELS[battle.format]}` : ''}
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="ui-label">
+            Кімната {battle.roomCode}
+            {battle.format ? ` · ${FORMAT_LABELS[battle.format]}` : ''}
+          </p>
+          {modeCfg && (
+            <span
+              style={{ borderColor: modeCfg.accentHex, color: modeCfg.accentHex }}
+              className="ui-tag font-mono"
+            >
+              Режим: {modeCfg.name}
+            </span>
+          )}
+        </div>
         <h2 id="battle-title" className="ui-title mt-1 text-2xl sm:text-4xl">
           {screen.title}
         </h2>

@@ -17,6 +17,7 @@ import { useQuestionTimer } from './useQuestionTimer';
 
 interface UseTaskAnswerParams {
   paused: boolean;
+  skipModeAction?: boolean;
   world: WorldMode;
   isTimed: boolean;
   task: GameTask | undefined;
@@ -36,6 +37,7 @@ interface UseTaskAnswerParams {
 /** Per-task input state, answer evaluation and the question countdown. */
 export function useTaskAnswer({
   paused,
+  skipModeAction = false,
   world,
   isTimed,
   task,
@@ -114,14 +116,15 @@ export function useTaskAnswer({
         message: customMessage,
       });
 
-      // Answering correctly unlocks the interactive mode action.
-      if (correct) {
+      // Answering correctly unlocks the interactive mode action in sandbox mode.
+      if (correct && !skipModeAction) {
         setPhase('mode_action');
       }
     },
     [
       task,
       paused,
+      skipModeAction,
       feedback,
       finished,
       phase,

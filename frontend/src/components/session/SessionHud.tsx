@@ -4,28 +4,24 @@ import { LIFE_SLOTS } from './constants';
 
 interface SessionHudProps {
   worldName: string;
-  sessionLabel: string;
+  sessionKind: 'study' | 'sandbox';
   /** Zero-based index of the current task. */
   index: number;
   taskCount: number;
   showLives: boolean;
   lives: number;
-  combo: number;
   streak: number;
-  score: number;
   onExit: () => void;
 }
 
 export const SessionHud: React.FC<SessionHudProps> = ({
   worldName,
-  sessionLabel,
+  sessionKind,
   index,
   taskCount,
   showLives,
   lives,
-  combo,
   streak,
-  score,
   onExit,
 }) => (
   <div className="mb-3 space-y-2">
@@ -40,7 +36,10 @@ export const SessionHud: React.FC<SessionHudProps> = ({
         Вийти
       </button>
       <span className="ui-heading min-w-0 flex-1 text-base sm:text-lg">
-        {worldName} · {sessionLabel}
+        {sessionKind === 'study' ? 'Самоперевірка формул (SRS)' : `${worldName} · Пробний раунд`}
+      </span>
+      <span className="ui-tag font-mono text-ink-2">
+        {sessionKind === 'study' ? 'Самоперевірка SRS · без очок' : 'Пробний раунд · без очок'}
       </span>
     </div>
 
@@ -52,14 +51,8 @@ export const SessionHud: React.FC<SessionHudProps> = ({
         </dd>
       </div>
       <div>
-        <dt>Очки</dt>
-        <dd>{score.toLocaleString('uk-UA')}</dd>
-      </div>
-      <div>
         <dt>Серія</dt>
-        <dd>
-          {streak} · ×{combo.toFixed(1)}
-        </dd>
+        <dd>{streak}</dd>
       </div>
       {showLives && (
         <div>

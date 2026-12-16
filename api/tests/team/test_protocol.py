@@ -122,3 +122,14 @@ def test_identity_fields_are_ignored_not_trusted() -> None:
         '{"type":"queue_join","format":"duel","uid":"someone-else","callsign":"X"}'
     )
     assert command == QueueJoin(format='duel')
+
+
+def test_mode_is_parsed_when_valid_and_rejected_when_unknown() -> None:
+    assert parse_client_message('{"type":"queue_join","format":"duel","mode":"terminal"}') == QueueJoin(
+        format='duel', mode='terminal'
+    )
+    assert parse_client_message('{"type":"create_room","format":"team2v2","mode":"alchemist"}') == CreateRoom(
+        format='team2v2', mode='alchemist'
+    )
+    assert fail('{"type":"queue_join","format":"duel","mode":"chess"}') == 'bad_mode'
+    assert fail('{"type":"create_room","format":"duel","mode":123}') == 'bad_mode'

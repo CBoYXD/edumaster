@@ -1,6 +1,7 @@
 // Pure view model for the battle screens. It reads server views and decides what to show and which actions are
 // allowed. It never computes scores, never reveals answers, and never talks to the socket.
 
+import { WORLD_MAP } from '../../data/topics';
 import type {
   BattleCancelReason,
   BattleChoice,
@@ -101,8 +102,11 @@ export function cancelReasonText(reason: BattleCancelReason | null): string {
 }
 
 export function describeQueue(queue: BattleQueue, remainingMs: number): { title: string; subtitle: string } {
+  const modeName = queue.mode ? WORLD_MAP[queue.mode]?.name : undefined;
   return {
-    title: `Шукаємо суперника: ${FORMAT_LABELS[queue.format]}`,
+    title: modeName
+      ? `Шукаємо суперника: ${modeName} · ${FORMAT_LABELS[queue.format]}`
+      : `Шукаємо суперника: ${FORMAT_LABELS[queue.format]}`,
     subtitle: `Пошук триватиме ще ${secondsOf(remainingMs)} с. Можна скасувати в будь-який момент.`,
   };
 }

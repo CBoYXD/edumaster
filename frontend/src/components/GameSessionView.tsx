@@ -1,11 +1,9 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { WORLD_MAP } from '../data/topics';
-import { getComboMultiplier } from '../engine/scoring';
 import type { GameTask, SessionType, TaskAnswerEvent, WorldMode } from '../types/curriculum';
 import type { ModeActionResult } from './ModeActionPanel';
 import { ActionToast } from './session/ActionToast';
 import { BossBanner } from './session/BossBanner';
-import { SESSION_TYPE_LABELS } from './session/constants';
 import { ModeActionStep } from './session/ModeActionStep';
 import { ProgressTimerBar } from './session/ProgressTimerBar';
 import { QuestionStep } from './session/QuestionStep';
@@ -24,6 +22,7 @@ import { WorldStatusStrip } from './session/WorldStatusStrip';
 
 interface GameSessionViewProps {
   paused: boolean;
+  sessionKind: 'study' | 'sandbox';
   world: WorldMode;
   sessionType: SessionType;
   tasks: GameTask[];
@@ -35,11 +34,13 @@ interface GameSessionViewProps {
     actionBonusTotal: number,
   ) => void;
   onExit: () => void;
+  onOpenDuels: () => void;
   onPlayAgain: () => void;
 }
 
 export const GameSessionView: React.FC<GameSessionViewProps> = ({
   paused,
+  sessionKind,
   world,
   sessionType,
   tasks,
@@ -47,14 +48,15 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
   onRecordFormulaResult,
   onSessionComplete,
   onExit,
+  onOpenDuels,
   onPlayAgain,
 }) => {
   const theme = WORLD_THEMES[world];
   const worldCfg = WORLD_MAP[world];
-  const isTimed = sessionType !== 'training';
+  const isTimed = sessionKind === 'sandbox' && sessionType !== 'training';
 
   const progress = useSessionProgress(sessionType, tasks.length);
-  const { index, events, score, streak, lives, finished, summary, finish } = progress;
+  const { index, events, streak, bestStreak, lives, finished, summary, finish } = progress;
   const { advanceToNext, applyActionBonus } = progress;
   const currentTask = tasks[index];
 
@@ -62,7 +64,8 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
     world,
     seed,
     taskCount: tasks.length,
-    bombCountdownActive: world === 'sapper' && isTimed && !finished && !paused,
+    bombCountdownActive:
+      sessionKind === 'sandbox' && world === 'sapper' && isTimed && !finished && !paused,
     onBombTimerExpired: finish,
   });
   const { applyModeAction } = mode;
@@ -70,6 +73,7 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
   const answer = useTaskAnswer({
     world,
     paused,
+    skipModeAction: sessionKind === 'study',
     isTimed,
     task: currentTask,
     index,
@@ -121,11 +125,16 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
   // An action may have scheduled its completion just before the battle appeared.
   const pendingAction = useRef<ModeActionResult | null>(null);
   const pausedRef = useRef(paused);
-  useLayoutEffect(() => { pausedRef.current = paused; }, [paused]);
-  const completeVisibleAction = useCallback((result: ModeActionResult) => {
-    if (pausedRef.current) pendingAction.current = result;
-    else handleModeActionComplete(result);
-  }, [handleModeActionComplete]);
+  useLayoutEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
+  const completeVisibleAction = useCallback(
+    (result: ModeActionResult) => {
+      if (pausedRef.current) pendingAction.current = result;
+      else handleModeActionComplete(result);
+    },
+    [handleModeActionComplete],
+  );
   useEffect(() => {
     if (!paused && pendingAction.current) {
       const result = pendingAction.current;
@@ -140,14 +149,16 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
         world={world}
         worldCfg={worldCfg}
         theme={theme}
-        sessionType={sessionType}
-        summary={summary}
+        sessionKind={sessionKind}
+        correctCount={summary.correctCount}
         answeredCount={events.length}
+        bestStreak={bestStreak}
         bombState={mode.bombState}
         towerFloorCount={mode.towerFloors.length}
         treasureBank={mode.treasureBank}
         modeActionsDone={mode.modeActionsDone}
         onExit={onExit}
+        onOpenDuels={onOpenDuels}
         onPlayAgain={onPlayAgain}
       />
     );
@@ -165,31 +176,31 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
       <div className="mx-auto max-w-4xl">
         <SessionHud
           worldName={worldCfg.name}
-          sessionLabel={SESSION_TYPE_LABELS[sessionType]}
+          sessionKind={sessionKind}
           index={index}
           taskCount={tasks.length}
-          showLives={sessionType === 'survival'}
+          showLives={sessionKind === 'sandbox' && sessionType === 'survival'}
           lives={lives}
-          combo={getComboMultiplier(streak)}
           streak={streak}
-          score={score}
           onExit={onExit}
         />
 
-        <WorldStatusStrip
-          world={world}
-          bombState={mode.bombState}
-          terminalState={mode.terminalState}
-          towerFloors={mode.towerFloors}
-          treasureBank={mode.treasureBank}
-          modeActionsDone={mode.modeActionsDone}
-        />
+        {sessionKind === 'sandbox' && (
+          <WorldStatusStrip
+            world={world}
+            bombState={mode.bombState}
+            terminalState={mode.terminalState}
+            towerFloors={mode.towerFloors}
+            treasureBank={mode.treasureBank}
+            modeActionsDone={mode.modeActionsDone}
+          />
+        )}
 
-        {mode.lastActionBanner && phase === 'question' && (
+        {sessionKind === 'sandbox' && mode.lastActionBanner && phase === 'question' && (
           <ActionToast text={mode.lastActionBanner} />
         )}
 
-        {(bossBannerVisible || currentTask.isBoss) && <BossBanner />}
+        {sessionKind === 'sandbox' && (bossBannerVisible || currentTask.isBoss) && <BossBanner />}
 
         <ProgressTimerBar
           index={index}
@@ -206,6 +217,7 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
           shake={answer.shake}
           actionVerb={worldCfg.actionVerb}
           difficulty={currentTask.difficulty}
+          showStepTwo={sessionKind === 'sandbox'}
         >
           {phase === 'mode_action' ? (
             <ModeActionStep
@@ -214,7 +226,6 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
               worldName={worldCfg.name}
               index={index}
               seed={seed}
-              formulaPoints={feedback?.points ?? 0}
               bombState={mode.bombState}
               terminalState={mode.terminalState}
               towerFloors={mode.towerFloors}

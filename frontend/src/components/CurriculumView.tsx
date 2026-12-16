@@ -1,15 +1,17 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
   Check,
   CheckSquare,
   ChevronRight,
   Layers,
-  Play,
+  Moon,
   RotateCw,
   Search,
   Sparkles,
   Square,
+  Sun,
+  Swords,
   X,
 } from 'lucide-react';
 import { TOPICS, ALL_TOPIC_IDS } from '../data/topics';
@@ -36,7 +38,7 @@ function pluralFormulas(n: number): string {
 function FormulaConditions({ formula }: { formula: FormulaItem }) {
   if (!formula.relation?.conditions) return null;
   return (
-    <div key={formula.id} ref={fitInlineSegments} className="my-2 text-xs text-stone-600">
+    <div key={formula.id} ref={fitInlineSegments} className="my-2 text-xs text-ink-2">
       Умови: <MathConditions latex={formula.relation.conditions} />
     </div>
   );
@@ -48,7 +50,7 @@ function FormulaSources({ formula }: { formula: Pick<FormulaItem, 'sources'> }) 
     .filter((source) => source !== undefined);
   if (!references.length) return null;
   return (
-    <div className="mt-2 text-xs text-stone-600">
+    <div className="mt-2 text-xs text-ink-2">
       Джерела:{' '}
       {references.map((source, index) => (
         <React.Fragment key={source.id}>
@@ -85,7 +87,7 @@ function LensSignDiagram() {
         <text x="155" y="23" fontSize="14">3</text>
         <text x="240" y="55" fontSize="14">4</text>
       </svg>
-      <figcaption className="text-xs leading-relaxed text-stone-700">
+      <figcaption className="text-xs leading-relaxed text-ink-2">
         1 — предмет (d &gt; 0); 2 — уявне зображення (f &lt; 0); 3 — лінза; 4 — дійсне зображення (f &gt; 0). Зображення 2 і 4 — альтернативні випадки.
       </figcaption>
     </figure>
@@ -97,16 +99,16 @@ export function MotionGraphExample() {
     <figure className="my-3">
       <svg viewBox="0 0 300 180" role="img" aria-label="Графік швидкості: від 2 до 6 метрів за секунду за 2 секунди" className="h-auto w-full">
         <path d="M45 150 H270 M45 150 V25" fill="none" stroke="currentColor" />
-        <path d="M45 150 L45 115 L250 45 L250 150 Z" fill="#d1fae5" />
-        <path d="M45 115 L250 45" fill="none" stroke="#047857" strokeWidth="3" />
-        <path d="M45 115 H250 M45 45 H250 M250 45 V150" fill="none" stroke="#78716c" strokeDasharray="4 4" />
-        <circle cx="45" cy="115" r="3" fill="#047857" />
-        <circle cx="250" cy="45" r="3" fill="#047857" />
-        <text x="14" y="119" fontSize="12">2</text><text x="14" y="49" fontSize="12">6</text>
-        <text x="42" y="166" fontSize="12">0</text><text x="246" y="166" fontSize="12">2</text>
-        <text x="45" y="16" fontSize="12">v, м/с</text><text x="255" y="176" fontSize="12">t, с</text>
+        <path d="M45 150 L45 115 L250 45 L250 150 Z" fill="rgba(52, 211, 153, 0.18)" />
+        <path d="M45 115 L250 45" fill="none" stroke="#10b981" strokeWidth="3" />
+        <path d="M45 115 H250 M45 45 H250 M250 45 V150" fill="none" stroke="currentColor" strokeOpacity="0.4" strokeDasharray="4 4" />
+        <circle cx="45" cy="115" r="3" fill="#10b981" />
+        <circle cx="250" cy="45" r="3" fill="#10b981" />
+        <text x="14" y="119" fontSize="12" fill="currentColor">2</text><text x="14" y="49" fontSize="12" fill="currentColor">6</text>
+        <text x="42" y="166" fontSize="12" fill="currentColor">0</text><text x="246" y="166" fontSize="12" fill="currentColor">2</text>
+        <text x="45" y="16" fontSize="12" fill="currentColor">v, м/с</text><text x="255" y="176" fontSize="12" fill="currentColor">t, с</text>
       </svg>
-      <figcaption className="text-xs leading-relaxed text-stone-700">Площа зафарбованої трапеції — переміщення; нахил прямої — прискорення.</figcaption>
+      <figcaption className="text-xs leading-relaxed text-ink-2">Площа зафарбованої трапеції — переміщення; нахил прямої — прискорення.</figcaption>
     </figure>
   );
 }
@@ -120,14 +122,14 @@ export function GasGraphExample() {
     <figure className="my-3">
       <svg viewBox="0 0 300 180" role="img" aria-label="Ізотерма ідеального газу: 200 кілопаскалів при 0,5 літра і 100 кілопаскалів при 1 літрі" className="h-auto w-full">
         <path d="M45 150 H270 M45 150 V25" fill="none" stroke="currentColor" />
-        <polyline points={points} fill="none" stroke="#047857" strokeWidth="3" />
-        <path d="M45 70 H112.5 V150 M45 110 H180 V150" fill="none" stroke="#78716c" strokeDasharray="4 4" />
-        <circle cx="112.5" cy="70" r="3" fill="#047857" /><circle cx="180" cy="110" r="3" fill="#047857" />
-        <text x="9" y="74" fontSize="12">200</text><text x="9" y="114" fontSize="12">100</text>
-        <text x="102" y="166" fontSize="12">0,5</text><text x="177" y="166" fontSize="12">1</text>
-        <text x="45" y="16" fontSize="12">p, кПа</text><text x="250" y="176" fontSize="12">V, л</text>
+        <polyline points={points} fill="none" stroke="#10b981" strokeWidth="3" />
+        <path d="M45 70 H112.5 V150 M45 110 H180 V150" fill="none" stroke="currentColor" strokeOpacity="0.4" strokeDasharray="4 4" />
+        <circle cx="112.5" cy="70" r="3" fill="#10b981" /><circle cx="180" cy="110" r="3" fill="#10b981" />
+        <text x="9" y="74" fontSize="12" fill="currentColor">200</text><text x="9" y="114" fontSize="12" fill="currentColor">100</text>
+        <text x="102" y="166" fontSize="12" fill="currentColor">0,5</text><text x="177" y="166" fontSize="12" fill="currentColor">1</text>
+        <text x="45" y="16" fontSize="12" fill="currentColor">p, кПа</text><text x="250" y="176" fontSize="12" fill="currentColor">V, л</text>
       </svg>
-      <figcaption className="text-xs leading-relaxed text-stone-700">На обох позначених точках pV = 100 кПа·л; температура і кількість газу сталі.</figcaption>
+      <figcaption className="text-xs leading-relaxed text-ink-2">На обох позначених точках pV = 100 кПа·л; температура і кількість газу сталі.</figcaption>
     </figure>
   );
 }
@@ -140,11 +142,11 @@ export function LensRayExample() {
         <line x1="150" y1="10" x2="150" y2="140" stroke="currentColor" strokeWidth="2" />
         <path d="M60 75 V35 M55 42 L60 35 L65 42" fill="none" stroke="currentColor" strokeWidth="2" />
         <path d="M195 75 V95 M190 88 L195 95 L200 88" fill="none" stroke="currentColor" strokeWidth="2" />
-        <path d="M60 35 H150 L210 115 M60 35 L210 101.67" fill="none" stroke="#047857" strokeWidth="2" />
+        <path d="M60 35 H150 L210 115 M60 35 L210 101.67" fill="none" stroke="#10b981" strokeWidth="2" />
         <circle cx="120" cy="75" r="3" fill="currentColor" /><circle cx="180" cy="75" r="3" fill="currentColor" />
-        <text x="113" y="94" fontSize="12">F</text><text x="176" y="66" fontSize="12">F</text>
+        <text x="113" y="94" fontSize="12" fill="currentColor">F</text><text x="176" y="66" fontSize="12" fill="currentColor">F</text>
       </svg>
-      <figcaption className="text-xs leading-relaxed text-stone-700">Предмет ліворуч на 30 см; F = 10 см. Промені перетинаються на 15 см праворуч: зображення дійсне та перевернуте.</figcaption>
+      <figcaption className="text-xs leading-relaxed text-ink-2">Предмет ліворуч на 30 см; F = 10 см. Промені перетинаються на 15 см праворуч: зображення дійсне та перевернуте.</figcaption>
     </figure>
   );
 }
@@ -174,9 +176,20 @@ interface CurriculumViewProps {
   selectedTopicIds: string[];
   onChangeSelectedTopics: (ids: string[]) => void;
   onStartWithTopics: (topicIds: string[], sessionType: SessionType) => void;
+  onOpenDuels: () => void;
   srs: SrsMap;
   onFlashcardReview: (formulaId: string, known: boolean) => void;
   selectedWorld: WorldMode;
+}
+
+const BOOK_PAPER_KEY = 'formulariumBookPaper';
+
+function loadBookPaper(): 'dark' | 'light' {
+  try {
+    return window.localStorage.getItem(BOOK_PAPER_KEY) === 'light' ? 'light' : 'dark';
+  } catch {
+    return 'dark';
+  }
 }
 
 const PRESETS: Array<{ label: string; topicIds: string[] }> = [
@@ -230,6 +243,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
   selectedTopicIds,
   onChangeSelectedTopics,
   onStartWithTopics,
+  onOpenDuels,
   srs,
   onFlashcardReview,
 }) => {
@@ -240,6 +254,17 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
   const [flashcardIndex, setFlashcardIndex] = useState<number | null>(null);
   const [flashcardFlipped, setFlashcardFlipped] = useState(false);
   const [conceptsOpen, setConceptsOpen] = useState(false);
+  const [bookPaper, setBookPaper] = useState<'dark' | 'light'>(loadBookPaper);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(BOOK_PAPER_KEY, bookPaper);
+    } catch {
+      // Ignore private-storage quota errors.
+    }
+  }, [bookPaper]);
+
+  const toggleBookPaper = () => setBookPaper((p) => (p === 'dark' ? 'light' : 'dark'));
 
   const selectedSet = useMemo(() => new Set(selectedTopicIds), [selectedTopicIds]);
 
@@ -309,40 +334,56 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
 
   return (
     <main className="ui-sheet">
-      {/* Header & Search */}
-      <div className="flex flex-col gap-4 border-b-[3px] border-double border-ink pb-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <span className="ui-label !text-accent">
-            Повний кодифікатор · 7–11 класи та підготовка до НМТ
-          </span>
-          <h1 className="ui-title mt-1 text-2xl sm:text-3xl lg:text-4xl">
-            Навчальна програма та довідник формул
-          </h1>
-          <p className="mt-1.5 max-w-[70ch] text-sm text-ink-2">
-            Оберіть конкретні розділи для точкового тренування, відкрийте картки з поясненнями або
-            запустіть загальний мікс з усіх {ALL_FORMULAS.length} формул.
-          </p>
-        </div>
+      <div data-book-paper={bookPaper} className="ui-book-sheet">
+        {/* Header & Search */}
+        <div className="flex flex-col gap-4 border-b border-line pb-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <span className="ui-label !text-accent">
+              Книжковий довідник · 7–11 класи та підготовка до НМТ
+            </span>
+            <h1 className="ui-book-title mt-1 text-2xl sm:text-3xl lg:text-4xl">
+              Навчальна програма та довідник формул
+            </h1>
+            <p className="mt-1.5 max-w-[70ch] text-sm text-ink-2">
+              Читайте пояснення та флешкартки у книжковому форматі, закріплюйте знання через
+              самоперевірку SRS, а потім переходьте в онлайн-дуелі.
+            </p>
+          </div>
 
-        <div className="flex shrink-0 flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={() => onStartWithTopics(selectedTopicIds, 'training')}
-            className="ui-btn ui-btn-primary"
-          >
-            <BookOpen className="h-4 w-4" aria-hidden="true" />
-            Тренувати ({activeSelectionCount})
-          </button>
-          <button
-            type="button"
-            onClick={() => onStartWithTopics(selectedTopicIds, 'timed')}
-            className="ui-btn ui-btn-secondary"
-          >
-            <Play className="h-4 w-4 fill-current" aria-hidden="true" />
-            Забіг на час
-          </button>
+          <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={toggleBookPaper}
+              aria-pressed={bookPaper === 'light'}
+              className="ui-btn ui-btn-secondary !px-3"
+              title="Перемкнути вигляд сторінок підручника"
+            >
+              {bookPaper === 'light' ? (
+                <>
+                  <Moon className="h-4 w-4" aria-hidden="true" />
+                  Темний аркуш
+                </>
+              ) : (
+                <>
+                  <Sun className="h-4 w-4" aria-hidden="true" />
+                  Світлий аркуш
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => onStartWithTopics(selectedTopicIds, 'training')}
+              className="ui-btn ui-btn-primary"
+            >
+              <BookOpen className="h-4 w-4" aria-hidden="true" />
+              Самоперевірка SRS ({activeSelectionCount})
+            </button>
+            <button type="button" onClick={onOpenDuels} className="ui-btn ui-btn-gold">
+              <Swords className="h-4 w-4" aria-hidden="true" />
+              У дуель →
+            </button>
+          </div>
         </div>
-      </div>
 
       {/* Filters + Presets */}
       <div className="mt-4 space-y-3">
@@ -428,7 +469,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
       {searchResults !== null ? (
         <section className="mt-5">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-x-4">
-            <h2 className="ui-heading text-xl" role="status">
+            <h2 className="ui-book-heading text-xl" role="status">
               Знайдено формул: {searchResults.length}
             </h2>
             <button type="button" onClick={() => setSearch('')} className="ui-link">
@@ -484,8 +525,8 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
         <div className="mt-5 space-y-7">
           {branches.map((group) => (
             <section key={group.branch}>
-              <div className="mb-3 flex flex-wrap items-end justify-between gap-x-3 border-b-2 border-ink pb-1.5">
-                <h2 className="ui-heading text-xl">{group.branch}</h2>
+              <div className="mb-3 flex flex-wrap items-end justify-between gap-x-3 border-b border-line pb-1.5">
+                <h2 className="ui-book-heading text-xl">{group.branch}</h2>
                 <span className="ui-label">
                   {group.subject === 'math' ? 'Математика' : 'Фізика'} · {group.topics.length}{' '}
                   {group.topics.length === 1
@@ -565,7 +606,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                             onClick={() => onStartWithTopics([topic.id], 'training')}
                             className="ui-btn ui-btn-secondary"
                           >
-                            Тренувати
+                            Самоперевірка
                           </button>
                         </div>
                       </div>
@@ -585,66 +626,83 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
           onClose={() => setOpenTopicId(null)}
           className="max-w-4xl"
         >
-          <div className="flex items-start justify-between gap-3 border-b-2 border-ink px-4 py-3 sm:px-6">
-            <div>
-              <div className="ui-label">
-                {openTopic.branch} · {openTopic.grades} · {openTopicFormulas.length}{' '}
-                {pluralFormulas(openTopicFormulas.length)}
+          <div data-book-paper={bookPaper} className="flex min-h-0 flex-1 flex-col">
+            <div className="flex items-start justify-between gap-3 border-b border-line px-4 py-3 sm:px-6">
+              <div>
+                <div className="ui-label">
+                  {openTopic.branch} · {openTopic.grades} · {openTopicFormulas.length}{' '}
+                  {pluralFormulas(openTopicFormulas.length)}
+                </div>
+                <h2 className="ui-book-heading mt-0.5 text-xl sm:text-2xl">{openTopic.title}</h2>
               </div>
-              <h2 className="ui-heading mt-0.5 text-xl sm:text-2xl">{openTopic.title}</h2>
-            </div>
-            <button
-              type="button"
-              onClick={() => setOpenTopicId(null)}
-              aria-label="Закрити довідник"
-              className="ui-icon-btn"
-            >
-              <X className="h-5 w-5" />
-            </button>
-          </div>
-
-          {/* Sub-bar: Codex vs Flashcards */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-sheet-2 px-4 py-2 sm:px-6">
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                aria-pressed={flashcardIndex === null && !conceptsOpen}
-                onClick={() => { setFlashcardIndex(null); setConceptsOpen(false); }}
-                className="ui-choice"
-              >
-                Усі формули ({openTopicFormulas.length})
-              </button>
-              <button
-                type="button"
-                aria-pressed={flashcardIndex !== null}
-                onClick={() => {
-                  setFlashcardIndex(0);
-                  setFlashcardFlipped(false);
-                  setConceptsOpen(false);
-                }}
-                className="ui-choice"
-              >
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                Флешкартки SRS
-              </button>
-              {openConcepts.length > 0 && (
-                <button type="button" aria-pressed={conceptsOpen} className="ui-choice" onClick={() => { setFlashcardIndex(null); setConceptsOpen(true); }}>
-                  Пояснення ({openConcepts.length})
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={toggleBookPaper}
+                  aria-pressed={bookPaper === 'light'}
+                  aria-label="Перемкнути світлий або темний аркуш"
+                  className="ui-icon-btn"
+                  title={bookPaper === 'light' ? 'Темний аркуш' : 'Світлий аркуш'}
+                >
+                  {bookPaper === 'light' ? (
+                    <Moon className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Sun className="h-4 w-4" aria-hidden="true" />
+                  )}
                 </button>
-              )}
+                <button
+                  type="button"
+                  onClick={() => setOpenTopicId(null)}
+                  aria-label="Закрити довідник"
+                  className="ui-icon-btn"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                const tid = openTopic.id;
-                setOpenTopicId(null);
-                onStartWithTopics([tid], 'training');
-              }}
-              className="ui-btn ui-btn-primary"
-            >
-              Грати по цій темі
-            </button>
-          </div>
+
+            {/* Sub-bar: Codex vs Flashcards */}
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hair bg-sheet-2 px-4 py-2 sm:px-6">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  aria-pressed={flashcardIndex === null && !conceptsOpen}
+                  onClick={() => { setFlashcardIndex(null); setConceptsOpen(false); }}
+                  className="ui-choice"
+                >
+                  Усі формули ({openTopicFormulas.length})
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={flashcardIndex !== null}
+                  onClick={() => {
+                    setFlashcardIndex(0);
+                    setFlashcardFlipped(false);
+                    setConceptsOpen(false);
+                  }}
+                  className="ui-choice"
+                >
+                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                  Флешкартки SRS
+                </button>
+                {openConcepts.length > 0 && (
+                  <button type="button" aria-pressed={conceptsOpen} className="ui-choice" onClick={() => { setFlashcardIndex(null); setConceptsOpen(true); }}>
+                    Пояснення ({openConcepts.length})
+                  </button>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  const tid = openTopic.id;
+                  setOpenTopicId(null);
+                  onStartWithTopics([tid], 'training');
+                }}
+                className="ui-btn ui-btn-primary"
+              >
+                Самоперевірка теми
+              </button>
+            </div>
 
           <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
             {conceptsOpen ? (
@@ -790,8 +848,10 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
               </div>
             )}
           </div>
+          </div>
         </Modal>
       )}
+      </div>
     </main>
   );
 };

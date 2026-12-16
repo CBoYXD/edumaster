@@ -8,6 +8,8 @@ MAX_SEED = 1_000_000_000
 FORMAT_DUEL = 'duel'
 FORMAT_TEAM = 'team2v2'
 FORMAT_SEATS: dict[str, int] = {FORMAT_DUEL: 2, FORMAT_TEAM: 4}
+WORLD_MODES: tuple[str, ...] = ('sapper', 'terminal', 'treasure', 'tower', 'bureau', 'alchemist')
+DEFAULT_MODE = 'sapper'
 TEAM_IDS = ('alpha', 'omega')
 # (id, name, color, tailwind background class). Only the first two teams are used by battles.
 TEAM_PRESETS = (

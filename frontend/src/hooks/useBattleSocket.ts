@@ -8,6 +8,7 @@ import type {
   ClientFrame,
   ServerFrame,
 } from '../types/battle';
+import type { WorldMode } from '../types/curriculum';
 
 const CONNECTION_ERROR = 'Не вдалося підключитися до сервера. Перевірте з’єднання.';
 const SESSION_ENDED_MESSAGE = 'Сесію завершено. Увійдіть знову, щоб продовжити.';
@@ -79,9 +80,9 @@ function parseFrame(raw: unknown): ServerFrame | null {
 }
 
 export interface BattleActions {
-  queueJoin: (format: BattleFormat) => void;
+  queueJoin: (format: BattleFormat, mode?: WorldMode) => void;
   queueLeave: () => void;
-  createRoom: (format: BattleFormat) => void;
+  createRoom: (format: BattleFormat, mode?: WorldMode) => void;
   joinRoom: (roomCode: string) => void;
   switchTeam: (team: BattleTeamId) => void;
   setReady: (ready: boolean) => void;
@@ -307,9 +308,9 @@ export function useBattleSocket(enabled: boolean): BattleSocket {
       if (!send(frame)) setError(CONNECTION_ERROR);
     };
     return {
-      queueJoin: (format) => {
+      queueJoin: (format, mode) => {
         setQueueNotice(null);
-        command({ type: 'queue_join', format });
+        command({ type: 'queue_join', format, ...(mode ? { mode } : {}) });
       },
       queueLeave: () => {
         // Local first: the search is cancelled on this device at once, and the server hears about it when it can.
@@ -317,7 +318,7 @@ export function useBattleSocket(enabled: boolean): BattleSocket {
         setQueueNotice(null);
         if (!send({ type: 'queue_leave' })) pendingLeaveRef.current = true;
       },
-      createRoom: (format) => command({ type: 'create_room', format }),
+      createRoom: (format, mode) => command({ type: 'create_room', format, ...(mode ? { mode } : {}) }),
       joinRoom: (roomCode) => command({ type: 'join_room', roomCode }),
       switchTeam: (team) => command({ type: 'switch_team', team }),
       setReady: (ready) => command({ type: 'set_ready', ready }),

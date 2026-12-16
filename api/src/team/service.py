@@ -114,30 +114,40 @@ def is_terminal(match: Match) -> bool:
 # --- Queue and rooms ----------------------------------------------------------
 
 
-def queue_join(store: Store, profile: Profile, format: str, now: int) -> Match | None:
+def _queue_key(format: str, mode: str) -> str:
+    return format if mode == c.DEFAULT_MODE else f'{format}:{mode}'
+
+
+def queue_join(
+    store: Store, profile: Profile, format: str, now: int, mode: str = c.DEFAULT_MODE
+) -> Match | None:
     """Enqueue for a stranger match. Returns the new match once a full FIFO group has formed."""
     if format not in c.FORMAT_SEATS:
         raise BattleError('bad_format', 'Невідомий формат матчу.')
+    if mode not in c.WORLD_MODES:
+        raise BattleError('bad_mode', 'Невідомий режим гри.')
     _ensure_free(store, profile.user_id)
-    queue = store.queue(format)
+    key = _queue_key(format, mode)
+    queue = store.queue(key)
     seats_needed = c.FORMAT_SEATS[format]
     if len(queue) + 1 < seats_needed:
         if len(queue) >= c.MAX_QUEUE_LENGTH:
             raise BattleError('queue_full', 'Черга переповнена. Спробуйте пізніше.')
-        queue.append(QueueEntry(profile, format, now, now + c.QUEUE_TTL_MS))
-        store.presence[profile.user_id] = Presence('queue', format)
+        queue.append(QueueEntry(profile, format, now, now + c.QUEUE_TTL_MS, mode=mode))
+        store.presence[profile.user_id] = Presence('queue', key)
         return None
 
     _ensure_room_capacity(store)
     # FIFO: the longest-waiting entries come first; the newcomer takes the last seat of the group.
     group = [queue.popleft() for _ in range(seats_needed - 1)]
-    group.append(QueueEntry(profile, format, now, now + c.QUEUE_TTL_MS))
+    group.append(QueueEntry(profile, format, now, now + c.QUEUE_TTL_MS, mode=mode))
     seats = [_seat(entry.profile, c.TEAM_IDS[index % 2]) for index, entry in enumerate(group)]
     seed = new_seed()
     match = Match(
         room_code=new_room_code(store),
         seed=seed,
         format=format,
+        mode=mode,
         origin=Origin.QUEUE,
         host_id=None,
         status=Status.WAITING,
@@ -170,10 +180,12 @@ def queue_leave(store: Store, user_id: str) -> bool:
     return True
 
 
-def create_room(store: Store, profile: Profile, format: str, now: int) -> Match:
+def create_room(store: Store, profile: Profile, format: str, now: int, mode: str = c.DEFAULT_MODE) -> Match:
     """A friend room: the creator takes the first seat, and others join with the room code."""
     if format not in c.FORMAT_SEATS:
         raise BattleError('bad_format', 'Невідомий формат матчу.')
+    if mode not in c.WORLD_MODES:
+        raise BattleError('bad_mode', 'Невідомий режим гри.')
     _ensure_free(store, profile.user_id)
     _ensure_room_capacity(store)
     seed = new_seed()
@@ -181,6 +193,7 @@ def create_room(store: Store, profile: Profile, format: str, now: int) -> Match:
         room_code=new_room_code(store),
         seed=seed,
         format=format,
+        mode=mode,
         origin=Origin.FRIEND,
         host_id=profile.user_id,
         status=Status.WAITING,

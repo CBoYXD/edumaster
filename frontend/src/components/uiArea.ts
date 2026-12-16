@@ -1,19 +1,13 @@
 import type { SessionType } from '../types/curriculum';
 import type { ActiveTab } from './TopNav';
 
-/** `notebook`: formulas and training. `match`: the mode lobby, live play and its ratings. */
-export type UiArea = 'notebook' | 'match';
+/** Unified Pro Arena treatment used across every tab and session. */
+export type UiArea = 'arena';
 
-export type RatingBoard = 'offline' | 'online';
-
-/** Which visual treatment the shell, the screen and its dialogs wear. A running session wins. */
+/** Returns the single unified visual treatment for the entire application. */
 export function getUiArea(
-  sessionType: SessionType | undefined,
-  tab: ActiveTab,
-  ratingBoard: RatingBoard,
+  _sessionType?: SessionType,
+  _tab?: ActiveTab,
 ): UiArea {
-  if (sessionType) return sessionType === 'team' ? 'match' : 'notebook';
-  if (tab === 'worlds' || tab === 'team') return 'match';
-  if (tab === 'leaderboard' && ratingBoard === 'online') return 'match';
-  return 'notebook';
+  return 'arena';
 }

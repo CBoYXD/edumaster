@@ -8,16 +8,18 @@ interface TaskCardProps {
   shake: boolean;
   actionVerb: string;
   difficulty: number;
+  showStepTwo?: boolean;
   children: React.ReactNode;
 }
 
-/** Stage card with the two-step indicator; the body is the current step. */
+/** Stage card with the step indicator; the body is the current step. */
 export const TaskCard: React.FC<TaskCardProps> = ({
   theme,
   phase,
   shake,
   actionVerb,
   difficulty,
+  showStepTwo = true,
   children,
 }) => (
   <section
@@ -29,15 +31,20 @@ export const TaskCard: React.FC<TaskCardProps> = ({
           aria-current={phase === 'question' ? 'step' : undefined}
           className={phase === 'question' ? 'ui-mark' : ''}
         >
-          {phase === 'question' ? '' : '✓ '}Крок 1: Формула
+          {phase === 'question' ? '' : '✓ '}
+          {showStepTwo ? 'Крок 1: Формула' : 'Самоперевірка формули'}
         </span>
-        <span aria-hidden="true">→</span>
-        <span
-          aria-current={phase === 'mode_action' ? 'step' : undefined}
-          className={phase === 'mode_action' ? 'ui-mark' : ''}
-        >
-          Крок 2: {actionVerb}
-        </span>
+        {showStepTwo && (
+          <>
+            <span aria-hidden="true">→</span>
+            <span
+              aria-current={phase === 'mode_action' ? 'step' : undefined}
+              className={phase === 'mode_action' ? 'ui-mark' : ''}
+            >
+              Крок 2: {actionVerb}
+            </span>
+          </>
+        )}
       </div>
       <span className={`font-mono text-xs ${theme.textMuted}`}>
         Складність ×{difficulty.toFixed(1)}

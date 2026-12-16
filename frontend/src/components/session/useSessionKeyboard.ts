@@ -36,7 +36,7 @@ export function useSessionKeyboard({
         onExit();
         return;
       }
-      if (feedback && !feedback.correct && (e.key === 'Enter' || e.key === ' ')) {
+      if (feedback && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
         advanceToNext(lives);
         return;

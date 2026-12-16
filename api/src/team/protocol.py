@@ -25,6 +25,7 @@ class Hello:
 @dataclass(frozen=True)
 class QueueJoin:
     format: str
+    mode: str = c.DEFAULT_MODE
 
 
 @dataclass(frozen=True)
@@ -35,6 +36,7 @@ class QueueLeave:
 @dataclass(frozen=True)
 class CreateRoom:
     format: str
+    mode: str = c.DEFAULT_MODE
 
 
 @dataclass(frozen=True)
@@ -114,6 +116,15 @@ def _format(data: dict[str, object]) -> str:
     return value
 
 
+def _mode(data: dict[str, object]) -> str:
+    value = data.get('mode')
+    if value is None:
+        return c.DEFAULT_MODE
+    if not isinstance(value, str) or value not in c.WORLD_MODES:
+        raise ProtocolError('bad_mode', 'Невідомий режим гри.')
+    return value
+
+
 def _seed(data: dict[str, object]) -> int:
     value = data.get('seed')
     if isinstance(value, bool) or not isinstance(value, int) or not 1 <= value <= c.MAX_SEED:
@@ -138,11 +149,11 @@ def parse_client_message(raw: str) -> Command:
         case 'hello':
             return Hello()
         case 'queue_join':
-            return QueueJoin(format=_format(data))
+            return QueueJoin(format=_format(data), mode=_mode(data))
         case 'queue_leave':
             return QueueLeave()
         case 'create_room':
-            return CreateRoom(format=_format(data))
+            return CreateRoom(format=_format(data), mode=_mode(data))
         case 'join_room':
             return JoinRoom(code=_room_code(data))
         case 'switch_team':

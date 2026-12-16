@@ -81,6 +81,7 @@ class BattleView(WireModel):
     room_code: str
     seed: int
     format: str | None = None
+    mode: str | None = None
     origin: str | None = None
     status: str
     cancel_reason: str | None = None
@@ -97,6 +98,7 @@ class BattleView(WireModel):
 
 class QueueView(WireModel):
     format: str
+    mode: str = c.DEFAULT_MODE
     expires_in_ms: int
     server_now: int
 
@@ -180,6 +182,7 @@ def battle_view(match: Match, viewer_id: str | None, now: int) -> BattleView:
         room_code=match.room_code,
         seed=match.seed,
         format=match.format,
+        mode=match.mode,
         origin=match.origin.value,
         status=match.status.value,
         cancel_reason=match.cancel_reason,
@@ -263,5 +266,5 @@ def lost_battle_view(room_code: str, seed: int, now: int) -> BattleView:
     )
 
 
-def queue_view(format: str, expires_at: int, now: int) -> QueueView:
-    return QueueView(format=format, expires_in_ms=max(0, expires_at - now), server_now=now)
+def queue_view(format: str, mode: str, expires_at: int, now: int) -> QueueView:
+    return QueueView(format=format, mode=mode, expires_in_ms=max(0, expires_at - now), server_now=now)

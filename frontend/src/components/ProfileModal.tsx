@@ -1,34 +1,31 @@
 import React, { useState } from 'react';
-import { CheckCircle2, CloudUpload, LogIn, LogOut, Trash2, User, X } from 'lucide-react';
-import type { OfflineSyncItem, PlayerProfile, SrsMap, WorldMode } from '../types/curriculum';
+import { CheckCircle2, LogIn, LogOut, Trash2, User, X } from 'lucide-react';
+import type { PlayerProfile, SrsMap, WorldMode } from '../types/curriculum';
 import { ALL_FORMULAS } from '../data/formulas';
 import { updateAccount } from '../services/api';
+import { ratingTier } from './battle/battlePresenter';
 import { Modal } from './Modal';
 
 interface ProfileModalProps {
   profile: PlayerProfile;
   selectedWorld: WorldMode;
   srs: SrsMap;
-  syncQueue: OfflineSyncItem[];
   onClose: () => void;
   onUpdateProfile: (profile: PlayerProfile) => void;
   onSignIn: () => void;
   onSignOut: () => Promise<void>;
   onResetProgress: () => void;
-  onSyncNow: () => Promise<void>;
 }
 
 export const ProfileModal: React.FC<ProfileModalProps> = ({
   profile,
   selectedWorld,
   srs,
-  syncQueue,
   onClose,
   onUpdateProfile,
   onSignIn,
   onSignOut,
   onResetProgress,
-  onSyncNow,
 }) => {
   const [callsign, setCallsign] = useState(profile.callsign);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
@@ -38,7 +35,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
 
   const studiedCount = Object.keys(srs).length;
   const masteredCount = ALL_FORMULAS.filter((f) => (srs[f.id]?.mastery ?? 0) >= 80).length;
-  const pendingSync = syncQueue.filter((item) => !item.synced);
+  const tier = ratingTier(profile.onlineRatingPoints);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -64,7 +61,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
         setStatusMsg('Позивний збережено.');
       } else {
         onUpdateProfile({ ...profile, callsign: cleanName });
-        setStatusMsg('Позивний збережено локально. Увійдіть, щоб потрапити в рейтинги.');
+        setStatusMsg('Позивний збережено локально. Увійдіть, щоб грати в дуелях на рейтинг.');
       }
     } catch {
       setErrorMsg('Не вдалося зберегти профіль. Перевірте з’єднання.');
@@ -75,9 +72,9 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
 
   return (
     <Modal label="Профіль гравця" onClose={onClose} className="max-w-lg">
-      <div className="flex items-center justify-between gap-3 border-b-2 border-ink px-4 py-3 sm:px-6">
+      <div className="flex items-center justify-between gap-3 border-b border-hair px-4 py-3 sm:px-6">
         <div className="flex items-center gap-2.5">
-          <User className="h-5 w-5" aria-hidden="true" />
+          <User className="h-5 w-5 text-accent" aria-hidden="true" />
           <h2 className="ui-heading text-xl">Профіль гравця</h2>
         </div>
         <button
@@ -91,15 +88,15 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
       </div>
 
       <div className="min-h-0 space-y-4 overflow-y-auto p-4 sm:p-6">
-        {/* Unified 2-rating summary */}
+        {/* Online rating + mastery summary */}
         <dl className="ui-board">
           <div className="!basis-24">
-            <dt>Офлайн очки</dt>
-            <dd>{profile.offlineTotalScore.toLocaleString('uk-UA')}</dd>
+            <dt>Онлайн-рейтинг</dt>
+            <dd>{profile.isAuthenticated ? profile.onlineRatingPoints : '—'}</dd>
           </div>
           <div className="!basis-24">
-            <dt>Онлайн-рейтинг</dt>
-            <dd>{profile.onlineRatingPoints}</dd>
+            <dt>Ліга</dt>
+            <dd>{profile.isAuthenticated ? tier.name : 'Гість'}</dd>
           </div>
           <div className="!basis-24">
             <dt>Вивчено (80%+)</dt>
@@ -116,7 +113,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
               <div className="min-w-0 flex-1 basis-48">
                 <div className="text-[13px] font-extrabold text-good">Ви увійшли в акаунт</div>
                 <div className="mt-0.5 text-xs text-ink-2">
-                  Усі офлайн- та командні результати зберігаються на сервері.
+                  Результати всіх дуелей автоматично зберігаються у загальному рейтингу.
                 </div>
               </div>
               <button
@@ -133,7 +130,8 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
               <div>
                 <div className="text-[13px] font-extrabold">Вхід в акаунт</div>
                 <div className="mt-0.5 text-xs text-ink-2">
-                  Увійдіть, щоб зберігати прогрес та потрапити в єдиний Офлайн- і Онлайн-рейтинг.
+                  Вивчення формул працює локально. Увійдіть, щоб змагатися в дуелях та підніматися в
+                  рейтингу.
                 </div>
               </div>
               <button type="button" onClick={onSignIn} className="ui-btn ui-btn-primary shrink-0">
@@ -143,21 +141,6 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
             </div>
           )}
         </div>
-
-        {/* Pending offline sync */}
-        {pendingSync.length > 0 && profile.isAuthenticated && (
-          <div className="ui-notice flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5 text-[13px]">
-            <span>Офлайн-сесій у черзі синхронізації: {pendingSync.length}</span>
-            <button
-              type="button"
-              onClick={() => void onSyncNow()}
-              className="ui-btn ui-btn-secondary"
-            >
-              <CloudUpload className="h-4 w-4" aria-hidden="true" />
-              Синхронізувати
-            </button>
-          </div>
-        )}
 
         {errorMsg && (
           <div role="alert" className="ui-alert px-3 py-2 text-[13px] font-bold">
@@ -177,7 +160,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
         <form onSubmit={handleSave} className="space-y-3">
           <div>
             <label htmlFor="profile-callsign" className="mb-1 block text-[13px] font-bold">
-              Позивний (відображається в таблицях рейтингів та командній грі)
+              Позивний (відображається в таблиці рейтингу та дуелях)
             </label>
             <input
               id="profile-callsign"

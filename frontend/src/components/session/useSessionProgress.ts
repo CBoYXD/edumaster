@@ -15,6 +15,7 @@ export function useSessionProgress(sessionType: SessionType, taskCount: number) 
   const [events, setEvents] = useState<TaskAnswerEvent[]>([]);
   const [score, setScore] = useState(0);
   const [streak, setStreak] = useState(0);
+  const [bestStreak, setBestStreak] = useState(0);
   const [lives, setLives] = useState(STARTING_LIVES);
   const [finished, setFinished] = useState(false);
 
@@ -41,6 +42,7 @@ export function useSessionProgress(sessionType: SessionType, taskCount: number) 
     ({ event, awarded, nextStreak, nextLives }: RecordAnswerParams) => {
       setEvents((prev) => [...prev, event]);
       setStreak(nextStreak);
+      setBestStreak((prev) => Math.max(prev, nextStreak));
       setScore((prev) => prev + awarded);
       if (sessionType === 'survival' && !event.correct) {
         setLives(nextLives);
@@ -71,6 +73,7 @@ export function useSessionProgress(sessionType: SessionType, taskCount: number) 
     events,
     score,
     streak,
+    bestStreak,
     lives,
     finished,
     summary,

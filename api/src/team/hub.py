@@ -188,13 +188,13 @@ class Hub:
     async def _dispatch(self, conn: Connection, account: Account, command: CommandType, now: int) -> None:
         user_id = account.user_id
         match command:
-            case QueueJoin(format=format):
-                formed = service.queue_join(self.store, account.profile(), format, now)
+            case QueueJoin(format=format, mode=mode):
+                formed = service.queue_join(self.store, account.profile(), format, now, mode=mode)
                 if formed is None:
                     entry = service.queue_entry(self.store, user_id)
                     assert entry is not None
                     self._arm_queue_expiry(user_id, entry.expires_ms)
-                    await conn.send_json(self._queue_message(format, entry.expires_ms, now))
+                    await conn.send_json(self._queue_message(format, mode, entry.expires_ms, now))
                     return
                 for seat in formed.seats:
                     self._drop_queue_task(seat.user_id)
@@ -204,8 +204,8 @@ class Hub:
                 self._drop_queue_task(user_id)
                 service.queue_leave(self.store, user_id)
                 await conn.send_json({'type': 'queue', 'queue': None})
-            case CreateRoom(format=format):
-                match = service.create_room(self.store, account.profile(), format, now)
+            case CreateRoom(format=format, mode=mode):
+                match = service.create_room(self.store, account.profile(), format, now, mode=mode)
                 self._arm(self._room(match))
                 await self._publish(match)
             case JoinRoom(code=code):
@@ -268,8 +268,8 @@ class Hub:
         view = battle_view(match, viewer_id, now_ms())
         return {'type': 'battle', 'battle': view.model_dump(by_alias=True)}
 
-    def _queue_message(self, format: str, expires_at: int, now: int) -> dict[str, Any]:
-        view = queue_view(format, expires_at, now)
+    def _queue_message(self, format: str, mode: str, expires_at: int, now: int) -> dict[str, Any]:
+        view = queue_view(format, mode, expires_at, now)
         return {'type': 'queue', 'queue': view.model_dump(by_alias=True)}
 
     async def _publish(self, match: Match, skip: str | None = None) -> None:
@@ -290,7 +290,8 @@ class Hub:
         if presence.kind == 'queue':
             entry = service.queue_entry(self.store, user_id)
             if entry is not None:
-                await conn.send_json(self._queue_message(entry.format, entry.expires_ms, now_ms()))
+                msg = self._queue_message(entry.format, entry.mode, entry.expires_ms, now_ms())
+                await conn.send_json(msg)
             return
         room = self.store.rooms.get(presence.key)
         if room is not None:

@@ -10,8 +10,6 @@ interface ModeActionStepProps {
   worldName: string;
   index: number;
   seed: number;
-  /** Points awarded for the formula answer that unlocked this step. */
-  formulaPoints: number;
   bombState: BombHardwareState;
   terminalState: TerminalNetworkState;
   towerFloors: TowerFloor[];
@@ -25,7 +23,6 @@ export const ModeActionStep: React.FC<ModeActionStepProps> = ({
   worldName,
   index,
   seed,
-  formulaPoints,
   bombState,
   terminalState,
   towerFloors,
@@ -35,9 +32,7 @@ export const ModeActionStep: React.FC<ModeActionStepProps> = ({
     <div className="mt-4 flex items-start gap-2 text-sm font-extrabold text-good">
       <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
       <span>
-        {formulaPoints > 0
-          ? `Формулу розв’язано правильно (+${formulaPoints} очок)! Тепер виконайте дію режиму «${worldName}»:`
-          : `Формулу розв’язано правильно (занадто швидко — античіт < 0.8 с)! Виконайте дію режиму «${worldName}» для бонусу:`}
+        Формулу підтверджено — виконуйте дію режиму «{worldName}»:
       </span>
     </div>
 

@@ -1,6 +1,8 @@
 // Wire types for the online battle socket (`/ws/team`). Mirrors api/src/team/schemas.py and protocol.py.
 // The server is authoritative: the client renders these views and sends intents, never scores or answer keys.
 
+import type { WorldMode } from './curriculum';
+
 export type BattleFormat = 'duel' | 'team2v2';
 export type BattleTeamId = 'alpha' | 'omega';
 export type BattleStatus = 'waiting' | 'playing' | 'settling' | 'failed' | 'finished' | 'cancelled';
@@ -82,6 +84,7 @@ export interface BattleView {
   roomCode: string;
   seed: number;
   format: BattleFormat | null;
+  mode?: WorldMode | null;
   origin: BattleOrigin | null;
   status: BattleStatus;
   cancelReason: BattleCancelReason | null;
@@ -98,6 +101,7 @@ export interface BattleView {
 
 export interface BattleQueue {
   format: BattleFormat;
+  mode?: WorldMode;
   expiresInMs: number;
   serverNow: number;
 }
@@ -110,9 +114,9 @@ export type ServerFrame =
 
 export type ClientFrame =
   | { type: 'hello' }
-  | { type: 'queue_join'; format: BattleFormat }
+  | { type: 'queue_join'; format: BattleFormat; mode?: WorldMode }
   | { type: 'queue_leave' }
-  | { type: 'create_room'; format: BattleFormat }
+  | { type: 'create_room'; format: BattleFormat; mode?: WorldMode }
   | { type: 'join_room'; roomCode: string }
   | { type: 'switch_team'; team: BattleTeamId }
   | { type: 'set_ready'; ready: boolean }

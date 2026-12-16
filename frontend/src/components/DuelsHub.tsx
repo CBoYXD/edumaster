@@ -1,0 +1,333 @@
+import React, { useState } from 'react';
+import { Check, FlaskConical, LogIn, Swords, Users } from 'lucide-react';
+import { WORLD_CONFIGS, WORLD_MAP } from '../data/topics';
+import type { BattleActions, QueueNotice } from '../hooks/useBattleSocket';
+import type { BattleFormat, BattleQueue } from '../types/battle';
+import type { PlayerProfile, WorldMode } from '../types/curriculum';
+import { useElapsed } from './battle/BattleView';
+import {
+  describeQueue,
+  FORMAT_LABELS,
+  ratingTier,
+  remainingForQueue,
+  type ConnectionState,
+} from './battle/battlePresenter';
+import { WorldArt } from './worldArt';
+
+interface DuelsHubProps {
+  selectedWorld: WorldMode;
+  onSelectWorld: (world: WorldMode) => void;
+  onStartSandbox: (world: WorldMode) => void;
+  profile: PlayerProfile;
+  connection: ConnectionState;
+  queue: BattleQueue | null;
+  queueNotice: QueueNotice | null;
+  syncedAt: number;
+  error: string | null;
+  actions: BattleActions;
+  onSignIn: () => void;
+}
+
+const FORMATS: BattleFormat[] = ['duel', 'team2v2'];
+const ROOM_CODE_MAX = 8;
+const QUEUE_NOTICE_TEXT: Record<QueueNotice, string> = {
+  expired: 'Пошук завершився без суперника. Спробуйте ще раз.',
+  interrupted: 'Пошук перервано: зв’язок із сервером втрачено. Почніть пошук знову.',
+};
+
+/** Unified Duels hub: pick a mode, choose 1v1 or 2v2, find an opponent / create a friend room, or launch a scoreless sandbox trial. */
+export const DuelsHub: React.FC<DuelsHubProps> = ({
+  selectedWorld,
+  onSelectWorld,
+  onStartSandbox,
+  profile,
+  connection,
+  queue,
+  queueNotice,
+  syncedAt,
+  error,
+  actions,
+  onSignIn,
+}) => {
+  const [format, setFormat] = useState<BattleFormat>('duel');
+  const [code, setCode] = useState('');
+  const elapsed = useElapsed(syncedAt);
+
+  const activeWorld = WORLD_MAP[selectedWorld];
+  const live = connection === 'open';
+  const searching = queue !== null;
+  const tier = ratingTier(profile.onlineRatingPoints);
+
+  return (
+    <main className="ui-sheet space-y-6">
+      {/* Header */}
+      <header className="flex flex-col gap-3 border-b border-hair pb-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <span className="ui-label flex items-center gap-1.5 !text-mark">
+            <Swords className="h-3.5 w-3.5" aria-hidden="true" />
+            Змагальна арена · 1 на 1 або 2 на 2
+          </span>
+          <h1 className="ui-title mt-1 text-2xl sm:text-3xl lg:text-4xl">Дуелі в режимах</h1>
+          <p className="mt-1 max-w-[66ch] text-sm text-ink-2">
+            Вивчайте формули у розділі «Навчання», обирайте один із 6 інтерактивних режимів і
+            змагайтеся з гравцями на рейтинг або з друзями за кодом.
+          </p>
+        </div>
+
+        <div className="shrink-0">
+          {profile.isAuthenticated ? (
+            <div className="ui-card flex items-center gap-3 px-4 py-2.5">
+              <div>
+                <div className="ui-label !text-[10px]">Ваш рейтинг</div>
+                <div className="font-mono text-base font-extrabold text-mark tabular-nums">
+                  {profile.onlineRatingPoints} · {tier.name}
+                </div>
+              </div>
+            </div>
+          ) : (
+            <button type="button" onClick={onSignIn} className="ui-btn ui-btn-gold">
+              <LogIn className="h-4 w-4" aria-hidden="true" />
+              Увійти для дуелей
+            </button>
+          )}
+        </div>
+      </header>
+
+      {/* Step 1: Mode Selector */}
+      <section aria-labelledby="duels-mode-heading">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="duels-mode-heading" className="ui-heading text-lg">
+            1. Оберіть режим дуелі
+          </h2>
+          <span className="font-mono text-xs text-ink-2">
+            Обрано: <strong className="text-ink">{activeWorld.name}</strong>
+          </span>
+        </div>
+
+        <ul className="ui-mode-grid mt-3">
+          {WORLD_CONFIGS.map((world) => {
+            const isSelected = world.id === selectedWorld;
+            return (
+              <li
+                key={world.id}
+                style={{ '--c': world.accentHex } as React.CSSProperties}
+              >
+                <button
+                  type="button"
+                  data-testid={`world-card-${world.id}`}
+                  aria-pressed={isSelected}
+                  onClick={() => onSelectWorld(world.id)}
+                  className="ui-mode-card"
+                >
+                  <span className="ui-mode-art">
+                    <WorldArt world={world} />
+                    <span className="ui-mode-check" aria-hidden="true">
+                      <Check className="h-full w-full" strokeWidth={3.2} />
+                    </span>
+                  </span>
+                  <span className="block px-3 pt-2.5 pb-3">
+                    <span className="ui-heading block text-sm font-extrabold sm:text-[15px]">
+                      {world.name}
+                    </span>
+                    <span className="mt-0.5 block text-xs leading-snug text-ink-2">
+                      {world.mechanicPrimary}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {/* Step 2: Duel Launch Panel */}
+      <section
+        aria-labelledby="duels-launch-heading"
+        style={{ borderTopColor: activeWorld.accentHex, borderTopWidth: '3px' }}
+        className="ui-panel p-4 sm:p-6"
+      >
+        <div className="grid gap-6 lg:grid-cols-12">
+          {/* Selected mode overview */}
+          <div className="space-y-3 lg:col-span-5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                style={{ borderColor: activeWorld.accentHex, color: activeWorld.accentHex }}
+                className="ui-tag font-mono"
+              >
+                {activeWorld.subtitle}
+              </span>
+            </div>
+            <h2 id="duels-launch-heading" className="ui-title text-2xl sm:text-3xl">
+              {activeWorld.name}
+            </h2>
+            <p className="text-sm leading-relaxed text-ink-2">{activeWorld.tagline}</p>
+            <div className="ui-notice p-3 text-xs leading-relaxed text-ink-2">
+              <div>
+                <strong className="text-ink">Основна дія:</strong> {activeWorld.mechanicPrimary}
+              </div>
+              <div className="mt-1">
+                <strong className="text-ink">Додатково:</strong> {activeWorld.mechanicSecondary}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              data-testid="sandbox-start-btn"
+              onClick={() => onStartSandbox(selectedWorld)}
+              className="ui-btn ui-btn-secondary w-full"
+            >
+              <FlaskConical className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+              Пробний раунд режиму (без очок)
+            </button>
+          </div>
+
+          {/* Matchmaking / Friend room / Sign-in */}
+          <div className="flex flex-col justify-between gap-4 border-t border-hair pt-4 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
+            {queueNotice !== null && !searching && (
+              <p role="status" className="ui-notice p-3 text-sm">
+                {QUEUE_NOTICE_TEXT[queueNotice]}
+              </p>
+            )}
+
+            <fieldset className="flex flex-col gap-2">
+              <legend className="ui-label mb-1">2. Формат матчу</legend>
+              <div className="grid grid-cols-2 gap-2.5">
+                {FORMATS.map((option) => (
+                  <label
+                    key={option}
+                    className={`ui-choice min-h-12 cursor-pointer px-4 py-2 ${
+                      format === option
+                        ? '!border-accent !bg-accent/15 !text-ink shadow-[inset_0_0_0_1px_var(--ui-accent)]'
+                        : ''
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="battle-format"
+                      value={option}
+                      checked={format === option}
+                      onChange={() => setFormat(option)}
+                      disabled={searching}
+                      className="sr-only"
+                    />
+                    <Users className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    {FORMAT_LABELS[option]}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            {!profile.isAuthenticated ? (
+              <div className="ui-notice flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="text-sm font-bold text-ink">Онлайн-дуелі доступні після входу</p>
+                  <p className="mt-1 text-xs text-ink-2">
+                    Увійдіть в акаунт, щоб шукати суперників або створювати кімнати для друзів. Без
+                    входу доступний пробний раунд ліворуч.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={onSignIn}
+                  className="ui-btn ui-btn-gold shrink-0"
+                >
+                  <LogIn className="h-4 w-4" aria-hidden="true" />
+                  Увійти для дуелей
+                </button>
+              </div>
+            ) : searching ? (
+              <div className="ui-card flex flex-col gap-3 p-5">
+                <p role="status" className="font-bold text-ink">
+                  {describeQueue(queue, remainingForQueue(queue, elapsed)).title}
+                </p>
+                <p className="text-sm text-ink-2">
+                  {describeQueue(queue, remainingForQueue(queue, elapsed)).subtitle}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => actions.queueLeave()}
+                  className="ui-btn ui-btn-secondary self-start"
+                >
+                  Скасувати пошук
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <button
+                    type="button"
+                    disabled={!live}
+                    onClick={() => actions.queueJoin(format, selectedWorld)}
+                    className="ui-btn ui-btn-gold min-h-14 flex-col !items-start"
+                  >
+                    <span className="block font-extrabold">Знайти суперника</span>
+                    <span className="block text-xs font-semibold opacity-85">
+                      Рейтингова черга · {activeWorld.name}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={!live}
+                    onClick={() => actions.createRoom(format, selectedWorld)}
+                    className="ui-btn ui-btn-primary min-h-14 flex-col !items-start"
+                  >
+                    <span className="block font-extrabold">Створити кімнату</span>
+                    <span className="block text-xs font-medium opacity-85">
+                      Надішліть код другу
+                    </span>
+                  </button>
+                </div>
+
+                <form
+                  className="flex flex-col gap-2 sm:flex-row"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    const trimmed = code.trim();
+                    if (trimmed && live) actions.joinRoom(trimmed);
+                  }}
+                >
+                  <label className="flex-1">
+                    <span className="mb-1 block text-xs font-bold text-ink-2">
+                      Код кімнати від друга
+                    </span>
+                    <input
+                      value={code}
+                      onChange={(event) =>
+                        setCode(event.target.value.toUpperCase().slice(0, ROOM_CODE_MAX))
+                      }
+                      maxLength={ROOM_CODE_MAX}
+                      autoComplete="off"
+                      spellCheck={false}
+                      placeholder="НАПР. AB12CD"
+                      className="ui-input font-mono tracking-widest uppercase"
+                    />
+                  </label>
+                  <button
+                    type="submit"
+                    disabled={!live || code.trim() === ''}
+                    className="ui-btn ui-btn-secondary self-end"
+                  >
+                    Приєднатися
+                  </button>
+                </form>
+              </div>
+            )}
+
+            {profile.isAuthenticated && connection !== 'open' && (
+              <p role="status" className="text-xs text-ink-2">
+                {connection === 'closed'
+                  ? 'Немає зв’язку з сервером. Оновіть сторінку, щоб знову підключитися.'
+                  : 'Підключаємося до сервера…'}
+              </p>
+            )}
+            {error && (
+              <p role="alert" className="ui-alert p-3 text-sm">
+                {error}
+              </p>
+            )}
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+};
