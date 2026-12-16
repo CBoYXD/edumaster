@@ -22,6 +22,8 @@ export const Modal: React.FC<ModalProps> = ({
   children,
 }) => {
   const ref = useRef<HTMLDialogElement>(null);
+  // A press that starts inside the dialog and is released on the backdrop is a drag, not a tap outside.
+  const pressedOnBackdrop = useRef(false);
 
   // A layout effect so `close()` runs while the dialog is still attached, which restores focus.
   useLayoutEffect(() => {
@@ -39,8 +41,19 @@ export const Modal: React.FC<ModalProps> = ({
         event.preventDefault();
         onClose();
       }}
-      // The dialog has no padding of its own, so a click that lands on it is a click on the backdrop.
-      onClick={closeOnBackdrop ? (event) => event.target === ref.current && onClose() : undefined}
+      // The dialog has no padding of its own, so a press that lands on it is a press on the backdrop.
+      onPointerDown={
+        closeOnBackdrop
+          ? (event) => {
+              pressedOnBackdrop.current = event.target === ref.current;
+            }
+          : undefined
+      }
+      onClick={
+        closeOnBackdrop
+          ? (event) => event.target === ref.current && pressedOnBackdrop.current && onClose()
+          : undefined
+      }
     >
       {children}
     </dialog>
