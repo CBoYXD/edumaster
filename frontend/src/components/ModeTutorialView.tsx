@@ -71,14 +71,6 @@ const MODE_TUTORIALS: Record<WorldMode, ModeTutorialGuide> = {
       'У дуелі точні кліки швидко наповнюють вашу 3D-скриню та додають максимум очок.',
     controls: 'Клік / тап по падаючих 3D-скарбах',
   },
-  bureau: {
-    step1: 'Відповідь на формулу відкриває новий криміналістичний доказ на столі детектива.',
-    step2:
-      'Прочитайте умову експертизи, перевірте розрахунки в трьох картках свідків і клікніть по тій картці на 3D-дошці (або нижче), чиє алібі суперечить математиці чи фізиці.',
-    step3:
-      'Безпомилковий ланцюжок червоних ниток приносить чисті бали за логіку в дуелі.',
-    controls: 'Клік по 3D-картці на дошці або по картці алібі нижче',
-  },
 };
 
 interface ModeTutorialViewProps {
@@ -88,7 +80,7 @@ interface ModeTutorialViewProps {
   onGoToDuel: (world: WorldMode) => void;
 }
 
-/** Interactive 3D mode tutorial where players can read rules and immediately test all 5 modes live. */
+/** Interactive 3D mode tutorial where players can read rules and immediately test all 4 modes live. */
 export const ModeTutorialView: React.FC<ModeTutorialViewProps> = ({
   initialWorld,
   onClose,
@@ -202,8 +194,8 @@ export const ModeTutorialView: React.FC<ModeTutorialViewProps> = ({
         </div>
       </header>
 
-      {/* 5 Mode Switcher */}
-      <nav aria-label="Перемикач режимів туторіалу" className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+      {/* 4 Mode Switcher */}
+      <nav aria-label="Перемикач режимів туторіалу" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {WORLD_CONFIGS.map((w) => {
           const active = w.id === activeWorld;
           return (

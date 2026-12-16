@@ -12,7 +12,6 @@ WORLD_MODES: tuple[str, ...] = (
     'sapper',
     'terminal',
     'treasure',
-    'bureau',
 )
 DEFAULT_MODE = 'sapper'
 

@@ -1,7 +1,6 @@
 import React from 'react';
 import type { BombHardwareState, TerminalNetworkState } from '../engine/modeActions';
 import type { ModeDifficulty, WorldMode } from '../types/curriculum';
-import { BureauForensicAction } from './modes/BureauForensicAction';
 import { SapperDefusalAction } from './modes/SapperDefusalAction';
 import { TerminalHackAction } from './modes/TerminalHackAction';
 import { TreasureCatchAction } from './modes/TreasureCatchAction';
@@ -62,5 +61,5 @@ export const ModeActionPanel: React.FC<ModeActionPanelProps> = ({
       />
     );
   }
-  return <BureauForensicAction roundIndex={roundIndex} seed={seed} onComplete={onComplete} />;
+  return null;
 };

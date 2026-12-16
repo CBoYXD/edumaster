@@ -13,7 +13,7 @@ import {
   type FormulaMode,
 } from './taskGenerator';
 
-const WORLDS = ['classic', 'sapper', 'terminal', 'treasure', 'bureau'] as const;
+const WORLDS = ['classic', 'sapper', 'terminal', 'treasure'] as const;
 const SESSION_TYPES = ['training', 'timed', 'survival', 'team'] as const;
 const PHYSICS_SCOPE = ['phy-kin', 'phy-dyn', 'phy-cons'];
 const DISPLACEMENT_FAMILY = 'kin.displacement.const_accel';
@@ -419,8 +419,8 @@ test('the global fallback always offers enough eligible wrong options for every 
 // ---- Determinism and stable identifiers --------------------------------------------------
 
 test('same seed gives identical tasks; task IDs keep the card ID', () => {
-  const a = generateSessionTasks({ world: 'bureau', sessionType: 'survival', topicIds: PHYSICS_SCOPE, srs: {}, seed: 66 });
-  const b = generateSessionTasks({ world: 'bureau', sessionType: 'survival', topicIds: PHYSICS_SCOPE, srs: {}, seed: 66 });
+  const a = generateSessionTasks({ world: 'treasure', sessionType: 'survival', topicIds: PHYSICS_SCOPE, srs: {}, seed: 66 });
+  const b = generateSessionTasks({ world: 'treasure', sessionType: 'survival', topicIds: PHYSICS_SCOPE, srs: {}, seed: 66 });
   assert.deepEqual(a, b);
   for (const [idx, task] of a.entries()) {
     if (task.formulaId) assert.equal(task.id, `task-${idx}-${task.formulaId}`);

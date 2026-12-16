@@ -5,7 +5,6 @@ export const WORLD_MODES = [
   'sapper',
   'terminal',
   'treasure',
-  'bureau',
 ] as const;
 
 export type WorldMode = (typeof WORLD_MODES)[number];

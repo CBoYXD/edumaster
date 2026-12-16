@@ -499,7 +499,7 @@ def test_matchmaking_queues_are_separated_by_mode_and_mode_reaches_battle_view()
 
     store = Store()
     assert service.queue_join(store, player(1), 'duel', NOW, mode='terminal') is None
-    assert service.queue_join(store, player(2), 'duel', NOW, mode='bureau') is None
+    assert service.queue_join(store, player(2), 'duel', NOW, mode='treasure') is None
 
     match = service.queue_join(store, player(3), 'duel', NOW, mode='terminal')
     assert match is not None
@@ -510,7 +510,11 @@ def test_matchmaking_queues_are_separated_by_mode_and_mode_reaches_battle_view()
     assert view.mode == 'terminal'
     assert view.topic == 'all'
     assert view.difficulty == 'medium'
-    assert queue_view('duel', 'bureau', 'all', 'medium', NOW + 10_000, NOW).mode == 'bureau'
+    assert queue_view('duel', 'treasure', 'all', 'medium', NOW + 10_000, NOW).mode == 'treasure'
+
+    with pytest.raises(service.BattleError) as removed_bureau:
+        service.queue_join(store, player(4), 'duel', NOW, mode='bureau')
+    assert removed_bureau.value.code == 'bad_mode'
 
     with pytest.raises(service.BattleError) as removed_tower:
         service.queue_join(store, player(4), 'duel', NOW, mode='tower')

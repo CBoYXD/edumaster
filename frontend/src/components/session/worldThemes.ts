@@ -26,5 +26,4 @@ export const WORLD_THEMES: Record<WorldMode, WorldTheme> = {
   sapper: AREA_THEME,
   terminal: AREA_THEME,
   treasure: AREA_THEME,
-  bureau: AREA_THEME,
 };

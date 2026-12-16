@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bomb, Building2, Gem, Terminal, Zap } from 'lucide-react';
+import { Bomb, Gem, Terminal, Zap } from 'lucide-react';
 import type { WorldConfig } from '../data/topics';
 import type { WorldMode } from '../types/curriculum';
 
@@ -10,7 +10,6 @@ const WORLD_ICONS: Record<WorldMode, IconType> = {
   sapper: Bomb,
   terminal: Terminal,
   treasure: Gem,
-  bureau: Building2,
 };
 
 // Where each picture is cropped, so the subject stays in the frame on a short banner.
@@ -19,7 +18,6 @@ const WORLD_FOCUS: Record<WorldMode, string> = {
   sapper: '72% 42%',
   terminal: '82% 58%',
   treasure: '50% 38%',
-  bureau: '38% 30%',
 };
 
 /** The picture of a mode and its coloured pictogram; the parent supplies the frame and `--c`. */

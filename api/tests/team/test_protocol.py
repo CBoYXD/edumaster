@@ -132,9 +132,10 @@ def test_mode_is_parsed_when_valid_and_rejected_when_unknown() -> None:
         '{"type":"queue_join","format":"duel","mode":"classic","topic":"algebra","difficulty":"hard"}'
     ) == QueueJoin(format='duel', mode='classic', topic='algebra', difficulty='hard')
     assert parse_client_message(
-        '{"type":"create_room","format":"duel","mode":"bureau","topic":"physics","difficulty":"easy"}'
-    ) == CreateRoom(format='duel', mode='bureau', topic='physics', difficulty='easy')
+        '{"type":"create_room","format":"duel","mode":"treasure","topic":"physics","difficulty":"easy"}'
+    ) == CreateRoom(format='duel', mode='treasure', topic='physics', difficulty='easy')
     assert fail('{"type":"queue_join","format":"team2v2"}') == 'bad_format'
+    assert fail('{"type":"queue_join","format":"duel","mode":"bureau"}') == 'bad_mode'
     assert fail('{"type":"queue_join","format":"duel","mode":"tower"}') == 'bad_mode'
     assert fail('{"type":"create_room","format":"duel","mode":"alchemist"}') == 'bad_mode'
     assert fail('{"type":"queue_join","format":"duel","mode":"chess"}') == 'bad_mode'

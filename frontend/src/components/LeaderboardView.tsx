@@ -73,7 +73,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ profile, onSig
         <div>
           <span className="ui-label flex items-center gap-1.5 !text-mark">
             <Swords className="h-3.5 w-3.5" aria-hidden="true" />
-            Спільна ліга для всіх 5 режимів
+            Спільна ліга для всіх 4 режимів
           </span>
           <h1 className="ui-title mt-1 text-2xl sm:text-3xl lg:text-4xl">Рейтинг дуелей</h1>
           <p className="mt-1 max-w-[62ch] text-sm text-ink-2">

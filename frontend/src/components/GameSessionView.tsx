@@ -198,7 +198,6 @@ export const GameSessionView: React.FC<GameSessionViewProps> = ({
             bombState={mode.bombState}
             terminalState={mode.terminalState}
             treasureBank={mode.treasureBank}
-            modeActionsDone={mode.modeActionsDone}
           />
         )}
 

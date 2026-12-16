@@ -255,7 +255,7 @@ test('choice tasks are unique: every option is a distinct statement, for every m
   for (const topicId of mathTopics) {
     for (const seed of [1, 2, 3]) {
       const tasks = generateSessionTasks({
-        world: 'bureau',
+        world: 'treasure',
         sessionType: 'training',
         topicIds: [topicId],
         srs: {},

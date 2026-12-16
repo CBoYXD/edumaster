@@ -71,20 +71,6 @@ export const WORLD_CONFIGS: WorldConfig[] = [
     accentHex: '#F59E0B',
     surfaceClass: 'bg-[#171209] text-amber-50',
   },
-  {
-    id: 'bureau',
-    name: 'Бюро',
-    subtitle: '3D-дошка слідства · Дедукція',
-    tagline:
-      'Розв’яжіть формулу, щоб відкрити експертний доказ, і знайдіть свідка з математично неможливим алібі на 3D-дошці з червоною ниткою.',
-    mechanicPrimary: '3D-дошка доказів і червона нитка',
-    mechanicSecondary: 'Викриття брехні в розрахунках',
-    actionVerb: 'Прикріпити доказ',
-    teamGoalLabel: 'Доказів зафіксовано',
-    image: '/images/worlds/bureau.jpg',
-    accentHex: '#B45309',
-    surfaceClass: 'bg-[#231D19] text-amber-50',
-  },
 ];
 
 export const WORLD_MAP: Record<WorldMode, WorldConfig> = {
@@ -92,7 +78,6 @@ export const WORLD_MAP: Record<WorldMode, WorldConfig> = {
   sapper: WORLD_CONFIGS[1],
   terminal: WORLD_CONFIGS[2],
   treasure: WORLD_CONFIGS[3],
-  bureau: WORLD_CONFIGS[4],
 };
 
 export const TOPICS: TopicSection[] = [

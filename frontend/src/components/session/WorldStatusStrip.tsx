@@ -8,7 +8,6 @@ interface WorldStatusStripProps {
   bombState: BombHardwareState;
   terminalState: TerminalNetworkState;
   treasureBank: number;
-  modeActionsDone: number;
 }
 
 /** Persistent world-specific status strip shown above the task card. */
@@ -17,7 +16,6 @@ export const WorldStatusStrip: React.FC<WorldStatusStripProps> = ({
   bombState,
   terminalState,
   treasureBank,
-  modeActionsDone,
 }) => (
   <div className="ui-card mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-3 py-2 font-mono text-xs font-semibold">
     {world === 'classic' && (
@@ -74,13 +72,6 @@ export const WorldStatusStrip: React.FC<WorldStatusStripProps> = ({
           <span>СКАРБНИЧКА: +{treasureBank.toLocaleString('uk-UA')} золота</span>
         </div>
         <span className="text-ink-2">Збирайте падаючі скарби та уникайте сміття!</span>
-      </>
-    )}
-
-    {world === 'bureau' && (
-      <>
-        <span>ДОШКА СЛІДСТВА · ЗАФІКСОВАНО ДОКАЗІВ: {modeActionsDone}</span>
-        <span className="text-ink-2">Кожна формула відкриває нову зачіпку</span>
       </>
     )}
   </div>
