@@ -4,6 +4,8 @@ interface ModalProps {
   label: string;
   onClose: () => void;
   className?: string;
+  /** A tap on the dimmed page behind the dialog closes it. */
+  closeOnBackdrop?: boolean;
   children: React.ReactNode;
 }
 
@@ -12,7 +14,13 @@ interface ModalProps {
  * returns to the opener on close. It wears the area of the screen that opened it. Game hotkeys
  * stay quiet while it is open (`useGameHotkeys`).
  */
-export const Modal: React.FC<ModalProps> = ({ label, onClose, className = '', children }) => {
+export const Modal: React.FC<ModalProps> = ({
+  label,
+  onClose,
+  className = '',
+  closeOnBackdrop = false,
+  children,
+}) => {
   const ref = useRef<HTMLDialogElement>(null);
 
   // A layout effect so `close()` runs while the dialog is still attached, which restores focus.
@@ -31,6 +39,8 @@ export const Modal: React.FC<ModalProps> = ({ label, onClose, className = '', ch
         event.preventDefault();
         onClose();
       }}
+      // The dialog has no padding of its own, so a click that lands on it is a click on the backdrop.
+      onClick={closeOnBackdrop ? (event) => event.target === ref.current && onClose() : undefined}
     >
       {children}
     </dialog>

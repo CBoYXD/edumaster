@@ -16,3 +16,15 @@ export const MasteryMeter: React.FC<{ percent: number; className?: string }> = (
     </span>
   </span>
 );
+
+/** The same mastery on one compact line: a slim track and the labelled number. */
+export const MasteryLine: React.FC<{ percent: number }> = ({ percent }) => (
+  <span className="flex items-center gap-2.5 text-xs font-bold">
+    <span
+      aria-hidden="true"
+      className="ui-meter-slim"
+      style={{ '--value': `${percent}%` } as React.CSSProperties}
+    />
+    <span className="font-mono tabular-nums">Опановано {percent}%</span>
+  </span>
+);

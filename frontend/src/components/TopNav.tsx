@@ -115,7 +115,7 @@ export const TopNav: React.FC<TopNavProps> = ({
           >
             <User className="hidden h-4 w-4 shrink-0 sm:block" aria-hidden="true" />
             <span className="block min-w-0 leading-tight">
-              <span className="block max-w-[5rem] text-xs sm:max-w-[11rem] font-extrabold [overflow-wrap:anywhere] md:max-w-[8rem] lg:max-w-[11rem]">
+              <span className="block max-w-[6.5rem] text-xs sm:max-w-[11rem] font-extrabold [overflow-wrap:anywhere] md:max-w-[8rem] lg:max-w-[11rem]">
                 {profile.callsign}
               </span>
               <span className="mt-0.5 block font-mono text-[11px] font-semibold text-ink-2 tabular-nums">
