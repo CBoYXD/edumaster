@@ -1,7 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import {
   ArrowLeft,
-  BookOpen,
   CheckCircle2,
   Compass,
   Keyboard,
@@ -76,7 +75,6 @@ const MODE_TUTORIALS: Record<WorldMode, ModeTutorialGuide> = {
 interface ModeTutorialViewProps {
   initialWorld: WorldMode;
   onClose: () => void;
-  onPracticeWithMode: (world: WorldMode) => void;
   onGoToDuel: (world: WorldMode) => void;
 }
 
@@ -84,7 +82,6 @@ interface ModeTutorialViewProps {
 export const ModeTutorialView: React.FC<ModeTutorialViewProps> = ({
   initialWorld,
   onClose,
-  onPracticeWithMode,
   onGoToDuel,
 }) => {
   const [activeWorld, setActiveWorld] = useState<WorldMode>(initialWorld);
@@ -355,13 +352,9 @@ export const ModeTutorialView: React.FC<ModeTutorialViewProps> = ({
 
       {/* Bottom CTAs */}
       <footer className="flex flex-col gap-3 border-t border-hair pt-4 sm:flex-row">
-        <button
-          type="button"
-          onClick={() => onPracticeWithMode(activeWorld)}
-          className="ui-btn ui-btn-primary flex-1"
-        >
-          <BookOpen className="h-4 w-4" aria-hidden="true" />
-          Потренувати формули + «{worldCfg.name}»
+        <button type="button" onClick={onClose} className="ui-btn ui-btn-secondary flex-1">
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          Назад
         </button>
         <button
           type="button"

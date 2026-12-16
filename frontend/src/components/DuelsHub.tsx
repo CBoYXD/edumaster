@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, Check, Compass, FlaskConical, Gauge, LogIn, Shield, Swords } from 'lucide-react';
+import { BookOpen, Check, Compass, Gauge, LogIn, Shield, Swords } from 'lucide-react';
 import { WORLD_CONFIGS, WORLD_MAP } from '../data/topics';
 import type { BattleActions, QueueNotice } from '../hooks/useBattleSocket';
 import type { BattleQueue, DuelTopic } from '../types/battle';
@@ -25,7 +25,6 @@ import { WorldArt } from './worldArt';
 interface DuelsHubProps {
   selectedWorld: WorldMode;
   onSelectWorld: (world: WorldMode) => void;
-  onStartSandbox: (world: WorldMode, difficulty: ModeDifficulty) => void;
   onOpenTutorial: (world: WorldMode) => void;
   profile: PlayerProfile;
   connection: ConnectionState;
@@ -47,7 +46,6 @@ const QUEUE_NOTICE_TEXT: Record<QueueNotice, string> = {
 export const DuelsHub: React.FC<DuelsHubProps> = ({
   selectedWorld,
   onSelectWorld,
-  onStartSandbox,
   onOpenTutorial,
   profile,
   connection,
@@ -178,26 +176,15 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
               </div>
             </div>
 
-            <div className="flex flex-col gap-2 sm:flex-row">
-              <button
-                type="button"
-                data-testid="sandbox-start-btn"
-                onClick={() => onStartSandbox(selectedWorld, difficulty)}
-                className="ui-btn ui-btn-secondary flex-1"
-              >
-                <FlaskConical className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                Пробний раунд ({DIFFICULTY_META[difficulty].label.toLowerCase()})
-              </button>
-              <button
-                type="button"
-                data-testid="open-tutorial-btn"
-                onClick={() => onOpenTutorial(selectedWorld)}
-                className="ui-btn ui-btn-secondary shrink-0"
-              >
-                <Compass className="h-4 w-4 shrink-0 text-mark" aria-hidden="true" />
-                Як грати · туторіал
-              </button>
-            </div>
+            <button
+              type="button"
+              data-testid="open-tutorial-btn"
+              onClick={() => onOpenTutorial(selectedWorld)}
+              className="ui-btn ui-btn-secondary w-full"
+            >
+              <Compass className="h-4 w-4 shrink-0 text-mark" aria-hidden="true" />
+              Як грати · туторіал режиму
+            </button>
           </div>
 
           {/* Topic, Difficulty, Format & Matchmaking */}
@@ -289,7 +276,7 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
                   <p className="text-sm font-bold text-ink">Онлайн-дуелі доступні після входу</p>
                   <p className="mt-1 text-xs text-ink-2">
                     Увійдіть в акаунт, щоб шукати суперників або створювати кімнати для друзів. Без
-                    входу доступний пробний раунд ліворуч.
+                    входу доступний інтерактивний туторіал режимів ліворуч.
                   </p>
                 </div>
                 <button type="button" onClick={onSignIn} className="ui-btn ui-btn-gold shrink-0">

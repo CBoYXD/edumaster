@@ -21,17 +21,12 @@ import { loadPrefs, savePrefs } from './services/storage';
 import {
   isWorldMode,
   type GameTask,
-  type ModeDifficulty,
   type SessionType,
   type WorldMode,
 } from './types/curriculum';
 
-type LocalSessionKind = 'study' | 'sandbox';
-
 interface ActiveSession {
-  kind: LocalSessionKind;
   world: WorldMode;
-  difficulty: ModeDifficulty;
   sessionType: SessionType;
   topicIds: string[];
   tasks: GameTask[];
@@ -97,28 +92,26 @@ function FormulariumApp() {
 
   const launchSession = useCallback(
     (
-      kind: LocalSessionKind,
       world: WorldMode,
       sessionType: SessionType,
       customTopicIds?: string[],
-      difficulty: ModeDifficulty = 'medium',
     ) => {
       const topicIds = customTopicIds ?? selectedTopicIds;
       const seed = Math.floor(Math.random() * RANDOM_SEED_RANGE) + 1;
-      const tasks = generateSessionTasks({ world, sessionType, topicIds, srs, seed, difficulty });
-      setActiveSession({ kind, world, difficulty, sessionType, topicIds, tasks, seed });
+      const tasks = generateSessionTasks({ world, sessionType, topicIds, srs, seed });
+      setActiveSession({ world, sessionType, topicIds, tasks, seed });
     },
     [selectedTopicIds, srs],
   );
 
-  // `?autostart=1&world=...` jumps straight into a scoreless sandbox trial for that mode.
+  // `?autostart=1&world=...` opens the interactive tutorial for that mode.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('autostart') !== '1') return;
     const requested = params.get('world');
     const world = isWorldMode(requested) ? requested : DEFAULT_WORLD;
     setSelectedWorld(world);
-    launchSession('sandbox', world, 'timed', []);
+    setTutorialWorld(world);
     // Runs once on mount, deliberately with the initial state.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -149,11 +142,6 @@ function FormulariumApp() {
         <ModeTutorialView
           initialWorld={tutorialWorld}
           onClose={() => setTutorialWorld(null)}
-          onPracticeWithMode={(world) => {
-            setSelectedWorld(world);
-            setTutorialWorld(null);
-            launchSession('sandbox', world, 'training', selectedTopicIds);
-          }}
           onGoToDuel={(world) => {
             setSelectedWorld(world);
             setTutorialWorld(null);
@@ -171,7 +159,7 @@ function FormulariumApp() {
             onChangeSelectedTopics={setSelectedTopicIds}
             onStartWithTopics={(topicIds, type) => {
               setSelectedTopicIds(topicIds);
-              launchSession('study', selectedWorld, type, topicIds);
+              launchSession(selectedWorld, type, topicIds);
             }}
             onOpenDuels={() => setActiveTab('duels')}
             onOpenTutorial={(w) => setTutorialWorld(w ?? selectedWorld)}
@@ -188,9 +176,6 @@ function FormulariumApp() {
               soundEngine.playClick();
               setSelectedWorld(world);
             }}
-            onStartSandbox={(world, difficulty) =>
-              launchSession('sandbox', world, 'timed', [], difficulty)
-            }
             onOpenTutorial={(world) => setTutorialWorld(world)}
             profile={profile}
             connection={battleSocket.connection}
@@ -244,25 +229,20 @@ function FormulariumApp() {
             </div>
           )}
           <GameSessionView
-            key={`${activeSession.kind}-${activeSession.world}-${activeSession.difficulty}-${activeSession.seed}`}
+            key={`study-${activeSession.world}-${activeSession.seed}`}
             paused={Boolean(battle && activeTab === 'duels')}
-            sessionKind={activeSession.kind}
             world={activeSession.world}
-            difficulty={activeSession.difficulty}
             sessionType={activeSession.sessionType}
             tasks={activeSession.tasks}
-            seed={activeSession.seed}
             onRecordFormulaResult={recordFormulaResult}
             onSessionComplete={noopComplete}
             onExit={leaveSession}
             onOpenDuels={openDuels}
             onPlayAgain={() =>
               launchSession(
-                activeSession.kind,
                 activeSession.world,
                 activeSession.sessionType,
                 activeSession.topicIds,
-                activeSession.difficulty,
               )
             }
           />

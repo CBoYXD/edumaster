@@ -52,7 +52,6 @@ function renderDuels(selectedWorld: WorldMode = 'terminal', profile: PlayerProfi
     <DuelsHub
       selectedWorld={selectedWorld}
       onSelectWorld={noop}
-      onStartSandbox={noop}
       onOpenTutorial={noop}
       profile={profile}
       connection="open"
@@ -86,25 +85,25 @@ test('has no offline point sessions or solo timed/survival buttons', () => {
   assert.ok(!html.includes('Офлайн-сесія'));
 });
 
-test('offers 1v1 matchmaking, room creation, and scoreless sandbox without 2v2 or removed modes', () => {
+test('offers 1v1 matchmaking, room creation, and mode tutorial without 2v2 or trial rounds', () => {
   const html = renderDuels('sapper', AUTH_PROFILE);
   assert.ok(!html.includes('Команди 2 на 2'));
   assert.ok(!html.includes('world-card-tower'));
   assert.ok(!html.includes('world-card-alchemist'));
   assert.ok(!html.includes('world-card-bureau'));
+  assert.ok(!html.includes('sandbox-start-btn'));
+  assert.ok(!html.includes('Пробний раунд'));
   assert.ok(html.includes('Знайти суперника'));
   assert.ok(html.includes('Створити кімнату'));
   assert.ok(html.includes('Код кімнати від друга'));
-  assert.match(html, /data-testid="sandbox-start-btn"/);
   assert.match(html, /data-testid="open-tutorial-btn"/);
-  assert.ok(html.includes('Пробний раунд (середня)'));
 });
 
-test('prompts guests to sign in for online duels while keeping sandbox accessible', () => {
+test('prompts guests to sign in for online duels while keeping mode tutorial accessible', () => {
   const html = renderDuels('treasure', GUEST_PROFILE);
   assert.ok(html.includes('Увійти для дуелей'));
   assert.ok(!html.includes('Знайти суперника'));
-  assert.match(html, /data-testid="sandbox-start-btn"/);
+  assert.match(html, /data-testid="open-tutorial-btn"/);
 });
 
 test('renders duel topic chips, per-mode difficulty buttons, and ELO multiplier badge', () => {

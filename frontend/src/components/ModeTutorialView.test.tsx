@@ -13,7 +13,6 @@ test('ModeTutorialView renders 4 mode tabs, 3-step guide, live 3D panel, and act
       <ModeTutorialView
         initialWorld={world.id}
         onClose={noop}
-        onPracticeWithMode={noop}
         onGoToDuel={noop}
       />,
     );
@@ -27,7 +26,6 @@ test('ModeTutorialView renders 4 mode tabs, 3-step guide, live 3D panel, and act
     assert.ok(html.includes('Крок 2 · Дія в 3D'));
     assert.ok(html.includes('Крок 3 · У дуелі'));
     assert.match(html, new RegExp(`data-testid="mode-action-${world.id}"`));
-    assert.ok(html.includes(`Потренувати формули + «${world.name}»`));
     assert.ok(html.includes(`У дуель «${world.name}»`));
   }
 });
@@ -37,7 +35,6 @@ test('ModeTutorialView exposes sub-mechanic variants for terminal and sapper', (
     <ModeTutorialView
       initialWorld="terminal"
       onClose={noop}
-      onPracticeWithMode={noop}
       onGoToDuel={noop}
     />,
   );
@@ -49,7 +46,6 @@ test('ModeTutorialView exposes sub-mechanic variants for terminal and sapper', (
     <ModeTutorialView
       initialWorld="sapper"
       onClose={noop}
-      onPracticeWithMode={noop}
       onGoToDuel={noop}
     />,
   );
