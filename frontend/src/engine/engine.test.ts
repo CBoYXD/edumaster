@@ -33,6 +33,8 @@ import {
   generateBureauBoardChallenge,
   generateSapperChallenge,
   generateTerminalChallenge,
+  pickTreasureTroveItem,
+  TREASURE_TROVE_DIFFICULTY,
   generateTerminalPuzzle,
   resolveCorrectWireIndex,
   scoreTreasureCatch,
@@ -282,6 +284,14 @@ test('Bureau forensic board, Treasure vault, and Alchemist 2-axis synthesis beha
   assert.equal(vault.length, 9);
   assert.ok(vault.some((v) => v.isMultiplier));
   assert.ok(vault.some((v) => v.isTrap));
+
+  const troveRng = createRng(777);
+  const troveSample = Array.from({ length: 40 }, (_, i) =>
+    pickTreasureTroveItem(troveRng, TREASURE_TROVE_DIFFICULTY.medium.trashChance, i),
+  );
+  assert.ok(troveSample.some((item) => !item.isTrash && item.points > 0));
+  assert.ok(troveSample.some((item) => item.isTrash && item.points < 0));
+  assert.ok(troveSample.some((item) => item.kind === 'golden_skull' && item.points === 60));
 
   const reactor = generateAlchemistReactor(0, 555);
   const mid = (reactor.zoneMin + reactor.zoneMax) / 2;
