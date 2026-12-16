@@ -791,6 +791,325 @@
     background: rgb(12 10 9 / 0.72);
   }
 
+  /* Mode lobby: a grid of picture cards; every card brings its own colour as `--c`. */
+  .ui-mode-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  .ui-mode-grid > li {
+    min-width: 0;
+  }
+
+  @media (width >= 40rem) {
+    .ui-mode-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .ui-mode-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .ui-mode-grid > li {
+      grid-column: span var(--span);
+    }
+  }
+
+  .ui-mode-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--ui-hair);
+    border-radius: var(--ui-radius);
+    background: var(--ui-sheet);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .ui-mode-card:hover {
+    border-color: var(--c);
+  }
+
+  .ui-mode-card[aria-pressed='true'] {
+    border-color: var(--ui-accent);
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+  }
+
+  /* The picture with the mode's colour as a strip along its lower edge. */
+  .ui-mode-art {
+    position: relative;
+    display: block;
+    flex: none;
+    height: 5.75rem;
+    overflow: hidden;
+  }
+
+  .ui-mode-art::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: var(--c);
+  }
+
+  @media (width >= 40rem) {
+    .ui-mode-art {
+      height: 8.125rem;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .ui-mode-art {
+      height: 9.375rem;
+    }
+  }
+
+  .ui-mode-badge {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    display: grid;
+    place-items: center;
+    width: 2.125rem;
+    height: 2.125rem;
+    padding: 0.4rem;
+    border-radius: var(--ui-radius);
+    background: var(--c);
+    color: var(--ui-page);
+  }
+
+  .ui-mode-check {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0.25rem;
+    border-radius: var(--ui-radius);
+    background: var(--ui-accent);
+    color: var(--ui-on-accent);
+  }
+
+  .ui-mode-card[aria-pressed='true'] .ui-mode-check {
+    display: block;
+  }
+
+  /* The play panel: a bottom sheet on a phone, a side panel from 40rem. It is a modal <dialog>. */
+  .ui-dialog.ui-mode-panel {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 92dvh;
+    margin: 0;
+    overflow-y: auto;
+    border: 1px solid var(--ui-hair);
+    border-radius: 4px 4px 0 0;
+    overscroll-behavior: contain;
+  }
+
+  .ui-mode-panel-art {
+    flex: none;
+    height: 6.5rem;
+    overflow: visible;
+  }
+
+  .ui-mode-panel-art .ui-mode-badge {
+    top: auto;
+    bottom: -1px;
+    left: 1rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.5rem;
+    border-radius: var(--ui-radius) var(--ui-radius) 0 0;
+    z-index: 1;
+  }
+
+  /* The picture clips to the frame; the badge sits on its lower edge. */
+  .ui-mode-panel-art > img {
+    clip-path: inset(0);
+  }
+
+  .ui-mode-panel-body {
+    flex: 1;
+    padding: 1rem 1.125rem 1.25rem;
+  }
+
+  .ui-mode-sub {
+    margin-top: 0.125rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    /* The mode colour lightened until it reads on the panel. */
+    color: color-mix(in srgb, var(--c) 55%, white);
+  }
+
+  /* Plain sentence-case buttons inside the panel, not the slanted broadcast slab. */
+  .ui-mode-panel .ui-btn {
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .ui-mode-panel .ui-btn-primary {
+    padding-inline: 1.125rem;
+    box-shadow: 3px 3px 0 #000;
+    clip-path: none;
+  }
+
+  .ui-mode-panel-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding-top: 0.875rem;
+  }
+
+  /* A short phone (320x568, landscape-ish heights): the sheet may use the full height, and a slimmer
+     picture and tighter padding keep the name, the session choice and both buttons on the first screen. */
+  @media (width < 40rem) and (height <= 40rem) {
+    .ui-dialog.ui-mode-panel {
+      max-height: 100dvh;
+    }
+
+    .ui-mode-panel-art {
+      height: 4.5rem;
+    }
+
+    .ui-mode-panel-body {
+      padding: 0.75rem 1.125rem 1rem;
+    }
+  }
+
+  @media (width >= 40rem) {
+    .ui-dialog.ui-mode-panel {
+      inset: 0 0 0 auto;
+      width: 27.5rem;
+      height: 100dvh;
+      max-height: none;
+      border-width: 0 0 0 1px;
+      border-radius: 0;
+    }
+
+    .ui-mode-panel-art {
+      height: 10.625rem;
+    }
+
+    .ui-mode-panel-art .ui-mode-badge {
+      left: 1.5rem;
+      width: 3.25rem;
+      height: 3.25rem;
+    }
+
+    .ui-mode-panel-body {
+      padding: 1.25rem 1.5rem 1.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-dialog.ui-mode-panel[open] {
+      animation: ui-panel-in 0.22s ease-out;
+    }
+
+    .ui-mode-panel::backdrop {
+      animation: ui-fade-in 0.2s ease-out;
+    }
+  }
+
+  @keyframes ui-panel-in {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes ui-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (width >= 40rem) and (prefers-reduced-motion: no-preference) {
+    .ui-dialog.ui-mode-panel[open] {
+      animation-name: ui-panel-in-side;
+    }
+  }
+
+  @keyframes ui-panel-in-side {
+    from {
+      transform: translateX(100%);
+    }
+  }
+
+  /* One choice of three as joined segments; the native radios stay, stretched over their labels. */
+  .ui-seg {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: hidden;
+    border: 1px solid var(--ui-hair);
+    border-radius: var(--ui-radius);
+  }
+
+  .ui-seg > label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 3.25rem;
+    padding: 0.375rem;
+    background: var(--ui-sheet-2);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .ui-seg > label + label {
+    border-left: 1px solid var(--ui-hair);
+  }
+
+  .ui-seg input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .ui-seg > label:has(input:checked) {
+    background: var(--ui-accent);
+    color: var(--ui-on-accent);
+    font-weight: 800;
+  }
+
+  .ui-seg > label:has(input:focus-visible) {
+    outline: 3px solid var(--ui-focus);
+    outline-offset: -3px;
+  }
+
+  .ui-seg > label:has(input:checked:focus-visible) {
+    outline-color: var(--ui-on-accent);
+  }
+
+  /* Slim mastery track for the course line. */
+  .ui-meter-slim {
+    flex: none;
+    width: min(8.75rem, 30vw);
+    height: 0.5rem;
+    border: 1px solid var(--ui-hair);
+    border-radius: 1px;
+    background:
+      linear-gradient(var(--ui-accent), var(--ui-accent)) left center / var(--value) 100% no-repeat,
+      var(--ui-sheet-2);
+  }
+
   /* The signed-in player's own row in a standings table. */
   .ui-me {
     background: var(--ui-mark);

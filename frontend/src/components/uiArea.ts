@@ -1,7 +1,7 @@
 import type { SessionType } from '../types/curriculum';
 import type { ActiveTab } from './TopNav';
 
-/** `notebook`: formulas and training. `match`: live play and its ratings. */
+/** `notebook`: formulas and training. `match`: the mode lobby, live play and its ratings. */
 export type UiArea = 'notebook' | 'match';
 
 export type RatingBoard = 'offline' | 'online';
@@ -13,7 +13,7 @@ export function getUiArea(
   ratingBoard: RatingBoard,
 ): UiArea {
   if (sessionType) return sessionType === 'team' ? 'match' : 'notebook';
-  if (tab === 'team') return 'match';
+  if (tab === 'worlds' || tab === 'team') return 'match';
   if (tab === 'leaderboard' && ratingBoard === 'online') return 'match';
   return 'notebook';
 }
