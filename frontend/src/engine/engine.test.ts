@@ -24,11 +24,13 @@ import {
   evaluateSapperSwitches,
   evaluateSapperWireCut,
   evaluateTerminalCommand,
+  evaluateTerminalPuzzle,
   evaluateTowerDrop,
   generateAlchemistReactor,
   generateBureauBoardChallenge,
   generateSapperChallenge,
   generateTerminalChallenge,
+  generateTerminalPuzzle,
   resolveCorrectWireIndex,
   scoreTreasureCatch,
   type WireSpec,
@@ -178,6 +180,13 @@ test('Sapper bomb defusal wire rules and switch bank evaluator work accurately',
 
   const switchChallenge = generateSapperChallenge(bombOdd, 1, 101);
   assert.equal(switchChallenge.kind, 'switches');
+  assert.ok(switchChallenge.targetVoltage >= 3 && switchChallenge.targetVoltage <= 14);
+  const computedVoltage = switchChallenge.weights.reduce(
+    (sum, w, idx) => sum + (switchChallenge.targetBits[idx] ? w : 0),
+    0,
+  );
+  assert.equal(computedVoltage, switchChallenge.targetVoltage);
+  assert.ok(!switchChallenge.hintText.includes('['));
   const goodSwitch = evaluateSapperSwitches(switchChallenge, switchChallenge.targetBits);
   assert.equal(goodSwitch.success, true);
 });
@@ -203,6 +212,20 @@ test('Cyber Terminal interactive command parser and hex matrix challenge work ac
   assert.equal(hexChallenge.kind, 'hex_grid');
   assert.equal(hexChallenge.cells.length, 9);
   assert.equal(hexChallenge.cells[hexChallenge.targetIndex], hexChallenge.targetHex);
+
+  const pKill = generateTerminalPuzzle(0, 777);
+  assert.equal(pKill.kind, 'process_kill');
+  assert.ok(!pKill.syntaxHint.includes(pKill.expectedArg));
+  assert.equal(evaluateTerminalPuzzle(pKill, `  KILL   ${pKill.expectedArg} `).success, true);
+  assert.equal(evaluateTerminalPuzzle(pKill, 'kill 0000').success, false);
+
+  const pBreach = generateTerminalPuzzle(1, 777);
+  assert.equal(pBreach.kind, 'port_breach');
+  assert.equal(evaluateTerminalPuzzle(pBreach, pBreach.expectedCommand).success, true);
+
+  const pDecrypt = generateTerminalPuzzle(2, 777);
+  assert.equal(pDecrypt.kind, 'packet_decrypt');
+  assert.equal(evaluateTerminalPuzzle(pDecrypt, pDecrypt.expectedCommand).success, true);
 });
 
 test('Treasure Trove (Скарбничка) wave spawns items and scores combos vs traps accurately', () => {

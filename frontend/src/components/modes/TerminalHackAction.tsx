@@ -1,162 +1,190 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Terminal } from 'lucide-react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { CornerDownLeft, Terminal } from 'lucide-react';
 import {
-  evaluateTerminalCommand,
-  generateTerminalChallenge,
+  evaluateTerminalPuzzle,
+  generateTerminalPuzzle,
   type TerminalNetworkState,
 } from '../../engine/modeActions';
 import { soundEngine } from '../../services/sound';
+import { ThreeStage, type ThreeStageContext } from './three/ThreeStage';
+import { mountTerminalLaptopScene, type TerminalLaptopHandle } from './three/TerminalLaptopScene';
 import type { ModeActionResult } from './types';
 
-// Cyber terminal: real command injection & hex breach matrix
+const VERB_CHIPS: Array<'kill' | 'breach' | 'decrypt'> = ['kill', 'breach', 'decrypt'];
+
+/** Cyber terminal: 3D opening laptop + real logical command deduction (no answer spoiler). */
 export const TerminalHackAction: React.FC<{
   terminalState: TerminalNetworkState;
   roundIndex: number;
   seed: number;
   onComplete: (result: ModeActionResult) => void;
 }> = ({ terminalState, roundIndex, seed, onComplete }) => {
-  const challenge = useMemo(() => generateTerminalChallenge(roundIndex, seed), [roundIndex, seed]);
+  const puzzle = useMemo(() => generateTerminalPuzzle(roundIndex, seed), [roundIndex, seed]);
   const [cmdInput, setCmdInput] = useState('');
   const [resolved, setResolved] = useState<{ success: boolean; log: string } | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const sceneHandleRef = useRef<TerminalLaptopHandle | null>(null);
 
   useEffect(() => {
-    if (challenge.kind === 'command') {
-      inputRef.current?.focus();
-    }
-  }, [challenge.kind]);
+    const t = window.setTimeout(() => inputRef.current?.focus(), 220);
+    return () => window.clearTimeout(t);
+  }, [puzzle]);
 
-  const finishTerminal = (
-    success: boolean,
-    bonusPoints: number,
-    integrityDrop: number,
-    logLine: string,
-  ) => {
-    if (success) soundEngine.playCorrect('terminal', 4);
-    else soundEngine.playWrong('terminal');
-    setResolved({ success, log: logLine });
-    setTimeout(() => {
-      onComplete({
-        success,
-        bonusPoints,
-        summaryText: logLine,
-        progressDelta: success ? 1 : 0,
-        terminalLogLine: logLine,
-        terminalIntegrityDrop: integrityDrop,
-      });
-    }, 850);
+  const handleStageReady = useCallback(
+    (ctx: ThreeStageContext) => {
+      const handle = mountTerminalLaptopScene(ctx, puzzle);
+      sceneHandleRef.current = handle;
+      return () => {
+        sceneHandleRef.current = null;
+      };
+    },
+    [puzzle],
+  );
+
+  const updateInput = (next: string, pressedKey?: string) => {
+    setCmdInput(next);
+    sceneHandleRef.current?.updateScreen(next);
+    if (pressedKey) {
+      sceneHandleRef.current?.pulseKey(pressedKey);
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (resolved) return;
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const lower = cmdInput.trimStart().toLowerCase();
+      const match = VERB_CHIPS.find((v) => v.startsWith(lower) && lower.length > 0);
+      const next = match ? `${match} ` : `${puzzle.verb} `;
+      soundEngine.playClick();
+      updateInput(next, 'Tab');
+      return;
+    }
+    if (e.key.length === 1 || e.key === 'Enter' || e.key === 'Backspace') {
+      sceneHandleRef.current?.pulseKey(e.key);
+    }
   };
 
   const handleRunCommand = (e: React.FormEvent) => {
     e.preventDefault();
-    if (resolved || challenge.kind !== 'command') return;
-    const res = evaluateTerminalCommand(challenge, cmdInput);
-    finishTerminal(res.success, res.bonusPoints, res.integrityDrop, res.logLine);
-  };
+    if (resolved) return;
+    sceneHandleRef.current?.pulseKey('Enter');
+    const res = evaluateTerminalPuzzle(puzzle, cmdInput);
+    if (res.success) soundEngine.playCorrect('terminal', 4);
+    else soundEngine.playWrong('terminal');
 
-  const handleHexClick = (idx: number) => {
-    if (resolved || challenge.kind !== 'hex_grid') return;
-    const ok = idx === challenge.targetIndex;
-    const log = ok
-      ? `[OK] Вразливість 0x${challenge.targetHex} у ${challenge.targetLayer} пробита! (+160 очок)`
-      : `[ERR] Хибний байт 0x${challenge.cells[idx]} — фаєрвол заблокував спробу.`;
-    finishTerminal(ok, ok ? 160 : 0, ok ? 25 : 0, log);
+    const verdict = { success: res.success, log: res.logLine };
+    setResolved(verdict);
+    sceneHandleRef.current?.setResultState(verdict);
+
+    setTimeout(() => {
+      onComplete({
+        success: res.success,
+        bonusPoints: res.bonusPoints,
+        summaryText: res.logLine,
+        progressDelta: res.success ? 1 : 0,
+        terminalLogLine: res.logLine,
+        terminalIntegrityDrop: res.integrityDrop,
+      });
+    }, 950);
   };
 
   return (
-    <div data-testid="mode-action-terminal" className="ui-card mt-5 p-3 font-mono sm:p-5">
+    <div data-testid="mode-action-terminal" className="ui-card mt-5 space-y-3 p-3 font-mono sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hair pb-3">
         <div className="ui-label flex items-center gap-2">
           <Terminal className="h-4 w-4 shrink-0 text-good" />
-          ROOT-ДОСТУП ОТРИМАНО · ЦІЛЬ: {challenge.targetLayer}
+          3D-КОНСОЛЬ ЗЛАМУ · ЦІЛЬ: {puzzle.targetLayer}
         </div>
-        <span className="text-xs font-bold">
-          ЦІЛІСНІСТЬ ФАЄРВОЛУ: {terminalState.firewallIntegrity}%
+        <span className="text-xs font-bold text-ink-2">
+          ФАЄРВОЛ: {terminalState.firewallIntegrity}%
         </span>
       </div>
 
-      {/* Live console log history: three lines at most plus the verdict, so it never has to scroll. */}
-      <div className="mt-3 break-words border border-hair bg-sheet-2 p-2.5 text-[11px] leading-relaxed text-ink-2">
-        {terminalState.logs.slice(-3).map((line, i) => (
-          <div key={i}>{line}</div>
-        ))}
-        {resolved && (
-          <div className={`font-bold ${resolved.success ? 'text-good' : 'text-bad'}`}>
-            {resolved.log}
-          </div>
-        )}
+      {/* Live 3D Laptop Viewport */}
+      <ThreeStage
+        heightClass="h-64 sm:h-80"
+        ariaLabel="3D-ноутбук з інтерактивним терміналом"
+        onReady={handleStageReady}
+      />
+
+      {/* Accessible mirror & task clue */}
+      <div className="ui-notice space-y-1 p-3 text-xs">
+        <p className="font-sans text-sm font-bold text-ink">{puzzle.clueText}</p>
+        <div className="overflow-x-auto text-[11px] leading-relaxed text-ink-2">
+          {puzzle.promptLines.map((line, i) => (
+            <div key={i} className="whitespace-pre">
+              {line}
+            </div>
+          ))}
+        </div>
       </div>
 
-      {/* No ligatures: the font would join the two hyphens of a command into one dash. */}
-      <p className="mt-3 font-sans text-sm font-semibold [font-variant-ligatures:none]">
-        {challenge.description}
-      </p>
-
-      {challenge.kind === 'command' ? (
-        <div className="mt-4 space-y-3">
-          <div className="flex flex-wrap gap-2">
-            {challenge.quickTokens.map((tok, i) => (
-              <button
-                key={`${tok}-${i}`}
-                type="button"
-                disabled={Boolean(resolved)}
-                onClick={() => {
-                  soundEngine.playClick();
-                  setCmdInput((prev) => (prev ? `${prev} ${tok}` : tok));
-                }}
-                className="ui-choice enabled:hover:!border-ink"
-              >
-                + {tok}
-              </button>
-            ))}
+      {/* Verb-only chips (never spoiling the argument!) + Live input */}
+      <div className="space-y-2.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="ui-label !text-[11px]">Команди (Tab):</span>
+          {VERB_CHIPS.map((verb) => (
             <button
-              type="button"
-              disabled={Boolean(resolved) || !cmdInput}
-              onClick={() => setCmdInput('')}
-              className="ui-btn ui-btn-secondary font-sans"
-            >
-              Очистити
-            </button>
-          </div>
-
-          <form onSubmit={handleRunCommand} className="flex flex-wrap gap-2">
-            {/* Wide enough for the longest command shown as the placeholder; the button wraps. */}
-            <div className="flex min-w-[min(100%,14rem)] flex-1 items-center gap-2">
-              <span className="text-sm font-bold text-ink-2">$</span>
-              <input
-                ref={inputRef}
-                type="text"
-                value={cmdInput}
-                disabled={Boolean(resolved)}
-                onChange={(e) => setCmdInput(e.target.value)}
-                placeholder={challenge.requiredCommand}
-                aria-label="Команда термінала"
-                className="ui-input min-w-0 flex-1 !text-sm"
-              />
-            </div>
-            <button
-              type="submit"
-              disabled={Boolean(resolved) || !cmdInput.trim()}
-              className="ui-btn ui-btn-primary grow font-sans sm:grow-0"
-            >
-              Виконати
-            </button>
-          </form>
-        </div>
-      ) : (
-        <div className="mt-4 grid grid-cols-3 gap-2.5">
-          {challenge.cells.map((hex, idx) => (
-            <button
-              key={`${hex}-${idx}`}
+              key={verb}
               type="button"
               disabled={Boolean(resolved)}
-              data-testid={`terminal-hex-${hex}`}
-              onClick={() => handleHexClick(idx)}
-              className="ui-choice min-h-13 !text-base enabled:hover:!border-ink"
+              onClick={() => {
+                soundEngine.playClick();
+                updateInput(`${verb} `, verb);
+                inputRef.current?.focus();
+              }}
+              className="ui-choice !min-h-9 !px-3 !text-xs"
             >
-              0x{hex}
+              {verb}
             </button>
           ))}
+          <button
+            type="button"
+            disabled={Boolean(resolved) || !cmdInput}
+            onClick={() => updateInput('', 'Backspace')}
+            className="ui-btn ui-btn-secondary !min-h-9 !px-3 font-sans !text-xs"
+          >
+            Очистити
+          </button>
+        </div>
+
+        <form onSubmit={handleRunCommand} className="flex flex-wrap gap-2">
+          <div className="flex min-w-[min(100%,14rem)] flex-1 items-center gap-2">
+            <span className="text-sm font-bold text-good">$</span>
+            <input
+              ref={inputRef}
+              type="text"
+              value={cmdInput}
+              disabled={Boolean(resolved)}
+              onKeyDown={handleKeyDown}
+              onChange={(e) => updateInput(e.target.value)}
+              placeholder={puzzle.syntaxHint}
+              aria-label="Команда термінала"
+              autoComplete="off"
+              spellCheck={false}
+              className="ui-input min-w-0 flex-1 !text-sm"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={Boolean(resolved) || !cmdInput.trim()}
+            className="ui-btn ui-btn-primary grow font-sans sm:grow-0"
+          >
+            <CornerDownLeft className="h-4 w-4" aria-hidden="true" />
+            Виконати
+          </button>
+        </form>
+      </div>
+
+      {resolved && (
+        <div
+          role="status"
+          className={`px-3 py-2 text-xs font-bold ${
+            resolved.success ? 'ui-notice border-good text-good' : 'ui-alert text-bad'
+          }`}
+        >
+          {resolved.log}
         </div>
       )}
     </div>
