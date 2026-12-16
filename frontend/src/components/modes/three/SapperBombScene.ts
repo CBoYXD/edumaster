@@ -1,5 +1,10 @@
 import * as THREE from 'three';
 import type { BombHardwareState, SapperModuleChallenge } from '../../../engine/modeActions';
+import {
+  createBrushedMetalTextures,
+  createRoundedBoxGeometry,
+  createWalnutWoodTextures,
+} from './pbrUtils';
 import type { ThreeStageContext } from './ThreeStage';
 
 export interface SapperBombHandle {
@@ -15,6 +20,8 @@ interface WireMeshEntry {
   wholeMesh: THREE.Mesh;
   cutLeftMesh: THREE.Mesh;
   cutRightMesh: THREE.Mesh;
+  copperLeft: THREE.Mesh;
+  copperRight: THREE.Mesh;
   mat: THREE.MeshStandardMaterial;
   cut: boolean;
 }
@@ -38,60 +45,88 @@ function easeOutCubic(t: number): number {
 }
 
 function drawSerialPlate(
-  ctx: CanvasRenderingContext2D,
   bomb: BombHardwareState,
-): void {
-  ctx.fillStyle = '#1e2430';
-  ctx.fillRect(0, 0, 512, 192);
-  ctx.strokeStyle = '#64748b';
-  ctx.lineWidth = 6;
-  ctx.strokeRect(6, 6, 500, 180);
+  outcome: 'idle' | 'ok' | 'boom',
+): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 192;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    ctx.fillStyle = '#090d12';
+    ctx.fillRect(0, 0, 512, 192);
+    ctx.strokeStyle = outcome === 'ok' ? '#10b981' : outcome === 'boom' ? '#ef4444' : '#475569';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(5, 5, 502, 182);
 
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = 'bold 26px "JetBrains Mono", monospace';
-  ctx.fillText('SERIAL NO.', 26, 48);
+    ctx.fillStyle = '#64748b';
+    ctx.font = 'bold 20px "JetBrains Mono", monospace';
+    ctx.fillText('UNIT SERIAL // HARDWARE TELEMETRY', 24, 38);
 
-  ctx.fillStyle = '#f8fafc';
-  ctx.font = 'bold 46px "JetBrains Mono", monospace';
-  ctx.fillText(bomb.serialNumber, 26, 108);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 54px "JetBrains Mono", monospace';
+    ctx.fillText(bomb.serialNumber, 24, 108);
 
-  ctx.fillStyle = '#f5b73b';
-  ctx.font = 'bold 24px "JetBrains Mono", monospace';
-  ctx.fillText(`IND: ${bomb.indicator} · BAT: ${bomb.batteries}`, 26, 158);
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = 'bold 24px "JetBrains Mono", monospace';
+    ctx.fillText(
+      `BAT:${bomb.batteries}  IND:${bomb.indicator}  MOD:${bomb.modulesDefused}/${bomb.totalModules}`,
+      24,
+      158,
+    );
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
 }
 
-function drawLedDisplay(
-  ctx: CanvasRenderingContext2D,
-  mode: 'wires' | 'switches',
-  bomb: BombHardwareState,
-  currentVoltage: number,
-  targetVoltage: number,
-  outcome: 'idle' | 'ok' | 'fail',
-): void {
-  ctx.fillStyle = '#090b0f';
-  ctx.fillRect(0, 0, 512, 192);
-  ctx.strokeStyle = outcome === 'ok' ? '#34d399' : outcome === 'fail' ? '#f87171' : '#ef4444';
-  ctx.lineWidth = 6;
-  ctx.strokeRect(6, 6, 500, 180);
+function buildWirePliers(): {
+  root: THREE.Group;
+  jawL: THREE.Mesh;
+  jawR: THREE.Mesh;
+} {
+  const root = new THREE.Group();
+  const steelMat = new THREE.MeshStandardMaterial({
+    color: '#cbd5e1',
+    roughness: 0.24,
+    metalness: 0.92,
+  });
+  const gripMat = new THREE.MeshStandardMaterial({
+    color: '#dc2626',
+    roughness: 0.55,
+    metalness: 0.08,
+  });
 
-  ctx.fillStyle = outcome === 'ok' ? '#34d399' : '#ef4444';
-  ctx.textAlign = 'center';
-  if (mode === 'wires') {
-    const mins = Math.floor(bomb.bombTimerSec / 60);
-    const secs = String(bomb.bombTimerSec % 60).padStart(2, '0');
-    ctx.font = 'bold 78px "JetBrains Mono", monospace';
-    ctx.fillText(`${String(mins).padStart(2, '0')}:${secs}`, 256, 118);
-    ctx.font = 'bold 22px "JetBrains Mono", monospace';
-    ctx.fillStyle = '#fca5a5';
-    ctx.fillText(`STRIKES: ${bomb.strikes}/${bomb.maxStrikes}`, 256, 162);
-  } else {
-    ctx.font = 'bold 54px "JetBrains Mono", monospace';
-    ctx.fillText(`${currentVoltage}V / ${targetVoltage}V`, 256, 108);
-    ctx.font = 'bold 22px "JetBrains Mono", monospace';
-    ctx.fillStyle = currentVoltage === targetVoltage ? '#6ee7b7' : '#fca5a5';
-    ctx.fillText('BUS VOLTAGE TARGET', 256, 158);
-  }
-  ctx.textAlign = 'start';
+  const pivotHub = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.045, 16), steelMat);
+  pivotHub.castShadow = true;
+  root.add(pivotHub);
+
+  const jawGeo = createRoundedBoxGeometry(0.036, 0.024, 0.22, 0.006, 2);
+  const jawL = new THREE.Mesh(jawGeo, steelMat);
+  jawL.position.set(-0.025, 0, -0.13);
+  jawL.rotation.y = 0.24;
+  root.add(jawL);
+
+  const jawR = new THREE.Mesh(jawGeo, steelMat);
+  jawR.position.set(0.025, 0, -0.13);
+  jawR.rotation.y = -0.24;
+  root.add(jawR);
+
+  const handleGeo = new THREE.CapsuleGeometry(0.026, 0.28, 6, 10);
+  const handleL = new THREE.Mesh(handleGeo, gripMat);
+  handleL.rotation.x = Math.PI / 2;
+  handleL.rotation.z = 0.14;
+  handleL.position.set(-0.06, 0, 0.19);
+  root.add(handleL);
+
+  const handleR = new THREE.Mesh(handleGeo, gripMat);
+  handleR.rotation.x = Math.PI / 2;
+  handleR.rotation.z = -0.14;
+  handleR.position.set(0.06, 0, 0.19);
+  root.add(handleR);
+
+  return { root, jawL, jawR };
 }
 
 export function mountSapperBombScene(
@@ -105,437 +140,474 @@ export function mountSapperBombScene(
 ): SapperBombHandle {
   const { scene, camera, setOnFrame, setOnPointerMove, setOnPointerClick, setCursor } = stage;
 
-  scene.background = new THREE.Color('#0c0f15');
-  scene.fog = new THREE.Fog('#0c0f15', 5, 12);
+  scene.background = new THREE.Color('#090c12');
+  scene.fog = new THREE.Fog('#090c12', 5.5, 13);
 
   camera.fov = 38;
   camera.updateProjectionMatrix();
-  const baseCamPos = new THREE.Vector3(0, 2.05, 2.15);
-  camera.position.copy(baseCamPos);
-  camera.lookAt(0, 0.05, 0);
+  camera.position.set(0, 2.55, 2.75);
+  camera.lookAt(0, 0.18, 0.05);
 
-  // Workbench lighting
-  scene.add(new THREE.AmbientLight('#94a3b8', 0.85));
+  scene.add(new THREE.AmbientLight('#94a3b8', 0.45));
 
-  const overheadLight = new THREE.DirectionalLight('#f8fafc', 1.55);
-  overheadLight.position.set(1.8, 3.8, 2.0);
-  overheadLight.castShadow = true;
-  scene.add(overheadLight);
+  const benchSpot = new THREE.SpotLight('#fff7ed', 3.4, 12, Math.PI / 4, 0.42);
+  benchSpot.position.set(1.3, 4.4, 2.2);
+  benchSpot.castShadow = true;
+  benchSpot.shadow.mapSize.set(1024, 1024);
+  scene.add(benchSpot);
 
-  const alarmLight = new THREE.PointLight('#ef4444', 1.4, 6);
-  alarmLight.position.set(0, 1.4, 0.6);
-  scene.add(alarmLight);
+  const ledLight = new THREE.PointLight('#ef4444', 1.6, 3.8);
+  ledLight.position.set(-0.75, 0.72, -0.35);
+  scene.add(ledLight);
 
-  const rimLight = new THREE.PointLight('#6366f1', 1.1, 6);
-  rimLight.position.set(-2.2, 1.2, -1.4);
-  scene.add(rimLight);
-
-  // Workbench surface
-  const bench = new THREE.Mesh(
-    new THREE.PlaneGeometry(14, 10),
-    new THREE.MeshStandardMaterial({ color: '#141821', roughness: 0.85, metalness: 0.12 }),
-  );
-  bench.rotation.x = -Math.PI / 2;
-  bench.receiveShadow = true;
-  scene.add(bench);
-
-  // Tactical Bomb Briefcase
-  const caseGroup = new THREE.Group();
-  scene.add(caseGroup);
-
-  const caseMat = new THREE.MeshStandardMaterial({
-    color: '#252b38',
-    roughness: 0.52,
-    metalness: 0.45,
+  // Workbench tabletop
+  const walnut = createWalnutWoodTextures(2.2, 1.5);
+  const tableMat = new THREE.MeshStandardMaterial({
+    map: walnut.map,
+    bumpMap: walnut.bumpMap,
+    bumpScale: 0.015,
+    roughnessMap: walnut.roughnessMap,
+    roughness: 0.62,
+    metalness: 0.04,
   });
+  const table = new THREE.Mesh(createRoundedBoxGeometry(7.2, 0.22, 5.2, 0.04, 2), tableMat);
+  table.position.set(0, -0.14, 0);
+  table.receiveShadow = true;
+  scene.add(table);
 
-  const bottomCase = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.24, 1.65), caseMat);
-  bottomCase.position.set(0, 0.12, 0);
-  bottomCase.castShadow = true;
-  bottomCase.receiveShadow = true;
-  caseGroup.add(bottomCase);
-
-  // Inner recessed panel
-  const innerPlate = new THREE.Mesh(
-    new THREE.BoxGeometry(2.14, 0.04, 1.44),
-    new THREE.MeshStandardMaterial({ color: '#171b24', roughness: 0.6, metalness: 0.35 }),
+  // Pelican rugged hardcase
+  const caseMat = new THREE.MeshStandardMaterial({
+    color: '#1e242d',
+    roughness: 0.56,
+    metalness: 0.16,
+  });
+  const bottomShell = new THREE.Mesh(
+    createRoundedBoxGeometry(2.85, 0.46, 2.08, 0.07, 4),
+    caseMat,
   );
-  innerPlate.position.set(0, 0.24, 0);
-  caseGroup.add(innerPlate);
+  bottomShell.position.set(0, 0.22, 0.04);
+  bottomShell.castShadow = true;
+  bottomShell.receiveShadow = true;
+  scene.add(bottomShell);
 
-  // Hinged case lid
-  const lidPivot = new THREE.Group();
-  lidPivot.position.set(0, 0.24, -0.82);
-  lidPivot.rotation.x = Math.PI * 0.48;
-  caseGroup.add(lidPivot);
+  // Dense foam liner
+  const foamMat = new THREE.MeshStandardMaterial({ color: '#0f1318', roughness: 0.96 });
+  const foam = new THREE.Mesh(createRoundedBoxGeometry(2.62, 0.14, 1.84, 0.03, 2), foamMat);
+  foam.position.set(0, 0.41, 0.04);
+  foam.receiveShadow = true;
+  scene.add(foam);
 
-  const lidMesh = new THREE.Mesh(new THREE.BoxGeometry(2.35, 1.62, 0.08), caseMat);
-  lidMesh.position.set(0, 0.81, 0);
-  lidMesh.castShadow = true;
-  lidPivot.add(lidMesh);
+  // Brushed gunmetal steel bomb chassis plate
+  const brushed = createBrushedMetalTextures('#384152', 1.6, 1.2);
+  const chassisMat = new THREE.MeshStandardMaterial({
+    map: brushed.map,
+    bumpMap: brushed.bumpMap,
+    bumpScale: 0.008,
+    roughnessMap: brushed.roughnessMap,
+    roughness: 0.36,
+    metalness: 0.84,
+  });
+  const chassis = new THREE.Mesh(createRoundedBoxGeometry(2.42, 0.18, 1.68, 0.03, 3), chassisMat);
+  chassis.position.set(0, 0.44, 0.04);
+  chassis.castShadow = true;
+  chassis.receiveShadow = true;
+  scene.add(chassis);
 
-  // Serial Plate (top-left on inner bomb face)
-  const serialCanvas = document.createElement('canvas');
-  serialCanvas.width = 512;
-  serialCanvas.height = 192;
-  const serialCtx = serialCanvas.getContext('2d');
-  if (serialCtx) drawSerialPlate(serialCtx, bombState);
-  const serialTex = new THREE.CanvasTexture(serialCanvas);
-  serialTex.colorSpace = THREE.SRGBColorSpace;
-  const serialMesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.84, 0.32),
-    new THREE.MeshBasicMaterial({ map: serialTex }),
-  );
-  serialMesh.rotation.x = -Math.PI / 2;
-  serialMesh.position.set(-0.56, 0.265, -0.44);
-  caseGroup.add(serialMesh);
-
-  // LED Display (top-right on inner bomb face)
-  const ledCanvas = document.createElement('canvas');
-  ledCanvas.width = 512;
-  ledCanvas.height = 192;
-  const ledCtx = ledCanvas.getContext('2d');
-  const ledTex = new THREE.CanvasTexture(ledCanvas);
-  ledTex.colorSpace = THREE.SRGBColorSpace;
-  const ledMesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.84, 0.32),
-    new THREE.MeshBasicMaterial({ map: ledTex }),
-  );
-  ledMesh.rotation.x = -Math.PI / 2;
-  ledMesh.position.set(0.56, 0.265, -0.44);
-  caseGroup.add(ledMesh);
-
-  // AA Batteries on side
-  const batBodyMat = new THREE.MeshStandardMaterial({ color: '#eab308', metalness: 0.4, roughness: 0.35 });
-  const batCapMat = new THREE.MeshStandardMaterial({ color: '#cbd5e1', metalness: 0.8, roughness: 0.2 });
-  for (let b = 0; b < bombState.batteries; b++) {
-    const bat = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.24, 14), batBodyMat);
-    bat.rotation.z = Math.PI / 2;
-    bat.position.set(-0.78 + b * 0.3, 0.29, 0.56);
-    caseGroup.add(bat);
-
-    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.02, 12), batCapMat);
-    cap.rotation.z = Math.PI / 2;
-    cap.position.set(-0.65 + b * 0.3, 0.29, 0.56);
-    caseGroup.add(cap);
+  // 4 Machined hex socket bolts in panel corners
+  const boltMat = new THREE.MeshStandardMaterial({ color: '#cbd5e1', roughness: 0.22, metalness: 0.92 });
+  const boltGeo = new THREE.CylinderGeometry(0.032, 0.032, 0.025, 6);
+  for (const [bx, bz] of [
+    [-1.08, -0.68],
+    [1.08, -0.68],
+    [-1.08, 0.76],
+    [1.08, 0.76],
+  ]) {
+    const bolt = new THREE.Mesh(boltGeo, boltMat);
+    bolt.position.set(bx, 0.535, bz);
+    scene.add(bolt);
   }
 
-  let outcome: 'idle' | 'ok' | 'fail' = 'idle';
-  let currentBits: [boolean, boolean, boolean, boolean] = [false, false, false, false];
-  const targetVoltage = challenge.kind === 'switches' ? challenge.targetVoltage : 0;
+  // Opening Pelican lid
+  const lidPivot = new THREE.Group();
+  lidPivot.position.set(0, 0.44, -0.98);
+  lidPivot.rotation.x = Math.PI / 2;
+  scene.add(lidPivot);
+  const lidShell = new THREE.Mesh(createRoundedBoxGeometry(2.85, 1.98, 0.16, 0.07, 4), caseMat);
+  lidShell.position.set(0, 0.99, -0.08);
+  lidShell.castShadow = true;
+  lidPivot.add(lidShell);
 
-  const refreshLed = () => {
-    if (!ledCtx) return;
-    const voltage =
-      challenge.kind === 'switches'
-        ? challenge.weights.reduce((sum, w, idx) => sum + (currentBits[idx] ? w : 0), 0)
-        : 0;
-    drawLedDisplay(ledCtx, challenge.kind, bombState, voltage, targetVoltage, outcome);
-    ledTex.needsUpdate = true;
-  };
-  refreshLed();
+  // Riveted Serial & Telemetry LCD module + glass lens
+  const serialTex = drawSerialPlate(bombState, 'idle');
+  const serialMat = new THREE.MeshBasicMaterial({ map: serialTex });
+  const serialPlate = new THREE.Mesh(new THREE.PlaneGeometry(1.18, 0.44), serialMat);
+  serialPlate.rotation.x = -Math.PI / 2;
+  serialPlate.position.set(-0.46, 0.536, -0.44);
+  scene.add(serialPlate);
 
+  const lcdGlass = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.20, 0.46),
+    new THREE.MeshPhysicalMaterial({
+      color: '#ffffff',
+      transparent: true,
+      opacity: 0.11,
+      roughness: 0.06,
+      clearcoat: 1,
+      depthWrite: false,
+    }),
+  );
+  lcdGlass.rotation.x = -Math.PI / 2;
+  lcdGlass.position.set(-0.46, 0.542, -0.44);
+  scene.add(lcdGlass);
+
+  // Copper-clad industrial battery cells (right rear)
+  const copperMat = new THREE.MeshStandardMaterial({ color: '#d97706', roughness: 0.25, metalness: 0.88 });
+  const cellMat = new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.35, metalness: 0.4 });
+  for (let b = 0; b < bombState.batteries; b++) {
+    const cx = 0.42 + b * 0.25;
+    const cell = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.088, 0.36, 18), cellMat);
+    cell.rotation.z = Math.PI / 2;
+    cell.position.set(cx, 0.58, -0.46);
+    cell.castShadow = true;
+    scene.add(cell);
+
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.089, 0.089, 0.08, 18), copperMat);
+    cap.rotation.z = Math.PI / 2;
+    cap.position.set(cx + 0.14, 0.58, -0.46);
+    scene.add(cap);
+  }
+
+  // Armed Blinking Status Beacon
+  const ledMat = new THREE.MeshStandardMaterial({
+    color: '#ef4444',
+    emissive: '#ef4444',
+    emissiveIntensity: 1.8,
+    roughness: 0.25,
+  });
+  const beaconMesh = new THREE.Mesh(new THREE.SphereGeometry(0.065, 18, 14), ledMat);
+  beaconMesh.position.set(0.95, 0.56, -0.46);
+  scene.add(beaconMesh);
+
+  // Interactive Wires or Switches + Pliers Tool
   const wireEntries: WireMeshEntry[] = [];
   const switchEntries: SwitchMeshEntry[] = [];
-  const interactiveMeshes: THREE.Object3D[] = [];
+  const hitTargets: THREE.Mesh[] = [];
   const sparks: SparkParticle[] = [];
-  const sparkGeo = new THREE.SphereGeometry(0.018, 6, 6);
 
-  const spawnSparks = (origin: THREE.Vector3, colorHex: string) => {
-    for (let i = 0; i < 16; i++) {
-      const mat = new THREE.MeshBasicMaterial({ color: colorHex });
-      const m = new THREE.Mesh(sparkGeo, mat);
-      m.position.copy(origin);
-      scene.add(m);
-      sparks.push({
-        mesh: m,
-        vel: new THREE.Vector3(
-          (Math.random() - 0.5) * 2.2,
-          1.2 + Math.random() * 1.8,
-          (Math.random() - 0.5) * 2.2,
-        ),
-        life: 0.45 + Math.random() * 0.25,
-      });
-    }
-  };
+  const pliers = buildWirePliers();
+  pliers.root.position.set(0.9, 1.05, 0.85);
+  pliers.root.visible = challenge.kind === 'wires';
+  scene.add(pliers.root);
+  let pliersTarget = new THREE.Vector3(0.9, 0.92, 0.72);
+  let pliersSnapTimer = 0;
 
   if (challenge.kind === 'wires') {
-    const postMat = new THREE.MeshStandardMaterial({ color: '#94a3b8', metalness: 0.85, roughness: 0.25 });
     const count = challenge.wires.length;
+    const socketMat = new THREE.MeshStandardMaterial({ color: '#18181b', roughness: 0.45, metalness: 0.7 });
+    const collarMat = new THREE.MeshStandardMaterial({ color: '#94a3b8', roughness: 0.28, metalness: 0.9 });
+
     for (let i = 0; i < count; i++) {
       const wire = challenge.wires[i];
-      const z = -0.14 + i * (0.58 / Math.max(1, count - 1));
+      const zPos = -0.02 + i * (0.64 / Math.max(1, count - 1));
       const group = new THREE.Group();
-      caseGroup.add(group);
+      scene.add(group);
 
-      const postL = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.06, 12), postMat);
-      postL.position.set(-0.85, 0.28, z);
-      group.add(postL);
+      const sockL = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.074, 0.09, 14), socketMat);
+      sockL.position.set(-0.96, 0.54, zPos);
+      group.add(sockL);
+      const colL = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.04, 12), collarMat);
+      colL.rotation.z = Math.PI / 2;
+      colL.position.set(-0.90, 0.56, zPos);
+      group.add(colL);
 
-      const postR = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.06, 12), postMat);
-      postR.position.set(0.85, 0.28, z);
-      group.add(postR);
+      const sockR = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.074, 0.09, 14), socketMat);
+      sockR.position.set(0.96, 0.54, zPos);
+      group.add(sockR);
+      const colR = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.04, 12), collarMat);
+      colR.rotation.z = Math.PI / 2;
+      colR.position.set(0.90, 0.56, zPos);
+      group.add(colR);
 
-      const curveWhole = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(-0.85, 0.305, z),
-        new THREE.Vector3(-0.35, 0.36 + (i % 2) * 0.03, z + 0.02),
-        new THREE.Vector3(0.35, 0.36 + ((i + 1) % 2) * 0.03, z - 0.02),
-        new THREE.Vector3(0.85, 0.305, z),
-      ]);
-      const mat = new THREE.MeshStandardMaterial({
+      const wireMat = new THREE.MeshStandardMaterial({
         color: wire.hex,
-        roughness: 0.35,
-        metalness: 0.12,
-        emissive: wire.hex,
-        emissiveIntensity: 0.08,
+        roughness: 0.34,
+        metalness: 0.08,
       });
-      const wholeMesh = new THREE.Mesh(new THREE.TubeGeometry(curveWhole, 24, 0.022, 10, false), mat);
+
+      const wholeCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.92, 0.56, zPos),
+        new THREE.Vector3(-0.42, 0.74, zPos - 0.02),
+        new THREE.Vector3(0.42, 0.75, zPos + 0.02),
+        new THREE.Vector3(0.92, 0.56, zPos),
+      ]);
+      const wholeMesh = new THREE.Mesh(new THREE.TubeGeometry(wholeCurve, 28, 0.042, 12, false), wireMat);
       wholeMesh.castShadow = true;
       group.add(wholeMesh);
 
-      const cutLeft = new THREE.Mesh(
-        new THREE.TubeGeometry(
-          new THREE.CatmullRomCurve3([
-            new THREE.Vector3(-0.85, 0.305, z),
-            new THREE.Vector3(-0.45, 0.35, z + 0.02),
-            new THREE.Vector3(-0.14, 0.29, z + 0.05),
-          ]),
-          14,
-          0.022,
-          10,
-          false,
-        ),
-        mat,
-      );
-      cutLeft.visible = false;
-      group.add(cutLeft);
+      const leftEnd = new THREE.Vector3(-0.18, 0.61, zPos - 0.03);
+      const leftCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.92, 0.56, zPos),
+        new THREE.Vector3(-0.56, 0.68, zPos - 0.01),
+        leftEnd,
+      ]);
+      const cutLeftMesh = new THREE.Mesh(new THREE.TubeGeometry(leftCurve, 14, 0.042, 12, false), wireMat);
+      cutLeftMesh.visible = false;
+      cutLeftMesh.castShadow = true;
+      group.add(cutLeftMesh);
 
-      const cutRight = new THREE.Mesh(
-        new THREE.TubeGeometry(
-          new THREE.CatmullRomCurve3([
-            new THREE.Vector3(0.14, 0.29, z - 0.05),
-            new THREE.Vector3(0.45, 0.35, z - 0.02),
-            new THREE.Vector3(0.85, 0.305, z),
-          ]),
-          14,
-          0.022,
-          10,
-          false,
-        ),
-        mat,
-      );
-      cutRight.visible = false;
-      group.add(cutRight);
+      const rightStart = new THREE.Vector3(0.18, 0.60, zPos + 0.04);
+      const rightCurve = new THREE.CatmullRomCurve3([
+        rightStart,
+        new THREE.Vector3(0.56, 0.69, zPos + 0.01),
+        new THREE.Vector3(0.92, 0.56, zPos),
+      ]);
+      const cutRightMesh = new THREE.Mesh(new THREE.TubeGeometry(rightCurve, 14, 0.042, 12, false), wireMat);
+      cutRightMesh.visible = false;
+      cutRightMesh.castShadow = true;
+      group.add(cutRightMesh);
 
-      // Generous invisible hit cylinder for easy clicking
+      // Exposed glinting copper wire cores when cut
+      const coreGeo = new THREE.CylinderGeometry(0.016, 0.022, 0.055, 10);
+      const copperLeft = new THREE.Mesh(coreGeo, copperMat);
+      copperLeft.rotation.z = Math.PI / 2 - 0.25;
+      copperLeft.position.copy(leftEnd).add(new THREE.Vector3(0.02, -0.005, 0));
+      copperLeft.visible = false;
+      group.add(copperLeft);
+
+      const copperRight = new THREE.Mesh(coreGeo, copperMat);
+      copperRight.rotation.z = Math.PI / 2 + 0.25;
+      copperRight.position.copy(rightStart).add(new THREE.Vector3(-0.02, -0.005, 0));
+      copperRight.visible = false;
+      group.add(copperRight);
+
       const hitMesh = new THREE.Mesh(
-        new THREE.BoxGeometry(1.78, 0.14, 0.11),
+        new THREE.BoxGeometry(1.9, 0.26, 0.14),
         new THREE.MeshBasicMaterial({ visible: false }),
       );
-      hitMesh.position.set(0, 0.34, z);
+      hitMesh.position.set(0, 0.66, zPos);
       hitMesh.userData = { wireIndex: i };
       group.add(hitMesh);
-      interactiveMeshes.push(hitMesh);
+      hitTargets.push(hitMesh);
 
       wireEntries.push({
         index: i,
         group,
         hitMesh,
         wholeMesh,
-        cutLeftMesh: cutLeft,
-        cutRightMesh: cutRight,
-        mat,
-        cut: false,
+        cutLeftMesh,
+        cutRightMesh,
+        copperLeft,
+        copperRight,
+        mat: wireMat,
+        cut: wire.cut,
       });
     }
   } else {
-    const housingMat = new THREE.MeshStandardMaterial({ color: '#2e3648', metalness: 0.65, roughness: 0.3 });
-    const leverMat = new THREE.MeshStandardMaterial({ color: '#e2e8f0', metalness: 0.85, roughness: 0.2 });
+    const baseMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.35, metalness: 0.85 });
+    const chromeMat = new THREE.MeshStandardMaterial({ color: '#f1f5f9', roughness: 0.16, metalness: 0.94 });
 
     for (let i = 0; i < 4; i++) {
-      const x = -0.66 + i * 0.44;
-      const z = 0.16;
+      const xPos = -0.78 + i * 0.52;
+      const zPos = 0.24;
 
-      const socket = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.06, 0.38), housingMat);
-      socket.position.set(x, 0.27, z);
-      caseGroup.add(socket);
+      const pad = new THREE.Mesh(createRoundedBoxGeometry(0.36, 0.05, 0.56, 0.015, 2), baseMat);
+      pad.position.set(xPos, 0.545, zPos);
+      pad.castShadow = true;
+      scene.add(pad);
 
-      const ledMat = new THREE.MeshStandardMaterial({
+      // Protective chrome toggle guard rails
+      for (const gx of [-0.14, 0.14]) {
+        const guard = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.012, 8, 14, Math.PI), chromeMat);
+        guard.rotation.y = Math.PI / 2;
+        guard.position.set(xPos + gx, 0.57, zPos + 0.04);
+        scene.add(guard);
+      }
+
+      const swLedMat = new THREE.MeshStandardMaterial({
         color: '#334155',
-        emissive: '#34d399',
+        emissive: '#000000',
         emissiveIntensity: 0,
       });
-      const ledBulb = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 12), ledMat);
-      ledBulb.position.set(x, 0.31, z - 0.13);
-      caseGroup.add(ledBulb);
+      const swLed = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 12), swLedMat);
+      swLed.position.set(xPos, 0.575, zPos - 0.18);
+      scene.add(swLed);
 
       const leverPivot = new THREE.Group();
-      leverPivot.position.set(x, 0.3, z + 0.04);
-      leverPivot.rotation.x = 0.5;
-      caseGroup.add(leverPivot);
-
-      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, 0.18, 12), leverMat);
-      shaft.position.set(0, 0.09, 0);
-      leverPivot.add(shaft);
-
-      const knob = new THREE.Mesh(new THREE.SphereGeometry(0.034, 12, 12), leverMat);
-      knob.position.set(0, 0.18, 0);
-      leverPivot.add(knob);
-
-      // Etched label on panel (+8V, +4V, +2V, +1V)
-      const lblCanvas = document.createElement('canvas');
-      lblCanvas.width = 128;
-      lblCanvas.height = 64;
-      const lctx = lblCanvas.getContext('2d');
-      if (lctx) {
-        lctx.fillStyle = '#171b24';
-        lctx.fillRect(0, 0, 128, 64);
-        lctx.fillStyle = '#f5b73b';
-        lctx.font = 'bold 34px "JetBrains Mono", monospace';
-        lctx.textAlign = 'center';
-        lctx.fillText(challenge.labels[i], 64, 44);
-      }
-      const lblTex = new THREE.CanvasTexture(lblCanvas);
-      lblTex.colorSpace = THREE.SRGBColorSpace;
-      const lblMesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(0.24, 0.12),
-        new THREE.MeshBasicMaterial({ map: lblTex }),
-      );
-      lblMesh.rotation.x = -Math.PI / 2;
-      lblMesh.position.set(x, 0.265, z + 0.27);
-      caseGroup.add(lblMesh);
+      leverPivot.position.set(xPos, 0.57, zPos + 0.04);
+      leverPivot.rotation.x = 0.48;
+      const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.03, 0.28, 12), chromeMat);
+      stalk.position.y = 0.13;
+      stalk.castShadow = true;
+      leverPivot.add(stalk);
+      const tip = new THREE.Mesh(new THREE.SphereGeometry(0.038, 14, 14), chromeMat);
+      tip.position.y = 0.27;
+      leverPivot.add(tip);
+      scene.add(leverPivot);
 
       const hitMesh = new THREE.Mesh(
-        new THREE.BoxGeometry(0.32, 0.28, 0.42),
+        new THREE.BoxGeometry(0.42, 0.42, 0.62),
         new THREE.MeshBasicMaterial({ visible: false }),
       );
-      hitMesh.position.set(x, 0.38, z);
+      hitMesh.position.set(xPos, 0.66, zPos);
       hitMesh.userData = { switchIndex: i };
-      caseGroup.add(hitMesh);
-      interactiveMeshes.push(hitMesh);
+      scene.add(hitMesh);
+      hitTargets.push(hitMesh);
 
       switchEntries.push({
         index: i,
         leverPivot,
         hitMesh,
-        ledMat,
+        ledMat: swLedMat,
         on: false,
       });
     }
   }
 
-  let openAnim = 0;
-  let hoverIdx = -1;
-  let targetCamOffsetX = 0;
-  let targetCamOffsetY = 0;
+  let hoveredIndex = -1;
+  let outcome: 'idle' | 'ok' | 'boom' = 'idle';
 
-  setOnPointerMove(({ ndc, raycaster }) => {
-    targetCamOffsetX = ndc.x * 0.18;
-    targetCamOffsetY = ndc.y * 0.1;
-
-    if (outcome !== 'idle') {
-      setCursor('default');
-      return;
+  const spawnSparks = (pos: THREE.Vector3, colorHex: string, count = 24) => {
+    const sparkGeo = new THREE.BoxGeometry(0.026, 0.026, 0.026);
+    for (let i = 0; i < count; i++) {
+      const m = new THREE.Mesh(sparkGeo, new THREE.MeshBasicMaterial({ color: colorHex }));
+      m.position.copy(pos);
+      scene.add(m);
+      sparks.push({
+        mesh: m,
+        vel: new THREE.Vector3(
+          (Math.random() - 0.5) * 3.4,
+          1.4 + Math.random() * 2.8,
+          (Math.random() - 0.5) * 3.4,
+        ),
+        life: 0.6 + Math.random() * 0.25,
+      });
     }
-    const hits = raycaster.intersectObjects(interactiveMeshes, false);
-    if (hits.length > 0) {
-      const data = hits[0].object.userData as { wireIndex?: number; switchIndex?: number };
-      hoverIdx = data.wireIndex ?? data.switchIndex ?? -1;
-      setCursor('pointer');
-    } else {
-      hoverIdx = -1;
-      setCursor('default');
+  };
+
+  setOnPointerMove(({ raycaster }) => {
+    const hits = raycaster.intersectObjects(hitTargets, false);
+    const hit = hits[0]?.object;
+    const nextIdx =
+      hit && typeof hit.userData.wireIndex === 'number'
+        ? hit.userData.wireIndex
+        : hit && typeof hit.userData.switchIndex === 'number'
+          ? hit.userData.switchIndex
+          : -1;
+
+    hoveredIndex = nextIdx;
+    setCursor(nextIdx >= 0 ? 'pointer' : 'default');
+
+    for (const w of wireEntries) {
+      if (w.cut) continue;
+      const isHover = w.index === nextIdx;
+      w.mat.emissive.set(isHover ? challenge.kind === 'wires' ? challenge.wires[w.index].hex : '#ffffff' : '#000000');
+      w.mat.emissiveIntensity = isHover ? 0.42 : 0;
+      if (isHover) {
+        pliersTarget.set(0.06, 0.80, w.hitMesh.position.z + 0.14);
+      }
     }
   });
 
   setOnPointerClick(({ raycaster }) => {
-    if (outcome !== 'idle') return;
-    const hits = raycaster.intersectObjects(interactiveMeshes, false);
-    if (hits.length === 0) return;
-    const data = hits[0].object.userData as { wireIndex?: number; switchIndex?: number };
-    if (typeof data.wireIndex === 'number') {
-      callbacks.onCutWire(data.wireIndex);
-    } else if (typeof data.switchIndex === 'number') {
-      callbacks.onToggleSwitch(data.switchIndex);
+    const hits = raycaster.intersectObjects(hitTargets, false);
+    const hit = hits[0]?.object;
+    if (!hit) return;
+    if (typeof hit.userData.wireIndex === 'number') {
+      const entry = wireEntries[hit.userData.wireIndex];
+      if (entry && !entry.cut) {
+        pliersTarget.set(0.0, 0.72, entry.hitMesh.position.z + 0.06);
+        pliersSnapTimer = 0.28;
+        callbacks.onCutWire(hit.userData.wireIndex);
+      }
+    } else if (typeof hit.userData.switchIndex === 'number') {
+      callbacks.onToggleSwitch(hit.userData.switchIndex);
     }
   });
 
   setOnFrame((dt, elapsed) => {
-    if (openAnim < 1) {
-      openAnim = Math.min(1, openAnim + dt / 0.8);
-      const k = easeOutCubic(openAnim);
-      lidPivot.rotation.x = THREE.MathUtils.lerp(Math.PI * 0.48, -1.78, k);
+    const lidT = Math.min(1, elapsed / 0.85);
+    lidPivot.rotation.x = THREE.MathUtils.lerp(Math.PI / 2, -0.34, easeOutCubic(lidT));
+
+    // Smooth pliers hover & snap animation
+    if (pliers.root.visible) {
+      const k = 1 - Math.exp(-14 * dt);
+      if (hoveredIndex < 0 && pliersSnapTimer <= 0) {
+        pliersTarget.set(0.95, 0.88 + Math.sin(elapsed * 2) * 0.025, 0.74);
+      }
+      pliers.root.position.lerp(pliersTarget, k);
+      if (pliersSnapTimer > 0) {
+        pliersSnapTimer = Math.max(0, pliersSnapTimer - dt);
+        const snapAngle = Math.sin((pliersSnapTimer / 0.28) * Math.PI);
+        pliers.jawL.rotation.y = 0.24 - snapAngle * 0.22;
+        pliers.jawR.rotation.y = -0.24 + snapAngle * 0.22;
+      } else {
+        pliers.jawL.rotation.y = 0.24;
+        pliers.jawR.rotation.y = -0.24;
+      }
     }
 
-    // Subtle inspectable parallax
-    camera.position.x = THREE.MathUtils.lerp(camera.position.x, baseCamPos.x + targetCamOffsetX, dt * 6);
-    camera.position.y = THREE.MathUtils.lerp(camera.position.y, baseCamPos.y + targetCamOffsetY, dt * 6);
-    camera.lookAt(0, 0.12, 0.04);
-
-    // Alarm pulse
-    if (outcome === 'fail') {
-      alarmLight.color.set('#ef4444');
-      alarmLight.intensity = 1.6 + Math.sin(elapsed * 18) * 1.4;
-    } else if (outcome === 'ok') {
-      alarmLight.color.set('#34d399');
-      alarmLight.intensity = 1.8;
+    if (outcome === 'ok') {
+      ledMat.color.set('#10b981');
+      ledMat.emissive.set('#10b981');
+      ledMat.emissiveIntensity = 1.6;
+      ledLight.color.set('#10b981');
+      ledLight.intensity = 1.8;
+    } else if (outcome === 'boom') {
+      const flash = Math.sin(elapsed * 28) > 0 ? 3.4 : 0.4;
+      ledMat.color.set('#ef4444');
+      ledMat.emissive.set('#ef4444');
+      ledMat.emissiveIntensity = flash;
+      ledLight.intensity = flash;
     } else {
-      alarmLight.intensity = 0.75 + Math.sin(elapsed * 4) * 0.35;
+      const pulse = 0.45 + Math.abs(Math.sin(elapsed * 3.8)) * 1.45;
+      ledMat.emissiveIntensity = pulse;
+      ledLight.intensity = pulse;
     }
 
-    // Highlight hovered wire
-    for (const w of wireEntries) {
-      const hovered = !w.cut && hoverIdx === w.index && outcome === 'idle';
-      w.mat.emissiveIntensity = hovered ? 0.55 : 0.08;
-      w.group.position.y = hovered ? 0.025 : 0;
-    }
-
-    // Animate switch levers
-    for (const sw of switchEntries) {
-      const targetAngle = sw.on ? -0.52 : 0.52;
-      sw.leverPivot.rotation.x = THREE.MathUtils.lerp(sw.leverPivot.rotation.x, targetAngle, dt * 14);
-      sw.ledMat.emissiveIntensity = sw.on ? 1.8 : 0.0;
-      sw.ledMat.color.set(sw.on ? '#34d399' : '#334155');
-    }
-
-    // Sparks physics
     for (let i = sparks.length - 1; i >= 0; i--) {
-      const sp = sparks[i];
-      sp.life -= dt;
-      if (sp.life <= 0) {
-        scene.remove(sp.mesh);
-        (sp.mesh.material as THREE.Material).dispose();
+      const s = sparks[i];
+      s.life -= dt;
+      if (s.life <= 0) {
+        scene.remove(s.mesh);
+        (s.mesh.material as THREE.Material).dispose();
         sparks.splice(i, 1);
       } else {
-        sp.vel.y -= 6.5 * dt;
-        sp.mesh.position.addScaledVector(sp.vel, dt);
+        s.vel.y -= 9.8 * dt;
+        s.mesh.position.addScaledVector(s.vel, dt);
       }
     }
   });
 
   return {
-    markWireCut: (wireIndex, success) => {
+    markWireCut: (wireIndex: number, success: boolean) => {
       const entry = wireEntries[wireIndex];
-      if (!entry || entry.cut) return;
+      if (!entry) return;
       entry.cut = true;
       entry.wholeMesh.visible = false;
       entry.cutLeftMesh.visible = true;
       entry.cutRightMesh.visible = true;
-      const z = entry.hitMesh.position.z;
-      spawnSparks(new THREE.Vector3(0, 0.36, z), success ? '#34d399' : '#f87171');
-      outcome = success ? 'ok' : 'fail';
-      refreshLed();
+      entry.copperLeft.visible = true;
+      entry.copperRight.visible = true;
+      pliersSnapTimer = 0.28;
+      spawnSparks(entry.hitMesh.position.clone(), success ? '#34d399' : '#f97316');
     },
-    setSwitches: (bits) => {
-      currentBits = [...bits];
+    setSwitches: (bits: [boolean, boolean, boolean, boolean]) => {
       for (let i = 0; i < switchEntries.length; i++) {
-        switchEntries[i].on = bits[i];
+        const sw = switchEntries[i];
+        sw.on = bits[i];
+        sw.leverPivot.rotation.x = bits[i] ? -0.48 : 0.48;
+        sw.ledMat.color.set(bits[i] ? '#10b981' : '#334155');
+        sw.ledMat.emissive.set(bits[i] ? '#10b981' : '#000000');
+        sw.ledMat.emissiveIntensity = bits[i] ? 1.8 : 0;
       }
-      refreshLed();
     },
-    setOutcome: (success) => {
-      outcome = success ? 'ok' : 'fail';
-      refreshLed();
+    setOutcome: (success: boolean) => {
+      outcome = success ? 'ok' : 'boom';
+      serialPlate.material.map = drawSerialPlate(bombState, outcome);
+      serialPlate.material.needsUpdate = true;
+      if (!success) {
+        spawnSparks(new THREE.Vector3(0, 0.72, 0), '#ef4444', 32);
+      }
     },
   };
 }

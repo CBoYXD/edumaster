@@ -32,7 +32,9 @@ export const TerminalHackAction: React.FC<{
 
   const handleStageReady = useCallback(
     (ctx: ThreeStageContext) => {
-      const handle = mountTerminalLaptopScene(ctx, puzzle);
+      const handle = mountTerminalLaptopScene(ctx, puzzle, {
+        onClickScreen: () => inputRef.current?.focus(),
+      });
       sceneHandleRef.current = handle;
       return () => {
         sceneHandleRef.current = null;

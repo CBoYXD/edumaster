@@ -1,5 +1,10 @@
 import * as THREE from 'three';
 import type { TowerFloor } from '../../../engine/modeActions';
+import {
+  createBrushedMetalTextures,
+  createRoundedBoxGeometry,
+  createSkyscraperWindowTexture,
+} from './pbrUtils';
 import type { ThreeStageContext } from './ThreeStage';
 
 export interface Tower3DHandle {
@@ -14,8 +19,8 @@ export interface Tower3DHandle {
 }
 
 const SPAN_WORLD = 4.8;
-const FLOOR_H = 0.36;
-const FLOOR_DEPTH = 1.1;
+const FLOOR_H = 0.4;
+const FLOOR_DEPTH = 1.15;
 
 function pctToCenterX(xPct: number, wPct: number): number {
   return ((xPct + wPct / 2) / 100 - 0.5) * SPAN_WORLD;
@@ -42,124 +47,171 @@ export function mountTower3DScene(
   const topFloor = towerFloors[towerFloors.length - 1];
   const topY = topFloor.floor * FLOOR_H;
 
-  // Altitude-reactive sky color
-  const altitudeT = Math.min(1, topFloor.floor / 10);
-  const skyColor = new THREE.Color('#141b33').lerp(new THREE.Color('#090b18'), altitudeT);
-  scene.background = skyColor;
-  scene.fog = new THREE.Fog(skyColor.getHex(), 8, 22);
+  // Dusk twilight sky getting darker higher up
+  const skyFactor = Math.min(1, topFloor.floor / 14);
+  const bg = new THREE.Color('#0c172c').lerp(new THREE.Color('#04070f'), skyFactor);
+  scene.background = bg;
+  scene.fog = new THREE.Fog(bg.getHex(), 9, 28);
 
-  camera.fov = 40;
+  camera.fov = 39;
   camera.updateProjectionMatrix();
-  const targetCamY = topY + 2.25;
-  camera.position.set(2.3, targetCamY, 5.4);
-  camera.lookAt(0, topY + 0.35, 0);
+  const baseCamY = topY + 2.35;
+  camera.position.set(0.35, baseCamY, 6.4);
+  camera.lookAt(0, topY + 0.45, 0);
 
-  // Lighting
-  scene.add(new THREE.AmbientLight('#b8c7e8', 0.9));
-  const sun = new THREE.DirectionalLight('#fef3c7', 1.6);
-  sun.position.set(3.5, topY + 6, 4.2);
-  sun.castShadow = true;
-  scene.add(sun);
+  // Evening architectural lighting
+  scene.add(new THREE.AmbientLight('#93c5fd', 0.42));
+  const duskSun = new THREE.DirectionalLight('#fdba74', 1.55);
+  duskSun.position.set(-5.5, topY + 6.5, 4.2);
+  duskSun.castShadow = true;
+  duskSun.shadow.mapSize.set(1024, 1024);
+  scene.add(duskSun);
 
-  const fillLight = new THREE.PointLight('#6366f1', 1.4, 12);
-  fillLight.position.set(-3.2, topY + 2.5, 2.5);
-  scene.add(fillLight);
+  const cityRim = new THREE.DirectionalLight('#60a5fa', 0.85);
+  cityRim.position.set(4.5, topY + 3, -4);
+  scene.add(cityRim);
 
-  // Ground pad
-  const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(24, 24),
-    new THREE.MeshStandardMaterial({ color: '#0f1422', roughness: 0.9 }),
-  );
-  ground.rotation.x = -Math.PI / 2;
-  ground.position.y = -FLOOR_H * 0.5;
+  // Distant dark city skyline silhouettes for scale
+  const skylineMat = new THREE.MeshStandardMaterial({
+    color: '#0b1322',
+    roughness: 0.85,
+    metalness: 0.25,
+  });
+  for (let i = 0; i < 14; i++) {
+    const sx = -10 + i * 1.55;
+    if (Math.abs(sx) < 2.2) continue;
+    const h = 2.5 + ((i * 37) % 6) * 0.9;
+    const bldg = new THREE.Mesh(new THREE.BoxGeometry(0.95, h, 1.1), skylineMat);
+    bldg.position.set(sx, h / 2 - 0.5, -5.5 - (i % 3) * 1.4);
+    scene.add(bldg);
+  }
+
+  // Concrete urban plaza foundation + glowing architectural spotlights
+  const groundMat = new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.88, metalness: 0.1 });
+  const ground = new THREE.Mesh(new THREE.BoxGeometry(28, 0.5, 22), groundMat);
+  ground.position.set(0, -0.25, 0);
   ground.receiveShadow = true;
   scene.add(ground);
 
-  // Rival silhouette tower in background
-  const rivalMat = new THREE.MeshStandardMaterial({
-    color: '#1e253d',
-    roughness: 0.8,
-    metalness: 0.15,
-  });
-  const rivalHeight = Math.max(1.2, (topFloor.floor + 1) * FLOOR_H * 0.85);
-  const rivalTower = new THREE.Mesh(new THREE.BoxGeometry(1.4, rivalHeight, 1.0), rivalMat);
-  rivalTower.position.set(3.4, rivalHeight / 2 - FLOOR_H * 0.5, -3.5);
-  scene.add(rivalTower);
+  const plinthMetal = createBrushedMetalTextures('#334155', 2, 1);
+  const plinth = new THREE.Mesh(
+    createRoundedBoxGeometry(3.5, 0.26, 1.8, 0.04, 2),
+    new THREE.MeshStandardMaterial({
+      map: plinthMetal.map,
+      roughnessMap: plinthMetal.roughnessMap,
+      roughness: 0.45,
+      metalness: 0.75,
+    }),
+  );
+  plinth.position.set(0, 0.13, 0);
+  plinth.receiveShadow = true;
+  scene.add(plinth);
 
-  // Stylized floating clouds
-  const cloudMat = new THREE.MeshStandardMaterial({
-    color: '#334155',
-    roughness: 0.95,
-    transparent: true,
-    opacity: 0.5,
-  });
-  for (let c = 0; c < 4; c++) {
-    const cloud = new THREE.Mesh(new THREE.BoxGeometry(1.4 + (c % 2) * 0.6, 0.22, 0.5), cloudMat);
-    cloud.position.set(-3.5 + c * 2.4, topY + 1.1 + (c % 2) * 0.7, -3.2 - c * 0.6);
-    scene.add(cloud);
-  }
-
-  // Stacked floors
+  // Glass-and-steel skyscraper floor builder
   const buildFloorMesh = (fl: TowerFloor) => {
     const w = pctToWidth(fl.width);
-    const mat = new THREE.MeshStandardMaterial({
-      color: fl.hue,
-      roughness: 0.35,
-      metalness: 0.2,
-      emissive: fl.perfect ? '#f5b73b' : '#000000',
-      emissiveIntensity: fl.perfect ? 0.12 : 0,
+    const cx = pctToCenterX(fl.x, fl.width);
+    const y = fl.floor * FLOOR_H;
+
+    const facadeTex = createSkyscraperWindowTexture(fl.hue, fl.floor + 3);
+    const floorMat = new THREE.MeshPhysicalMaterial({
+      map: facadeTex,
+      roughness: 0.18,
+      metalness: 0.32,
+      clearcoat: 0.82,
+      clearcoatRoughness: 0.12,
+      emissive: fl.perfect ? '#f59e0b' : fl.hue,
+      emissiveMap: facadeTex,
+      emissiveIntensity: fl.perfect ? 0.55 : 0.28,
     });
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, FLOOR_H * 0.92, FLOOR_DEPTH), mat);
-    mesh.position.set(pctToCenterX(fl.x, fl.width), fl.floor * FLOOR_H, 0);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    scene.add(mesh);
-    return mesh;
+
+    const slab = new THREE.Mesh(
+      createRoundedBoxGeometry(w, FLOOR_H * 0.94, FLOOR_DEPTH, 0.025, 2),
+      floorMat,
+    );
+    slab.position.set(cx, y, 0);
+    slab.castShadow = true;
+    slab.receiveShadow = true;
+    scene.add(slab);
+    return slab;
   };
 
   for (const fl of towerFloors) {
     buildFloorMesh(fl);
   }
 
-  // Overhead crane rail + moving block
-  const activeY = topY + FLOOR_H * 1.65;
-  const craneRail = new THREE.Mesh(
-    new THREE.BoxGeometry(6.2, 0.08, 0.12),
-    new THREE.MeshStandardMaterial({ color: '#475569', metalness: 0.75, roughness: 0.3 }),
-  );
-  craneRail.position.set(0, activeY + 0.95, 0);
-  scene.add(craneRail);
+  // Crane truss + trolley + swaying hook carrying the active floor module
+  const cranePivot = new THREE.Group();
+  cranePivot.position.set(0, topY + FLOOR_H * 1.1, 0);
+  scene.add(cranePivot);
+
+  const craneBoomMat = new THREE.MeshStandardMaterial({
+    color: '#eab308',
+    roughness: 0.42,
+    metalness: 0.65,
+  });
+  const craneBoom = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.12, 0.16), craneBoomMat);
+  craneBoom.position.set(0, 1.55, 0);
+  craneBoom.castShadow = true;
+  cranePivot.add(craneBoom);
 
   const movingGroup = new THREE.Group();
-  const movingW = pctToWidth(topFloor.width);
-  const movingMat = new THREE.MeshStandardMaterial({
-    color: '#f5b73b',
-    roughness: 0.28,
-    metalness: 0.25,
-    emissive: '#f5b73b',
-    emissiveIntensity: 0.18,
+  movingGroup.position.set(pctToCenterX(topFloor.x, topFloor.width), 0, 0);
+  cranePivot.add(movingGroup);
+
+  const trolley = new THREE.Mesh(
+    new THREE.BoxGeometry(0.38, 0.16, 0.26),
+    new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.38, metalness: 0.82 }),
+  );
+  trolley.position.set(0, 1.48, 0);
+  movingGroup.add(trolley);
+
+  const hookBlock = new THREE.Mesh(
+    new THREE.BoxGeometry(0.2, 0.14, 0.14),
+    craneBoomMat,
+  );
+  hookBlock.position.set(0, 0.56, 0);
+  movingGroup.add(hookBlock);
+
+  const cableMat = new THREE.MeshStandardMaterial({ color: '#cbd5e1', metalness: 0.9, roughness: 0.25 });
+  const cableGeo = new THREE.CylinderGeometry(0.012, 0.012, 1.0, 8);
+  for (const cx of [-0.07, 0.07]) {
+    const cable = new THREE.Mesh(cableGeo, cableMat);
+    cable.position.set(cx, 1.02, 0);
+    movingGroup.add(cable);
+  }
+
+  const nextW = pctToWidth(topFloor.width);
+  const nextHue = topFloor.hue;
+  const movingTex = createSkyscraperWindowTexture(nextHue, topFloor.floor + 9);
+  const movingMat = new THREE.MeshPhysicalMaterial({
+    map: movingTex,
+    roughness: 0.18,
+    metalness: 0.32,
+    clearcoat: 0.85,
+    emissive: nextHue,
+    emissiveMap: movingTex,
+    emissiveIntensity: 0.35,
   });
   const movingBlock = new THREE.Mesh(
-    new THREE.BoxGeometry(movingW, FLOOR_H * 0.92, FLOOR_DEPTH),
+    createRoundedBoxGeometry(nextW, FLOOR_H * 0.94, FLOOR_DEPTH, 0.025, 2),
     movingMat,
   );
   movingBlock.castShadow = true;
   movingGroup.add(movingBlock);
 
-  const cable = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.018, 0.018, 0.85, 8),
-    new THREE.MeshStandardMaterial({ color: '#94a3b8', metalness: 0.8 }),
-  );
-  cable.position.set(0, 0.56, 0);
-  movingGroup.add(cable);
-
-  movingGroup.position.set(pctToCenterX(10, topFloor.width), activeY, 0);
-  scene.add(movingGroup);
+  // Corner sling cables from hook to module
+  for (const sx of [-nextW * 0.36, nextW * 0.36]) {
+    const sling = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.44, 6), cableMat);
+    sling.position.set(sx * 0.5, 0.34, 0);
+    sling.rotation.z = sx > 0 ? -0.42 : 0.42;
+    movingGroup.add(sling);
+  }
 
   const fallingSlices: FallingSlice[] = [];
   let shockwave: { mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial; life: number } | null = null;
+  let camGoalY = baseCamY;
   let dropped = false;
-  let camGoalY = targetCamY;
 
   setCursor('pointer');
   setOnPointerClick(() => {
@@ -167,13 +219,10 @@ export function mountTower3DScene(
   });
 
   setOnFrame((dt, elapsed) => {
-    camera.position.y = THREE.MathUtils.lerp(camera.position.y, camGoalY, dt * 4.5);
-    camera.lookAt(0, camGoalY - 1.85, 0);
-
-    // Subtle wind sway on cable when active
+    camera.position.y = THREE.MathUtils.lerp(camera.position.y, camGoalY, Math.min(1, dt * 4.5));
+    camera.lookAt(0, camera.position.y - 1.9, 0);
     if (!dropped) {
-      const sway = Math.sin(elapsed * 3.2) * Math.min(0.06, topFloor.floor * 0.007);
-      movingGroup.rotation.z = sway;
+      movingGroup.rotation.z = Math.sin(elapsed * 2.8) * 0.016;
     }
 
     if (shockwave) {
@@ -183,7 +232,7 @@ export function mountTower3DScene(
         shockwave.mat.dispose();
         shockwave = null;
       } else {
-        const s = 1 + (0.6 - shockwave.life) * 4.2;
+        const s = 1 + (0.6 - shockwave.life) * 4.5;
         shockwave.mesh.scale.set(s, s, 1);
         shockwave.mat.opacity = Math.max(0, shockwave.life / 0.6);
       }
@@ -197,7 +246,7 @@ export function mountTower3DScene(
         (f.mesh.material as THREE.Material).dispose();
         fallingSlices.splice(i, 1);
       } else {
-        f.vel.y -= 11 * dt;
+        f.vel.y -= 11.5 * dt;
         f.mesh.position.addScaledVector(f.vel, dt);
         f.mesh.rotation.x += f.rotVel.x * dt;
         f.mesh.rotation.z += f.rotVel.z * dt;
@@ -217,39 +266,37 @@ export function mountTower3DScene(
       setCursor('default');
 
       if (!landed || !newFloor) {
-        // Whole block tumbles off
         const missMesh = new THREE.Mesh(
-          new THREE.BoxGeometry(pctToWidth(movingWidth), FLOOR_H * 0.92, FLOOR_DEPTH),
+          createRoundedBoxGeometry(pctToWidth(movingWidth), FLOOR_H * 0.92, FLOOR_DEPTH, 0.02, 2),
           movingMat.clone(),
         );
         missMesh.position.set(pctToCenterX(movingX, movingWidth), topY + FLOOR_H, 0);
         scene.add(missMesh);
         fallingSlices.push({
           mesh: missMesh,
-          vel: new THREE.Vector3(movingX > topFloor.x ? 1.4 : -1.4, -0.5, 0.3),
-          rotVel: new THREE.Vector3(1.5, 0, movingX > topFloor.x ? -3.2 : 3.2),
-          life: 1.3,
+          vel: new THREE.Vector3(movingX > topFloor.x ? 1.5 : -1.5, -0.4, 0.35),
+          rotVel: new THREE.Vector3(1.6, 0, movingX > topFloor.x ? -3.4 : 3.4),
+          life: 1.4,
         });
         return;
       }
 
       buildFloorMesh(newFloor);
-      camGoalY = newFloor.floor * FLOOR_H + 2.25;
+      camGoalY = newFloor.floor * FLOOR_H + 2.35;
 
       if (perfect) {
         const ringMat = new THREE.MeshBasicMaterial({
-          color: '#f5b73b',
+          color: '#fbbf24',
           side: THREE.DoubleSide,
           transparent: true,
-          opacity: 0.9,
+          opacity: 0.92,
         });
-        const ring = new THREE.Mesh(new THREE.RingGeometry(0.65, 0.85, 32), ringMat);
+        const ring = new THREE.Mesh(new THREE.RingGeometry(0.68, 0.88, 36), ringMat);
         ring.rotation.x = -Math.PI / 2;
         ring.position.set(pctToCenterX(newFloor.x, newFloor.width), newFloor.floor * FLOOR_H, 0);
         scene.add(ring);
         shockwave = { mesh: ring, mat: ringMat, life: 0.6 };
       } else {
-        // Compute overhanging trimmed slice to fall in 3D
         const rightDiff = movingX + movingWidth - (topFloor.x + topFloor.width);
         const leftDiff = topFloor.x - movingX;
         const cutPct = Math.max(rightDiff, leftDiff);
@@ -257,16 +304,21 @@ export function mountTower3DScene(
           const isRight = rightDiff >= leftDiff;
           const sliceX = isRight ? topFloor.x + topFloor.width : movingX;
           const sliceMesh = new THREE.Mesh(
-            new THREE.BoxGeometry(pctToWidth(cutPct), FLOOR_H * 0.9, FLOOR_DEPTH),
-            new THREE.MeshStandardMaterial({ color: newFloor.hue, roughness: 0.4 }),
+            createRoundedBoxGeometry(pctToWidth(cutPct), FLOOR_H * 0.9, FLOOR_DEPTH, 0.02, 2),
+            new THREE.MeshPhysicalMaterial({
+              color: newFloor.hue,
+              roughness: 0.25,
+              metalness: 0.35,
+              clearcoat: 0.7,
+            }),
           );
           sliceMesh.position.set(pctToCenterX(sliceX, cutPct), newFloor.floor * FLOOR_H, 0);
           scene.add(sliceMesh);
           fallingSlices.push({
             mesh: sliceMesh,
-            vel: new THREE.Vector3(isRight ? 1.35 : -1.35, 0.4, 0.25),
-            rotVel: new THREE.Vector3(0.8, 0, isRight ? -3.6 : 3.6),
-            life: 1.2,
+            vel: new THREE.Vector3(isRight ? 1.4 : -1.4, 0.4, 0.3),
+            rotVel: new THREE.Vector3(0.9, 0, isRight ? -3.8 : 3.8),
+            life: 1.25,
           });
         }
       }

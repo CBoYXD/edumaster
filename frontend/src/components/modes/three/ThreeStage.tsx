@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { installStudioEnvironment } from './pbrUtils';
 
 export interface ThreePointerInfo {
   ndc: THREE.Vector2;
@@ -84,7 +85,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     }
 
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.12;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -96,6 +97,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     container.appendChild(canvas);
 
     const scene = new THREE.Scene();
+    const envHandle = installStudioEnvironment(renderer, scene);
     const initialW = Math.max(container.clientWidth, 320);
     const initialH = Math.max(container.clientHeight, 240);
     const camera = new THREE.PerspectiveCamera(42, initialW / initialH, 0.1, 120);
@@ -185,6 +187,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       canvas.removeEventListener('click', handleClick);
       if (typeof cleanupUser === 'function') cleanupUser();
       disposeObjectResources(scene);
+      envHandle.dispose();
       renderer.dispose();
       canvas.remove();
     };
