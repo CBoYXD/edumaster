@@ -1,6 +1,4 @@
-<img src="frontend/public/icon.svg" alt="" align="right" width="80" height="80">
-
-# mogformulas
+# mogformulas<img src="frontend/public/icon.svg" alt="" align="right" width="40" height="40">
 
 Тренажер формул з математики й фізики для 7–11 класів. Досліджуйте інтерактивні 3D-моделі,
 розв’язуйте задачі й повторюйте формули з інтервалами. Встановіть застосунок для тренувань
