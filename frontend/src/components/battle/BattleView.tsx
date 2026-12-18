@@ -206,7 +206,7 @@ export function BattleView({ battle, connection, syncedAt, error, actions }: Bat
             Кімната {battle.roomCode}
             {battle.format ? ` · ${FORMAT_LABELS[battle.format]}` : ''}
           </p>
-          <div className="flex flex-wrap items-center gap-1.5 font-mono">
+          <div className="flex flex-wrap items-center gap-1.5">
             {modeCfg && (
               <span
                 style={{ borderColor: modeCfg.accentHex, color: modeCfg.accentHex }}
@@ -272,7 +272,7 @@ export function BattleView({ battle, connection, syncedAt, error, actions }: Bat
                 </span>
               )}
               {!seat.connected && <span className="text-bad">немає зв’язку</span>}
-              <span className="font-mono font-semibold tabular-nums">{seat.score}</span>
+              <span className="font-semibold tabular-nums">{seat.score}</span>
             </div>
           </li>
         ))}
@@ -282,7 +282,7 @@ export function BattleView({ battle, connection, syncedAt, error, actions }: Bat
         <p className="ui-panel p-4 text-sm">
           {screen.resultLine}
           {screen.ratingLine && (
-            <span className="mt-1 block font-mono text-sm text-mark">{screen.ratingLine}</span>
+            <span className="mt-1 block text-sm text-mark tabular-nums">{screen.ratingLine}</span>
           )}
         </p>
       )}

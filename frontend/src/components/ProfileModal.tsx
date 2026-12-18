@@ -90,15 +90,15 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
       <div className="min-h-0 space-y-4 overflow-y-auto p-4 sm:p-6">
         {/* Online rating + mastery summary */}
         <dl className="ui-board">
-          <div className="!basis-24">
+          <div className="basis-28">
             <dt>Онлайн-рейтинг</dt>
             <dd>{profile.isAuthenticated ? profile.onlineRatingPoints : '—'}</dd>
           </div>
-          <div className="!basis-24">
+          <div className="basis-28">
             <dt>Ліга</dt>
             <dd>{profile.isAuthenticated ? tier.name : 'Гість'}</dd>
           </div>
-          <div className="!basis-24">
+          <div className="basis-28">
             <dt>Вивчено (80%+)</dt>
             <dd>
               {masteredCount}/{CORE_FORMULAS.length}
@@ -111,8 +111,8 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
           {profile.isAuthenticated ? (
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="min-w-0 flex-1 basis-48">
-                <div className="text-[13px] font-extrabold text-good">Ви увійшли в акаунт</div>
-                <div className="mt-0.5 text-xs text-ink-2">
+                <div className="text-sm font-semibold text-good">Ви увійшли в акаунт</div>
+                <div className="mt-1 text-sm text-balance text-ink-2">
                   Результати всіх дуелей автоматично зберігаються у загальному рейтингу.
                 </div>
               </div>
@@ -128,8 +128,8 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
           ) : (
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <div className="text-[13px] font-extrabold">Вхід в акаунт</div>
-                <div className="mt-0.5 text-xs text-ink-2">
+                <div className="text-sm font-semibold">Вхід в акаунт</div>
+                <div className="mt-1 text-sm text-balance text-ink-2">
                   Вивчення формул працює локально. Увійдіть, щоб змагатися в дуелях та підніматися в
                   рейтингу.
                 </div>
@@ -143,14 +143,14 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
         </div>
 
         {errorMsg && (
-          <div role="alert" className="ui-alert px-3 py-2 text-[13px] font-bold">
+          <div role="alert" className="ui-alert px-3 py-2 text-sm font-semibold">
             {errorMsg}
           </div>
         )}
         {statusMsg && (
           <div
             role="status"
-            className="ui-notice flex items-center gap-2 px-3 py-2 text-[13px] font-bold"
+            className="ui-notice flex items-center gap-2 px-3 py-2 text-sm font-semibold"
           >
             <CheckCircle2 className="h-4 w-4 shrink-0 text-good" aria-hidden="true" />
             {statusMsg}
@@ -159,7 +159,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
 
         <form onSubmit={handleSave} className="space-y-3">
           <div>
-            <label htmlFor="profile-callsign" className="mb-1 block text-[13px] font-bold">
+            <label htmlFor="profile-callsign" className="mb-1 block text-sm font-semibold">
               Позивний (відображається в таблиці рейтингу та дуелях)
             </label>
             <input
@@ -181,16 +181,12 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
         {/* Danger Zone: Reset SRS */}
         <div className="border-t border-hair pt-2">
           {!confirmReset ? (
-            <button
-              type="button"
-              onClick={() => setConfirmReset(true)}
-              className="ui-link !text-[13px]"
-            >
+            <button type="button" onClick={() => setConfirmReset(true)} className="ui-link text-sm">
               <Trash2 className="h-4 w-4" aria-hidden="true" />
               Скинути локальний прогрес SRS
             </button>
           ) : (
-            <div className="ui-alert flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-[13px]">
+            <div className="ui-alert flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-sm">
               <span className="font-bold">Скинути статистику вивчення формул?</span>
               <div className="flex gap-2">
                 <button

@@ -50,7 +50,7 @@ export const TopNav: React.FC<TopNavProps> = ({
         data-testid={testIds ? `nav-tab-${id}` : undefined}
         onClick={() => onSelectTab(id)}
         aria-current={activeTab === id ? 'page' : undefined}
-        className="ui-tab min-w-0"
+        className="ui-tab"
       >
         <Icon className="h-4 w-4 shrink-0" />
         {label}
@@ -133,7 +133,7 @@ export const TopNav: React.FC<TopNavProps> = ({
               <span className="block max-w-[6.5rem] text-xs font-semibold [overflow-wrap:anywhere] sm:max-w-[11rem] md:max-w-[8rem] lg:max-w-[11rem]">
                 {profile.callsign}
               </span>
-              <span className="mt-0.5 block font-mono text-[11px] text-ink-2 tabular-nums">
+              <span className="mt-0.5 block text-xs text-ink-2 tabular-nums">
                 {profile.isAuthenticated ? (
                   <>
                     {tier.name} · <span className="text-mark">{profile.onlineRatingPoints}</span>
@@ -149,7 +149,7 @@ export const TopNav: React.FC<TopNavProps> = ({
 
       <nav
         aria-label="Мобільна навігація"
-        className="grid grid-cols-3 gap-1 border-t border-hair px-2 py-1.5 lg:hidden"
+        className="grid grid-cols-[repeat(3,1fr)] gap-1 border-t border-hair px-2 py-1.5 lg:hidden"
       >
         {tabs(false)}
       </nav>

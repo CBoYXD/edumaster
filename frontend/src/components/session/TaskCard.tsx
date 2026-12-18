@@ -52,7 +52,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({
           </>
         )}
       </div>
-      <span className={`font-mono text-xs ${theme.textMuted}`}>
+      <span className={`text-xs tabular-nums ${theme.textMuted}`}>
         Складність ×{difficulty.toFixed(1)}
       </span>
     </div>

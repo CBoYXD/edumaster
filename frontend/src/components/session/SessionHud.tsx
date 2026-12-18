@@ -34,7 +34,7 @@ export const SessionHud: React.FC<SessionHudProps> = ({
       </span>
     </div>
 
-    <div className="flex items-center gap-4 font-mono text-xs tabular-nums">
+    <div className="flex items-center gap-4 text-sm tabular-nums">
       <span className="text-ink-2">
         {isPractice ? 'Задача' : 'Завдання'}{' '}
         <strong className="text-ink">

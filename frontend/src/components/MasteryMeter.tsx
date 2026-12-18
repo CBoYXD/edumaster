@@ -11,7 +11,7 @@ export const MasteryMeter: React.FC<{ percent: number; className?: string }> = (
       className="ui-meter flex-1"
       style={{ '--value': `${percent}%` } as React.CSSProperties}
     />
-    <span className="w-9 shrink-0 text-right font-mono text-xs font-semibold text-ink-2 tabular-nums">
+    <span className="w-9 shrink-0 text-right text-xs font-semibold text-ink-2 tabular-nums">
       {percent}%
     </span>
   </span>
@@ -25,6 +25,6 @@ export const MasteryLine: React.FC<{ percent: number }> = ({ percent }) => (
       className="ui-meter-slim"
       style={{ '--value': `${percent}%` } as React.CSSProperties}
     />
-    <span className="font-mono tabular-nums">Опановано {percent}%</span>
+    <span className="tabular-nums">Опановано {percent}%</span>
   </span>
 );

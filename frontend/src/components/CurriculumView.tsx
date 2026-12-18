@@ -387,7 +387,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
       <header className="training-head">
         <div>
           <div className="ui-label">Математика та фізика · 7–11 класи</div>
-          <h1 className="ui-title">Тренування</h1>
+          <h1 className="ui-title ui-page-title mt-1.5">Тренування</h1>
           <div className="mt-5 flex flex-wrap gap-2.5">
             <button
               type="button"
@@ -459,7 +459,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
               />
             </div>
 
-            <div role="group" aria-label="Предмет" className="ui-segment-track shrink-0">
+            <div role="group" aria-label="Предмет" className="ui-segment-track shrink-0 flex-wrap">
               {(
                 [
                   { id: 'all', label: 'Усі' },
@@ -472,21 +472,21 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                   type="button"
                   aria-pressed={subjectFilter === item.id}
                   onClick={() => setSubjectFilter(item.id)}
-                  className="ui-choice flex-1 whitespace-nowrap !min-h-8 !px-3 !text-xs lg:flex-none"
+                  className="ui-choice flex-1 whitespace-nowrap px-2 text-xs sm:px-3 lg:flex-none"
                 >
                   {item.label}
                 </button>
               ))}
             </div>
 
-            <div role="group" aria-label="Клас" className="ui-segment-track shrink-0">
+            <div role="group" aria-label="Клас" className="ui-segment-track shrink-0 flex-wrap">
               {(['all', 7, 8, 9, 10, 11] as const).map((g) => (
                 <button
                   key={String(g)}
                   type="button"
                   aria-pressed={gradeFilter === g}
                   onClick={() => setGradeFilter(g)}
-                  className="ui-choice flex-1 whitespace-nowrap !min-h-8 !px-2.5 !text-xs lg:flex-none"
+                  className="ui-choice flex-1 whitespace-nowrap px-1 text-xs sm:px-2.5 lg:flex-none"
                 >
                   {g === 'all' ? 'Усі' : `${g} кл`}
                 </button>
@@ -495,10 +495,10 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-3 text-xs">
-            <label className="flex items-center gap-2 text-ink-2">
+            <label className="flex min-w-0 flex-wrap items-center gap-2 text-ink-2">
               Набір
               <select
-                className="ui-input !w-auto !min-h-9 !text-sm"
+                className="ui-input min-h-9 w-auto max-w-full text-sm"
                 value={PRESETS.findIndex(
                   (p) =>
                     (p.topicIds.length === 0 && selectedSet.size === CORE_TOPIC_IDS.length) ||
@@ -557,9 +557,9 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                           <span className="ui-label">
                             {f.topicTitle} · {f.grade} кл.
                           </span>
-                          <h3 className="text-base font-bold">{f.title}</h3>
+                          <h3 className="ui-heading text-base">{f.title}</h3>
                         </div>
-                        <span className="font-mono text-xs font-bold">{mastery}%</span>
+                        <span className="text-xs font-semibold tabular-nums">{mastery}%</span>
                       </div>
                       <div className="ui-formula ui-formula-wrap my-3 px-3 py-3 text-center text-lg">
                         <FitFormula
@@ -569,7 +569,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                         />
                       </div>
                       <FormulaConditions formula={f} />
-                      <p className="text-[13px] leading-relaxed text-ink-2">{f.intuition}</p>
+                      <p className="text-sm text-pretty text-ink-2">{f.intuition}</p>
                       <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 border-t border-hair pt-2 text-xs text-ink-2">
                         {f.variables.map((v, idx) => (
                           <span key={idx} className="inline-flex items-baseline gap-1">
@@ -639,16 +639,16 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                               />
                             )}
                             <span>
-                              <span className="block text-[15px] font-semibold leading-snug text-ink">
+                              <span className="ui-heading block text-base text-ink">
                                 {topic.title}
                               </span>
-                              <span className="mt-0.5 block font-mono text-[11px] text-ink-3">
+                              <span className="mt-0.5 block text-xs text-ink-3">
                                 {topic.grades} · {count} {pluralFormulas(count)}
                               </span>
                             </span>
                           </button>
 
-                          <p className="mt-2.5 text-[13px] leading-relaxed text-ink-2">
+                          <p className="mt-2.5 text-sm text-pretty text-ink-2">
                             {topic.description}
                           </p>
                         </div>
@@ -787,8 +787,8 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                   <div className="space-y-4">
                     {openConcepts.map((concept) => (
                       <article key={concept.id} className="ui-card p-4">
-                        <h3 className="text-sm font-bold">{concept.title}</h3>
-                        <p className="mt-2 text-sm leading-relaxed">{concept.body}</p>
+                        <h3 className="ui-heading text-base">{concept.title}</h3>
+                        <p className="mt-2 leading-relaxed">{concept.body}</p>
                         {'diagram' in concept && concept.diagram === 'lens-signs' && (
                           <LensSignDiagram />
                         )}
@@ -835,7 +835,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                             </>
                           ) : (
                             <>
-                              <span className="ui-label normal-case">{card.title}</span>
+                              <span className="ui-label">{card.title}</span>
                               <div className="ui-formula ui-formula-wrap my-4 w-full px-3 py-3 text-xl sm:text-2xl">
                                 <FitFormula
                                   latex={card.latex}
@@ -844,7 +844,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                                 />
                               </div>
                               <FormulaConditions formula={card} />
-                              <p className="text-sm leading-relaxed">{card.intuition}</p>
+                              <p className="leading-relaxed">{card.intuition}</p>
                               <div className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-ink-2">
                                 {card.variables.map((v, i) => (
                                   <span key={i} className="inline-flex items-baseline gap-1">
@@ -900,12 +900,12 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                         <div key={f.id} className="ui-card min-w-0 p-3.5">
                           <div className="flex items-start justify-between gap-2">
                             <div>
-                              <span className="font-mono text-[11px] text-ink-2">
+                              <span className="ui-label">
                                 {f.grade} клас · складність ×{f.difficulty.toFixed(1)}
                               </span>
-                              <h3 className="text-sm font-bold">{f.title}</h3>
+                              <h3 className="ui-heading text-base">{f.title}</h3>
                             </div>
-                            <span className="font-mono text-xs font-bold">{mastery}%</span>
+                            <span className="text-xs font-semibold tabular-nums">{mastery}%</span>
                           </div>
 
                           <div className="ui-formula ui-formula-wrap my-3 px-3 py-3 text-center text-lg">
@@ -917,7 +917,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                           </div>
 
                           <FormulaConditions formula={f} />
-                          <p className="text-[13px] leading-relaxed text-ink-2">{f.intuition}</p>
+                          <p className="text-sm text-pretty text-ink-2">{f.intuition}</p>
 
                           <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 border-t border-hair pt-2 text-xs text-ink-2">
                             {f.variables.map((v, i) => (

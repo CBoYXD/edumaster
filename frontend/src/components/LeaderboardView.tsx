@@ -36,7 +36,7 @@ function toOnlineRow(entry: OnlineLeaderboardEntry): RatingRow {
 const Place: React.FC<{ place: number }> = ({ place }) => {
   const dotColor = PODIUM_DOT_COLORS[place - 1];
   return (
-    <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-ink-2 tabular-nums">
+    <span className="inline-flex items-center gap-2 text-sm font-medium text-ink-2 tabular-nums">
       <span>{String(place).padStart(2, '0')}</span>
       {dotColor && (
         <span
@@ -81,8 +81,8 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ profile, onSig
       <div className="flex flex-col gap-4 border-b border-hair pb-6 md:flex-row md:items-end md:justify-between">
         <div>
           <span className="ui-label">Спільна ліга для всіх 4 режимів</span>
-          <h1 className="ui-title mt-1.5 text-3xl sm:text-4xl">Рейтинг дуелей</h1>
-          <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-ink-2">
+          <h1 className="ui-title ui-page-title mt-1.5">Рейтинг дуелей</h1>
+          <p className="ui-intro mt-2">
             Єдина таблиця гравців за результатами онлайн-дуелей 1 на 1. Вивчення формул у розділі
             «Навчання» не впливає на рейтинг.
           </p>
@@ -156,18 +156,18 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ profile, onSig
                     <th scope="row" className="px-4 py-3.5 font-semibold text-ink">
                       <span className="flex items-center gap-2">
                         <span className="[overflow-wrap:anywhere]">{row.callsign}</span>
-                        {row.isCurrentUser && <span className="ui-tag ui-tag-solid">ВИ</span>}
+                        {row.isCurrentUser && <span className="ui-tag ui-tag-solid">Ви</span>}
                       </span>
                     </th>
                     {row.values.map((value, i) => (
                       <td
                         key={COLUMNS[i]}
-                        className={`px-4 py-3.5 font-mono tabular-nums ${
-                          i === 0 ? 'text-xs font-medium text-ink-2' : 'text-right'
+                        className={`px-4 py-3.5 tabular-nums ${
+                          i === 0 ? 'font-medium text-ink-2' : 'text-right'
                         } ${
                           i === row.values.length - 1
                             ? 'text-base font-semibold text-mark'
-                            : 'text-[13px] text-ink'
+                            : 'text-sm'
                         }`}
                       >
                         {value}
@@ -192,13 +192,13 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ profile, onSig
                     <span className="min-w-0 font-semibold text-ink [overflow-wrap:anywhere]">
                       {row.callsign}
                     </span>
-                    {row.isCurrentUser && <span className="ui-tag ui-tag-solid">ВИ</span>}
+                    {row.isCurrentUser && <span className="ui-tag ui-tag-solid">Ви</span>}
                   </div>
                   <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 pl-13">
                     {row.values.map((value, i) => (
                       <div key={COLUMNS[i]}>
                         <dt className="ui-label">{COLUMNS[i]}</dt>
-                        <dd className="font-mono text-sm font-semibold tabular-nums">{value}</dd>
+                        <dd className="text-sm font-semibold tabular-nums">{value}</dd>
                       </div>
                     ))}
                   </dl>

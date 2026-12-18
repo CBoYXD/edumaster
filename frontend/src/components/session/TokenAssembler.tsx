@@ -31,7 +31,7 @@ export const TokenAssembler: React.FC<TokenAssemblerProps> = ({
 }) => (
   <div className="mt-4 space-y-4">
     <div className="ui-notice min-h-[78px] p-3.5">
-      <div className={`mb-2 font-mono text-[11px] uppercase ${theme.textMuted}`}>
+      <div className={`ui-label mb-2 ${theme.textMuted}`}>
         {kind === 'alchemist_crucible'
           ? 'Вміст тигля (натисніть, щоб прибрати):'
           : 'Зібрана формула:'}

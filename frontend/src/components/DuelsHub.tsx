@@ -42,7 +42,6 @@ const QUEUE_NOTICE_TEXT: Record<QueueNotice, string> = {
   interrupted: 'Пошук перервано: зв’язок із сервером втрачено. Почніть пошук знову.',
 };
 
-/** Asymmetric Lichess × Linear 1v1 duels lobby with weighted Elo telemetry. */
 export const DuelsHub: React.FC<DuelsHubProps> = ({
   selectedWorld,
   onSelectWorld,
@@ -69,12 +68,13 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
 
   return (
     <main className="ui-sheet space-y-8">
-      {/* Editorial Header */}
       <header className="flex flex-col gap-4 border-b border-hair pb-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <span className="ui-label">Дуелі 1 на 1</span>
-          <h1 className="ui-title mt-1.5 text-3xl sm:text-4xl">Онлайн-дуелі</h1>
-          <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-ink-2">
+          <h1 className="ui-title ui-page-title">
+            Онлайн-дуелі{' '}
+            <span className="text-[0.7em] font-medium text-ink-2">1&nbsp;на&nbsp;1</span>
+          </h1>
+          <p className="ui-intro mt-2">
             Вісім запитань на швидкість і точність. Оберіть режим, тему та складність.
           </p>
         </div>
@@ -84,10 +84,10 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
             <div className="flex flex-col items-start md:items-end">
               <span className="ui-label">Ваш ELO</span>
               <div className="mt-1 flex items-baseline gap-2.5">
-                <span className="font-mono text-2xl font-semibold text-mark tabular-nums">
+                <span className="text-2xl font-semibold text-mark tabular-nums">
                   {profile.onlineRatingPoints}
                 </span>
-                <span className="text-xs font-medium text-ink-2">{tier.name}</span>
+                <span className="text-sm font-medium text-ink-2">{tier.name}</span>
               </div>
             </div>
           ) : (
@@ -99,17 +99,12 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
         </div>
       </header>
 
-      {/* Asymmetric 2-Column Arena */}
       <div className="grid items-start gap-8 lg:grid-cols-12">
-        {/* Left Column: 2x2 Mode Showcase + Borderless Mode Brief */}
         <div className="space-y-6 lg:col-span-7">
           <section aria-labelledby="duels-mode-heading">
-            <div className="flex items-baseline justify-between gap-2">
-              <h2 id="duels-mode-heading" className="ui-label">
-                Режим гри
-              </h2>
-              <span className="font-mono text-xs text-ink-2">{activeWorld.name}</span>
-            </div>
+            <h2 id="duels-mode-heading" className="ui-heading text-xl">
+              Режим гри
+            </h2>
 
             <ul className="ui-mode-grid mt-3">
               {WORLD_CONFIGS.map((world) => {
@@ -124,17 +119,15 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
                       className="ui-mode-card"
                       disabled={searching}
                     >
-                      <span className="flex w-full items-center justify-between px-3.5 pt-3.5">
-                        <ModeIcon mode={world.id} />
-                        <span className="ui-mode-check" aria-hidden="true">
-                          <Check className="h-full w-full" strokeWidth={2.75} />
-                        </span>
-                      </span>
-                      <span className="block px-3.5 pt-3 pb-3.5">
-                        <span className="ui-heading block text-[15px] text-ink">{world.name}</span>
-                        <span className="mt-1 block text-xs leading-snug text-ink-2">
+                      <ModeIcon mode={world.id} />
+                      <span className="ui-mode-copy">
+                        <span className="ui-heading block text-base sm:text-lg">{world.name}</span>
+                        <span className="mt-0.5 block text-sm text-pretty text-ink-2">
                           {world.mechanicPrimary}
                         </span>
+                      </span>
+                      <span className="ui-mode-check" aria-hidden="true">
+                        <Check className="h-full w-full" strokeWidth={2.75} />
                       </span>
                     </button>
                   </li>
@@ -143,11 +136,7 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
             </ul>
           </section>
 
-          {/* Borderless Mode Brief */}
-          <section
-            aria-labelledby="duels-launch-heading"
-            className="space-y-4 border-t border-hair pt-6"
-          >
+          <section aria-labelledby="duels-launch-heading" className="border-t border-hair pt-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2">
@@ -167,47 +156,41 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
                 type="button"
                 data-testid="open-tutorial-btn"
                 onClick={() => onOpenTutorial(selectedWorld)}
-                className="ui-btn ui-btn-secondary shrink-0 !text-xs"
+                className="ui-btn ui-btn-secondary text-sm"
               >
                 <Compass className="h-3.5 w-3.5 text-mark" aria-hidden="true" />
                 Спробувати режим
               </button>
             </div>
 
-            <p className="max-w-[60ch] text-sm leading-relaxed text-ink-2">{activeWorld.tagline}</p>
+            <p className="ui-intro mt-2">{activeWorld.tagline}</p>
 
-            <dl className="grid gap-4 border-t border-hair pt-4 sm:grid-cols-2">
+            <dl className="mt-4 grid gap-4 border-t border-hair pt-4 text-sm sm:grid-cols-2">
               <div>
                 <dt className="ui-label">Основна дія</dt>
-                <dd className="mt-1 text-xs leading-relaxed text-ink">
-                  {activeWorld.mechanicPrimary}
-                </dd>
+                <dd className="mt-1">{activeWorld.mechanicPrimary}</dd>
               </div>
               <div>
                 <dt className="ui-label">Додатково</dt>
-                <dd className="mt-1 text-xs leading-relaxed text-ink-2">
-                  {activeWorld.mechanicSecondary}
-                </dd>
+                <dd className="mt-1">{activeWorld.mechanicSecondary}</dd>
               </div>
             </dl>
           </section>
         </div>
 
-        {/* Right Column: Sticky Match Configurator */}
-        <aside className="rounded-xl border border-hair bg-sheet p-5 space-y-5 lg:sticky lg:top-20 lg:col-span-5">
+        <aside className="ui-panel @container min-w-0 space-y-5 p-4 text-sm sm:p-5 lg:sticky lg:top-20 lg:col-span-5">
           {queueNotice !== null && !searching && (
-            <p role="status" className="ui-notice p-3 text-xs leading-relaxed text-ink-2">
+            <p role="status" className="ui-notice p-3 text-ink-2">
               {QUEUE_NOTICE_TEXT[queueNotice]}
             </p>
           )}
 
-          {/* Topic Selector */}
-          <fieldset className="space-y-2.5">
-            <legend className="ui-label flex items-center gap-1.5">
-              <BookOpen className="h-3.5 w-3.5 text-ink-3" aria-hidden="true" />
+          <fieldset>
+            <legend className="ui-heading mb-2.5 flex items-center gap-2 text-base">
+              <BookOpen className="h-4 w-4 text-ink-2" aria-hidden="true" />
               Тематика питань
             </legend>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-2">
               {DUEL_TOPICS_ORDER.map((t) => {
                 const meta = DUEL_TOPIC_META[t];
                 const active = topic === t;
@@ -219,25 +202,22 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
                     data-testid={`duel-topic-${t}`}
                     aria-pressed={active}
                     onClick={() => setTopic(t)}
-                    className="ui-choice !min-h-8 !gap-1.5 !px-2.5 !text-xs"
+                    className="ui-choice px-2.5"
                   >
                     <span>{meta.shortLabel}</span>
-                    <span className="font-mono text-[10px] opacity-65">
-                      {Math.round(meta.weight * 100)}%
-                    </span>
+                    <span className="ui-choice-detail">{Math.round(meta.weight * 100)}%</span>
                   </button>
                 );
               })}
             </div>
           </fieldset>
 
-          {/* Difficulty Selector (recessed segmented control) */}
-          <fieldset className="flex flex-col gap-2.5">
-            <legend className="ui-label flex items-center gap-1.5">
-              <Gauge className="h-3.5 w-3.5 text-ink-3" aria-hidden="true" />
+          <fieldset>
+            <legend className="ui-heading mb-2.5 flex items-center gap-2 text-base">
+              <Gauge className="h-4 w-4 text-ink-2" aria-hidden="true" />
               Складність раунду
             </legend>
-            <div className="ui-segment-track grid grid-cols-3">
+            <div className="ui-segment-track grid @min-[15rem]:grid-cols-3">
               {MODE_DIFFICULTIES.map((diff) => {
                 const meta = DIFFICULTY_META[diff];
                 return (
@@ -248,11 +228,11 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
                     data-testid={`duel-diff-${diff}`}
                     aria-pressed={difficulty === diff}
                     onClick={() => setDifficulty(diff)}
-                    className="ui-choice !min-h-10 !flex-col !gap-0.5 !px-1.5 !py-1.5"
+                    className="ui-choice justify-between @min-[15rem]:flex-col @min-[15rem]:gap-0.5 @min-[15rem]:px-0.5 @min-[15rem]:py-2"
                   >
-                    <span className="text-xs font-semibold">{meta.label}</span>
-                    <span className="font-mono text-[10px] opacity-70">
-                      {meta.roundSec}с · {Math.round(meta.weight * 100)}%
+                    <span>{meta.label}</span>
+                    <span className="ui-choice-detail">
+                      {meta.roundSec}&nbsp;с · {Math.round(meta.weight * 100)}%
                     </span>
                   </button>
                 );
@@ -260,21 +240,15 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
             </div>
           </fieldset>
 
-          {/* Weighted Elo Telemetry */}
-          <div
-            data-testid="elo-multiplier-badge"
-            className="space-y-1 border-t border-hair pt-4 text-xs"
-          >
+          <div data-testid="elo-multiplier-badge" className="space-y-1 border-t border-hair pt-4">
             <div className="flex items-center justify-between gap-2">
-              <span className="flex items-center gap-1.5 font-medium text-ink-2">
-                <Shield className="h-3.5 w-3.5 shrink-0 text-mark" aria-hidden="true" />
+              <span className="ui-heading flex items-center gap-2 text-base">
+                <Shield className="h-4 w-4 shrink-0 text-mark" aria-hidden="true" />
                 Множник ELO
               </span>
-              <strong className="font-mono text-sm font-semibold text-mark tabular-nums">
-                {eloPct}%
-              </strong>
+              <strong className="text-lg font-semibold text-mark">{eloPct}%</strong>
             </div>
-            <p className="text-[11px] leading-relaxed text-ink-3">
+            <p className="text-pretty text-ink-2">
               {topic === 'all'
                 ? 'Повний курс дає 100% приріст ELO з урахуванням сили суперника.'
                 : 'Вузька тема має меншу вагу ELO і м’яке обмеження росту після 1400.'}
@@ -286,10 +260,8 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
             {!profile.isAuthenticated ? (
               <div className="space-y-3">
                 <div>
-                  <p className="text-sm font-semibold text-ink">
-                    Онлайн-дуелі доступні після входу
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-ink-2">
+                  <p className="ui-heading text-base">Онлайн-дуелі доступні після входу</p>
+                  <p className="mt-1 text-pretty text-ink-2">
                     Увійдіть в акаунт, щоб шукати суперників або створювати кімнати для друзів. Без
                     входу доступний інтерактивний туторіал режимів.
                   </p>
@@ -301,10 +273,10 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
               </div>
             ) : searching ? (
               <div className="space-y-3 rounded-lg border border-hair bg-well p-4">
-                <p role="status" className="text-sm font-semibold text-ink">
+                <p role="status" className="ui-heading text-base">
                   {describeQueue(queue, remainingForQueue(queue, elapsed)).title}
                 </p>
-                <p className="text-xs leading-relaxed text-ink-2">
+                <p className="text-ink-2">
                   {describeQueue(queue, remainingForQueue(queue, elapsed)).subtitle}
                 </p>
                 <button
@@ -323,9 +295,9 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
                   onClick={() => actions.queueJoin('duel', selectedWorld, topic, difficulty)}
                   className="ui-btn ui-btn-gold w-full !min-h-12 flex-col !gap-0.5"
                 >
-                  <span className="text-sm font-bold">Знайти суперника</span>
-                  <span className="font-mono text-[11px] font-medium opacity-80">
-                    {activeWorld.name} · {DUEL_TOPIC_META[topic].shortLabel} · ELO {eloPct}%
+                  <span>Знайти суперника</span>
+                  <span className="text-xs font-medium text-balance">
+                    {activeWorld.name} · {DUEL_TOPIC_META[topic].shortLabel} · ELO&nbsp;{eloPct}%
                   </span>
                 </button>
 
@@ -357,7 +329,7 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
                       autoComplete="off"
                       spellCheck={false}
                       placeholder="AB2CDE"
-                      className="ui-input font-mono text-sm tracking-widest uppercase"
+                      className="ui-input font-mono tracking-widest uppercase"
                     />
                   </label>
                   <button
