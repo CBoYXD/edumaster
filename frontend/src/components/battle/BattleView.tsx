@@ -1,4 +1,8 @@
-import { useEffect, useState } from 'react';
+import { Clock3, Lightbulb, LogOut } from 'lucide-react';
+import { ExpandStage } from '../modes/ExpandStage';
+import { padColors } from '../modes/three/duelPad';
+import { useGameHotkeys } from '../useGameHotkeys';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { WORLD_MAP } from '../../data/topics';
 import type { BattleActions } from '../../hooks/useBattleSocket';
 import type { BattleView as BattleSnapshot } from '../../types/battle';
@@ -12,6 +16,7 @@ import {
   type ConnectionState,
 } from './battlePresenter';
 
+const DuelScene = lazy(() => import('./DuelScene').then((m) => ({ default: m.DuelScene })));
 interface BattleViewProps {
   battle: BattleSnapshot;
   connection: ConnectionState;
@@ -21,7 +26,11 @@ interface BattleViewProps {
 }
 
 const CHOICE_STATE: Record<ChoiceModel['state'], string> = {
-  open: 'idle', picked: 'picked', correct: 'correct', wrong: 'wrong', locked: 'other',
+  open: 'idle',
+  picked: 'picked',
+  correct: 'correct',
+  wrong: 'wrong',
+  locked: 'other',
 };
 
 /** Client time elapsed since the latest server frame. Re-renders a few times a second for countdowns. */
@@ -31,7 +40,7 @@ export function useElapsed(syncedAt: number): number {
     const id = window.setInterval(() => setNow(Date.now()), 250);
     return () => window.clearInterval(id);
   }, []);
-  return now - syncedAt;
+  return Math.max(0, now - syncedAt);
 }
 
 export function BattleView({ battle, connection, syncedAt, error, actions }: BattleViewProps) {
@@ -43,8 +52,154 @@ export function BattleView({ battle, connection, syncedAt, error, actions }: Bat
   const topicMeta = battle.topic ? DUEL_TOPIC_META[battle.topic] : undefined;
   const diffMeta = battle.difficulty ? DIFFICULTY_META[battle.difficulty] : undefined;
 
+  const [hovered, setHovered] = useState(-1);
+  const submitted = useRef<string | null>(null);
+  const sceneMode = battle.mode ?? 'classic';
+  const pick = (slot: number) => {
+    const choice = screen.choices[slot];
+    if (!round || !choice || choice.disabled || submitted.current === round.id) return;
+    submitted.current = round.id;
+    actions.submitAnswer(round.id, choice.id);
+  };
+  useEffect(() => {
+    if (error || connection !== 'open') submitted.current = null;
+  }, [error, connection]);
+  useGameHotkeys((event) => {
+    if (
+      !event.repeat &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      !event.altKey &&
+      /^[1-4]$/.test(event.key)
+    ) {
+      pick(Number(event.key) - 1);
+    }
+  });
+
+  if (round && screen.stem) {
+    const hinted = Boolean(round.excludedChoiceId);
+    return (
+      <section
+        aria-labelledby="battle-title"
+        data-arena
+        data-mode={battle.mode ?? 'classic'}
+        className="play-arena battle-arena"
+        data-theme="dark"
+      >
+        <Suspense fallback={null}>
+          <DuelScene
+            mode={sceneMode}
+            seed={battle.seed}
+            key={battle.seed}
+            pad={{
+              choices: screen.choices,
+              roundId: round.id,
+              number: round.index + 1,
+              hovered,
+              pick,
+              question: screen.stem,
+              picked: round.choices.findIndex((choice) => choice.id === round.myChoiceId),
+            }}
+          />
+        </Suspense>
+        <div className="arena-top">
+          <details className="arena-menu">
+            <summary className="arena-btn icon" aria-label="Меню дуелі">
+              <LogOut size={17} />
+            </summary>
+            <div className="arena-menu-body">
+              <p>
+                {modeCfg?.name} · Кімната {battle.roomCode}
+              </p>
+              <p>Якщо вийти зараз, дуель завершиться для обох гравців.</p>
+              {screen.canLeave && (
+                <button type="button" className="arena-btn" onClick={() => actions.leaveRoom()}>
+                  {screen.leaveLabel}
+                </button>
+              )}
+            </div>
+          </details>
+          <h2 className="arena-tag" id="battle-title">
+            {screen.title}
+          </h2>
+          <div className="arena-stats">
+            <span>
+              {round.index + 1} / {round.total}
+            </span>
+            <span className="arena-clock" role="timer">
+              <Clock3 size={16} />
+              {screen.timerSeconds} с
+            </span>
+          </div>
+          <button
+            type="button"
+            className="arena-btn hint"
+            data-testid="use-hint"
+            disabled={hinted || !screen.canAnswer}
+            aria-label={hinted ? 'Підказку використано' : 'Підказка −1 бал'}
+            onClick={() => actions.requestHint(round.id)}
+          >
+            <Lightbulb size={17} />
+            <span className="wide">{hinted ? 'Використано' : 'Підказка'}</span>
+            <b>−1</b>
+          </button>
+          <ExpandStage />
+        </div>
+        <div className="match-score">
+          {screen.seats.map((s) => (
+            <span key={s.key} className={s.isYou ? 'own' : ''}>
+              <span>
+                {s.name}
+                {s.connected ? '' : ' · офлайн'}
+              </span>{' '}
+              <b>{s.score}</b>
+            </span>
+          ))}
+        </div>
+        <div className="match-choices">
+          <p className="match-stem">{screen.stem}</p>
+          <div className="option-row">
+            {screen.choices.map((choice, index) => (
+              <button
+                key={choice.id}
+                type="button"
+                data-testid="battle-choice"
+                data-state={CHOICE_STATE[choice.state]}
+                disabled={choice.disabled}
+                className="arena-btn"
+                onClick={() => pick(index)}
+                onPointerEnter={() => setHovered(index)}
+                onPointerLeave={() => setHovered(-1)}
+                onFocus={() => setHovered(index)}
+                onBlur={() => setHovered(-1)}
+              >
+                <span
+                  className="ui-answer-key"
+                  style={
+                    choice.state === 'open'
+                      ? { color: padColors[index], borderColor: padColors[index] }
+                      : undefined
+                  }
+                >
+                  {index + 1}
+                </span>
+                <span>
+                  {choice.label}
+                  {choice.note && <small>{choice.note}</small>}
+                </span>
+              </button>
+            ))}
+          </div>
+          <p role="status">{error || screen.subtitle}</p>
+        </div>
+      </section>
+    );
+  }
   return (
-    <section aria-labelledby="battle-title" className="ui-sheet mx-auto flex w-full max-w-3xl flex-col gap-5">
+    <section
+      aria-labelledby="battle-title"
+      className="ui-sheet mx-auto flex w-full max-w-3xl flex-col gap-4"
+    >
       <header className="ui-panel p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="ui-label">
@@ -76,7 +231,10 @@ export function BattleView({ battle, connection, syncedAt, error, actions }: Bat
           {screen.subtitle}
         </p>
         {screen.timerSeconds !== null && (
-          <p className="mt-2 font-mono text-sm font-semibold text-mark tabular-nums" aria-live="off">
+          <p
+            className="mt-2 font-mono text-sm font-semibold text-mark tabular-nums"
+            aria-live="off"
+          >
             {screen.timerSeconds} с
           </p>
         )}
@@ -88,34 +246,10 @@ export function BattleView({ battle, connection, syncedAt, error, actions }: Bat
         </p>
       )}
 
-      {round && screen.stem && (
-        <div className="ui-panel p-5 sm:p-6">
-          <p className="text-lg font-semibold leading-snug text-ink [overflow-wrap:anywhere]">
-            {screen.stem}
-          </p>
-          <div className="ui-answers mt-5">
-            {screen.choices.map((choice, index) => (
-              <button
-                key={choice.id}
-                type="button"
-                data-testid="battle-choice"
-                data-state={CHOICE_STATE[choice.state]}
-                disabled={choice.disabled}
-                onClick={() => actions.submitAnswer(round.id, choice.id)}
-                className="ui-answer"
-              >
-                <span className="ui-answer-key">{index + 1}</span>
-                <span className="min-w-0 p-3 text-base font-semibold [overflow-wrap:anywhere]">
-                  {choice.label}
-                  {choice.note && <span className="mt-1 block text-xs text-ink-2">{choice.note}</span>}
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
-      <ul className="divide-y divide-hair overflow-hidden rounded-xl border border-hair bg-sheet" aria-label="Гравці">
+      <ul
+        className="divide-y divide-hair overflow-hidden rounded-xl border border-hair bg-sheet"
+        aria-label="Гравці"
+      >
         {screen.seats.map((seat) => (
           <li
             key={seat.key}
@@ -147,7 +281,9 @@ export function BattleView({ battle, connection, syncedAt, error, actions }: Bat
       {screen.resultLine && (
         <p className="ui-panel p-4 text-sm">
           {screen.resultLine}
-          {screen.ratingLine && <span className="mt-1 block font-mono text-sm text-mark">{screen.ratingLine}</span>}
+          {screen.ratingLine && (
+            <span className="mt-1 block font-mono text-sm text-mark">{screen.ratingLine}</span>
+          )}
         </p>
       )}
 

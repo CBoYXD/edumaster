@@ -1,16 +1,5 @@
 import React from 'react';
-import {
-  BookOpen,
-  LogIn,
-  Moon,
-  Sun,
-  Swords,
-  Trophy,
-  User,
-  Volume2,
-  VolumeX,
-  WifiOff,
-} from 'lucide-react';
+import { BookOpen, Moon, Sun, Swords, Trophy, User, Volume2, VolumeX, WifiOff } from 'lucide-react';
 import type { PlayerProfile } from '../types/curriculum';
 import { ratingTier } from './battle/battlePresenter';
 
@@ -61,16 +50,16 @@ export const TopNav: React.FC<TopNavProps> = ({
         data-testid={testIds ? `nav-tab-${id}` : undefined}
         onClick={() => onSelectTab(id)}
         aria-current={activeTab === id ? 'page' : undefined}
-        className="ui-tab min-w-0 !px-2.5 !text-xs lg:!px-3.5"
+        className="ui-tab min-w-0"
       >
-        <Icon className="hidden h-3.5 w-3.5 shrink-0 sm:block" />
+        <Icon className="h-4 w-4 shrink-0" />
         {label}
       </button>
     ));
 
   return (
     <header className="ui-bar top-0 z-30 lg:sticky">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+      <div className="nav-inner">
         <button type="button" onClick={() => onSelectTab('curriculum')} className="ui-brand">
           <span className="ui-brand-mark" aria-hidden="true">
             Σ
@@ -80,7 +69,7 @@ export const TopNav: React.FC<TopNavProps> = ({
 
         <nav
           aria-label="Головна навігація"
-          className="hidden items-center gap-0.5 rounded-lg border border-hair bg-sheet p-1 lg:inline-flex"
+          className="hidden h-full items-stretch gap-5 lg:inline-flex"
         >
           {tabs(true)}
         </nav>
@@ -124,13 +113,8 @@ export const TopNav: React.FC<TopNavProps> = ({
           </button>
 
           {!profile.isAuthenticated && (
-            <button
-              type="button"
-              onClick={onSignIn}
-              className="ui-btn ui-btn-secondary hidden shrink-0 !min-h-8 !px-3 !text-xs sm:inline-flex"
-            >
-              <LogIn className="h-3.5 w-3.5" />
-              <span className="md:sr-only lg:not-sr-only">Увійти</span>
+            <button type="button" onClick={onSignIn} className="ui-btn nav-login shrink-0">
+              Увійти
             </button>
           )}
 
@@ -138,10 +122,14 @@ export const TopNav: React.FC<TopNavProps> = ({
             type="button"
             onClick={onOpenProfile}
             aria-label="Відкрити профіль гравця"
-            className="flex min-h-9 min-w-0 cursor-pointer items-center gap-2 rounded-lg border border-transparent px-2 py-1 text-left transition-colors hover:border-hair hover:bg-sheet sm:px-2.5"
+            className="nav-profile"
           >
-            <User className="hidden h-3.5 w-3.5 shrink-0 text-ink-2 sm:block" aria-hidden="true" />
-            <span className="block min-w-0 leading-tight">
+            <User className="shrink-0" aria-hidden="true" />
+            <span
+              className={
+                profile.isAuthenticated ? 'hidden min-w-0 leading-tight sm:block' : 'sr-only'
+              }
+            >
               <span className="block max-w-[6.5rem] text-xs font-semibold [overflow-wrap:anywhere] sm:max-w-[11rem] md:max-w-[8rem] lg:max-w-[11rem]">
                 {profile.callsign}
               </span>

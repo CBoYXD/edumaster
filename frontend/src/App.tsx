@@ -1,3 +1,4 @@
+import './arena.css';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AuthModal } from './components/AuthModal';
 import { CurriculumView } from './components/CurriculumView';
@@ -18,18 +19,14 @@ import { usePlayerProfile } from './hooks/usePlayerProfile';
 import { useSrsProgress } from './hooks/useSrsProgress';
 import { soundEngine } from './services/sound';
 import { loadPrefs, savePrefs } from './services/storage';
-import {
-  isWorldMode,
-  type GameTask,
-  type SessionType,
-  type WorldMode,
-} from './types/curriculum';
+import { isWorldMode, type GameTask, type SessionType, type WorldMode } from './types/curriculum';
 
 interface ActiveSession {
   world: WorldMode;
   sessionType: SessionType;
   topicIds: string[];
   tasks: GameTask[];
+  playMode: boolean;
   seed: number;
 }
 
@@ -70,14 +67,8 @@ function FormulariumApp() {
   }, [theme]);
 
   const { srs, recordResult: recordFormulaResult, reset: resetSrs } = useSrsProgress();
-  const {
-    profile,
-    setProfile,
-    flushOfflineQueue,
-    refreshAccount,
-    signIn,
-    signOut,
-  } = usePlayerProfile({ srs, preferredWorld: selectedWorld });
+  const { profile, setProfile, flushOfflineQueue, refreshAccount, signIn, signOut } =
+    usePlayerProfile({ srs, preferredWorld: selectedWorld });
 
   const flushQueueQuietly = useCallback(() => void flushOfflineQueue(), [flushOfflineQueue]);
   const isOnline = useOnlineStatus(flushQueueQuietly);
@@ -113,15 +104,18 @@ function FormulariumApp() {
   }, [selectedWorld, soundEnabled, selectedTopicIds]);
 
   const launchSession = useCallback(
-    (
-      world: WorldMode,
-      sessionType: SessionType,
-      customTopicIds?: string[],
-    ) => {
+    (world: WorldMode, sessionType: SessionType, customTopicIds?: string[], playMode = false) => {
       const topicIds = customTopicIds ?? selectedTopicIds;
       const seed = Math.floor(Math.random() * RANDOM_SEED_RANGE) + 1;
       const tasks = generateSessionTasks({ world, sessionType, topicIds, srs, seed });
-      setActiveSession({ world, sessionType, topicIds, tasks, seed });
+      setActiveSession({
+        world,
+        sessionType,
+        topicIds,
+        tasks: playMode ? tasks.slice(0, 8) : tasks,
+        seed,
+        playMode,
+      });
     },
     [selectedTopicIds, srs],
   );
@@ -137,6 +131,10 @@ function FormulariumApp() {
     // Runs once on mount, deliberately with the initial state.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [activeTab, tutorialWorld, activeSession, battleRoomCode]);
 
   const noopComplete = useCallback(() => {}, []);
   const leaveSession = useCallback(() => setActiveSession(null), []);
@@ -163,6 +161,12 @@ function FormulariumApp() {
       return (
         <ModeTutorialView
           initialWorld={tutorialWorld}
+          onPlay={(world) => {
+            setSelectedWorld(world);
+            setActiveTab('curriculum');
+            setTutorialWorld(null);
+            launchSession(world, 'training', selectedTopicIds, true);
+          }}
           onClose={() => setTutorialWorld(null)}
           onGoToDuel={(world) => {
             setSelectedWorld(world);
@@ -217,13 +221,17 @@ function FormulariumApp() {
   return (
     <div
       data-theme={theme}
-      data-area={getUiArea(battle && activeTab === 'duels' ? undefined : activeSession?.sessionType, activeTab)}
+      data-area={getUiArea(
+        battle && activeTab === 'duels' ? undefined : activeSession?.sessionType,
+        activeTab,
+      )}
       className="flex min-h-screen flex-col bg-page text-ink selection:bg-mark selection:text-on-mark"
     >
       <TopNav
         activeTab={activeTab}
         onSelectTab={(tab) => {
-          if (tab !== 'duels') leaveSession();
+          if (tab !== 'duels' || !battle) leaveSession();
+          window.scrollTo(0, 0);
           setTutorialWorld(null);
           setActiveTab(tab);
         }}
@@ -242,7 +250,10 @@ function FormulariumApp() {
       {activeSession && (
         <div hidden={Boolean(battle && activeTab === 'duels')}>
           {battle && (
-            <div role="status" className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+            <div
+              role="status"
+              className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 px-4 py-3"
+            >
               <span>Матч знайдено. Кімната очікує на вас.</span>
               <button
                 type="button"
@@ -259,6 +270,7 @@ function FormulariumApp() {
             world={activeSession.world}
             sessionType={activeSession.sessionType}
             tasks={activeSession.tasks}
+            modeSeed={activeSession.playMode ? activeSession.seed : undefined}
             onRecordFormulaResult={recordFormulaResult}
             onSessionComplete={noopComplete}
             onExit={leaveSession}
@@ -268,6 +280,7 @@ function FormulariumApp() {
                 activeSession.world,
                 activeSession.sessionType,
                 activeSession.topicIds,
+                activeSession.playMode,
               )
             }
           />

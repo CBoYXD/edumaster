@@ -311,10 +311,10 @@ async def test_stranger_duel_plays_all_rounds_and_settles_once(
     assert final['status'] == 'finished'
     assert final['result']['winnerTeamId'] == final['seats'][a_seat]['teamId']
     deltas = {seat['seatIndex']: seat['ratingDelta'] for seat in final['result']['seats']}
-    assert deltas == {a_seat: 35, b_seat: -15}
+    assert deltas == {a_seat: 20, b_seat: -20}
     assert await counts(sessionmaker) == (1, 2)
-    assert await rating_points(sessionmaker, a.user_id) == START_RATING + 35
-    assert await rating_points(sessionmaker, b.user_id) == START_RATING - 15
+    assert await rating_points(sessionmaker, a.user_id) == START_RATING + 20
+    assert await rating_points(sessionmaker, b.user_id) == START_RATING - 20
     assert hub.store.presence == {}
 
     # The seats were released at finish; leaving the finished match must still clear the client's view.
@@ -753,7 +753,7 @@ async def test_restart_after_commit_rehydrates_the_outcome_for_participants_only
     stored = a.view()
     assert stored['status'] == 'finished'
     assert stored['result']['winnerTeamId'] == stored['seats'][stored['youSeatIndex']]['teamId']
-    assert sorted(seat['ratingDelta'] for seat in stored['result']['seats']) == [-15, 35]
+    assert sorted(seat['ratingDelta'] for seat in stored['result']['seats']) == [-20, 20]
 
     stranger = await player(fresh, sessionmaker, 'Сторонній')
     await stranger.send(Resume(room_code=code, seed=seed))
@@ -799,7 +799,7 @@ async def test_settlement_failure_is_retryable_and_never_reported_as_rated(
     assert a.status() == 'finished'
     assert len(attempts) == 2
     assert await counts(sessionmaker) == (1, 2)
-    assert await rating_points(sessionmaker, a.user_id) == START_RATING + 35
+    assert await rating_points(sessionmaker, a.user_id) == START_RATING + 20
 
 
 async def test_settlement_that_does_not_answer_in_time_becomes_retryable(

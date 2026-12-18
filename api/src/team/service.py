@@ -242,7 +242,7 @@ def create_room(
     return match
 
 
-def join_room(store: Store, profile: Profile, room_code: str) -> Match:
+def join_room(store: Store, profile: Profile, room_code: str, now: int) -> Match:
     _ensure_free(store, profile.user_id)
     room = store.rooms.get(room_code)
     if room is None:
@@ -250,8 +250,7 @@ def join_room(store: Store, profile: Profile, room_code: str) -> Match:
     match = room.match
     if match.origin is not Origin.FRIEND:
         raise BattleError('not_joinable', 'Ця кімната недоступна для входу за кодом.')
-    if match.status is not Status.WAITING:
-        raise BattleError('not_waiting', 'Матч у цій кімнаті вже розпочато або завершено.')
+    _ensure_waiting(match, now)
     if len(match.seats) >= c.FORMAT_SEATS[match.format]:
         raise BattleError('room_full', 'Кімната вже заповнена.')
     match.seats.append(_seat(profile, _least_crowded_team(match)))
@@ -259,15 +258,22 @@ def join_room(store: Store, profile: Profile, room_code: str) -> Match:
     return match
 
 
-def _ensure_waiting(match: Match) -> None:
+def _expired(match: Match, now: int) -> bool:
+    # The phase task can wake after a command with the same timestamp.
+    return match.deadline_ms is not None and now >= match.deadline_ms
+
+
+def _ensure_waiting(match: Match, now: int) -> None:
     if match.status is not Status.WAITING:
         raise BattleError('not_waiting', 'Матч у цій кімнаті вже розпочато або завершено.')
+    if _expired(match, now):
+        raise BattleError('expired', 'Час очікування в кімнаті минув.')
 
 
 def set_ready(store: Store, user_id: str, ready: bool, now: int) -> Match:
     """Sets a seat's readiness; starts the match when the roster and readiness rules hold."""
     match = _room_of(store, user_id)
-    _ensure_waiting(match)
+    _ensure_waiting(match, now)
     seat = match.seat_of(user_id)
     assert seat is not None  # presence and seats are kept in step
     seat.ready = ready
@@ -301,7 +307,7 @@ def start_match(match: Match, now: int) -> None:
 
 def start_if_ready(match: Match, now: int) -> bool:
     """Starts the match when the roster and readiness rules hold. Returns whether it started."""
-    if not _can_start(match):
+    if _expired(match, now) or not _can_start(match):
         return False
     start_match(match, now)
     return True
@@ -423,8 +429,7 @@ def round_bonus(remaining_ms: int, round_ms: int = c.ROUND_MS) -> int:
     return (c.SPEED_BONUS_MAX * remaining + round_ms // 2) // round_ms
 
 
-def answer(store: Store, user_id: str, round_id: str, choice_id: str, now: int) -> None:
-    """Records one accepted answer. Points are derived here from the server clock and the answer key."""
+def _open_round(store: Store, user_id: str, round_id: str, now: int) -> tuple[Match, Round]:
     match = _room_of(store, user_id)
     if match.status is not Status.PLAYING or match.round is None:
         raise BattleError('not_playing', 'Раунд зараз не триває.')
@@ -435,13 +440,30 @@ def answer(store: Store, user_id: str, round_id: str, choice_id: str, now: int) 
         raise BattleError('not_in_room', 'Ви не перебуваєте в кімнаті.')
     if user_id in current.answers:
         raise BattleError('already_answered', 'Ви вже відповіли на це питання.')
-    if now > current.deadline_ms:
+    if now >= current.deadline_ms:
         raise BattleError('time_up', 'Час на відповідь минув.')
+    return match, current
+
+
+def use_hint(store: Store, user_id: str, round_id: str, now: int) -> Match:
+    """One private hint per player and round, including after a reconnect."""
+    match, current = _open_round(store, user_id, round_id, now)
+    if user_id not in current.hints:
+        distractors = [key for key, _ in current.choices if key != current.correct_choice_id]
+        current.hints[user_id] = secrets.choice(distractors)
+    return match
+
+
+def answer(store: Store, user_id: str, round_id: str, choice_id: str, now: int) -> None:
+    """Records one accepted answer with the speed bonus and any hint already used."""
+    match, current = _open_round(store, user_id, round_id, now)
     if choice_id not in {choice for choice, _ in current.choices}:
         raise BattleError('bad_choice', 'Такої відповіді немає в цьому питанні.')
 
     correct = choice_id == current.correct_choice_id
     points = c.BASE_POINTS + round_bonus(current.deadline_ms - now, _round_ms(match)) if correct else 0
+    if user_id in current.hints:
+        points = max(0, points - c.HINT_COST)
     current.answers[user_id] = Answer(choice_id=choice_id, correct=correct, points=points)
     if len(current.answers) == len(match.seats):
         _end_round(match, now)
@@ -513,10 +535,12 @@ def begin_settlement(match: Match) -> None:
     match.phase_seq += 1
 
 
-def retry_settlement(store: Store, user_id: str) -> Match:
+def retry_settlement(store: Store, user_id: str, now: int) -> Match:
     match = _room_of(store, user_id)
     if match.status is not Status.FAILED:
         raise BattleError('not_failed', 'Повторити збереження можна лише після помилки.')
+    if _expired(match, now):
+        raise BattleError('expired', 'Час для повторного збереження минув.')
     begin_settlement(match)
     return match
 

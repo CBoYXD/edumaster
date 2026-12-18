@@ -1,5 +1,7 @@
+import { HintPanel, useArena } from './PlayArena';
+
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CornerDownLeft, Terminal } from 'lucide-react';
+import { CornerDownLeft, Keyboard, X } from 'lucide-react';
 import {
   evaluateTerminalPuzzle,
   generateTerminalPuzzle,
@@ -14,11 +16,17 @@ const VERB_CHIPS: Array<'kill' | 'breach' | 'decrypt'> = ['kill', 'breach', 'dec
 
 /** Cyber terminal: 3D opening laptop + real logical command deduction (no answer spoiler). */
 export const TerminalHackAction: React.FC<{
+  paused?: boolean;
   terminalState: TerminalNetworkState;
   roundIndex: number;
   seed: number;
   onComplete: (result: ModeActionResult) => void;
-}> = ({ terminalState, roundIndex, seed, onComplete }) => {
+}> = ({ paused = false, terminalState, roundIndex, seed, onComplete }) => {
+  const arena = useArena();
+  const [expanded, setExpanded] = useState(false);
+  const [fallback, setFallback] = useState(false);
+  const noGL = useCallback(() => setFallback(true), []);
+  const panel = expanded || fallback;
   const puzzle = useMemo(() => generateTerminalPuzzle(roundIndex, seed), [roundIndex, seed]);
   const [cmdInput, setCmdInput] = useState('');
   const [resolved, setResolved] = useState<{ success: boolean; log: string } | null>(null);
@@ -26,38 +34,75 @@ export const TerminalHackAction: React.FC<{
   const sceneHandleRef = useRef<TerminalLaptopHandle | null>(null);
 
   useEffect(() => {
-    const t = window.setTimeout(() => inputRef.current?.focus(), 220);
+    if (paused || !window.matchMedia('(pointer:fine)').matches) return;
+    const t = window.setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 220);
     return () => window.clearTimeout(t);
-  }, [puzzle]);
+  }, [paused]);
+
+  const updateInput = useCallback((next: string, pressedKey?: string) => {
+    setCmdInput(next);
+    sceneHandleRef.current?.updateScreen(next);
+    if (pressedKey) {
+      sceneHandleRef.current?.pulseKey(pressedKey);
+    }
+  }, []);
 
   const handleStageReady = useCallback(
     (ctx: ThreeStageContext) => {
       const handle = mountTerminalLaptopScene(ctx, puzzle, {
-        onClickScreen: () => inputRef.current?.focus(),
+        integrity: terminalState.firewallIntegrity,
+        onClickScreen: () => inputRef.current?.focus({ preventScroll: true }),
+        onKey: (key) => {
+          const input = inputRef.current;
+          if (!input || input.disabled) return;
+          if (window.matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
+          if (key === 'Enter') {
+            if (input.value.trim()) input.form?.requestSubmit();
+            return;
+          }
+          const value = input.value;
+          updateInput(key === 'Backspace' ? value.slice(0, -1) : (value + key).slice(0, 42), key);
+        },
       });
       sceneHandleRef.current = handle;
       return () => {
         sceneHandleRef.current = null;
       };
     },
-    [puzzle],
+    [puzzle, updateInput, terminalState.firewallIntegrity],
   );
 
-  const updateInput = (next: string, pressedKey?: string) => {
-    setCmdInput(next);
-    sceneHandleRef.current?.updateScreen(next);
-    if (pressedKey) {
-      sceneHandleRef.current?.pulseKey(pressedKey);
-    }
-  };
+  useEffect(() => {
+    if (paused) return;
+    const resumeTyping = (event: KeyboardEvent) => {
+      if (
+        resolved ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey ||
+        event.key.length !== 1 ||
+        event.key === ' ' ||
+        event.target === inputRef.current
+      )
+        return;
+      if (document.querySelector('dialog[open],.arena-menu[open]')) return;
+      if (inputRef.current?.closest('[inert],[hidden]')) return;
+      event.preventDefault();
+      inputRef.current?.focus({ preventScroll: true });
+      updateInput((cmdInput + event.key).slice(0, 42), event.key);
+    };
+    window.addEventListener('keydown', resumeTyping);
+    return () => window.removeEventListener('keydown', resumeTyping);
+  }, [paused, resolved, cmdInput, updateInput]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (resolved) return;
-    if (e.key === 'Tab') {
-      e.preventDefault();
+    if (e.key === 'Tab' && !e.shiftKey && cmdInput.trim() && !cmdInput.includes(' ')) {
       const lower = cmdInput.trimStart().toLowerCase();
       const match = VERB_CHIPS.find((v) => v.startsWith(lower) && lower.length > 0);
-      const next = match ? `${match} ` : `${puzzle.verb} `;
+      if (!match) return;
+      e.preventDefault();
+      const next = match + ' ';
       soundEngine.playClick();
       updateInput(next, 'Tab');
       return;
@@ -79,121 +124,117 @@ export const TerminalHackAction: React.FC<{
     setResolved(verdict);
     sceneHandleRef.current?.setResultState(verdict);
 
-    setTimeout(() => {
-      onComplete({
-        success: res.success,
-        bonusPoints: res.bonusPoints,
-        summaryText: res.logLine,
-        progressDelta: res.success ? 1 : 0,
-        terminalLogLine: res.logLine,
-        terminalIntegrityDrop: res.integrityDrop,
-      });
-    }, 950);
+    onComplete({
+      success: res.success,
+      bonusPoints: res.bonusPoints,
+      summaryText: res.logLine,
+      progressDelta: res.success ? 1 : 0,
+      terminalLogLine: res.logLine,
+      terminalIntegrityDrop: res.integrityDrop,
+    });
   };
 
   return (
-    <div
-      data-testid="mode-action-terminal"
-      className="mt-5 overflow-hidden rounded-xl border border-hair bg-sheet font-mono"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hair bg-well px-4 py-2.5">
-        <div className="ui-label flex items-center gap-2 text-ink-2">
-          <Terminal className="h-3.5 w-3.5 shrink-0 text-good" />
-          3D-консоль зламу · Ціль: {puzzle.targetLayer}
-        </div>
-        <span className="text-[11px] font-semibold text-ink-2">
-          ФАЄРВОЛ: <strong className="text-ink">{terminalState.firewallIntegrity}%</strong>
-        </span>
-      </div>
-
-      <div className="space-y-4 p-3.5 sm:p-5">
-        {/* Live 3D Laptop Viewport */}
+    <div data-testid="mode-action-terminal" className="terminal-play">
+      {!fallback && (
         <ThreeStage
-          heightClass="h-64 sm:h-80"
+          paused={paused}
+          heightClass="game-viewport"
           ariaLabel="3D-ноутбук з інтерактивним терміналом"
           onReady={handleStageReady}
+          onUnavailable={noGL}
         />
-
-        {/* Accessible mirror & task clue */}
-        <div className="border-t border-hair pt-3 text-xs">
-          <p className="font-sans text-sm font-semibold text-ink">{puzzle.clueText}</p>
-          <div className="mt-2 overflow-x-auto rounded-lg border border-hair bg-well p-3 text-[11px] leading-relaxed text-ink-2">
-            {puzzle.promptLines.map((line, i) => (
-              <div key={i} className="whitespace-pre">
-                {line}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Verb-only chips (never spoiling the argument!) + Live input */}
-        <div className="space-y-2.5">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="ui-label mr-1">Команди (Tab):</span>
-            {VERB_CHIPS.map((verb) => (
-              <button
-                key={verb}
-                type="button"
-                disabled={Boolean(resolved)}
-                onClick={() => {
-                  soundEngine.playClick();
-                  updateInput(`${verb} `, verb);
-                  inputRef.current?.focus();
-                }}
-                className="ui-choice !min-h-8 !px-2.5 !text-xs"
-              >
-                {verb}
-              </button>
-            ))}
+      )}
+      <HintPanel>
+        <p>
+          У відповіді {puzzle.expectedArg.length} цифр.{' '}
+          {puzzle.expectedArg.length > 1
+            ? 'Перша цифра — ' + puzzle.expectedArg[0] + '.'
+            : Number(puzzle.expectedArg) % 2
+              ? 'Число непарне.'
+              : 'Число парне.'}
+        </p>
+        <button
+          type="button"
+          className="arena-btn"
+          onClick={() => {
+            updateInput(puzzle.verb + ' ');
+            inputRef.current?.focus({ preventScroll: true });
+            arena?.closeHint();
+          }}
+        >
+          Вставити назву дії
+        </button>
+      </HintPanel>
+      {!fallback && (
+        <button
+          type="button"
+          aria-label={panel ? 'Сховати текстову консоль' : 'Текстова консоль'}
+          title="Текстова консоль"
+          className="arena-btn icon console-toggle"
+          onClick={() => {
+            setExpanded(!panel);
+            inputRef.current?.focus({ preventScroll: true });
+          }}
+        >
+          {panel ? <X size={18} /> : <Keyboard size={18} />}
+        </button>
+      )}
+      <form className={'text-console ' + (panel ? 'open' : '')} onSubmit={handleRunCommand}>
+        <p id="terminal-goal" className="font-semibold">
+          {puzzle.clueText}
+        </p>
+        <pre>{puzzle.promptLines.join('\n')}</pre>
+        <div className="flex flex-wrap gap-2">
+          {VERB_CHIPS.map((verb) => (
             <button
+              key={verb}
               type="button"
-              disabled={Boolean(resolved) || !cmdInput}
-              onClick={() => updateInput('', 'Backspace')}
-              className="ui-btn ui-btn-secondary !min-h-8 !px-2.5 font-sans !text-xs"
+              tabIndex={panel ? 0 : -1}
+              className="arena-btn"
+              disabled={Boolean(resolved)}
+              onClick={() => {
+                updateInput(verb + ' ');
+                inputRef.current?.focus({ preventScroll: true });
+              }}
             >
-              Очистити
+              {verb}
             </button>
-          </div>
-
-          <form onSubmit={handleRunCommand} className="flex flex-wrap gap-2">
-            <div className="flex min-w-[min(100%,14rem)] flex-1 items-center gap-2">
-              <span className="text-sm font-bold text-good">$</span>
-              <input
-                ref={inputRef}
-                type="text"
-                value={cmdInput}
-                disabled={Boolean(resolved)}
-                onKeyDown={handleKeyDown}
-                onChange={(e) => updateInput(e.target.value)}
-                placeholder={puzzle.syntaxHint}
-                aria-label="Команда термінала"
-                autoComplete="off"
-                spellCheck={false}
-                className="ui-input min-w-0 flex-1 !text-sm"
-              />
-            </div>
-            <button
-              type="submit"
-              disabled={Boolean(resolved) || !cmdInput.trim()}
-              className="ui-btn ui-btn-primary grow font-sans sm:grow-0"
-            >
-              <CornerDownLeft className="h-4 w-4" aria-hidden="true" />
-              Виконати
-            </button>
-          </form>
+          ))}
         </div>
-
-        {resolved && (
-          <div
-            role="status"
-            className={`px-3.5 py-2.5 text-xs font-semibold ${
-              resolved.success ? 'ui-notice border-good/50 text-good' : 'ui-alert text-bad'
-            }`}
+        <div className="console-entry">
+          <span>❯</span>
+          <input
+            ref={inputRef}
+            type="text"
+            value={cmdInput}
+            disabled={Boolean(resolved)}
+            aria-label="Команда термінала"
+            aria-describedby="terminal-goal"
+            maxLength={42}
+            autoComplete="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            onKeyDown={handleKeyDown}
+            onChange={(e) => updateInput(e.target.value)}
+            placeholder="Дія та число"
+          />
+          <button
+            className="arena-btn icon"
+            tabIndex={panel ? 0 : -1}
+            disabled={Boolean(resolved) || !cmdInput.trim()}
+            type="submit"
+            aria-label="Виконати"
           >
+            <CornerDownLeft size={19} />
+          </button>
+        </div>
+        {resolved && (
+          <p role="status" className={resolved.success ? 'text-emerald-300' : 'text-red-300'}>
             {resolved.log}
-          </div>
+          </p>
         )}
-      </div>
+      </form>
     </div>
   );
 };

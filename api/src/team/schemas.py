@@ -62,6 +62,7 @@ class RoundView(WireModel):
     revealed: bool
     correct_choice_id: str | None
     my_choice_id: str | None
+    excluded_choice_id: str | None = None
     seat_answers: list[SeatAnswerView] = Field(default_factory=list)
 
 
@@ -148,6 +149,7 @@ def _round_view(current: Round, match: Match, now: int, viewer_id: str | None) -
         revealed=current.revealed,
         correct_choice_id=current.correct_choice_id if current.revealed else None,
         my_choice_id=mine.choice_id if mine is not None else None,
+        excluded_choice_id=current.hints.get(viewer_id) if viewer_id is not None else None,
         seat_answers=seat_answers,
     )
 

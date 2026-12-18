@@ -109,7 +109,11 @@ export const DUEL_TOPIC_META: Record<
   algebra: { label: 'Алгебра та аналіз', shortLabel: 'Алгебра', weight: 0.65 },
   geometry: { label: 'Геометрія та тригонометрія', shortLabel: 'Геометрія', weight: 0.65 },
   mechanics: { label: 'Механіка', shortLabel: 'Механіка', weight: 0.65 },
-  thermo_electro: { label: 'Термодинаміка й Електрика', shortLabel: 'Термо / Електро', weight: 0.65 },
+  thermo_electro: {
+    label: 'Термодинаміка й Електрика',
+    shortLabel: 'Термо / Електро',
+    weight: 0.65,
+  },
 };
 
 export const DIFFICULTY_META: Record<
@@ -138,11 +142,16 @@ export function cancelReasonText(reason: BattleCancelReason | null): string {
   return reason ? CANCEL_TEXT[reason] : 'Матч скасовано.';
 }
 
-export function describeQueue(queue: BattleQueue, remainingMs: number): { title: string; subtitle: string } {
+export function describeQueue(
+  queue: BattleQueue,
+  remainingMs: number,
+): { title: string; subtitle: string } {
   const modeName = queue.mode ? WORLD_MAP[queue.mode]?.name : undefined;
   const topicName = queue.topic ? DUEL_TOPIC_META[queue.topic]?.shortLabel : undefined;
   const diffName = queue.difficulty ? DIFFICULTY_META[queue.difficulty]?.label : undefined;
-  const details = [modeName, topicName, diffName, FORMAT_LABELS[queue.format]].filter(Boolean).join(' · ');
+  const details = [modeName, topicName, diffName, FORMAT_LABELS[queue.format]]
+    .filter(Boolean)
+    .join(' · ');
   return {
     title: `Шукаємо суперника: ${details}`,
     subtitle: `Пошук триватиме ще ${secondsOf(remainingMs)} с. Можна скасувати в будь-який момент.`,
@@ -183,9 +192,10 @@ export function describeBattle(
         tone: 'neutral',
         title: 'Кімната очікує гравців',
         subtitle: `${offline}${waitingSubtitle(battle)}`,
-        timerSeconds: remainingMs === null || battle.seats.some((seat) => !seat.connected)
-          ? null
-          : secondsOf(remainingMs),
+        timerSeconds:
+          remainingMs === null || battle.seats.some((seat) => !seat.connected)
+            ? null
+            : secondsOf(remainingMs),
       };
     case 'playing': {
       const round = battle.round;
@@ -252,7 +262,11 @@ export function describeBattle(
   }
 }
 
-export function canSubmitAnswer(battle: BattleView, connection: ConnectionState, remainingMs: number | null): boolean {
+export function canSubmitAnswer(
+  battle: BattleView,
+  connection: ConnectionState,
+  remainingMs: number | null,
+): boolean {
   return choiceModels(battle, connection, remainingMs).some((choice) => !choice.disabled);
 }
 
@@ -279,7 +293,8 @@ function choiceModels(
 ): ChoiceModel[] {
   const round = battle.round;
   if (battle.status !== 'playing' || !round) return [];
-  const open = !round.revealed && round.myChoiceId === null && connection === 'open' && (remainingMs ?? 1) > 0;
+  const open =
+    !round.revealed && round.myChoiceId === null && connection === 'open' && (remainingMs ?? 1) > 0;
   return round.choices.map((choice: BattleChoice) => {
     const mine = choice.id === round.myChoiceId;
     let state: ChoiceState = 'open';
@@ -297,6 +312,9 @@ function choiceModels(
     } else if (mine) {
       state = 'picked';
       note = 'Ваш вибір';
+    } else if (choice.id === round.excludedChoiceId) {
+      state = 'locked';
+      note = 'Виключено підказкою';
     } else if (!open) {
       state = 'locked'; // answered or out of time: the remaining options are shown dimmed, not as open
     }
@@ -310,7 +328,9 @@ function roundSubtitle(battle: BattleView, remainingMs: number | null): string {
   if (!round) return '';
   if (round.revealed) return 'Правильну відповідь показано. Наступне питання скоро.';
   if (round.myChoiceId !== null) return 'Відповідь прийнято. Чекаємо суперника.';
-  return remainingMs === null || remainingMs > 0 ? 'Оберіть відповідь. Один дотик — і відповідь прийнято.' : 'Час минув.';
+  return remainingMs === null || remainingMs > 0
+    ? 'Оберіть відповідь. Один дотик — і відповідь прийнято.'
+    : 'Час минув.';
 }
 
 function waitingSubtitle(battle: BattleView): string {
@@ -323,7 +343,8 @@ function waitingSubtitle(battle: BattleView): string {
   const needed = 2;
   if (seats < needed) return `Гравців ${seats} з ${needed}. Чекаємо на решту.`;
   const ready = battle.seats.filter((seat) => seat.ready).length;
-  if (ready < seats) return `Готові ${ready} з ${seats}. Матч стартує, коли всі позначать готовність.`;
+  if (ready < seats)
+    return `Готові ${ready} з ${seats}. Матч стартує, коли всі позначать готовність.`;
   return 'Усі готові. Стартуємо.';
 }
 
@@ -333,13 +354,19 @@ function finishedOutcome(
 ): { tone: BattleTone; title: string; line: string; ratingLine: string | null } {
   const result = battle.result;
   if (!result) return { tone: 'neutral', title: 'Матч завершено', line: '', ratingLine: null };
-  const mine = youSeatIndex === null ? undefined : result.seats.find((seat) => seat.seatIndex === youSeatIndex);
+  const mine =
+    youSeatIndex === null
+      ? undefined
+      : result.seats.find((seat) => seat.seatIndex === youSeatIndex);
   const winnerName = battle.teams.find((team) => team.id === result.winnerTeamId)?.name;
-  const ratingLine = mine
-    ? `Рейтинг: ${signed(mine.ratingDelta)} → ${mine.ratingAfter}`
-    : null;
+  const ratingLine = mine ? `Рейтинг: ${signed(mine.ratingDelta)} → ${mine.ratingAfter}` : null;
   if (result.winnerTeamId === null) {
-    return { tone: 'neutral', title: 'Нічия', line: 'Обидві команди набрали однаково очок.', ratingLine };
+    return {
+      tone: 'neutral',
+      title: 'Нічия',
+      line: 'Обидві команди набрали однаково очок.',
+      ratingLine,
+    };
   }
   if (mine === undefined) {
     return {
@@ -350,9 +377,19 @@ function finishedOutcome(
     };
   }
   if (mine.teamId === result.winnerTeamId) {
-    return { tone: 'success', title: 'Перемога!', line: `${winnerName ?? 'Ваша команда'} лідирує.`, ratingLine };
+    return {
+      tone: 'success',
+      title: 'Перемога!',
+      line: `${winnerName ?? 'Ваша команда'} лідирує.`,
+      ratingLine,
+    };
   }
-  return { tone: 'danger', title: 'Поразка', line: `Перемогла ${winnerName ?? 'інша команда'}.`, ratingLine };
+  return {
+    tone: 'danger',
+    title: 'Поразка',
+    line: `Перемогла ${winnerName ?? 'інша команда'}.`,
+    ratingLine,
+  };
 }
 
 function leaveLabel(status: BattleView['status']): string {

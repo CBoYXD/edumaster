@@ -98,6 +98,7 @@ export interface BattleActions {
   switchTeam: (team: BattleTeamId) => void;
   setReady: (ready: boolean) => void;
   leaveRoom: () => void;
+  requestHint: (roundId: string) => void;
   submitAnswer: (roundId: string, choiceId: string) => void;
   retrySettlement: () => void;
 }
@@ -273,7 +274,8 @@ export function useBattleSocket(enabled: boolean): BattleSocket {
         setError(REPLACED_MESSAGE);
         return;
       }
-      const delay = RECONNECT_DELAYS_MS[Math.min(attemptRef.current, RECONNECT_DELAYS_MS.length - 1)] ?? 1000;
+      const delay =
+        RECONNECT_DELAYS_MS[Math.min(attemptRef.current, RECONNECT_DELAYS_MS.length - 1)] ?? 1000;
       attemptRef.current += 1;
       setConnection('reconnecting');
       timerRef.current = window.setTimeout(() => connectRef.current(), delay);
@@ -350,6 +352,7 @@ export function useBattleSocket(enabled: boolean): BattleSocket {
         dropLocal();
         if (!send({ type: 'leave_room' })) pendingLeaveRef.current = true;
       },
+      requestHint: (roundId) => command({ type: 'use_hint', roundId }),
       submitAnswer: (roundId, choiceId) => command({ type: 'submit_answer', roundId, choiceId }),
       retrySettlement: () => command({ type: 'retry_settlement' }),
     };

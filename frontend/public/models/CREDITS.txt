@@ -1,0 +1,16 @@
+hand.glb
+Anatomy from Blender Studio's Human Base Meshes (CC0)
+https://www.blender.org/download/demo-files/
+Simplified forearm and rig by Pablo Mesquida, The Hand
+https://github.com/PabloMesquida/the-hand#model
+https://github.com/PabloMesquida/the-hand/blob/main/static/hand.glb
+Local changes include baked ambient occlusion and skin and nail colours. The app supplies poses, keyboard animation and lighting.
+
+Fine Grained Wood, Poly Haven (CC0)
+https://polyhaven.com/a/fine_grained_wood
+Albedo, OpenGL normal and roughness maps at 1K.
+
+Rock Surface and Metal Plate 02, Poly Haven (CC0)
+https://polyhaven.com/a/rock_surface
+https://polyhaven.com/a/metal_plate_02
+Albedo, OpenGL normal and roughness maps at 1K, encoded as WebP.

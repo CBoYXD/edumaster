@@ -1,6 +1,8 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Check, Coins, Skull, Trash2 } from 'lucide-react';
-import { TREASURE_TROVE_DIFFICULTY } from '../../engine/modeActions';
+import { HintPanel, useArena } from './PlayArena';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Check, Play, Coins } from 'lucide-react';
+import { createRng } from '../../engine/prng';
+import { pickTreasureTroveItem, TREASURE_TROVE_DIFFICULTY } from '../../engine/modeActions';
 import { soundEngine } from '../../services/sound';
 import type { ModeDifficulty } from '../../types/curriculum';
 import { ThreeStage, type ThreeStageContext } from './three/ThreeStage';
@@ -11,7 +13,6 @@ import {
 } from './three/TreasureVaultScene';
 import type { ModeActionResult } from './types';
 
-/** Kahoot! Treasure Trove 1-to-1: click falling gems/coins/golden skulls into the chest, avoid trash. */
 export const TreasureCatchAction: React.FC<{
   paused: boolean;
   difficulty?: ModeDifficulty;
@@ -19,14 +20,25 @@ export const TreasureCatchAction: React.FC<{
   seed: number;
   onComplete: (result: ModeActionResult) => void;
 }> = ({ paused, difficulty = 'medium', roundIndex, seed, onComplete }) => {
+  const arena = useArena();
   const cfg = TREASURE_TROVE_DIFFICULTY[difficulty];
+  const [started, setStarted] = useState(false);
+  const [done, setDone] = useState(false);
+  const [flat, setFlat] = useState(false);
+  const fallback = useCallback(() => setFlat(true), []);
   const [timeLeftMs, setTimeLeftMs] = useState(cfg.durationSec * 1000);
   const [vaultGold, setVaultGold] = useState(0);
   const [treasuresCaught, setTreasuresCaught] = useState(0);
-  const [trashHit, setTrashHit] = useState(0);
+
   const [lastPop, setLastPop] = useState<{ text: string; isTrash: boolean } | null>(null);
 
   const sceneRef = useRef<TreasureVaultHandle | null>(null);
+  useEffect(() => {
+    if (arena?.hinted) sceneRef.current?.highlightRewards();
+  }, [arena?.hinted]);
+  useEffect(() => {
+    if (started) sceneRef.current?.start();
+  }, [started]);
   const goldRef = useRef(0);
   const treasuresRef = useRef(0);
   const trashRef = useRef(0);
@@ -35,6 +47,7 @@ export const TreasureCatchAction: React.FC<{
   const finishVault = useCallback(() => {
     if (finishedRef.current) return;
     finishedRef.current = true;
+    setDone(true);
     sceneRef.current?.stopSpawning();
     const finalGold = Math.max(0, goldRef.current);
     onComplete({
@@ -45,21 +58,36 @@ export const TreasureCatchAction: React.FC<{
     });
   }, [onComplete]);
 
+  const flatElapsed = useRef(0);
+  const tick = useCallback(
+    (seconds: number) => {
+      flatElapsed.current = seconds * 1000;
+      const remaining = Math.max(0, Math.ceil((cfg.durationSec - seconds) * 10) * 100);
+      setTimeLeftMs(remaining);
+      if (!remaining) finishVault();
+    },
+    [cfg.durationSec, finishVault],
+  );
+
+  const running = started && !done && !paused;
   useEffect(() => {
-    if (paused) return;
+    if (!running || !flat) return;
     const id = window.setInterval(() => {
-      setTimeLeftMs((prev) => {
-        if (prev <= 100) {
-          window.clearInterval(id);
-          sceneRef.current?.stopSpawning();
-          window.setTimeout(() => finishVault(), 420);
-          return 0;
-        }
-        return prev - 100;
-      });
+      if (document.hidden) return;
+      flatElapsed.current += 100;
+      tick(flatElapsed.current / 1000);
     }, 100);
     return () => window.clearInterval(id);
-  }, [paused, finishVault]);
+  }, [running, flat, tick]);
+
+  const flatItems = useMemo(() => {
+    const rng = createRng(seed ^ (roundIndex * 5381 + 0x7a3e));
+    return Array.from(
+      { length: Math.ceil((cfg.durationSec * 1000) / cfg.spawnIntervalMs) },
+      (_, i) => pickTreasureTroveItem(rng, cfg.trashChance, i),
+    );
+  }, [cfg, seed, roundIndex]);
+  const [caught, setCaught] = useState<string[]>([]);
 
   const handleHitItem = useCallback((ev: TreasureTapEvent) => {
     if (finishedRef.current) return;
@@ -70,7 +98,7 @@ export const TreasureCatchAction: React.FC<{
 
     if (ev.isTrash) {
       trashRef.current += 1;
-      setTrashHit(trashRef.current);
+
       soundEngine.playWrong('sapper');
       setLastPop({
         text: `${ev.pointsDelta} · ${ev.item.labelUk}! Не чіпайте сміття!`,
@@ -92,14 +120,14 @@ export const TreasureCatchAction: React.FC<{
       const handle = mountTreasureVaultScene(
         ctx,
         { seed, roundIndex, difficulty },
-        { onHitItem: handleHitItem },
+        { onHitItem: handleHitItem, onTick: tick },
       );
       sceneRef.current = handle;
       return () => {
         sceneRef.current = null;
       };
     },
-    [seed, roundIndex, difficulty, handleHitItem],
+    [seed, roundIndex, difficulty, handleHitItem, tick],
   );
 
   const pct = Math.max(0, Math.min(100, (timeLeftMs / (cfg.durationSec * 1000)) * 100));
@@ -107,73 +135,96 @@ export const TreasureCatchAction: React.FC<{
   return (
     <div
       data-testid="mode-action-treasure"
-      className="mt-5 overflow-hidden rounded-xl border border-hair bg-sheet"
+      className="overflow-hidden rounded-xl border border-hair bg-sheet"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hair bg-well px-4 py-2.5">
-        <div className="ui-label flex items-center gap-2 text-ink-2">
-          <Coins className="h-3.5 w-3.5 shrink-0 text-mark" />
-          3D-скарбничка · Збирайте скарби, уникайте сміття
-        </div>
-        <div className="flex flex-wrap items-center gap-3 font-mono text-xs font-semibold">
-          <span className="text-good">СКРИНЯ: +{vaultGold}</span>
-          <span className="text-ink-2">Скарбів: {treasuresCaught}</span>
-          {trashHit > 0 && <span className="text-bad">Сміття: {trashHit}</span>}
-          <span className="ui-mark tabular-nums">{(timeLeftMs / 1000).toFixed(1)} с</span>
-        </div>
+      <div className="vault-view">
+        {!flat ? (
+          <ThreeStage
+            paused={paused || done}
+            heightClass="h-full"
+            ariaLabel="3D-зала з падаючими скарбами та сміттям"
+            onUnavailable={fallback}
+            onReady={handleStageReady}
+          />
+        ) : (
+          <div className="mx-auto grid h-full max-w-xl grid-cols-2 content-center gap-4 p-4">
+            {running &&
+              flatItems.map((item, i) => {
+                const age = cfg.durationSec * 1000 - timeLeftMs - i * cfg.spawnIntervalMs;
+                if (age < 0 || age >= 4 * cfg.spawnIntervalMs || caught.includes(item.id))
+                  return null;
+                return (
+                  <button
+                    type="button"
+                    className="arena-btn"
+                    style={arena?.hinted && !item.isTrash ? { color: '#ffd369' } : undefined}
+                    key={item.id}
+                    onClick={() => {
+                      setCaught((prev) => [...prev, item.id]);
+                      handleHitItem({ item, isTrash: item.isTrash, pointsDelta: item.points });
+                    }}
+                  >
+                    {item.labelUk}
+                  </button>
+                );
+              })}
+          </div>
+        )}
+        {done && (
+          <div className="vault-start" role="status">
+            <span className="text-sm">Зібрано скарбів · {treasuresCaught}</span>
+            <strong className="text-3xl text-mark">+{vaultGold} золота</strong>
+          </div>
+        )}
+        {!started && (
+          <div className="vault-start">
+            <p className="text-center font-semibold">Ловіть скарби, оминайте сміття</p>
+            <button
+              type="button"
+              disabled={paused}
+              className="ui-btn ui-btn-gold"
+              onClick={() => setStarted(true)}
+            >
+              <Play size={16} fill="currentColor" /> Почати збір · {cfg.durationSec} с
+            </button>
+            {!flat && (
+              <button
+                type="button"
+                className="cursor-pointer text-sm underline underline-offset-4"
+                onClick={fallback}
+              >
+                Грати кнопками
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
-      {/* Countdown bar */}
-      <div className="h-1 w-full overflow-hidden bg-hair">
-        <div
-          className="h-full bg-mark transition-[width] duration-100"
-          style={{ width: `${pct}%` }}
-        />
-      </div>
-
-      <div className="space-y-3.5 p-3.5 sm:p-5">
-        <ThreeStage
-          paused={paused}
-          heightClass="h-64 sm:h-80"
-          ariaLabel="3D-зала з падаючими скарбами та сміттям"
-          onReady={handleStageReady}
-        />
-
-        {lastPop && (
-          <div
-            role="status"
-            className={`px-3 py-2 text-center font-mono text-xs font-semibold ${
-              lastPop.isTrash ? 'ui-alert text-bad' : 'ui-notice text-good'
-            }`}
-          >
+      <HintPanel>Золоті ореоли позначають предмети, за які ви отримуєте бали.</HintPanel>
+      <div className="vault-hud">
+        <div className="flex items-center gap-3">
+          <Coins size={18} className="text-amber-300" />
+          <strong>{vaultGold}</strong>
+          <span>{treasuresCaught} скарбів</span>
+          <strong className="ml-auto tabular-nums" role="timer">
+            {(timeLeftMs / 1000).toFixed(1)} с
+          </strong>
+        </div>
+        <div className="mt-2 h-1 bg-white/20">
+          <div className="h-full bg-amber-300" style={{ width: pct + '%' }} />
+        </div>
+        {lastPop && !done && (
+          <div className={lastPop.isTrash ? 'text-red-300' : 'text-emerald-300'} role="status">
             {lastPop.text}
           </div>
         )}
-
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-hair pt-3 text-xs">
-          <div className="flex flex-wrap items-center gap-2 text-ink-2">
-            <span className="inline-flex items-center gap-1 font-medium text-mark">
-              <Skull className="h-3.5 w-3.5" aria-hidden="true" />
-              Золотий череп +60
-            </span>
-            <span className="text-ink-3">·</span>
-            <span>Монети й самоцвіти +15..+45</span>
-            <span className="text-ink-3">·</span>
-            <span className="inline-flex items-center gap-1 font-medium text-bad">
-              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-              Сміття −25
-            </span>
-          </div>
-
-          <button
-            type="button"
-            onClick={finishVault}
-            className="ui-btn ui-btn-secondary !min-h-8 !px-3 !text-xs"
-          >
-            <Check className="h-3.5 w-3.5" aria-hidden="true" />
-            Забрати скарби (+{vaultGold})
-          </button>
-        </div>
       </div>
+      {running && (
+        <button type="button" onClick={finishVault} className="arena-btn vault-bank">
+          <Check size={16} />
+          Забрати скарби (+{vaultGold})
+        </button>
+      )}
     </div>
   );
 };

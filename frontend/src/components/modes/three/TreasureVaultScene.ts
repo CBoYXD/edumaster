@@ -1,3 +1,6 @@
+import { digitSprite, padColor, padColors, type DuelPad } from './duelPad';
+import { vault } from './interiors';
+import { dustField, softLight } from './atmosphere';
 import * as THREE from 'three';
 import {
   pickTreasureTroveItem,
@@ -6,15 +9,13 @@ import {
 } from '../../../engine/modeActions';
 import { createRng } from '../../../engine/prng';
 import type { ModeDifficulty } from '../../../types/curriculum';
-import {
-  createRoundedBoxGeometry,
-  createStoneTextures,
-  createWalnutWoodTextures,
-} from './pbrUtils';
+import { createRoundedBoxGeometry, contactShadow, surfaceMaps } from './pbrUtils';
 import type { ThreeStageContext } from './ThreeStage';
 
 export interface TreasureVaultHandle {
+  start: () => void;
   stopSpawning: () => void;
+  highlightRewards: () => void;
   setChestFill: (gold: number) => void;
 }
 
@@ -51,11 +52,11 @@ function createGoldenSkullMesh(goldMat: THREE.Material, rubyMat: THREE.Material)
   grp.add(cranium);
 
   const jaw = new THREE.Mesh(createRoundedBoxGeometry(0.18, 0.12, 0.16, 0.025, 2), goldMat);
-  jaw.position.set(0, -0.10, 0.04);
+  jaw.position.set(0, -0.1, 0.04);
   jaw.castShadow = true;
   grp.add(jaw);
 
-  // Iconic Kahoot glowing ruby eyes
+  // Ruby insets
   for (const ex of [-0.068, 0.068]) {
     const eye = new THREE.Mesh(new THREE.SphereGeometry(0.036, 10, 10), rubyMat);
     eye.position.set(ex, 0.04, 0.16);
@@ -89,7 +90,7 @@ function createTrashMesh(kind: TreasureTroveItem['kind']): THREE.Group {
     shaft.position.set(-0.04, 0.06, 0);
     shaft.castShadow = true;
     grp.add(shaft);
-    const foot = new THREE.Mesh(createRoundedBoxGeometry(0.30, 0.12, 0.18, 0.04, 2), bootMat);
+    const foot = new THREE.Mesh(createRoundedBoxGeometry(0.3, 0.12, 0.18, 0.04, 2), bootMat);
     foot.position.set(0.04, -0.11, 0);
     foot.castShadow = true;
     grp.add(foot);
@@ -113,6 +114,8 @@ export function mountTreasureVaultScene(
     difficulty: ModeDifficulty;
   },
   callbacks: {
+    onTick: (seconds: number) => void;
+    duel?: () => DuelPad;
     onHitItem: (ev: TreasureTapEvent) => void;
   },
 ): TreasureVaultHandle {
@@ -120,69 +123,57 @@ export function mountTreasureVaultScene(
   const diffCfg = TREASURE_TROVE_DIFFICULTY[config.difficulty];
   const rng = createRng(config.seed ^ (config.roundIndex * 5381 + 0x7a3e));
 
-  scene.background = new THREE.Color('#0c0906');
-  scene.fog = new THREE.Fog('#0c0906', 7, 16);
+  const room = vault(scene);
+  const dust = dustField(scene, 'vault');
 
   camera.fov = 41;
   camera.updateProjectionMatrix();
-  camera.position.set(0, 1.28, 5.25);
-  camera.lookAt(0, 0.85, 0);
+  camera.position.set(0, 1.28, 5.8);
+  camera.lookAt(0, 0.82, 0);
 
-  scene.add(new THREE.AmbientLight('#f59e0b', 0.45));
-  const overhead = new THREE.DirectionalLight('#fef3c7', 1.4);
-  overhead.position.set(0.6, 5.2, 3.6);
+  scene.add(new THREE.AmbientLight('#ffe1b1', 0.2));
+  const overhead = new THREE.DirectionalLight('#ffe7c1', 1.22);
+  overhead.position.set(-2.6, 5.2, 3.6);
+  overhead.intensity = 0.87;
+  Object.assign(overhead.shadow.camera, {
+    left: -3.8,
+    right: 3.8,
+    top: 3.3,
+    bottom: -3.3,
+    near: 0.15,
+    far: 16,
+  });
+  overhead.shadow.camera.updateProjectionMatrix();
+  overhead.shadow.radius = 3;
   overhead.castShadow = true;
   overhead.shadow.mapSize.set(1024, 1024);
+  overhead.shadow.normalBias = 0.018;
   scene.add(overhead);
 
   const torchL = new THREE.PointLight('#fb923c', 2.6, 8);
-  torchL.position.set(-2.9, 1.8, -0.3);
+  torchL.position.set(-2.58, 1.1, -0.51);
   scene.add(torchL);
 
   const torchR = new THREE.PointLight('#fb923c', 2.6, 8);
-  torchR.position.set(2.9, 1.8, -0.3);
+  torchR.position.set(2.58, 1.1, -0.51);
   scene.add(torchR);
 
-  // Stone dungeon vault wall + floor
-  const stoneTex = createStoneTextures(4, 3);
-  const stoneMat = new THREE.MeshStandardMaterial({
-    map: stoneTex.map,
-    bumpMap: stoneTex.bumpMap,
-    bumpScale: 0.035,
-    roughnessMap: stoneTex.roughnessMap,
-    roughness: 0.86,
-    metalness: 0.06,
+  const rim = new THREE.DirectionalLight('#38e7ff', 0.77);
+  rim.position.set(-1, 2, -4);
+  scene.add(rim);
+  const flicker = [-1, 1].map((side) => {
+    const flame = softLight('#ff8b17', 2.7, 0.54);
+    flame.position.set(side * 2.58, 0.92, -0.45);
+    scene.add(flame);
+    return flame;
   });
 
-  const floor = new THREE.Mesh(new THREE.BoxGeometry(12, 0.4, 8), stoneMat);
-  floor.position.set(0, -1.08, 0.2);
-  floor.receiveShadow = true;
-  scene.add(floor);
-
-  const backWall = new THREE.Mesh(new THREE.BoxGeometry(12, 7.5, 0.4), stoneMat);
-  backWall.position.set(0, 1.9, -1.65);
-  backWall.receiveShadow = true;
-  scene.add(backWall);
-
-  // Wall sconces
-  const ironMat = new THREE.MeshStandardMaterial({ color: '#1f2937', roughness: 0.5, metalness: 0.82 });
-  const flameMat = new THREE.MeshBasicMaterial({ color: '#fbbf24' });
-  for (const sx of [-2.85, 2.85]) {
-    const bracket = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.03, 0.42, 10), ironMat);
-    bracket.position.set(sx, 1.62, -1.36);
-    bracket.rotation.x = 0.25;
-    scene.add(bracket);
-
-    const flame = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.28, 12), flameMat);
-    flame.position.set(sx, 1.88, -1.3);
-    scene.add(flame);
-  }
-
-  // Shared photorealistic loot materials
+  // Shared materials for collectibles and chest trim
   const goldMat = new THREE.MeshStandardMaterial({
-    color: '#fbbf24',
-    metalness: 0.94,
-    roughness: 0.14,
+    color: '#ffb63e',
+    metalness: 0.89,
+    roughness: 0.226,
+    envMapIntensity: 1.08,
   });
   const rubyMat = new THREE.MeshStandardMaterial({
     color: '#e11d48',
@@ -194,40 +185,77 @@ export function mountTreasureVaultScene(
     color: '#10b981',
     roughness: 0.05,
     metalness: 0.04,
-    transmission: 0.84,
+    flatShading: true,
     ior: 1.58,
     thickness: 0.45,
     clearcoat: 1,
-    emissive: '#065f46',
+    emissive: '#09dd81',
     emissiveIntensity: 0.5,
   });
   const sapphireMat = new THREE.MeshPhysicalMaterial({
     color: '#38bdf8',
     roughness: 0.05,
     metalness: 0.04,
-    transmission: 0.84,
+    flatShading: true,
     ior: 1.62,
     thickness: 0.45,
     clearcoat: 1,
-    emissive: '#0369a1',
+    emissive: '#0393ef',
     emissiveIntensity: 0.55,
   });
 
-  // Central Open Treasure Chest at bottom-center (like Kahoot! Treasure Trove chest)
+  // Open chest and animated contents.
   const chestGroup = new THREE.Group();
-  const chestBasePos = new THREE.Vector3(0, -0.58, 0.72);
+  const chestBasePos = new THREE.Vector3(0, -0.58, 0.46);
   chestGroup.position.copy(chestBasePos);
   scene.add(chestGroup);
 
-  const walnut = createWalnutWoodTextures(1.5, 1.2);
+  contactShadow(scene, 0, -0.876, 0.46, 1.51, 1.1);
+  const gleam = new THREE.PointLight('#ffa330', 0.7, 1.65);
+  gleam.position.set(0, 0.044, 0.66);
+  scene.add(gleam);
   const chestWoodMat = new THREE.MeshStandardMaterial({
-    map: walnut.map,
-    bumpMap: walnut.bumpMap,
-    bumpScale: 0.015,
-    roughness: 0.54,
+    ...surfaceMaps('fine_grained_wood', 0.53, 0.96),
+    normalScale: new THREE.Vector2(1.4, 1.4),
+    color: '#eea681',
+    roughness: 0.78,
     metalness: 0.06,
   });
 
+  const fabric = document.createElement('canvas');
+  fabric.width = fabric.height = 128;
+  const quilt = fabric.getContext('2d')!;
+  const pattern = quilt.createRadialGradient(64, 64, 0, 64, 64, 90);
+  pattern.addColorStop(0, '#fff');
+  pattern.addColorStop(0.52, '#bbb');
+  pattern.addColorStop(0.73, '#444');
+  quilt.fillStyle = pattern;
+  quilt.fillRect(0, 0, 128, 128);
+  quilt.strokeStyle = '#333';
+  quilt.lineWidth = 4;
+  quilt.strokeRect(0, 0, 128, 128);
+  const cloth = new THREE.CanvasTexture(fabric);
+  cloth.wrapS = cloth.wrapT = THREE.RepeatWrapping;
+  cloth.repeat.set(9, 5);
+  cloth.rotation = Math.PI / 4;
+  const liner = new THREE.MeshPhysicalMaterial({
+    map: cloth,
+    bumpMap: cloth,
+    bumpScale: 0.014,
+    color: '#621017',
+    roughness: 0.91,
+    sheen: 0.72,
+    sheenColor: '#a62b23',
+  });
+  const trimMat = new THREE.MeshStandardMaterial({
+    color: '#ad601d',
+    metalness: 0.77,
+    roughness: 0.33,
+  });
+  const shade = new THREE.MeshStandardMaterial({ color: '#1f0d0a', roughness: 0.6 });
+  const inset = new THREE.Mesh(createRoundedBoxGeometry(1.21, 0.04, 0.7, 0.015, 2), liner);
+  inset.position.set(0, 0.284, 0);
+  chestGroup.add(inset);
   const chestBody = new THREE.Mesh(
     createRoundedBoxGeometry(1.36, 0.58, 0.84, 0.04, 3),
     chestWoodMat,
@@ -240,31 +268,99 @@ export function mountTreasureVaultScene(
   for (const bx of [-0.52, 0.52]) {
     const strap = new THREE.Mesh(createRoundedBoxGeometry(0.1, 0.6, 0.86, 0.02, 2), goldMat);
     strap.position.x = bx;
+    strap.material = trimMat;
+    for (const x of [-0.043, 0.043]) {
+      const bevel = new THREE.Mesh(createRoundedBoxGeometry(0.009, 0.52, 0.018, 0.003, 1), goldMat);
+      bevel.position.set(bx + x, 0, 0.432);
+      chestGroup.add(bevel);
+    }
     chestGroup.add(strap);
   }
-  const clasp = new THREE.Mesh(createRoundedBoxGeometry(0.18, 0.22, 0.06, 0.02, 2), goldMat);
+  for (const y of [-0.109, 0.052, 0.205]) {
+    const seam = new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.009, 0.006), shade);
+    seam.position.set(0, y, 0.42);
+    chestGroup.add(seam);
+  }
+  const clasp = new THREE.Mesh(new THREE.CylinderGeometry(0.144, 0.144, 0.068, 8), trimMat);
+  clasp.rotation.x = Math.PI / 2;
   clasp.position.set(0, 0.14, 0.43);
   chestGroup.add(clasp);
+  for (const y of [-0.24, 0.245]) {
+    const trim = new THREE.Mesh(createRoundedBoxGeometry(1.4, 0.055, 0.89, 0.012, 2), goldMat);
+    trim.position.y = y;
+    chestGroup.add(trim);
+  }
+  const heart = new THREE.Mesh(new THREE.OctahedronGeometry(0.093), rubyMat);
+  heart.position.set(0, 0.145, 0.48);
+  const bezel = new THREE.Mesh(new THREE.TorusGeometry(0.109, 0.013, 8, 24), goldMat);
+  bezel.position.set(0, 0.14, 0.467);
+  chestGroup.add(bezel);
+  const relief = new THREE.Mesh(new THREE.TorusGeometry(0.072, 0.009, 6, 8), goldMat);
+  relief.scale.set(1, 0.74, 1);
+  for (const x of [-0.35, -0.21, 0.21, 0.35]) {
+    const link = relief.clone();
+    link.position.set(x, 0.04, 0.428);
+    chestGroup.add(link);
+  }
+  chestGroup.add(heart);
+  const light = softLight('#ffa621', 1.55, 0.9);
+  light.position.set(0, 0.44, 0.21);
+  chestGroup.add(light);
+  const rivet = new THREE.SphereGeometry(0.025, 8, 6);
+  for (const x of [-0.52, 0.52])
+    for (const y of [-0.15, 0, 0.15]) {
+      const stud = new THREE.Mesh(rivet, goldMat);
+      stud.position.set(x, y, 0.43);
+      chestGroup.add(stud);
+    }
 
   // Hinged open chest lid
-  const lidMesh = new THREE.Mesh(
-    createRoundedBoxGeometry(1.36, 0.26, 0.82, 0.06, 3),
-    chestWoodMat,
-  );
-  lidMesh.position.set(0, 0.46, -0.52);
-  lidMesh.rotation.x = -0.95;
+  const lidMesh = new THREE.Mesh(createRoundedBoxGeometry(1.36, 0.26, 0.82, 0.06, 3), chestWoodMat);
+  const hinge = new THREE.Group();
+  hinge.position.set(0, 0.31, -0.41);
+  lidMesh.position.set(0, 0.13, 0.41);
+  hinge.rotation.x = -1.94;
+  chestGroup.add(hinge);
+  const lining = inset.clone();
+  lining.position.set(0, -0.132, 0);
+  lidMesh.add(lining);
   lidMesh.castShadow = true;
-  chestGroup.add(lidMesh);
+  hinge.add(lidMesh);
+  for (const z of [-0.329, 0.329]) {
+    const rail = new THREE.Mesh(createRoundedBoxGeometry(1.32, 0.032, 0.023, 0.009, 2), goldMat);
+    rail.position.set(0, -0.157, z);
+    lidMesh.add(rail);
+  }
+  for (const side of [-1, 1]) {
+    const grip = new THREE.Mesh(new THREE.TorusGeometry(0.111, 0.017, 8, 28), trimMat);
+    grip.position.set(side * 0.689, -0.006, 0);
+    grip.rotation.y = side * 0.55;
+    chestGroup.add(grip);
+    const inlay = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.008, 8, 4), goldMat);
+    inlay.rotation.x = Math.PI / 2;
+    inlay.scale.x = 1.55;
+    inlay.position.set(side * 0.142, -0.156, 0);
+    lidMesh.add(inlay);
+  }
+  const medallion = new THREE.Mesh(new THREE.OctahedronGeometry(0.129), goldMat);
+  medallion.position.set(0, -0.16, 0);
+  medallion.scale.set(1, 0.42, 1.42);
+  lidMesh.add(medallion);
+  for (const x of [-0.52, 0.52]) {
+    const buckle = new THREE.Mesh(createRoundedBoxGeometry(0.102, 0.28, 0.85, 0.016, 2), goldMat);
+    buckle.position.x = x;
+    lidMesh.add(buckle);
+  }
 
   // Gleaming treasure pile rising inside the chest as player earns gold
   const pileGroup = new THREE.Group();
-  pileGroup.position.set(0, 0.26, 0.02);
+  pileGroup.position.set(0, 0.293, 0.02);
   pileGroup.scale.set(1, 0.12, 1);
   const goldMound = new THREE.Mesh(
     new THREE.SphereGeometry(0.46, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2),
     goldMat,
   );
-  goldMound.scale.set(1.22, 0.48, 0.72);
+  goldMound.scale.set(1.13, 0.37, 0.63);
   pileGroup.add(goldMound);
   for (let i = 0; i < 6; i++) {
     const gem = new THREE.Mesh(
@@ -274,6 +370,23 @@ export function mountTreasureVaultScene(
     gem.position.set(-0.34 + i * 0.14, 0.14 + (i % 2) * 0.05, ((i * 3) % 5) * 0.04 - 0.08);
     pileGroup.add(gem);
   }
+  const coinGeo = new THREE.CylinderGeometry(0.077, 0.077, 0.022, 18);
+  const coins = new THREE.InstancedMesh(coinGeo, goldMat, 175);
+  const details = createRng(26);
+  const temp = new THREE.Object3D();
+  for (let n = 0; n < coins.count; n++) {
+    const a = details.next() * Math.PI * 2;
+    const r = Math.sqrt(details.next());
+    temp.position.set(
+      Math.cos(a) * r * 0.53,
+      0.077 + 0.205 * (1 - r * r) + 0.03 * details.next(),
+      Math.sin(a) * r * 0.305,
+    );
+    temp.rotation.set((details.next() - 0.5) * 1.24, a, (details.next() - 0.5) * 1.24);
+    temp.updateMatrix();
+    coins.setMatrixAt(n, temp.matrix);
+  }
+  pileGroup.add(coins);
   chestGroup.add(pileGroup);
 
   const chestHitPos = new THREE.Vector3(0, -0.25, 0.72);
@@ -281,11 +394,20 @@ export function mountTreasureVaultScene(
   // Build individual falling 3D item meshes
   const createItemMesh = (item: TreasureTroveItem): THREE.Group => {
     const grp = new THREE.Group();
+    if (!item.isTrash) grp.add(softLight(item.colorHex, 1.04, 0.78));
     if (item.kind === 'coin') {
       const coin = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.065, 24), goldMat);
       coin.rotation.x = Math.PI / 2;
       coin.castShadow = true;
       grp.add(coin);
+      for (const side of [-1, 1]) {
+        const lip = new THREE.Mesh(new THREE.TorusGeometry(0.187, 0.016, 6, 32), goldMat);
+        lip.position.z = 0.034 * side;
+        const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.138), goldMat);
+        star.scale.set(0.72, 1, 0.35);
+        star.position.z = 0.035 * side;
+        grp.add(lip, star);
+      }
     } else if (item.kind === 'emerald') {
       const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), emeraldMat);
       gem.scale.set(0.9, 1.25, 0.9);
@@ -300,6 +422,15 @@ export function mountTreasureVaultScene(
       const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.18, 0.18, 8), goldMat);
       crown.castShadow = true;
       grp.add(crown);
+      for (let i = 0; i < 6; i++) {
+        const tip = new THREE.Mesh(new THREE.ConeGeometry(0.094, 0.2, 4), goldMat);
+        tip.position.set(
+          0.184 * Math.cos((i * Math.PI) / 3),
+          0.165,
+          0.184 * Math.sin((i * Math.PI) / 3),
+        );
+        grp.add(tip);
+      }
       const jewel = new THREE.Mesh(new THREE.OctahedronGeometry(0.075, 0), rubyMat);
       jewel.position.set(0, 0.02, 0.19);
       grp.add(jewel);
@@ -318,9 +449,13 @@ export function mountTreasureVaultScene(
 
   let spawnCounter = 0;
   let spawnTimer = 0.08;
-  let spawningStopped = false;
+  // The room and the torches are alive while the player reads the rules.
+  // Only the player's explicit start advances the challenge clock.
+  let playing = false;
+  let playTime = 0;
   let hoveredEntry: FallingEntry | null = null;
-  let targetFillRatio = 0.12;
+  let targetFillRatio = 0.55;
+  let bounce = 0;
   let chestShakeTimer = 0;
 
   const spawnBurst = (pos: THREE.Vector3, colorHex: string, count = 16) => {
@@ -340,23 +475,54 @@ export function mountTreasureVaultScene(
     }
   };
 
+  const halfField = () => Math.max(0.5, Math.min(3.45, 1.93 * camera.aspect - 0.35));
+  const templates = new Map<string, THREE.Group>();
+  const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+  const lostCoinGeo = new THREE.CylinderGeometry(0.11, 0.11, 0.03, 14);
+  stage.onDispose(() => {
+    for (const template of templates.values())
+      template.traverse((obj) => {
+        if (obj instanceof THREE.Mesh || obj instanceof THREE.Sprite) {
+          obj.geometry.dispose();
+          obj.material.map?.dispose();
+          obj.material.dispose();
+        }
+      });
+    hitSphereGeo.dispose();
+    hitMat.dispose();
+    particleGeo.dispose();
+    lostCoinGeo.dispose();
+  });
+  let highlight = false;
+  const halo = softLight('#ffac21', 1.5, 1.08);
+  stage.onDispose(() => {
+    halo.material.map?.dispose();
+    halo.material.dispose();
+  });
   const spawnItem = () => {
     spawnCounter += 1;
     const item = pickTreasureTroveItem(rng, diffCfg.trashChance, spawnCounter);
-    const group = createItemMesh(item);
-    const x = -2.35 + rng.next() * 4.7;
+    const template = templates.get(item.kind) ?? createItemMesh(item);
+    templates.set(item.kind, template);
+    const group = template.clone();
+    if (highlight && !item.isTrash) group.add(halo.clone());
+    const x = (rng.next() * 2 - 1) * halfField();
     const z = -0.35 + rng.next() * 0.9;
-    group.position.set(x, 3.05, z);
+    group.position.set(x, 3.35, z);
     scene.add(group);
 
-    const hitMesh = new THREE.Mesh(hitSphereGeo, new THREE.MeshBasicMaterial({ visible: false }));
+    const hitMesh = new THREE.Mesh(hitSphereGeo, hitMat);
     group.add(hitMesh);
 
     const entry: FallingEntry = {
       item,
       group,
       hitMesh,
-      vel: new THREE.Vector3((rng.next() - 0.5) * 0.36, -diffCfg.fallSpeed * (0.9 + rng.next() * 0.25), 0),
+      vel: new THREE.Vector3(
+        (rng.next() - 0.5) * 0.36,
+        -diffCfg.fallSpeed * (0.9 + rng.next() * 0.25),
+        0,
+      ),
       spin: new THREE.Vector3(
         (rng.next() - 0.5) * 2.4,
         (rng.next() - 0.5) * 3.2,
@@ -374,7 +540,9 @@ export function mountTreasureVaultScene(
   setOnPointerMove(({ raycaster }) => {
     const targets = activeItems.filter((a) => a.state === 'fall').map((a) => a.hitMesh);
     const hits = raycaster.intersectObjects(targets, false);
-    hoveredEntry = hits[0] ? ((hits[0].object.userData as { entry?: FallingEntry }).entry ?? null) : null;
+    hoveredEntry = hits[0]
+      ? ((hits[0].object.userData as { entry?: FallingEntry }).entry ?? null)
+      : null;
     setCursor(hoveredEntry ? 'pointer' : 'default');
   });
 
@@ -390,7 +558,7 @@ export function mountTreasureVaultScene(
       chestShakeTimer = 0.34;
       // Visually eject 3 coins out of the chest on trash penalty
       for (let c = 0; c < 3; c++) {
-        const lostCoin = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.03, 14), goldMat);
+        const lostCoin = new THREE.Mesh(lostCoinGeo, goldMat);
         lostCoin.position.copy(chestHitPos);
         scene.add(lostCoin);
         particles.push({
@@ -414,12 +582,103 @@ export function mountTreasureVaultScene(
     });
   });
 
+  let hover = -1;
+  const jewels = callbacks.duel
+    ? padColors.map((color, i) => {
+        const gem = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(0.34, 0),
+          new THREE.MeshStandardMaterial({
+            color,
+            flatShading: true,
+            metalness: 0.54,
+            roughness: 0.16,
+            emissive: color,
+            emissiveIntensity: 0.17,
+          }),
+        );
+        const group = new THREE.Group();
+        const digit = digitSprite(i, 0.35);
+        digit.position.set(0, -0.51, 0.13);
+        const hit = new THREE.Mesh(new THREE.SphereGeometry(0.55, 12, 10), hitMat);
+        hit.position.y = -0.1;
+        hit.userData.slot = i;
+        group.add(gem, digit, softLight(color, 1.7, 0.74), hit);
+        scene.add(group);
+        return { group, gem, digit, hit };
+      })
+    : [];
+  let collected = '';
+  let fly = 0;
+  if (callbacks.duel) {
+    const targets = jewels.map((j) => j.hit);
+    const locate = (ray: THREE.Raycaster) =>
+      ray.intersectObjects(targets, false)[0]?.object.userData.slot ?? -1;
+    setOnPointerMove(({ raycaster }) => {
+      hover = locate(raycaster);
+      setCursor(hover >= 0 ? 'pointer' : 'default');
+    });
+    setOnPointerClick(({ raycaster }) => {
+      const i = locate(raycaster);
+      if (i !== -1) callbacks.duel?.().pick(i);
+    });
+  }
   setOnFrame((dt, elapsed) => {
-    torchL.intensity = 2.5 + Math.sin(elapsed * 9.2) * 0.35;
-    torchR.intensity = 2.5 + Math.cos(elapsed * 8.1) * 0.35;
+    if (playing) {
+      playTime += dt;
+      callbacks.onTick(playTime);
+    }
+    if (callbacks.duel) {
+      const pad = callbacks.duel();
+      const compact = camera.aspect < 1.32;
+      const picked = pad.picked;
+      const success = picked !== -1 && pad.choices[picked].state === 'correct';
+      if (success && pad.roundId !== collected) {
+        collected = pad.roundId;
+        fly = 0;
+        targetFillRatio = Math.min(1.1, targetFillRatio + 0.15);
+        bounce = 1;
+        spawnBurst(jewels[picked].group.position, padColors[picked]);
+      }
+      if (success) fly = Math.min(1, fly + dt * 1.7);
+      jewels.forEach(({ group, gem, digit }, i) => {
+        const x = compact
+          ? (i % 2 ? 1 : -1) * Math.min(1.1, camera.aspect)
+          : (i - 1.5) * Math.min(1.58, camera.aspect);
+        const y = (compact ? (i < 2 ? 2.27 : 1.03) : 1.56) + 0.075 * Math.sin(elapsed * 2.2 + i);
+        group.position.set(x, y, 0.15);
+        const color = padColor(pad, i);
+        gem.material.color.set(color);
+        gem.material.emissive.set(color);
+        digit.material.color.set(color);
+        gem.rotation.set(0.24, elapsed + i, 0.12);
+        const scale = hover === i || pad.hovered === i ? 1.17 : 1;
+        group.scale.setScalar(scale);
+        if (success && i === picked) {
+          group.position.lerp(chestHitPos, fly);
+          group.scale.multiplyScalar(1 - fly);
+        }
+      });
+    }
+    room(stage.reducedMotion ? 0 : elapsed);
+    bounce = Math.max(0, bounce - dt * 2.6);
+    hinge.rotation.x = -1.94 - 0.22 * Math.sin(Math.PI * bounce);
+    camera.position.x = stage.reducedMotion ? 0 : Math.sin(elapsed * 0.49) * 0.16;
+    camera.lookAt(0, 0.82, 0);
+    dust(elapsed);
+    light.material.opacity = 0.88 + 0.13 * Math.sin(elapsed * 4);
+    gleam.intensity = 0.83 + 0.14 * Math.sin(elapsed * 4);
+    flicker.forEach((flame, i) => {
+      flame.material.opacity = 0.45 + 0.09 * Math.sin(elapsed * 10 + i);
+    });
+    torchL.intensity = 9.5 + Math.sin(elapsed * 9.2) * 1.05;
+    torchR.intensity = 9.5 + Math.cos(elapsed * 8.1) * 1.05;
 
     // Smooth chest gold mound scale + trash hit shake
-    pileGroup.scale.y = THREE.MathUtils.lerp(pileGroup.scale.y, targetFillRatio, Math.min(1, dt * 8));
+    pileGroup.scale.y = THREE.MathUtils.lerp(
+      pileGroup.scale.y,
+      targetFillRatio,
+      Math.min(1, dt * 8),
+    );
     if (chestShakeTimer > 0) {
       chestShakeTimer = Math.max(0, chestShakeTimer - dt);
       chestGroup.position.x = chestBasePos.x + Math.sin(elapsed * 58) * 0.09;
@@ -430,7 +689,7 @@ export function mountTreasureVaultScene(
     }
 
     // Spawn falling treasures & trash on schedule
-    if (!spawningStopped) {
+    if (playing) {
       spawnTimer -= dt;
       if (spawnTimer <= 0) {
         spawnItem();
@@ -445,6 +704,11 @@ export function mountTreasureVaultScene(
         entry.vel.y -= 0.28 * dt;
         entry.group.position.x +=
           (entry.vel.x + Math.sin(elapsed * 2.2 + entry.swayPhase) * 0.25) * dt;
+        entry.group.position.x = THREE.MathUtils.clamp(
+          entry.group.position.x,
+          -halfField(),
+          halfField(),
+        );
         entry.group.position.y += entry.vel.y * dt;
         entry.group.rotation.x += entry.spin.x * dt;
         entry.group.rotation.y += entry.spin.y * dt;
@@ -477,7 +741,7 @@ export function mountTreasureVaultScene(
       p.life -= dt;
       if (p.life <= 0) {
         scene.remove(p.mesh);
-        (p.mesh.material as THREE.Material).dispose();
+        if (p.mesh.material !== goldMat) (p.mesh.material as THREE.Material).dispose();
         particles.splice(i, 1);
       } else {
         p.vel.y -= 7.2 * dt;
@@ -488,11 +752,20 @@ export function mountTreasureVaultScene(
   });
 
   return {
+    start() {
+      playing = !callbacks.duel;
+    },
+    highlightRewards() {
+      if (highlight) return;
+      highlight = true;
+      for (const entry of activeItems) if (!entry.item.isTrash) entry.group.add(halo.clone());
+    },
     stopSpawning: () => {
-      spawningStopped = true;
+      playing = false;
     },
     setChestFill: (gold: number) => {
-      targetFillRatio = Math.min(1.15, 0.12 + gold / 320);
+      bounce = 1;
+      targetFillRatio = Math.min(1.38, 0.55 + gold / 290);
     },
   };
 }

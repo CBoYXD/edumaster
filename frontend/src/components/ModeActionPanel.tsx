@@ -1,3 +1,5 @@
+import { useArena } from './modes/PlayArena';
+import { ClassicGeometry } from './modes/ClassicGeometry';
 import React from 'react';
 import type { BombHardwareState, TerminalNetworkState } from '../engine/modeActions';
 import type { ModeDifficulty, WorldMode } from '../types/curriculum';
@@ -16,7 +18,7 @@ interface ModeActionPanelProps {
   seed: number;
   bombState: BombHardwareState;
   terminalState: TerminalNetworkState;
-  onComplete: (result: ModeActionResult) => void;
+  onComplete?: (result: ModeActionResult) => void;
 }
 
 export const ModeActionPanel: React.FC<ModeActionPanelProps> = ({
@@ -27,12 +29,24 @@ export const ModeActionPanel: React.FC<ModeActionPanelProps> = ({
   seed,
   bombState,
   terminalState,
-  onComplete,
+  onComplete: callback,
 }) => {
-  if (world === 'classic') return null;
+  const arena = useArena();
+  const onComplete = arena?.complete ?? callback;
+  if (!onComplete) throw new Error('A mode must report its result to an arena or callback.');
+  if (world === 'classic')
+    return (
+      <ClassicGeometry
+        seed={seed}
+        roundIndex={roundIndex}
+        paused={paused}
+        onComplete={onComplete}
+      />
+    );
   if (world === 'sapper') {
     return (
       <SapperDefusalAction
+        paused={paused}
         bombState={bombState}
         roundIndex={roundIndex}
         seed={seed}
@@ -43,6 +57,7 @@ export const ModeActionPanel: React.FC<ModeActionPanelProps> = ({
   if (world === 'terminal') {
     return (
       <TerminalHackAction
+        paused={paused}
         terminalState={terminalState}
         roundIndex={roundIndex}
         seed={seed}

@@ -5,23 +5,12 @@ import type { ModeDifficulty, WorldMode } from './curriculum';
 
 export type BattleFormat = 'duel';
 export type DuelTopic =
-  | 'all'
-  | 'math'
-  | 'physics'
-  | 'algebra'
-  | 'geometry'
-  | 'mechanics'
-  | 'thermo_electro';
+  'all' | 'math' | 'physics' | 'algebra' | 'geometry' | 'mechanics' | 'thermo_electro';
 export type BattleTeamId = 'alpha' | 'omega';
 export type BattleStatus = 'waiting' | 'playing' | 'settling' | 'failed' | 'finished' | 'cancelled';
 export type BattleOrigin = 'queue' | 'friend';
 export type BattleCancelReason =
-  | 'player_left'
-  | 'not_ready'
-  | 'expired'
-  | 'disconnected'
-  | 'settle_expired'
-  | 'lost';
+  'player_left' | 'not_ready' | 'expired' | 'disconnected' | 'settle_expired' | 'lost';
 
 export interface BattleSeat {
   seatIndex: number;
@@ -71,6 +60,7 @@ export interface BattleRound {
   /** Present only after the round has closed. */
   correctChoiceId: string | null;
   myChoiceId: string | null;
+  excludedChoiceId?: string | null;
   seatAnswers: BattleSeatAnswer[];
 }
 
@@ -128,13 +118,26 @@ export type ServerFrame =
 
 export type ClientFrame =
   | { type: 'hello' }
-  | { type: 'queue_join'; format: BattleFormat; mode?: WorldMode; topic?: DuelTopic; difficulty?: ModeDifficulty }
+  | {
+      type: 'queue_join';
+      format: BattleFormat;
+      mode?: WorldMode;
+      topic?: DuelTopic;
+      difficulty?: ModeDifficulty;
+    }
   | { type: 'queue_leave' }
-  | { type: 'create_room'; format: BattleFormat; mode?: WorldMode; topic?: DuelTopic; difficulty?: ModeDifficulty }
+  | {
+      type: 'create_room';
+      format: BattleFormat;
+      mode?: WorldMode;
+      topic?: DuelTopic;
+      difficulty?: ModeDifficulty;
+    }
   | { type: 'join_room'; roomCode: string }
   | { type: 'switch_team'; team: BattleTeamId }
   | { type: 'set_ready'; ready: boolean }
   | { type: 'leave_room' }
+  | { type: 'use_hint'; roundId: string }
   | { type: 'submit_answer'; roundId: string; choiceId: string }
   | { type: 'resume'; roomCode: string; seed: number }
   | { type: 'retry_settlement' };

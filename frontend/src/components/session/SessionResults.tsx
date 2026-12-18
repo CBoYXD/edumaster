@@ -8,6 +8,7 @@ interface SessionResultsProps {
   answeredCount: number;
   bestStreak: number;
   isPractice?: boolean;
+  modeScore?: number;
   onExit: () => void;
   onOpenDuels: () => void;
   onPlayAgain: () => void;
@@ -19,6 +20,7 @@ export const SessionResults: React.FC<SessionResultsProps> = ({
   answeredCount,
   bestStreak,
   isPractice = false,
+  modeScore,
   onExit,
   onOpenDuels,
   onPlayAgain,
@@ -26,6 +28,7 @@ export const SessionResults: React.FC<SessionResultsProps> = ({
   const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
 
   const stats = [
+    ...(modeScore === undefined ? [] : [{ label: 'Бали за дії в 3D', value: String(modeScore) }]),
     { label: `Точність (${correctCount}/${answeredCount})`, value: `${accuracy}%` },
     { label: 'Найкраща серія', value: `${bestStreak}` },
     { label: isPractice ? 'Розв’язано задач' : 'Оновлено карток SRS', value: `${answeredCount}` },
@@ -37,7 +40,11 @@ export const SessionResults: React.FC<SessionResultsProps> = ({
         <div className={`p-5 sm:p-8 ${theme.cardBg}`}>
           <div className="flex items-center justify-between gap-3">
             <span className="ui-label">
-              {isPractice ? 'Генератор задач · без очок' : 'Самоперевірка SRS · без очок'}
+              {modeScore !== undefined
+                ? 'Тренування в 3D · без рейтингу'
+                : isPractice
+                  ? 'Генератор задач · без очок'
+                  : 'Самоперевірка SRS · без очок'}
             </span>
             <CheckCircle2 className="h-5 w-5 shrink-0 text-good" aria-hidden="true" />
           </div>
@@ -70,11 +77,7 @@ export const SessionResults: React.FC<SessionResultsProps> = ({
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
               {isPractice ? 'Нові задачі' : 'Ще раз'}
             </button>
-            <button
-              type="button"
-              onClick={onOpenDuels}
-              className="ui-btn ui-btn-gold flex-1"
-            >
+            <button type="button" onClick={onOpenDuels} className="ui-btn ui-btn-gold flex-1">
               <Swords className="h-4 w-4" aria-hidden="true" />
               До дуелей
             </button>

@@ -20,7 +20,7 @@ import {
   remainingForQueue,
   type ConnectionState,
 } from './battle/battlePresenter';
-import { WorldArt } from './worldArt';
+import { ModeIcon } from './ModeIcon';
 
 interface DuelsHubProps {
   selectedWorld: WorldMode;
@@ -36,7 +36,7 @@ interface DuelsHubProps {
   onSignIn: () => void;
 }
 
-const ROOM_CODE_MAX = 8;
+const ROOM_CODE_MAX = 6;
 const QUEUE_NOTICE_TEXT: Record<QueueNotice, string> = {
   expired: 'Пошук завершився без суперника. Спробуйте ще раз.',
   interrupted: 'Пошук перервано: зв’язок із сервером втрачено. Почніть пошук знову.',
@@ -73,10 +73,9 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
       <header className="flex flex-col gap-4 border-b border-hair pb-6 md:flex-row md:items-end md:justify-between">
         <div>
           <span className="ui-label">Дуелі 1 на 1</span>
-          <h1 className="ui-title mt-1.5 text-3xl sm:text-4xl">Дуелі в режимах</h1>
+          <h1 className="ui-title mt-1.5 text-3xl sm:text-4xl">Онлайн-дуелі</h1>
           <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-ink-2">
-            Формули в усіх режимах однакові, але кожен режим має свою механіку та складність.
-            Обирайте тематику й змагайтесь із чесним зваженим ELO-рейтингом.
+            Вісім запитань на швидкість і точність. Оберіть режим, тему та складність.
           </p>
         </div>
 
@@ -122,18 +121,17 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
                       data-testid={`world-card-${world.id}`}
                       aria-pressed={isSelected}
                       onClick={() => onSelectWorld(world.id)}
-                      className="ui-mode-card group"
+                      className="ui-mode-card"
+                      disabled={searching}
                     >
-                      <span className="ui-mode-art">
-                        <WorldArt world={world} />
+                      <span className="flex w-full items-center justify-between px-3.5 pt-3.5">
+                        <ModeIcon mode={world.id} />
                         <span className="ui-mode-check" aria-hidden="true">
                           <Check className="h-full w-full" strokeWidth={2.75} />
                         </span>
                       </span>
                       <span className="block px-3.5 pt-3 pb-3.5">
-                        <span className="ui-heading block text-[15px] text-ink">
-                          {world.name}
-                        </span>
+                        <span className="ui-heading block text-[15px] text-ink">{world.name}</span>
                         <span className="mt-1 block text-xs leading-snug text-ink-2">
                           {world.mechanicPrimary}
                         </span>
@@ -172,13 +170,11 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
                 className="ui-btn ui-btn-secondary shrink-0 !text-xs"
               >
                 <Compass className="h-3.5 w-3.5 text-mark" aria-hidden="true" />
-                Як грати · туторіал режиму
+                Спробувати режим
               </button>
             </div>
 
-            <p className="max-w-[60ch] text-sm leading-relaxed text-ink-2">
-              {activeWorld.tagline}
-            </p>
+            <p className="max-w-[60ch] text-sm leading-relaxed text-ink-2">{activeWorld.tagline}</p>
 
             <dl className="grid gap-4 border-t border-hair pt-4 sm:grid-cols-2">
               <div>
@@ -290,10 +286,12 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
             {!profile.isAuthenticated ? (
               <div className="space-y-3">
                 <div>
-                  <p className="text-sm font-semibold text-ink">Онлайн-дуелі доступні після входу</p>
+                  <p className="text-sm font-semibold text-ink">
+                    Онлайн-дуелі доступні після входу
+                  </p>
                   <p className="mt-1 text-xs leading-relaxed text-ink-2">
-                    Увійдіть в акаунт, щоб шукати суперників або створювати кімнати для друзів.
-                    Без входу доступний інтерактивний туторіал режимів.
+                    Увійдіть в акаунт, щоб шукати суперників або створювати кімнати для друзів. Без
+                    входу доступний інтерактивний туторіал режимів.
                   </p>
                 </div>
                 <button type="button" onClick={onSignIn} className="ui-btn ui-btn-gold w-full">
@@ -345,7 +343,7 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
                   onSubmit={(event) => {
                     event.preventDefault();
                     const trimmed = code.trim();
-                    if (trimmed && live) actions.joinRoom(trimmed);
+                    if (trimmed.length === ROOM_CODE_MAX && live) actions.joinRoom(trimmed);
                   }}
                 >
                   <label className="flex-1">
@@ -358,13 +356,13 @@ export const DuelsHub: React.FC<DuelsHubProps> = ({
                       maxLength={ROOM_CODE_MAX}
                       autoComplete="off"
                       spellCheck={false}
-                      placeholder="AB12CD"
+                      placeholder="AB2CDE"
                       className="ui-input font-mono text-sm tracking-widest uppercase"
                     />
                   </label>
                   <button
                     type="submit"
-                    disabled={!live || code.trim() === ''}
+                    disabled={!live || code.trim().length !== ROOM_CODE_MAX}
                     className="ui-btn ui-btn-secondary self-end"
                   >
                     Приєднатися

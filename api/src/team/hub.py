@@ -46,6 +46,7 @@ from src.team.protocol import (
     SetReady,
     SubmitAnswer,
     SwitchTeam,
+    UseHint,
 )
 from src.team.repo import Room, Store
 from src.team.schemas import battle_view, lost_battle_view, queue_view, stored_battle_view
@@ -208,8 +209,8 @@ class Hub:
                     return
                 for seat in formed.seats:
                     self._drop_queue_task(seat.user_id)
-                await self._publish(formed)
                 self._arm(self._room(formed))
+                await self._publish(formed)
             case QueueLeave():
                 self._drop_queue_task(user_id)
                 service.queue_leave(self.store, user_id)
@@ -227,7 +228,7 @@ class Hub:
                 self._arm(self._room(match))
                 await self._publish(match)
             case JoinRoom(code=code):
-                match = service.join_room(self.store, account.profile(), code)
+                match = service.join_room(self.store, account.profile(), code, now)
                 await self._publish(match)
             case SwitchTeam(team_id=team_id):
                 match = service.switch_team(self.store, user_id, team_id)
@@ -246,6 +247,9 @@ class Hub:
                         await self._advance(self._room(left), left)
                 await conn.send_json({'type': 'battle', 'battle': None})
                 await conn.send_json({'type': 'queue', 'queue': None})
+            case UseHint(round_id=round_id):
+                match = service.use_hint(self.store, user_id, round_id, now)
+                await conn.send_json(self._battle_message(match, user_id))
             case SubmitAnswer(round_id=round_id, choice_id=choice_id):
                 match = self._match_for(user_id)
                 service.answer(self.store, user_id, round_id, choice_id, now)
@@ -254,7 +258,7 @@ class Hub:
             case Resume(room_code=room_code, seed=seed):
                 await self._resume(conn, user_id, room_code, seed)
             case RetrySettlement():
-                match = service.retry_settlement(self.store, user_id)
+                match = service.retry_settlement(self.store, user_id, now)
                 self._start_settlement(self._room(match), match)
             case Hello():
                 pass  # hello is handled before dispatch; a repeated hello changes nothing here

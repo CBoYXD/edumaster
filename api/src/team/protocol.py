@@ -64,6 +64,11 @@ class LeaveRoom:
 
 
 @dataclass(frozen=True)
+class UseHint:
+    round_id: str
+
+
+@dataclass(frozen=True)
 class SubmitAnswer:
     round_id: str
     choice_id: str
@@ -89,6 +94,7 @@ type Command = (
     | SwitchTeam
     | SetReady
     | LeaveRoom
+    | UseHint
     | SubmitAnswer
     | Resume
     | RetrySettlement
@@ -197,6 +203,8 @@ def parse_client_message(raw: str) -> Command:
             return SetReady(ready=ready)
         case 'leave_room':
             return LeaveRoom()
+        case 'use_hint':
+            return UseHint(round_id=_text(data, 'roundId', ID_MAX_LENGTH))
         case 'submit_answer':
             return SubmitAnswer(
                 round_id=_text(data, 'roundId', ID_MAX_LENGTH),

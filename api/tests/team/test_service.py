@@ -117,42 +117,42 @@ def test_friend_room_assigns_opposite_teams_and_rejects_third_player() -> None:
     host = service.create_room(store, player(1), 'duel', NOW)
     assert host.origin is Origin.FRIEND and host.host_id == 'u1'
     assert host.deadline_ms == NOW + c.FRIEND_ROOM_TTL_MS
-    service.join_room(store, player(2), host.room_code)
+    service.join_room(store, player(2), host.room_code, NOW)
     assert [seat.team_id for seat in host.seats] == ['alpha', 'omega']
     with pytest.raises(service.BattleError) as full:
-        service.join_room(store, player(3), host.room_code)
+        service.join_room(store, player(3), host.room_code, NOW)
     assert full.value.code == 'room_full'
 
 
 def test_duel_friend_room_holds_two_players() -> None:
     store = Store()
     host = service.create_room(store, player(1), 'duel', NOW)
-    service.join_room(store, player(2), host.room_code)
+    service.join_room(store, player(2), host.room_code, NOW)
     with pytest.raises(service.BattleError) as full:
-        service.join_room(store, player(3), host.room_code)
+        service.join_room(store, player(3), host.room_code, NOW)
     assert full.value.code == 'room_full'
 
 
 def test_join_errors_for_unknown_queued_and_started_rooms() -> None:
     store = Store()
     with pytest.raises(service.BattleError) as missing:
-        service.join_room(store, player(1), 'NOPE00')
+        service.join_room(store, player(1), 'NOPE00', NOW)
     assert missing.value.code == 'not_found'
 
     service.queue_join(store, player(1), 'duel', NOW)
     queued = service.queue_join(store, player(2), 'duel', NOW)
     assert queued is not None
     with pytest.raises(service.BattleError) as queue_only:
-        service.join_room(store, player(3), queued.room_code)
+        service.join_room(store, player(3), queued.room_code, NOW)
     assert queue_only.value.code == 'not_joinable'
 
     friend = service.create_room(store, player(4), 'duel', NOW)
-    service.join_room(store, player(5), friend.room_code)
+    service.join_room(store, player(5), friend.room_code, NOW)
     service.set_ready(store, 'u4', True, NOW)
     service.set_ready(store, 'u5', True, NOW)
     assert friend.status is Status.PLAYING
     with pytest.raises(service.BattleError) as started:
-        service.join_room(store, player(6), friend.room_code)
+        service.join_room(store, player(6), friend.room_code, NOW)
     assert started.value.code == 'not_waiting'
 
 
@@ -162,7 +162,7 @@ def test_no_premature_start_for_an_incomplete_roster_or_partial_readiness() -> N
     service.set_ready(store, 'u1', True, NOW)
     assert host.status is Status.WAITING  # only one of two seats
 
-    service.join_room(store, player(2), host.room_code)
+    service.join_room(store, player(2), host.room_code, NOW)
     assert host.status is Status.WAITING
     service.set_ready(store, 'u2', True, NOW)
     assert host.status is Status.PLAYING
@@ -171,7 +171,7 @@ def test_no_premature_start_for_an_incomplete_roster_or_partial_readiness() -> N
 def test_match_waits_until_every_seat_is_ready_and_connected() -> None:
     store = Store()
     host = service.create_room(store, player(1), 'duel', NOW)
-    service.join_room(store, player(2), host.room_code)
+    service.join_room(store, player(2), host.room_code, NOW)
     service.set_ready(store, 'u1', True, NOW)
     assert host.status is Status.WAITING
 
@@ -188,7 +188,7 @@ def test_match_waits_until_every_seat_is_ready_and_connected() -> None:
 def test_switching_team_is_rejected_in_one_versus_one_duels() -> None:
     store = Store()
     host = service.create_room(store, player(1), 'duel', NOW)
-    service.join_room(store, player(2), host.room_code)
+    service.join_room(store, player(2), host.room_code, NOW)
     with pytest.raises(service.BattleError) as err:
         service.switch_team(store, 'u1', 'omega')
     assert err.value.code == 'not_supported'
@@ -197,7 +197,7 @@ def test_switching_team_is_rejected_in_one_versus_one_duels() -> None:
 def test_host_passes_on_when_the_host_leaves_a_waiting_room() -> None:
     store = Store()
     host = service.create_room(store, player(1), 'duel', NOW)
-    service.join_room(store, player(2), host.room_code)
+    service.join_room(store, player(2), host.room_code, NOW)
     result = service.leave(store, 'u1', NOW)
     assert result is host
     assert host.status is Status.WAITING and host.host_id == 'u2'
@@ -270,7 +270,7 @@ def test_reconnect_within_grace_keeps_the_same_slot_and_round() -> None:
 def test_grace_expiry_removes_a_seat_from_a_waiting_friend_room() -> None:
     store = Store()
     host = service.create_room(store, player(1), 'duel', NOW)
-    service.join_room(store, player(2), host.room_code)
+    service.join_room(store, player(2), host.room_code, NOW)
     service.disconnect(store, 'u2')
     service.on_grace_expired(store, host.room_code, 'u2')
     assert [seat.user_id for seat in host.seats] == ['u1']
@@ -431,13 +431,13 @@ def test_retry_is_only_for_failed_settlements() -> None:
     store = Store()
     match = start_duel(store)
     with pytest.raises(service.BattleError) as playing:
-        service.retry_settlement(store, 'u1')
+        service.retry_settlement(store, 'u1', NOW)
     assert playing.value.code == 'not_failed'
 
     service.begin_settlement(match)
     service.mark_failed(match, NOW)
     assert match.status is Status.FAILED and match.deadline_ms == NOW + c.FAILED_TTL_MS
-    service.retry_settlement(store, 'u1')
+    service.retry_settlement(store, 'u1', NOW)
     assert match.status is Status.SETTLING and match.deadline_ms is None
 
 
@@ -585,3 +585,88 @@ def test_queues_are_separated_by_topic_and_difficulty_and_timer_scales_with_diff
     with pytest.raises(service.BattleError) as diff_err:
         service.create_room(store, player(6), 'duel', NOW, difficulty='insane')
     assert diff_err.value.code == 'bad_difficulty'
+
+
+def test_deadline_rejects_late_join_and_ready_before_timer_dispatch() -> None:
+    store = Store()
+    match = service.create_room(store, player(1), 'duel', NOW)
+    deadline = NOW + c.FRIEND_ROOM_TTL_MS
+    with pytest.raises(service.BattleError, match='Час очікування'):
+        service.join_room(store, player(3), match.room_code, deadline)
+    assert 'u3' not in store.presence
+    service.join_room(store, player(2), match.room_code, deadline - 1)
+    service.set_ready(store, 'u1', True, deadline - 1)
+    with pytest.raises(service.BattleError, match='Час очікування'):
+        service.set_ready(store, 'u2', True, deadline)
+    assert not match.seats[1].ready
+    service.on_phase_timer(store, match.room_code, match.phase_seq, deadline)
+    assert match.status is Status.CANCELLED
+
+
+def test_reconnecting_at_deadline_cannot_start_an_expired_match() -> None:
+    store = Store()
+    match = start_duel_waiting(store)
+    service.set_ready(store, 'u1', True, NOW)
+    service.disconnect(store, 'u1')
+    service.set_ready(store, 'u2', True, NOW)
+    service.reconnect(store, 'u1', NOW + c.MATCH_READY_TTL_MS)
+    assert match.status is Status.WAITING
+    assert match.round is None
+
+
+def test_answer_and_retry_use_the_same_deadlines_as_the_phase_timer() -> None:
+    store = Store()
+    match = start_duel(store)
+    current = match.round
+    assert current is not None
+    with pytest.raises(service.BattleError) as late:
+        service.answer(store, 'u1', current.id, current.correct_choice_id, current.deadline_ms)
+    assert late.value.code == 'time_up'
+    assert not current.answers
+    service.mark_failed(match, NOW)
+    with pytest.raises(service.BattleError) as expired:
+        service.retry_settlement(store, 'u1', NOW + c.FAILED_TTL_MS)
+    assert expired.value.code == 'expired'
+    assert match.status is Status.FAILED
+
+
+def test_private_hint_is_idempotent_and_deducts_one_point_at_reveal() -> None:
+    from src.team.schemas import battle_view
+
+    store = Store()
+    match = start_duel(store)
+    current = match.round
+    assert current is not None
+    service.use_hint(store, 'u1', current.id, NOW)
+    excluded = current.hints['u1']
+    assert excluded != current.correct_choice_id
+    service.use_hint(store, 'u1', current.id, NOW + 1)
+    assert current.hints == {'u1': excluded}
+    for viewer in ('u1', 'u2', None):
+        view = battle_view(match, viewer, NOW).round
+        assert view is not None and view.correct_choice_id is None
+        assert view.excluded_choice_id == (excluded if viewer == 'u1' else None)
+    service.answer(store, 'u1', current.id, current.correct_choice_id, NOW + 2)
+    with pytest.raises(service.BattleError) as answered:
+        service.use_hint(store, 'u1', current.id, NOW + 3)
+    assert answered.value.code == 'already_answered'
+    service.answer(store, 'u2', current.id, current.correct_choice_id, NOW + 2)
+    assert current.answers['u1'].points + 1 == current.answers['u2'].points
+    assert match.seats[0].score + 1 == match.seats[1].score
+    assert current.reveal_until_ms is not None
+    service.on_phase_timer(store, match.room_code, match.phase_seq, current.reveal_until_ms)
+    assert match.round and not match.round.hints
+
+
+def test_hint_rejects_stale_and_expired_rounds_and_cannot_make_score_negative() -> None:
+    store = Store()
+    match = start_duel(store)
+    current = match.round
+    assert current is not None
+    for identity, instant in [('old', NOW), (current.id, current.deadline_ms)]:
+        with pytest.raises(service.BattleError):
+            service.use_hint(store, 'u1', identity, instant)
+    assert not current.hints
+    service.use_hint(store, 'u1', current.id, NOW)
+    service.answer(store, 'u1', current.id, wrong_choice(match), NOW)
+    assert current.answers['u1'].points == 0

@@ -23,7 +23,7 @@ export default defineConfig({
         name: 'Формуларіум — Математика та Фізика',
         short_name: 'Формуларіум',
         description:
-          'Ігрова платформа для запам’ятовування всіх формул шкільного курсу математики та фізики (7–11 класи): 6 інтерактивних режимів дій, командна гра та два глобальні рейтинги.',
+          'Математика й фізика для 7–11 класів. Тренуйте формули, досліджуйте 3D-моделі та змагайтеся в чотирьох режимах дуелей.',
         theme_color: '#0f172a',
         background_color: '#0f172a',
         display: 'standalone',
@@ -52,7 +52,8 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,woff,woff2}'],
+        globIgnores: ['images/worlds/*.jpg'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,webp,glb,woff,woff2}'],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         navigateFallbackDenylist: [/^\/api\//, /^\/ws\//],
       },

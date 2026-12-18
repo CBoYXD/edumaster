@@ -44,6 +44,7 @@ ROUNDS = 8
 ROUND_MS = 15_000
 REVEAL_MS = 3_000
 BASE_POINTS = 100
+HINT_COST = 1
 SPEED_BONUS_MAX = 50
 
 # Lifetimes. Every waiting, queued, reconnecting and failed state has one of these deadlines.

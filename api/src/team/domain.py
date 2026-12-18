@@ -79,6 +79,7 @@ class Round:
     correct_choice_id: str
     deadline_ms: int
     answers: dict[str, Answer] = field(default_factory=dict)
+    hints: dict[str, str] = field(default_factory=dict)  # user ID to privately excluded choice ID
     reveal_until_ms: int | None = None
 
     @property

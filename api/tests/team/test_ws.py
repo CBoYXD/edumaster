@@ -174,7 +174,12 @@ def test_friend_room_by_code_plays_a_round_over_real_sockets(client: TestClient)
         assert question['correctChoiceId'] is None
         assert len(question['choices']) == 4
 
-        choice = question['choices'][0]['id']
+        host.send_json({'type': 'use_hint', 'roundId': question['id']})
+        assisted = read_battle(host, lambda battle: battle['round']['excludedChoiceId'] is not None)
+        excluded = assisted['round']['excludedChoiceId']
+        assert excluded in {item['id'] for item in question['choices']}
+        assert assisted['round']['correctChoiceId'] is None
+        choice = next(item['id'] for item in question['choices'] if item['id'] != excluded)
         host.send_json({'type': 'submit_answer', 'roundId': question['id'], 'choiceId': choice})
         answered = read_battle(host, lambda battle: battle['round']['myChoiceId'] is not None)
         assert answered['round']['myChoiceId'] == choice

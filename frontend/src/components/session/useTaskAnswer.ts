@@ -153,7 +153,7 @@ export function useTaskAnswer({
   });
 
   // Reset per-task state when moving to the next task.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!task || finished) return;
     setPhase('question');
     setNumericInput('');
@@ -164,7 +164,13 @@ export function useTaskAnswer({
   }, [index, task, finished, resetTimer]);
 
   useEffect(() => {
-    if (!paused && phase === 'question' && task?.kind === 'terminal_ddos' && !feedback && !finished) {
+    if (
+      !paused &&
+      phase === 'question' &&
+      task?.kind === 'terminal_ddos' &&
+      !feedback &&
+      !finished
+    ) {
       inputRef.current?.focus();
     }
   }, [paused, phase, task, feedback, finished]);

@@ -1,11 +1,12 @@
+import { drawTerminalScreen } from './terminalDisplay';
+import { mountTypingHands } from './TypingHands';
+import { drawKeypad, type DuelPad } from './duelPad';
+import { coffee, deskSurface, keyboardTrim } from './workstation';
+import { nightWindow } from './nightWindow';
+import { cameraRig, softLight } from './atmosphere';
 import * as THREE from 'three';
 import type { TerminalSmartPuzzle } from '../../../engine/modeActions';
-import {
-  createBrushedMetalTextures,
-  createFirstPersonHand,
-  createRoundedBoxGeometry,
-  createWalnutWoodTextures,
-} from './pbrUtils';
+import { createBrushedMetalTextures, createRoundedBoxGeometry } from './pbrUtils';
 import type { ThreeStageContext } from './ThreeStage';
 
 export interface TerminalLaptopHandle {
@@ -15,7 +16,10 @@ export interface TerminalLaptopHandle {
 }
 
 export interface TerminalLaptopOptions {
+  duel?: () => DuelPad;
   onClickScreen?: () => void;
+  integrity?: number;
+  onKey?: (key: string) => void;
 }
 
 interface KeycapSlot {
@@ -37,9 +41,9 @@ function makeKeyLegendTexture(label: string): THREE.CanvasTexture {
   canvas.height = 128;
   const ctx = canvas.getContext('2d');
   if (ctx) {
-    ctx.fillStyle = '#181e28';
+    ctx.fillStyle = '#10131a';
     ctx.fillRect(0, 0, 128, 128);
-    ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+    ctx.strokeStyle = 'rgba(255,255,255,0.02)';
     ctx.lineWidth = 4;
     ctx.strokeRect(4, 4, 120, 120);
 
@@ -60,115 +64,6 @@ function makeKeyLegendTexture(label: string): THREE.CanvasTexture {
   return tex;
 }
 
-function drawTerminalScreen(
-  ctx: CanvasRenderingContext2D,
-  w: number,
-  h: number,
-  puzzle: TerminalSmartPuzzle,
-  typedText: string,
-  bootProgress: number,
-  cursorOn: boolean,
-  resultState: { success: boolean; log: string } | null,
-): void {
-  const bg = ctx.createLinearGradient(0, 0, 0, h);
-  bg.addColorStop(0, '#050b09');
-  bg.addColorStop(1, '#091511');
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, w, h);
-
-  // Subtle CRT/OLED pixel grid & scanlines
-  ctx.fillStyle = 'rgba(16, 185, 129, 0.032)';
-  for (let y = 0; y < h; y += 5) {
-    ctx.fillRect(0, y, w, 1.5);
-  }
-
-  // Soft vignette frame
-  ctx.strokeStyle = resultState
-    ? resultState.success
-      ? '#10b981'
-      : '#ef4444'
-    : 'rgba(16, 185, 129, 0.32)';
-  ctx.lineWidth = 6;
-  ctx.strokeRect(12, 12, w - 24, h - 24);
-
-  if (bootProgress < 0.25) {
-    ctx.fillStyle = '#34d399';
-    ctx.font = 'bold 34px "JetBrains Mono", monospace';
-    ctx.fillText('FORMULARIUM KERNEL v4.2 // WAKING DISPLAY...', 64, h / 2 - 14);
-    ctx.fillStyle = 'rgba(52, 211, 153, 0.35)';
-    ctx.fillRect(64, h / 2 + 22, (w - 128) * (bootProgress / 0.25), 10);
-    return;
-  }
-
-  // macOS/Linux hybrid terminal chrome bar
-  ctx.fillStyle = '#0d1d17';
-  ctx.fillRect(18, 18, w - 36, 56);
-  const dotColors = ['#ef4444', '#f59e0b', '#10b981'];
-  for (let i = 0; i < 3; i++) {
-    ctx.fillStyle = dotColors[i];
-    ctx.beginPath();
-    ctx.arc(54 + i * 32, 46, 9, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.fillStyle = '#86efac';
-  ctx.font = 'bold 26px "JetBrains Mono", monospace';
-  ctx.fillText(`root@cyber-deck:~/nodes/${puzzle.targetLayer.toLowerCase()}`, 164, 55);
-
-  // Target Telemetry lines
-  let y = 132;
-  ctx.font = '25px "JetBrains Mono", monospace';
-  for (const line of puzzle.promptLines) {
-    ctx.fillStyle = line.startsWith('!') || line.includes('ROGUE') ? '#fca5a5' : '#a7f3d0';
-    ctx.fillText(line.slice(0, 62), 54, y);
-    y += 46;
-  }
-
-  // Clue strip
-  y += 16;
-  ctx.fillStyle = 'rgba(245, 183, 59, 0.14)';
-  ctx.fillRect(46, y - 34, w - 92, 56);
-  ctx.fillStyle = '#fcd34d';
-  ctx.font = 'bold 24px "JetBrains Mono", monospace';
-  ctx.fillText(`# ${puzzle.clueText.slice(0, 58)}`, 62, y + 4);
-
-  // Active Command Prompt Input Box
-  y = h - 220;
-  ctx.fillStyle = 'rgba(5, 15, 11, 0.92)';
-  ctx.fillRect(46, y, w - 92, 92);
-  ctx.strokeStyle = '#34d399';
-  ctx.lineWidth = 3;
-  ctx.strokeRect(46, y, w - 92, 92);
-
-  ctx.fillStyle = '#10b981';
-  ctx.font = 'bold 34px "JetBrains Mono", monospace';
-  const prompt = 'root@deck:~# ';
-  ctx.fillText(prompt, 70, y + 57);
-
-  const promptW = ctx.measureText(prompt).width;
-  ctx.fillStyle = '#f8fafc';
-  const shown = typedText.slice(-30);
-  ctx.fillText(shown, 70 + promptW, y + 57);
-
-  if (cursorOn && !resultState) {
-    const typedW = ctx.measureText(shown).width;
-    ctx.fillStyle = '#34d399';
-    ctx.fillRect(74 + promptW + typedW, y + 26, 18, 40);
-  }
-
-  // Execution result overlay bar
-  if (resultState) {
-    ctx.fillStyle = resultState.success ? 'rgba(6, 78, 59, 0.94)' : 'rgba(127, 29, 29, 0.94)';
-    ctx.fillRect(46, h - 108, w - 92, 72);
-    ctx.fillStyle = resultState.success ? '#6ee7b7' : '#fecaca';
-    ctx.font = 'bold 26px "JetBrains Mono", monospace';
-    ctx.fillText(resultState.log.slice(0, 62), 68, h - 63);
-  } else {
-    ctx.fillStyle = '#6ee7b7';
-    ctx.font = '21px "JetBrains Mono", monospace';
-    ctx.fillText(`SYNTAX: ${puzzle.syntaxHint}   [ENTER — EXECUTE]`, 54, h - 54);
-  }
-}
-
 export function mountTerminalLaptopScene(
   stage: ThreeStageContext,
   puzzle: TerminalSmartPuzzle,
@@ -176,49 +71,48 @@ export function mountTerminalLaptopScene(
 ): TerminalLaptopHandle {
   const { scene, camera, setOnFrame, setOnPointerClick, setCursor } = stage;
 
-  scene.background = new THREE.Color('#090b10');
-  scene.fog = new THREE.Fog('#090b10', 4.5, 11);
+  const room = nightWindow(scene);
 
   // Seated human first-person perspective over walnut study desk
-  camera.fov = 39;
+  camera.fov = 37;
   camera.updateProjectionMatrix();
-  camera.position.set(0, 1.32, 1.88);
-  camera.lookAt(0, 0.44, -0.32);
-
-  // Studio & cozy study lighting
-  scene.add(new THREE.AmbientLight('#94a3b8', 0.42));
-  const rimLight = new THREE.DirectionalLight('#cbd5e1', 0.85);
-  rimLight.position.set(2.4, 3.6, 2.2);
-  rimLight.castShadow = true;
-  rimLight.shadow.mapSize.set(1024, 1024);
-  rimLight.shadow.bias = -0.0004;
+  camera.position.set(0, 1.6, 2.67);
+  const rig = cameraRig(stage, new THREE.Vector3(0, 0.756, -0.56), 2.73, 3.66);
+  stage.onDispose(rig.dispose);
+  deskSurface(scene);
+  const steam = coffee(scene);
+  scene.environmentIntensity = 0.22;
+  stage.renderer.toneMappingExposure = 1;
+  const rimLight = new THREE.DirectionalLight('#82b6ff', 1.28);
+  rimLight.position.set(1.2, 1.7, -2.1);
   scene.add(rimLight);
-
-  // Warm architect desk lamp glow from back-left
-  const lampLight = new THREE.PointLight('#fbbf24', 2.6, 5.5);
-  lampLight.position.set(-1.75, 1.42, -0.85);
-  lampLight.castShadow = true;
-  scene.add(lampLight);
-
-  // Dynamic OLED display glow illuminating hands & keycaps
-  const screenLight = new THREE.PointLight('#10b981', 1.8, 3.6);
-  screenLight.position.set(0, 0.68, -0.45);
-  scene.add(screenLight);
-
-  // Procedural walnut desk surface
-  const walnut = createWalnutWoodTextures(2.4, 1.8);
-  const deskMat = new THREE.MeshStandardMaterial({
-    map: walnut.map,
-    bumpMap: walnut.bumpMap,
-    bumpScale: 0.015,
-    roughnessMap: walnut.roughnessMap,
-    roughness: 0.56,
-    metalness: 0.04,
+  const keyLight = new THREE.DirectionalLight('#ffd5a0', 1.45);
+  keyLight.position.set(-2.65, 3.25, -0.45);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(1024, 1024);
+  Object.assign(keyLight.shadow.camera, {
+    left: -2,
+    right: 2,
+    top: 1.7,
+    bottom: -1.7,
+    near: 0.1,
+    far: 9,
   });
-  const desk = new THREE.Mesh(createRoundedBoxGeometry(7.2, 0.16, 4.6, 0.03, 2), deskMat);
-  desk.position.set(0, -0.1, -0.15);
-  desk.receiveShadow = true;
-  scene.add(desk);
+  keyLight.shadow.camera.updateProjectionMatrix();
+  keyLight.shadow.normalBias = 0.004;
+  keyLight.shadow.bias = -0.00022;
+  keyLight.shadow.radius = 4;
+  scene.add(keyLight);
+  const lampLight = new THREE.PointLight('#ffad55', 1.42, 4.3);
+  lampLight.position.set(-1.59, 1.15, -0.74);
+  const lampGlow = softLight('#ffae5c', 1.37, 0.94);
+  scene.add(lampGlow, lampLight);
+  const screenLight = new THREE.PointLight('#629dde', 1.07, 3.7);
+  screenLight.position.set(0.15, 0.68, -0.62);
+  scene.add(screenLight);
+  const fill = new THREE.PointLight('#c6e6ff', 0.47, 3.8);
+  fill.position.set(-0.25, 1.45, 0.94);
+  scene.add(fill);
 
   // Architect desk lamp prop (left back)
   const lampMetal = new THREE.MeshStandardMaterial({
@@ -227,72 +121,69 @@ export function mountTerminalLaptopScene(
     metalness: 0.82,
   });
   const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.27, 0.04, 24), lampMetal);
-  lampBase.position.set(-1.95, 0, -1.05);
+  lampBase.position.set(-1.95, 0.016, -1.05);
   lampBase.castShadow = true;
   scene.add(lampBase);
 
-  const lampArm = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.028, 1.45, 12), lampMetal);
-  lampArm.position.set(-1.92, 0.7, -1.02);
-  lampArm.rotation.z = -0.16;
-  lampArm.rotation.x = 0.14;
+  const lampArm = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.028, 1.45, 16), lampMetal);
+  lampArm.position.set(-1.93, 0.729, -1.11);
+  lampArm.rotation.z = -0.04;
+  lampArm.rotation.x = -0.082;
   scene.add(lampArm);
 
-  const lampShade = new THREE.Mesh(
-    new THREE.ConeGeometry(0.26, 0.32, 24, 1, true),
-    new THREE.MeshStandardMaterial({
-      color: '#111827',
-      roughness: 0.35,
-      metalness: 0.78,
-      side: THREE.DoubleSide,
-    }),
+  const shade = new THREE.Group();
+  shade.position.set(-1.71, 1.335, -0.87);
+  shade.rotation.z = 0.57;
+  shade.rotation.x = -0.24;
+  scene.add(shade);
+  const dome = new THREE.Mesh(
+    new THREE.LatheGeometry(
+      [
+        [0.3, -0.135],
+        [0.296, -0.114],
+        [0.252, -0.08],
+        [0.142, 0.095],
+        [0.098, 0.137],
+        [0.095, 0.172],
+        [0.041, 0.183],
+        [0, 0.184],
+      ].map(([x, y]) => new THREE.Vector2(x, y)),
+      48,
+    ),
+    lampMetal,
   );
-  lampShade.position.set(-1.75, 1.38, -0.88);
-  lampShade.rotation.z = -0.58;
-  lampShade.rotation.x = 0.25;
-  scene.add(lampShade);
+  const bulb = new THREE.Mesh(
+    new THREE.SphereGeometry(0.088, 24, 16),
+    new THREE.MeshBasicMaterial({ color: '#ffefc1', toneMapped: false }),
+  );
+  bulb.position.y = -0.122;
+  shade.add(dome, bulb);
+  const diffuser = new THREE.Mesh(
+    new THREE.CircleGeometry(0.288, 48),
+    new THREE.MeshBasicMaterial({ color: '#ffd192', side: THREE.DoubleSide, toneMapped: false }),
+  );
+  diffuser.rotation.x = Math.PI / 2;
+  diffuser.position.y = -0.115;
+  shade.add(diffuser);
+  lampGlow.position.set(-1.588, 1.15, -0.757);
 
-  // Coffee mug prop (right side)
-  const mugGroup = new THREE.Group();
-  mugGroup.position.set(1.66, 0.15, 0.22);
-  const ceramicMat = new THREE.MeshStandardMaterial({
-    color: '#e2e8f0',
-    roughness: 0.22,
-    metalness: 0.04,
+  const brass = new THREE.MeshStandardMaterial({
+    color: '#d5a366',
+    roughness: 0.34,
+    metalness: 0.91,
   });
-  const mugBody = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.125, 0.3, 24), ceramicMat);
-  mugBody.castShadow = true;
-  mugGroup.add(mugBody);
-  const mugHandle = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.02, 10, 18, Math.PI), ceramicMat);
-  mugHandle.rotation.z = -Math.PI / 2;
-  mugHandle.position.set(0.13, 0.01, 0);
-  mugGroup.add(mugHandle);
-  const coffeeSurface = new THREE.Mesh(
-    new THREE.CircleGeometry(0.122, 22),
-    new THREE.MeshStandardMaterial({ color: '#1c0f08', roughness: 0.14, metalness: 0.05 }),
-  );
-  coffeeSurface.rotation.x = -Math.PI / 2;
-  coffeeSurface.position.y = 0.125;
-  mugGroup.add(coffeeSurface);
-  scene.add(mugGroup);
-
-  // Subtle coffee steam wisps
-  const steamWisps: Array<{ mesh: THREE.Mesh; phase: number; mat: THREE.MeshBasicMaterial }> = [];
-  for (let i = 0; i < 4; i++) {
-    const sMat = new THREE.MeshBasicMaterial({
-      color: '#e2e8f0',
-      transparent: true,
-      opacity: 0.12,
-      depthWrite: false,
-    });
-    const wisp = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), sMat);
-    wisp.position.set(1.66 + (i - 1.5) * 0.02, 0.36 + i * 0.09, 0.22);
-    scene.add(wisp);
-    steamWisps.push({ mesh: wisp, phase: i * 1.4, mat: sMat });
-  }
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.007, 8, 48), brass);
+  ring.rotation.x = Math.PI / 2;
+  ring.position.y = -0.135;
+  shade.add(ring);
+  const pivot = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.068, 0.298, 32), brass);
+  pivot.rotation.x = Math.PI / 2;
+  pivot.position.set(-1.887, 1.453, -1.04);
+  scene.add(pivot);
 
   // Braided USB-C cable plugged into left Thunderbolt port
   const usbCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-1.30, 0.038, -0.25),
+    new THREE.Vector3(-1.3, 0.038, -0.25),
     new THREE.Vector3(-1.54, 0.032, -0.32),
     new THREE.Vector3(-1.82, 0.015, -0.68),
     new THREE.Vector3(-2.15, 0.01, -1.45),
@@ -314,9 +205,9 @@ export function mountTerminalLaptopScene(
   const aluminumMat = new THREE.MeshStandardMaterial({
     map: alumTex.map,
     bumpMap: alumTex.bumpMap,
-    bumpScale: 0.005,
+    bumpScale: 0.0008,
     roughnessMap: alumTex.roughnessMap,
-    roughness: 0.34,
+    roughness: 0.75,
     metalness: 0.85,
   });
 
@@ -335,14 +226,16 @@ export function mountTerminalLaptopScene(
     new THREE.MeshStandardMaterial({ color: '#090d14', roughness: 0.75, metalness: 0.18 }),
   );
   kbWell.position.set(0, 0.079, -0.22);
+  kbWell.receiveShadow = true;
   laptopRoot.add(kbWell);
+  keyboardTrim(laptopRoot);
 
   // Glass Force Touch trackpad
   const trackpad = new THREE.Mesh(
     createRoundedBoxGeometry(0.92, 0.008, 0.56, 0.018, 3),
     new THREE.MeshPhysicalMaterial({
       color: '#252d3a',
-      roughness: 0.14,
+      roughness: 0.35,
       metalness: 0.35,
       clearcoat: 0.85,
       clearcoatRoughness: 0.12,
@@ -357,30 +250,41 @@ export function mountTerminalLaptopScene(
   const rowDefs = [
     { chars: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', 'BACK'], z: -0.56, finger: 2 },
     { chars: ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p', '_', '/'], z: -0.39, finger: 1 },
-    { chars: ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', '.', ':', 'ENTER'], z: -0.22, finger: 2 },
+    {
+      chars: ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', '.', ':', 'ENTER'],
+      z: -0.22,
+      finger: 2,
+    },
     { chars: ['z', 'x', 'c', 'v', 'b', 'n', 'm', ',', '?', '!', '*', '='], z: -0.05, finger: 3 },
   ];
 
   const keyCols = 12;
+  // Keep the legends on the key tops. The skirt has a separate, unprinted surface.
+  const keyShapes = [0.143, 0.184].map((width) => {
+    const shape = createRoundedBoxGeometry(width, 0.03, 0.134, 0.009, 2);
+    const { normal, uv } = shape.attributes;
+    for (let i = 0; i < normal.count; i++) if (normal.getY(i) < 0.65) uv.setXY(i, 0.02, 0.02);
+    return shape;
+  });
   for (const row of rowDefs) {
     for (let c = 0; c < row.chars.length; c++) {
       const ch = row.chars[c];
       const isWide = ch === 'BACK' || ch === 'ENTER';
       const kx = -0.96 + (c / (keyCols - 1)) * 1.92;
-      const kw = isWide ? 0.19 : 0.142;
 
       const legendTex = makeKeyLegendTexture(ch.length === 1 ? ch.toUpperCase() : ch);
       const kMat = new THREE.MeshStandardMaterial({
         map: legendTex,
         color: '#ffffff',
-        roughness: 0.42,
+        roughness: 0.62,
         metalness: 0.12,
-        emissive: '#065f46',
+        emissiveMap: legendTex,
+        emissive: '#b4d4ff',
         emissiveIntensity: 0.25,
       });
-      const kMesh = new THREE.Mesh(createRoundedBoxGeometry(kw, 0.024, 0.132, 0.008, 2), kMat);
-      kMesh.position.set(kx, 0.094, row.z);
-      kMesh.castShadow = true;
+      const kMesh = new THREE.Mesh(keyShapes[isWide ? 1 : 0], kMat);
+      kMesh.position.set(kx, 0.105, row.z);
+      kMesh.castShadow = kMesh.receiveShadow = true;
       laptopRoot.add(kMesh);
 
       const side: 'left' | 'right' = c <= 4 ? 'left' : 'right';
@@ -404,14 +308,14 @@ export function mountTerminalLaptopScene(
       const slot: KeycapSlot = {
         mesh: kMesh,
         mat: kMat,
-        baseY: 0.094,
+        baseY: 0.105,
         pressTimer: 0,
         side,
         fingerIdx: fingerIdx || row.finger,
       };
-      keyMap.set(ch, slot);
-      if (ch === 'BACK') keyMap.set('backspace', slot);
-      if (ch === 'ENTER') keyMap.set('enter', slot);
+      const key = ch === 'BACK' ? 'Backspace' : ch === 'ENTER' ? 'Enter' : ch;
+      kMesh.userData.key = key;
+      keyMap.set(key, slot);
     }
   }
 
@@ -419,19 +323,20 @@ export function mountTerminalLaptopScene(
   const spaceTex = makeKeyLegendTexture('');
   const spaceMat = new THREE.MeshStandardMaterial({
     map: spaceTex,
-    roughness: 0.42,
+    roughness: 0.62,
     metalness: 0.12,
     emissive: '#065f46',
     emissiveIntensity: 0.25,
   });
   const spaceMesh = new THREE.Mesh(createRoundedBoxGeometry(0.92, 0.024, 0.132, 0.01, 2), spaceMat);
-  spaceMesh.position.set(0, 0.094, 0.12);
-  spaceMesh.castShadow = true;
+  spaceMesh.position.set(0, 0.105, 0.12);
+  spaceMesh.castShadow = spaceMesh.receiveShadow = true;
   laptopRoot.add(spaceMesh);
+  spaceMesh.userData.key = ' ';
   keyMap.set(' ', {
     mesh: spaceMesh,
     mat: spaceMat,
-    baseY: 0.094,
+    baseY: 0.105,
     pressTimer: 0,
     side: 'right',
     fingerIdx: 0,
@@ -440,7 +345,7 @@ export function mountTerminalLaptopScene(
   // Hinged chamfered lid + glass-laminated OLED screen
   const hingePivot = new THREE.Group();
   hingePivot.position.set(0, 0.082, -0.88);
-  hingePivot.rotation.x = Math.PI / 2; // starts shut so our right hand opens it
+  hingePivot.rotation.x = -0.22;
   laptopRoot.add(hingePivot);
 
   const lidBody = new THREE.Mesh(
@@ -476,7 +381,10 @@ export function mountTerminalLaptopScene(
   screenTex.colorSpace = THREE.SRGBColorSpace;
   screenTex.anisotropy = 8;
 
-  const screenMat = new THREE.MeshBasicMaterial({ map: screenTex });
+  const screenMat = new THREE.MeshBasicMaterial({ map: screenTex, toneMapped: false });
+  const backRim = new THREE.DirectionalLight('#7ab3fc', 0.3);
+  backRim.position.set(-1, 1, -3);
+  scene.add(backRim);
   const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.36, 1.44), screenMat);
   screenMesh.position.set(0, 0.83, 0.012);
   hingePivot.add(screenMesh);
@@ -487,7 +395,7 @@ export function mountTerminalLaptopScene(
     new THREE.MeshPhysicalMaterial({
       color: '#ffffff',
       transparent: true,
-      opacity: 0.08,
+      opacity: 0.018,
       roughness: 0.05,
       metalness: 0,
       clearcoat: 1,
@@ -498,80 +406,101 @@ export function mountTerminalLaptopScene(
   glassSheet.position.set(0, 0.83, 0.016);
   hingePivot.add(glassSheet);
 
-  // First-person left & right articulated hands!
-  const leftHand = createFirstPersonHand('left');
-  const rightHand = createFirstPersonHand('right');
-  scene.add(leftHand.root);
-  scene.add(rightHand.root);
-
+  const hands = mountTypingHands(stage);
   let currentTyped = '';
   let resultState: { success: boolean; log: string } | null = null;
   let screenDirty = true;
   let lastCursorOn = true;
   let lastBootBucket = -1;
-  let activeHandTimer: { side: 'left' | 'right'; remaining: number } | null = null;
   const tmpVec = new THREE.Vector3();
 
-  // Click anywhere on the 3D canvas to focus command input
-  setCursor('text');
-  setOnPointerClick(() => {
-    options?.onClickScreen?.();
-  });
+  let highlighted: THREE.Object3D | undefined;
+  let hover = -1;
+  let lastDraw = '';
+  let lastPress = '';
+  if (options?.duel) {
+    const locate = (ray: THREE.Raycaster) => {
+      const uv = ray.intersectObject(screenMesh, false)[0]?.uv;
+      if (!uv || uv.x < 0.036 || uv.x > 0.964) return -1;
+      const y = 1 - uv.y - 0.16;
+      return y >= 0 && y < 0.8 && y % 0.2 < 0.18 ? Math.floor(y / 0.2) : -1;
+    };
+    stage.setOnPointerMove(({ raycaster }) => {
+      hover = locate(raycaster);
+      setCursor(hover >= 0 ? 'pointer' : 'default');
+    });
+    setOnPointerClick(({ raycaster }) => {
+      const row = locate(raycaster);
+      if (row >= 0) options.duel?.().pick(row);
+    });
+  } else {
+    const caps = Array.from(keyMap.values(), (k) => k.mesh);
+    const locate = (ray: THREE.Raycaster) => ray.intersectObjects(caps, false)[0]?.object;
+    stage.setOnPointerMove(({ raycaster }) => {
+      highlighted = locate(raycaster);
+      setCursor(highlighted ? 'pointer' : 'text');
+    });
+    setOnPointerClick(({ raycaster }) => {
+      const cap = locate(raycaster);
+      if (cap) options?.onKey?.(cap.userData.key);
+      else options?.onClickScreen?.();
+    });
+  }
 
   setOnFrame((dt, elapsed) => {
-    // Opening animation (0..1.05s): right hand reaches to lift lid smoothly open
-    const openT = Math.min(1, elapsed / 1.05);
-    const easedOpen = easeOutCubic(openT);
-    hingePivot.rotation.x = THREE.MathUtils.lerp(Math.PI / 2, -0.24, easedOpen);
-
-    if (openT < 0.95) {
-      // Right hand holds lid lip and lifts with it
-      const lidEdgeWorld = new THREE.Vector3(0.45, 0.14 + easedOpen * 1.12, -0.05 - easedOpen * 0.72);
-      rightHand.setTarget(lidEdgeWorld, 0.45, 2);
-      leftHand.resetHome();
-    } else if (activeHandTimer) {
-      activeHandTimer.remaining -= dt;
-      if (activeHandTimer.remaining <= 0) {
-        if (activeHandTimer.side === 'left') leftHand.resetHome();
-        else rightHand.resetHome();
-        activeHandTimer = null;
-      }
-    } else {
-      leftHand.resetHome();
-      rightHand.resetHome();
-    }
-
-    leftHand.update(dt, elapsed);
-    rightHand.update(dt, elapsed);
-
-    // Coffee steam rise & loop
-    for (const s of steamWisps) {
-      const cyc = ((elapsed * 0.42 + s.phase) % 2.4) / 2.4;
-      s.mesh.position.y = 0.28 + cyc * 0.36;
-      s.mesh.position.x = 1.66 + Math.sin(elapsed * 2 + s.phase) * 0.025;
-      s.mat.opacity = Math.sin(cyc * Math.PI) * 0.14;
-      s.mesh.scale.setScalar(0.8 + cyc * 1.1);
-    }
+    rig.frame(dt, elapsed);
+    room(stage.reducedMotion ? 0 : elapsed);
+    steam(stage.reducedMotion ? 0 : elapsed);
+    const openT = options?.duel || stage.reducedMotion ? 1 : Math.min(1, elapsed / 0.64);
+    hingePivot.rotation.x = THREE.MathUtils.lerp(0.32, -0.22, easeOutCubic(openT));
+    hands.update(dt, elapsed);
 
     // Smooth keycap spring return
     for (const slot of keyMap.values()) {
       if (slot.pressTimer > 0) {
         slot.pressTimer = Math.max(0, slot.pressTimer - dt);
-        const k = slot.pressTimer / 0.16;
+        const k = slot.pressTimer / 0.23;
         slot.mesh.position.y = slot.baseY - Math.sin(k * Math.PI) * 0.018;
         slot.mat.emissive.set(resultState && !resultState.success ? '#dc2626' : '#34d399');
         slot.mat.emissiveIntensity = 0.25 + k * 2.1;
       } else {
         slot.mesh.position.y = slot.baseY;
-        slot.mat.emissive.set('#065f46');
-        slot.mat.emissiveIntensity = 0.25;
+        slot.mat.emissive.set('#9bc6ff');
+        slot.mat.emissiveIntensity =
+          highlighted === slot.mesh ? 1.8 : slot.mesh === spaceMesh ? 0.015 : 0.64;
       }
     }
 
+    if (options?.duel && screenCtx) {
+      const pad = options.duel();
+      const signature =
+        pad.roundId +
+        ':' +
+        hover +
+        ':' +
+        pad.hovered +
+        ':' +
+        pad.choices.map((c) => c.state).join('/');
+      if (signature !== lastDraw) {
+        lastDraw = signature;
+        drawKeypad(screenCtx, pad, hover);
+        screenTex.needsUpdate = true;
+        if (pad.picked !== -1 && lastPress !== pad.roundId) {
+          const key = keyMap.get(String(pad.picked + 1));
+          if (key) {
+            key.pressTimer = 0.23;
+            hands.press(key.side, key.mesh.getWorldPosition(tmpVec), key.fingerIdx);
+          }
+          lastPress = pad.roundId;
+        }
+        screenLight.color.set(pad.choices.some((c) => c.state === 'wrong') ? '#f73a49' : '#10b981');
+      }
+      return;
+    }
     // Redraw high-DPI screen texture cleanly when state or caret changes
-    const bootProgress = Math.max(0, Math.min(1, (elapsed - 0.32) / 0.52));
+    const bootProgress = stage.reducedMotion ? 1 : openT;
     const bootBucket = bootProgress >= 1 ? 10 : Math.floor(bootProgress * 10);
-    const cursorOn = Math.floor(elapsed * 2) % 2 === 0;
+    const cursorOn = stage.reducedMotion || Math.floor(elapsed * 2) % 2 === 0;
     if (screenDirty || bootBucket !== lastBootBucket || cursorOn !== lastCursorOn) {
       lastBootBucket = bootBucket;
       lastCursorOn = cursorOn;
@@ -586,6 +515,7 @@ export function mountTerminalLaptopScene(
           bootProgress,
           cursorOn,
           resultState,
+          options?.integrity ?? 100,
         );
         screenTex.needsUpdate = true;
       }
@@ -598,19 +528,12 @@ export function mountTerminalLaptopScene(
       screenDirty = true;
     },
     pulseKey: (key: string) => {
-      const norm = key === 'Backspace' ? 'backspace' : key === 'Enter' ? 'enter' : key.toLowerCase();
+      const norm = key.length === 1 ? key.toLowerCase() : key;
       const slot = keyMap.get(norm) ?? keyMap.get(' ');
       if (!slot) return;
-      slot.pressTimer = 0.16;
+      slot.pressTimer = 0.23;
       slot.mesh.getWorldPosition(tmpVec);
-      if (slot.side === 'left') {
-        leftHand.setTarget(tmpVec, 1, slot.fingerIdx);
-        rightHand.resetHome();
-      } else {
-        rightHand.setTarget(tmpVec, 1, slot.fingerIdx);
-        leftHand.resetHome();
-      }
-      activeHandTimer = { side: slot.side, remaining: 0.22 };
+      hands.press(slot.side, tmpVec, slot.fingerIdx);
     },
     setResultState: (state) => {
       resultState = state;

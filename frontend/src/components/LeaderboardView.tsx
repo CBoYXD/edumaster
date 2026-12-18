@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { LogIn, RefreshCw, UserCheck } from 'lucide-react';
 import type { OnlineLeaderboardEntry, PlayerProfile } from '../types/curriculum';
 import { fetchOnlineLeaderboard } from '../services/api';
-import { getRatingTier } from '../engine/scoring';
+import { ratingTier } from './battle/battlePresenter';
 
 interface LeaderboardViewProps {
   profile: PlayerProfile;
@@ -25,7 +25,7 @@ function toOnlineRow(entry: OnlineLeaderboardEntry): RatingRow {
     callsign: entry.callsign,
     isCurrentUser: entry.isCurrentUser,
     values: [
-      getRatingTier(entry.ratingPoints).name,
+      ratingTier(entry.ratingPoints).name,
       `${entry.matchesPlayed} / ${entry.wins}`,
       entry.totalOnlineScore.toLocaleString('uk-UA'),
       entry.ratingPoints.toLocaleString('uk-UA'),
@@ -83,8 +83,8 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ profile, onSig
           <span className="ui-label">Спільна ліга для всіх 4 режимів</span>
           <h1 className="ui-title mt-1.5 text-3xl sm:text-4xl">Рейтинг дуелей</h1>
           <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-ink-2">
-            Єдина таблиця гравців за результатами онлайн-дуелей 1 на 1.
-            Вивчення формул у розділі «Навчання» не впливає на рейтинг.
+            Єдина таблиця гравців за результатами онлайн-дуелей 1 на 1. Вивчення формул у розділі
+            «Навчання» не впливає на рейтинг.
           </p>
         </div>
 
@@ -213,8 +213,8 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ profile, onSig
         <div className="flex items-center gap-2 text-xs text-ink-3">
           <UserCheck className="h-3.5 w-3.5 shrink-0 text-good" aria-hidden="true" />
           <span>
-            Ви увійшли як <strong className="font-medium text-ink-2">{profile.callsign}</strong>. Кожна
-            завершена дуель автоматично оновлює ваш позиційний рейтинг.
+            Ви увійшли як <strong className="font-medium text-ink-2">{profile.callsign}</strong>.
+            Кожна завершена дуель автоматично оновлює ваш позиційний рейтинг.
           </span>
         </div>
       )}

@@ -9,7 +9,6 @@ export interface WorldConfig {
   mechanicSecondary: string;
   actionVerb: string;
   teamGoalLabel: string;
-  image: string;
   accentHex: string;
   surfaceClass: string;
 }
@@ -18,56 +17,52 @@ export const WORLD_CONFIGS: WorldConfig[] = [
   {
     id: 'classic',
     name: 'Класика',
-    subtitle: 'Швидкісна дуель як у Kahoot',
+    subtitle: 'Швидкісна дуель',
     tagline:
-      'Чисте змагання на швидкість і точність знання формул без 3D-мініігор — вирішує лише ваша реакція та знання.',
-    mechanicPrimary: 'Швидкісні раунди на точність',
-    mechanicSecondary: 'Серії відповідей та бліц-таймер',
-    actionVerb: 'Швидка відповідь',
+      'Виберіть правильну формулу до завершення раунду. Що швидше відповісте правильно, то більше балів отримаєте.',
+    mechanicPrimary: 'Вибір із чотирьох варіантів',
+    mechanicSecondary: 'Тренування з об’ємними фігурами',
+    actionVerb: 'Знайти об’єм',
     teamGoalLabel: 'Точних відповідей',
-    image: '',
     accentHex: '#38BDF8',
     surfaceClass: 'bg-[#0F172A] text-sky-50',
   },
   {
     id: 'sapper',
     name: 'Сапер',
-    subtitle: '3D-кейс · Знешкодження бомби',
+    subtitle: 'Логіка й точність',
     tagline:
-      'Кожна правильна формула відкриває 3D-кейс із бомбою: переріжте правильний дріт за серійником та інструкцією або зберіть точну напругу тумблерами.',
-    mechanicPrimary: '3D-дроти за інструкцією сапера',
-    mechanicSecondary: 'Двійкові 3D-тумблери напруги',
-    actionVerb: 'Знешкодити модуль',
+      'Зіставте номер відповіді з перемикачем на ігровій панелі. Після раунду індикатори покажуть результат.',
+    mechanicPrimary: 'Перемикачі в 3D',
+    mechanicSecondary: 'Логічні головоломки в тренуванні',
+    actionVerb: 'Розв’язати головоломку',
     teamGoalLabel: 'Модулів знешкоджено',
-    image: '/images/worlds/sapper.jpg',
     accentHex: '#EF4444',
     surfaceClass: 'bg-[#17181B] text-zinc-100',
   },
   {
     id: 'terminal',
     name: 'Кібер-термінал',
-    subtitle: '3D-ноутбук · Консоль злому',
+    subtitle: 'Інтерактивна консоль',
     tagline:
-      'Відповідайте на формули, відкривайте 3D-ноутбук та знаходьте вразливі процеси, порти або крипто-ключі у виводі системи — вводьте команди на живій клавіатурі.',
-    mechanicPrimary: '3D-ноутбук і реальні команди',
-    mechanicSecondary: 'Пошук PID, портів та ключів',
-    actionVerb: 'Виконати злам',
+      'Виберіть рядок із відповіддю на екрані ноутбука. Номери рядків збігаються з номерами варіантів.',
+    mechanicPrimary: 'Вибір рядка на 3D-екрані',
+    mechanicSecondary: 'У тренуванні можна друкувати на клавішах ноутбука',
+    actionVerb: 'Ввести відповідь',
     teamGoalLabel: 'Шарів зламано',
-    image: '/images/worlds/terminal.jpg',
     accentHex: '#10B981',
     surfaceClass: 'bg-[#0B110E] text-emerald-50',
   },
   {
     id: 'treasure',
     name: 'Скарбничка',
-    subtitle: '3D-скарбничка · Падаючі скарби',
+    subtitle: 'Зала скарбів',
     tagline:
-      'Точна відповідь на формулу відкриває дощ 3D-скарбів! Клікайте по падаючих монетах, самоцвітах і золотих черепах (+60), але не зачепіть сміття (−25 зі скрині), як у Kahoot! Treasure Trove.',
-    mechanicPrimary: 'Збір падаючих 3D-скарбів на час',
-    mechanicSecondary: 'Золотий череп +60 та уникнення сміття',
-    actionVerb: 'Збирати скарби',
+      'Оберіть кристал із номером відповіді. Якщо вона правильна, кристал полетить до скрині.',
+    mechanicPrimary: 'Вибір кристала в 3D',
+    mechanicSecondary: 'Збір скарбів на час у тренуванні',
+    actionVerb: 'Зібрати скарби',
     teamGoalLabel: 'Скарбів у банку',
-    image: '/images/worlds/treasure.jpg',
     accentHex: '#F59E0B',
     surfaceClass: 'bg-[#171209] text-amber-50',
   },

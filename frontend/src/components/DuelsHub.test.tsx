@@ -17,6 +17,7 @@ const ACTIONS: BattleActions = {
   switchTeam: noop,
   setReady: noop,
   leaveRoom: noop,
+  requestHint: noop,
   submitAnswer: noop,
   retrySettlement: noop,
 };
@@ -47,7 +48,10 @@ const AUTH_PROFILE: PlayerProfile = {
   onlineRatingPoints: 1280,
 };
 
-function renderDuels(selectedWorld: WorldMode = 'terminal', profile: PlayerProfile = AUTH_PROFILE): string {
+function renderDuels(
+  selectedWorld: WorldMode = 'terminal',
+  profile: PlayerProfile = AUTH_PROFILE,
+): string {
   return renderToStaticMarkup(
     <DuelsHub
       selectedWorld={selectedWorld}
@@ -75,6 +79,8 @@ test('shows all duel modes as selectable cards with test ids', () => {
   assert.equal(html.match(/data-testid="world-card-/g)?.length, WORLD_CONFIGS.length);
   assert.equal(html.match(/aria-pressed="true"/g)?.length, 3);
   assert.ok(html.includes(WORLD_MAP.terminal.tagline));
+  assert.doesNotMatch(html, /images\/worlds|<img\b/);
+  assert.equal(html.match(/class="mode-icon"/g)?.length, WORLD_CONFIGS.length);
 });
 
 test('has no offline point sessions or solo timed/survival buttons', () => {

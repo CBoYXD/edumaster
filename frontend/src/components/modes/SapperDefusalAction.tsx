@@ -1,5 +1,7 @@
+import { HintPanel } from './PlayArena';
+
 import React, { useCallback, useMemo, useRef, useState } from 'react';
-import { AlertTriangle, BookOpen, CheckCircle2, Scissors } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 import {
   evaluateSapperSwitches,
   evaluateSapperWireCut,
@@ -14,11 +16,12 @@ import type { ModeActionResult } from './types';
 
 /** Sapper: 3D tactical bomb briefcase with manual wire deduction and binary voltage switches. */
 export const SapperDefusalAction: React.FC<{
+  paused?: boolean;
   bombState: BombHardwareState;
   roundIndex: number;
   seed: number;
   onComplete: (result: ModeActionResult) => void;
-}> = ({ bombState, roundIndex, seed, onComplete }) => {
+}> = ({ paused = false, bombState, roundIndex, seed, onComplete }) => {
   const challenge = useMemo(
     () => generateSapperChallenge(bombState, roundIndex, seed),
     [bombState, roundIndex, seed],
@@ -47,16 +50,14 @@ export const SapperDefusalAction: React.FC<{
       else soundEngine.playWrong('sapper');
 
       setResolved({ success: res.success, message: res.message });
-      setTimeout(() => {
-        onComplete({
-          success: res.success,
-          bonusPoints: res.bonusPoints,
-          summaryText: res.message,
-          progressDelta: res.success ? 1 : 0,
-          sapperStrike: res.strikeAdded,
-          sapperTimeDeltaSec: res.timeDeltaSec,
-        });
-      }, 900);
+      onComplete({
+        success: res.success,
+        bonusPoints: res.bonusPoints,
+        summaryText: res.message,
+        progressDelta: res.success ? 1 : 0,
+        sapperStrike: res.strikeAdded,
+        sapperTimeDeltaSec: res.timeDeltaSec,
+      });
     },
     [challenge, onComplete],
   );
@@ -85,16 +86,14 @@ export const SapperDefusalAction: React.FC<{
     else soundEngine.playWrong('sapper');
 
     setResolved({ success: res.success, message: res.message });
-    setTimeout(() => {
-      onComplete({
-        success: res.success,
-        bonusPoints: res.bonusPoints,
-        summaryText: res.message,
-        progressDelta: res.success ? 1 : 0,
-        sapperStrike: res.strikeAdded,
-        sapperTimeDeltaSec: res.timeDeltaSec,
-      });
-    }, 900);
+    onComplete({
+      success: res.success,
+      bonusPoints: res.bonusPoints,
+      summaryText: res.message,
+      progressDelta: res.success ? 1 : 0,
+      sapperStrike: res.strikeAdded,
+      sapperTimeDeltaSec: res.timeDeltaSec,
+    });
   };
 
   const handleStageReady = useCallback(
@@ -119,137 +118,103 @@ export const SapperDefusalAction: React.FC<{
   return (
     <div
       data-testid="mode-action-sapper"
-      className="mt-5 overflow-hidden rounded-xl border border-hair bg-sheet"
+      className="overflow-hidden rounded-xl border border-hair bg-sheet"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hair bg-well px-4 py-2.5">
-        <div className="ui-label flex items-center gap-2 text-ink-2">
-          <Scissors className="h-3.5 w-3.5 shrink-0 text-bad" />
-          3D-кейс сапера · Натискайте на бомбу або кнопки нижче
-        </div>
-        <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-ink-2">
-          <span>
-            СЕРІЙНИК: <strong className="text-ink">{bombState.serialNumber}</strong> (
-            {bombState.lastDigitEven ? 'ПАРНА' : 'НЕПАРНА'})
-          </span>
-          <span className="text-ink-3">·</span>
-          <span>
-            ІНДИКАТОР: <strong className="text-ink">{bombState.indicator}</strong>
-          </span>
-        </div>
-      </div>
-
-      <div className="space-y-4 p-3.5 sm:p-5">
+      <div className="game-deck">
         {/* 3D Bomb Briefcase */}
         <ThreeStage
-          heightClass="h-64 sm:h-76"
+          paused={paused}
+          heightClass="game-viewport"
           ariaLabel="3D-кейс з бомбою: дроти та тумблери"
           onReady={handleStageReady}
         />
 
-        {challenge.kind === 'wires' ? (
-          <div className="space-y-3">
-            <div className="border-t border-hair pt-3 text-xs leading-relaxed">
-              <div className="ui-label flex items-center gap-1.5 text-mark">
-                <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                Довідник сапера (визначте потрібний дріт за серійником)
+        <HintPanel>
+          {challenge.kind === 'wires'
+            ? 'Серед варіантів можна відкинути №' +
+              (((challenge.correctWireIndex + 1) % challenge.wires.length) + 1) +
+              '.'
+            : 'Кількість одиниць у двійковому записі — ' +
+              challenge.targetBits.filter(Boolean).length +
+              '.'}
+        </HintPanel>
+        <div className="game-console puzzle-controls">
+          {challenge.kind === 'wires' ? (
+            <>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-sm">
+                  {bombState.serialNumber} · {bombState.indicator}
+                </span>
+                <details className="puzzle-rules">
+                  <summary className="arena-btn">
+                    <BookOpen size={16} />
+                    Правила
+                  </summary>
+                  <ul>
+                    {SAPPER_MANUAL_RULES.map((rule) => (
+                      <li key={rule}>{rule}</li>
+                    ))}
+                  </ul>
+                </details>
               </div>
-              <ul className="mt-1.5 space-y-1 text-ink-2">
-                {SAPPER_MANUAL_RULES.map((rule) => (
-                  <li key={rule}>{rule}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-              {challenge.wires.map((wire, idx) => {
-                const isCut = cutWireId === idx;
-                return (
+              <div className="option-row">
+                {challenge.wires.map((wire, idx) => (
                   <button
                     key={wire.id}
                     type="button"
                     disabled={Boolean(resolved)}
                     onClick={() => handleCutWire(idx)}
-                    data-testid={`sapper-wire-${idx}`}
-                    className={`ui-choice !min-h-10 !justify-between !px-3 ${
-                      isCut
-                        ? resolved?.success
-                          ? '!border-good !bg-good/15 !text-ink'
-                          : '!border-bad !bg-bad/15 !text-ink'
-                        : ''
-                    }`}
+                    data-testid={'sapper-wire-' + idx}
+                    className="arena-btn"
+                    aria-pressed={cutWireId === idx}
                   >
-                    <span className="flex items-center gap-2">
-                      <span
-                        className="h-2.5 w-2.5 shrink-0 rounded-full border border-white/25"
-                        style={{ backgroundColor: wire.hex }}
-                        aria-hidden="true"
-                      />
-                      <span className="text-xs font-semibold">{wire.labelUk}</span>
-                    </span>
-                    <span className="font-mono text-[11px] opacity-60">#{idx + 1}</span>
+                    <span
+                      className="h-2.5 w-2.5 rounded-full border border-white/20"
+                      style={{ backgroundColor: wire.hex }}
+                    />
+                    {idx + 1} · {wire.labelUk}
                   </button>
-                );
-              })}
-            </div>
-          </div>
-        ) : (
-          <div className="space-y-3 border-t border-hair pt-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-semibold">
-              <span className="text-ink">{challenge.hintText}</span>
-              <span className="font-mono text-xs font-semibold text-mark">
-                ШИНА: {currentVoltage}V / {challenge.targetVoltage}V
-              </span>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-              {challenge.labels.map((lbl, idx) => {
-                const on = switches[idx];
-                return (
+                ))}
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-sm">
+                  Сума · {currentVoltage} / {challenge.targetVoltage}
+                </span>
+                <button
+                  type="button"
+                  disabled={Boolean(resolved)}
+                  onClick={handleSubmitSwitches}
+                  className="arena-btn main"
+                >
+                  Перевірити
+                </button>
+              </div>
+              <div className="option-row">
+                {challenge.labels.map((label, i) => (
                   <button
-                    key={lbl}
+                    key={label}
                     type="button"
                     disabled={Boolean(resolved)}
-                    data-testid={`sapper-switch-${idx}`}
-                    aria-pressed={on}
-                    onClick={() => handleToggleSwitch(idx)}
-                    className="ui-choice !flex-col !p-3"
+                    data-testid={'sapper-switch-' + i}
+                    aria-pressed={switches[i]}
+                    onClick={() => handleToggleSwitch(i)}
+                    className="arena-btn"
                   >
-                    <span className="font-mono text-xs font-semibold opacity-75">{lbl}</span>
-                    <span className="my-1 font-mono text-2xl font-bold">{on ? '1' : '0'}</span>
-                    <span className="font-mono text-[10px] uppercase opacity-75">
-                      {on ? 'УВІМК' : 'ВИМК'}
-                    </span>
+                    {label} · {switches[i] ? 1 : 0}
                   </button>
-                );
-              })}
-            </div>
-
-            <button
-              type="button"
-              disabled={Boolean(resolved)}
-              onClick={handleSubmitSwitches}
-              className="ui-btn ui-btn-gold w-full"
-            >
-              Знешкодити контур ({currentVoltage}V)
-            </button>
-          </div>
-        )}
-
-        {resolved && (
-          <div
-            role="status"
-            className={`flex items-center gap-2 px-3.5 py-2.5 text-sm font-semibold ${
-              resolved.success ? 'ui-notice border-good/50 text-good' : 'ui-alert text-bad'
-            }`}
-          >
-            {resolved.success ? (
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-good" />
-            ) : (
-              <AlertTriangle className="h-4 w-4 shrink-0 text-bad" />
-            )}
-            {resolved.message}
-          </div>
-        )}
+                ))}
+              </div>
+            </>
+          )}
+          {resolved && (
+            <p role="status" className={resolved.success ? 'text-emerald-300' : 'text-red-300'}>
+              {resolved.message}
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );
