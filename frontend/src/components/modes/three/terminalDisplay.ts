@@ -1,3 +1,4 @@
+import { APP_NAME } from '../../../brand';
 import type { TerminalSmartPuzzle } from '../../../engine/modeActions';
 
 function wrap(ctx: CanvasRenderingContext2D, text: string, width: number) {
@@ -48,7 +49,7 @@ export function drawTerminalScreen(
     ctx.fillText(text, x, y, width);
   };
   if (boot < 0.2) {
-    draw('Σ  /  FORMULARIUM', 60, h / 2, 44, accent, true);
+    draw(`❯ ${APP_NAME}`, 60, h / 2, 44, accent, true);
     ctx.fillRect(60, h / 2 + 24, (w - 120) * boot * 5, 6);
     return;
   }

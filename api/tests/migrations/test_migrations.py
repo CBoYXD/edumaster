@@ -39,7 +39,7 @@ def libpq_url(url: str, database: str | None = None) -> str:
 
 @pytest.fixture
 def migration_url(database_url: str) -> Iterator[str]:
-    name = f'edumaster_mig_{uuid4().hex[:12]}'
+    name = f'mogformulas_mig_{uuid4().hex[:12]}'
     maintenance = libpq_url(database_url, 'postgres')
     with psycopg.connect(maintenance, autocommit=True) as conn:
         conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))

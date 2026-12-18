@@ -27,7 +27,7 @@ TABLES = 'team_match_participants, team_matches, online_ratings, offline_ratings
 
 def _unique_url() -> str:
     base = make_url(os.environ.get('TEST_DATABASE_URL', DEFAULT_URL))
-    name = f'edumaster_test_{os.getpid()}_{secrets.token_hex(4)}'
+    name = f'mogformulas_test_{os.getpid()}_{secrets.token_hex(4)}'
     return base.set(database=name).render_as_string(hide_password=False)
 
 

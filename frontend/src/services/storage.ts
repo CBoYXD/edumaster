@@ -2,6 +2,7 @@ import { isWorldMode } from '../types/curriculum';
 import type { OfflineSyncItem, PlayerProfile, SrsMap, WorldMode } from '../types/curriculum';
 import { STARTING_ONLINE_RATING } from '../engine/scoring';
 
+// These identifiers belong to existing installations, including their unsynced offline progress.
 const DB_NAME = 'formularium_uk_db';
 const DB_VERSION = 2;
 const STORE_KV = 'kv';

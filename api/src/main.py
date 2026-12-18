@@ -31,7 +31,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 def create_app() -> FastAPI:
     app = FastAPI(
-        title='Формуларіум API',
+        title='mogformulas API',
         lifespan=lifespan,
         docs_url='/api/docs',
         openapi_url='/api/openapi.json',

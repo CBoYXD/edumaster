@@ -1,8 +1,10 @@
-# Формуларіум (EduMaster)
+<img src="frontend/public/icon.svg" alt="" align="right" width="80" height="80">
 
-Тренажер формул з математики й фізики для 7–11 класів. Є інтерактивні 3D-моделі, інтервальне повторення,
-індивідуальні тренування та онлайн-дуелі в чотирьох режимах (Класика, Сапер, Кібер-термінал, Скарбничка).
-Працює як PWA.
+# mogformulas
+
+Тренажер формул з математики й фізики для 7–11 класів. Досліджуйте інтерактивні 3D-моделі,
+розв’язуйте задачі й повторюйте формули з інтервалами. Встановіть застосунок для тренувань
+без інтернету або змагайтеся онлайн у чотирьох режимах — Класика, Сапер, Кібер-термінал і Скарбничка.
 
 ## Архітектура
 
@@ -24,12 +26,20 @@ config/     шаблон змінних оточення
 
 ## Запуск (Docker Compose)
 
-Потрібні Docker з Compose v2 і (за бажання) [just](https://just.systems).
+Для нового встановлення потрібні Docker з Compose v2 і (за бажання) [just](https://just.systems).
 
 ```bash
+git clone https://github.com/CBoYXD/mogformulas.git
+cd mogformulas
 cp config/.env.example config/.env
 just up        # або: docker compose --env-file config/.env up -d --build
 ```
+
+**Оновлення наявної інсталяції.** Збережіть свій `config/.env` без змін. Новий шаблон задає
+`MOGFORMULAS_STACK=mogformulas`. Без цієї змінної Compose використовує попередні назви
+`edumaster` і `edumaster-prod`, щоб підключити ті самі томи з базою, копіями та сертифікатами.
+Назви бази, ролі Postgres і ключів у браузері збережено. Для наявного клону змініть адресу
+командою `git remote set-url origin https://github.com/CBoYXD/mogformulas.git`.
 
 - застосунок: http://localhost:3000 (Vite проксіює `/api` та `/ws` на API)
 - API: http://localhost:4100/api/docs
@@ -92,11 +102,11 @@ curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' "http://localhost:<п�
 
 **Резервні копії**
 
-- Перший дамп робиться, щойно Postgres готовий, далі — кожні `BACKUP_INTERVAL_SECONDS`. Зберігаються 7 останніх повних дампів у томі `backups` з іменами `edumaster-YYYYMMDDTHHMMSSZ.dump` (дата й час UTC). Файли мають права 0600. Новий дамп спочатку пишеться у тимчасовий файл, перевіряється і лише потім перейменовується. Якщо дамп не вдався, попередні дампи не видаляються.
+- Перший дамп створюється, щойно Postgres готовий, далі — кожні `BACKUP_INTERVAL_SECONDS`. Нові файли мають назву `mogformulas-YYYYMMDDTHHMMSSZ.dump` (дата й час UTC) і права 0600. У томі `backups` зберігаються 7 останніх повних дампів за часом створення. Копії з префіксом `edumaster-` також враховуються та доступні для відновлення. Новий дамп спочатку записується у тимчасовий файл, перевіряється і лише потім перейменовується. Якщо дамп не вдався, попередні копії зберігаються.
 - Список дампів (`<файл>` у командах нижче — повне ім’я з цього списку, з розширенням `.dump`):
 
 ```bash
-docker compose --env-file config/.env -f docker-compose.prod.yml exec -T backup sh /opt/edumaster/backup.sh list
+docker compose --env-file config/.env -f docker-compose.prod.yml exec -T backup sh /opt/mogformulas/backup.sh list
 ```
 
 - Експорт одного дампа на сервер (приватний каталог поза репозиторієм; дамп містить хеші паролів і сесій, тож після перевірки видаліть його командою `rm -rf "$DUMP_DIR"`):
@@ -109,12 +119,19 @@ docker compose --env-file config/.env -f docker-compose.prod.yml cp backup:/back
 - Ізольоване відновлення в **нову** порожню базу. Команда не перезаписує живу базу і нічого не видаляє. Назву бази обирайте нову (наприклад, `restore_check`):
 
 ```bash
-docker compose --env-file config/.env -f docker-compose.prod.yml exec -T backup sh /opt/edumaster/backup.sh restore <файл> restore_check
+docker compose --env-file config/.env -f docker-compose.prod.yml exec -T backup sh /opt/mogformulas/backup.sh restore <файл> restore_check
 docker compose --env-file config/.env -f docker-compose.prod.yml exec -T db psql -U edumaster -d restore_check -v ON_ERROR_STOP=1 -Atc 'select version_num from alembic_version'
 docker compose --env-file config/.env -f docker-compose.prod.yml exec -T db dropdb -U edumaster restore_check   # коли перевірку завершено
 ```
 
 - Обмеження: дампи лежать на тому самому сервері, тож вони рятують від випадкового видалення або псування даних, але не від втрати диска чи сервера. Копію за межі сервера (інший хост або сховище) налаштуйте окремо; ця інструкція не визначає призначення. Дамп містить хеші паролів і сесій, тому його не можна публікувати або додавати в репозиторій. Кімнати та матчі командної гри живуть у пам’яті процесу API: дамп їх не містить, і після перезапуску API вони зникають.
+
+## Логотип і обкладинка
+
+Оригінал знака — [icon.svg](frontend/public/icon.svg). Після змін запустіть
+`bun scripts/render-brand.mjs` з кореня проєкту. Скрипт створює іконки браузера, iOS та PWA
+і [обкладинку для поширення](frontend/public/mogformulas.png). Для цього потрібні
+`rsvg-convert`, ImageMagick і шрифт Noto Sans. Готові файли входять до репозиторію.
 
 ## Перевірки
 

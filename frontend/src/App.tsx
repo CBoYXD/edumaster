@@ -45,7 +45,7 @@ function loadTheme(): 'dark' | 'light' {
   }
 }
 
-function FormulariumApp() {
+function MogformulasApp() {
   const initialPrefs = useMemo(() => loadPrefs(), []);
   const [activeTab, setActiveTab] = useState<ActiveTab>('curriculum');
   const [theme, setTheme] = useState<'dark' | 'light'>(loadTheme);
@@ -323,7 +323,7 @@ function FormulariumApp() {
 export default function App() {
   return (
     <ErrorBoundary>
-      <FormulariumApp />
+      <MogformulasApp />
     </ErrorBoundary>
   );
 }

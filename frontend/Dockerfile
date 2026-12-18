@@ -19,6 +19,7 @@ FROM base AS build
 COPY package.json bun.lock ./
 RUN --mount=type=cache,target=/root/.bun/install/cache bun install --frozen-lockfile
 COPY . .
+ARG SITE_ADDRESS
 RUN bun run build
 
 FROM nginx:1.29-alpine AS runtime

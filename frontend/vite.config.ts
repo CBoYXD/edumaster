@@ -2,10 +2,15 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { APP_NAME } from './src/brand.ts';
 
 const apiUrl = process.env.API_URL ?? 'http://localhost:4100';
+const site = process.env.SITE_ADDRESS;
 
 export default defineConfig({
+  define: {
+    'import.meta.env.VITE_PUBLIC_ORIGIN': JSON.stringify(site ? `https://${site}` : ''),
+  },
   plugins: [
     react(),
     tailwindcss(),
@@ -20,12 +25,12 @@ export default defineConfig({
       ],
       manifest: {
         id: '/',
-        name: 'Формуларіум — Математика та Фізика',
-        short_name: 'Формуларіум',
+        name: `${APP_NAME} — математика й фізика`,
+        short_name: APP_NAME,
         description:
           'Математика й фізика для 7–11 класів. Тренуйте формули, досліджуйте 3D-моделі та змагайтеся в чотирьох режимах дуелей.',
-        theme_color: '#0f172a',
-        background_color: '#0f172a',
+        theme_color: '#0a0b0d',
+        background_color: '#0a0b0d',
         display: 'standalone',
         start_url: '/',
         scope: '/',
@@ -52,7 +57,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globIgnores: ['images/worlds/*.jpg'],
+        globIgnores: ['images/worlds/*.jpg', 'mogformulas.png'],
         globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,webp,glb,woff,woff2}'],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         navigateFallbackDenylist: [/^\/api\//, /^\/ws\//],

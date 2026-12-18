@@ -7,7 +7,7 @@
 #   backup.sh restore ARCHIVE NAME     opt-in: restore one dump into a NEW database NAME (never the live one)
 #
 # Connection settings come from the PG* variables that docker-compose.prod.yml sets for this service.
-# Dumps are custom-format files /backups/edumaster-YYYYMMDDTHHMMSSZ.dump with mode 0600. A dump is written to
+# Dumps are custom-format files /backups/mogformulas-YYYYMMDDTHHMMSSZ.dump with mode 0600. A dump is written to
 # a hidden .partial file, checked for success and size, then renamed in one step. Only the newest 7 complete
 # dumps are kept, and pruning happens only after a new dump has succeeded. Logs never contain credentials.
 set -eu
@@ -17,7 +17,8 @@ KEEP=7
 DUMP_TIMEOUT=1800
 DB_WAIT_SECONDS=300
 INTERVAL=${BACKUP_INTERVAL_SECONDS:-86400}
-DUMP_PATTERN='^edumaster-[0-9]{8}T[0-9]{6}Z\.dump$'
+# Legacy dumps remain available for restore and count towards the same retention limit.
+DUMP_PATTERN='(mogformulas|edumaster)-[0-9]{8}T[0-9]{6}Z\.dump$'
 
 log() {
 	printf '%s backup: %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*"
@@ -58,9 +59,9 @@ wait_for_db() {
 }
 
 prune() {
-	# Newest first; complete dumps beyond the first KEEP are removed. Partial files are never listed.
+	# Sort on the UTC timestamp, regardless of the prefix.
 	count=0
-	ls -1 "$BACKUP_DIR" | grep -E "$DUMP_PATTERN" | sort -r | while IFS= read -r name; do
+	ls -1 "$BACKUP_DIR" | grep -E "^$DUMP_PATTERN" | sort -t- -k2,2r | while IFS= read -r name; do
 		count=$((count + 1))
 		if [ "$count" -gt "$KEEP" ]; then
 			rm -f -- "$BACKUP_DIR/$name" && log "pruned $name" || log "could not prune $name"
@@ -73,7 +74,7 @@ prune() {
 dump_once() {
 	stamp=$(date -u +%Y%m%dT%H%M%SZ)
 	partial="$BACKUP_DIR/.partial-$stamp-$$.dump"
-	final="$BACKUP_DIR/edumaster-$stamp.dump"
+	final="$BACKUP_DIR/mogformulas-$stamp.dump"
 	log "dump started"
 	if ! timeout "$DUMP_TIMEOUT" pg_dump --format=custom --no-owner --no-acl --file="$partial"; then
 		rm -f -- "$partial"
@@ -111,14 +112,14 @@ run_scheduler() {
 }
 
 list_dumps() {
-	ls -l "$BACKUP_DIR" | grep -E " edumaster-[0-9]{8}T[0-9]{6}Z\.dump$" || log "no complete dumps"
+	ls -l "$BACKUP_DIR" | grep -E " $DUMP_PATTERN" || log "no complete dumps"
 }
 
 restore_into_new_db() {
 	[ "$#" -eq 2 ] || die "usage: backup.sh restore ARCHIVE_NAME NEW_DATABASE_NAME"
 	archive=$1
 	target=$2
-	printf '%s' "$archive" | grep -Eq "$DUMP_PATTERN" || die "ARCHIVE_NAME must be a dump file name, as printed by 'backup.sh list'"
+	printf '%s' "$archive" | grep -Eq "^$DUMP_PATTERN" || die "ARCHIVE_NAME must be a dump file name, as printed by 'backup.sh list'"
 	printf '%s' "$target" | grep -Eq '^[a-z][a-z0-9_]{0,62}$' || die "NEW_DATABASE_NAME: lowercase letters, digits and underscores only"
 	case $target in
 	"$PGDATABASE" | postgres | template*) die "refusing to restore into $target" ;;

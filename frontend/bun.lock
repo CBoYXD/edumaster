@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "react-example",
+      "name": "mogformulas-frontend",
       "dependencies": {
         "@fontsource/jetbrains-mono": "^5.3.1",
         "katex": "^0.19.1",

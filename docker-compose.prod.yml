@@ -5,7 +5,8 @@
 #   docker compose --env-file config/.env -f docker-compose.prod.yml up -d --build --wait   # the same by hand
 #
 # Only caddy publishes host ports. Every other service is reachable on the Compose network only.
-name: edumaster-prod
+# Existing env files must continue to select the same database, backups and Caddy volumes.
+name: ${MOGFORMULAS_STACK:-edumaster}-prod
 
 x-logging: &default-logging
   driver: json-file
@@ -40,7 +41,7 @@ services:
     build:
       context: ./api
       target: api
-    image: edumaster-api:latest
+    image: mogformulas-api:latest
     command: ['alembic', 'upgrade', 'head']
     environment: *app-env
     depends_on:
@@ -53,7 +54,7 @@ services:
     build:
       context: ./api
       target: api
-    image: edumaster-api:latest
+    image: mogformulas-api:latest
     restart: unless-stopped
     environment:
       <<: *app-env
@@ -69,7 +70,9 @@ services:
     build:
       context: ./frontend
       target: runtime
-    image: edumaster-frontend:latest
+      args:
+        SITE_ADDRESS: ${SITE_ADDRESS:?set SITE_ADDRESS in config/.env}
+    image: mogformulas-frontend:latest
     restart: unless-stopped
 
   # Dumps the database on a schedule (scripts/deploy/backup.sh). One instance per project; no host ports.
@@ -77,7 +80,7 @@ services:
     logging: *default-logging
     image: postgres:17-alpine
     restart: unless-stopped
-    entrypoint: ['sh', '/opt/edumaster/backup.sh']
+    entrypoint: ['sh', '/opt/mogformulas/backup.sh']
     command: ['run']
     environment:
       PGHOST: db
@@ -89,7 +92,7 @@ services:
       BACKUP_DIR: /backups
       BACKUP_INTERVAL_SECONDS: ${BACKUP_INTERVAL_SECONDS:-86400}
     volumes:
-      - ./scripts/deploy/backup.sh:/opt/edumaster/backup.sh:ro
+      - ./scripts/deploy/backup.sh:/opt/mogformulas/backup.sh:ro
       - backups:/backups
     depends_on:
       db:

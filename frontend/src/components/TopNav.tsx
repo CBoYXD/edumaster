@@ -1,5 +1,6 @@
 import React from 'react';
 import { BookOpen, Moon, Sun, Swords, Trophy, User, Volume2, VolumeX, WifiOff } from 'lucide-react';
+import { APP_NAME } from '../brand';
 import type { PlayerProfile } from '../types/curriculum';
 import { ratingTier } from './battle/battlePresenter';
 
@@ -60,12 +61,17 @@ export const TopNav: React.FC<TopNavProps> = ({
   return (
     <header className="ui-bar top-0 z-30 lg:sticky">
       <div className="nav-inner">
-        <button type="button" onClick={() => onSelectTab('curriculum')} className="ui-brand">
-          <span className="ui-brand-mark" aria-hidden="true">
-            Σ
-          </span>
-          <span>Формуларіум</span>
-        </button>
+        <div className="nav-home">
+          <button
+            type="button"
+            onClick={() => onSelectTab('curriculum')}
+            className="ui-brand"
+            aria-label={APP_NAME}
+          >
+            <img src="/icon.svg" width="32" height="32" className="ui-brand-mark" alt="" />
+            <span className="ui-brand-name">{APP_NAME}</span>
+          </button>
+        </div>
 
         <nav
           aria-label="Головна навігація"
@@ -81,8 +87,8 @@ export const TopNav: React.FC<TopNavProps> = ({
               data-testid="offline-badge"
               className="ui-tag min-h-7 shrink-0 !px-2 text-ink-2"
             >
-              <WifiOff className="hidden h-3 w-3 sm:block" aria-hidden="true" />
-              Офлайн
+              <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="sr-only sm:not-sr-only">Офлайн</span>
             </span>
           )}
 

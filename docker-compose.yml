@@ -4,7 +4,8 @@
 #   just up            # docker compose --env-file config/.env up -d --build
 #
 # Open http://localhost:3000. The frontend proxies /api and /ws to the API inside the Compose network.
-name: edumaster
+# Keep the original volume namespace for installations created before the rename.
+name: ${MOGFORMULAS_STACK:-edumaster}
 
 x-logging: &default-logging
   driver: json-file

@@ -8,7 +8,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-logger = logging.getLogger('edumaster.api')
+logger = logging.getLogger('mogformulas.api')
 
 # Validation messages by request field (alias); anything else gets the generic one.
 FIELD_MESSAGES = {
